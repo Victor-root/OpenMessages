@@ -1,8 +1,15 @@
 <p align="center"><strong>📱 Screenshots</strong></p>
 <p align="center">
-  <img src="https://github.com/user-attachments/assets/013c6d76-7f17-42dc-b044-dab0b88634b2" width="250" alt="OpenMessages mobile home screen"/>
-  <img src="https://github.com/user-attachments/assets/b765262f-3b5b-4172-9e8f-e44b901f1074" width="250" alt="OpenMessages mobile home screen"/>
-  <img src="https://github.com/user-attachments/assets/4242ba35-a054-48c1-931c-fa1b163e337b" width="250" alt="OpenMessages mobile home screen"/>
+  <img src="images/screenshots/light-inbox.png" width="200" alt="Conversation list"/>
+  <img src="images/screenshots/light-conversation.png" width="200" alt="A conversation"/>
+  <img src="images/screenshots/light-menu.png" width="200" alt="Conversation menu"/>
+  <img src="images/screenshots/light-drawer.png" width="200" alt="Side menu"/>
+</p>
+<p align="center">
+  <img src="images/screenshots/dark-inbox.png" width="200" alt="Conversation list in dark mode"/>
+  <img src="images/screenshots/dark-conversation.png" width="200" alt="A conversation in dark mode"/>
+  <img src="images/screenshots/dark-menu.png" width="200" alt="Conversation menu in dark mode"/>
+  <img src="images/screenshots/dark-drawer.png" width="200" alt="Side menu in dark mode"/>
 </p>
 
 ## 📥 Installation
@@ -40,20 +47,36 @@ highlights:
 * **Pure-black (AMOLED) mode** for OLED screens.
 * Dedicated **App icon** tab: color the launcher icon independently or have it follow the theme; it
   swaps instantly and keeps the splash and recent-apps colors in sync. New Tabler-style launcher icon.
-* **Material 3 switches**, themed rounded dialogs, a themed unread badge, refreshed drawer and
-  blocking/notification-row icons, and system-bar icons kept legible on every color.
-* **Themed circular send and mic buttons**, and a redesigned attachment picker as a themed bottom
-  sheet.
+* **Each conversation wears its own color** on every screen opened from it: toolbar, bubbles,
+  switches, dialogs, scheduling and notification settings.
+* **Material 3 switches and dialogs**, settings and lists grouped in rounded blocks, flat toolbars
+  with a slim back chevron, and system-bar icons kept legible on every color.
+* **Themed send and mic buttons** that swap with a smooth animation, and a redesigned attachment
+  picker as a themed bottom sheet.
 * **Optional contact avatar** in conversations: turn it off to give message bubbles more width.
 * Optional **edge-to-edge** mode (off by default): content draws behind the transparent system bars,
   with a lighter nav-bar veil in light theme and a status-bar scrim that fades in as the main list
   scrolls behind it.
 
 ### 📋 Main screen
-* Gradient header, pill-shaped unread badge, redesigned drawer, scroll-to-top button and collapsible
-  search.
+* **Conversation list laid out like Google Messages**: flat rows, rounded avatars, the time above an
+  unread count, and the contact's **company** after the name.
+* **SIM marker** in the color Android gives each SIM, shown only on phones with two SIMs.
+* Unread badge in the toolbar, redesigned side menu (optionally opened with a swipe), search that
+  unrolls over the toolbar, and a scroll-to-top button.
 
 ### 💬 Messaging
+* **Instant sending**: a sent SMS appears the moment you tap send, and new messages rise into the
+  conversation from the composer. Long conversations open at once and load older messages as you
+  scroll up.
+* **Time and sending state inside each bubble**, with day headings only when the day changes.
+* **Conversation menu in a floating card** under the ⋮ button (contact, media, rename,
+  notifications, mark unread, archive, block, delete), and a **media page** gathering a
+  conversation's photos and videos.
+* **Scheduling in one dialog**: times at hand (in 1 hour, this evening, tomorrow morning or
+  afternoon) or any day on a calendar.
+* **Voice messages** recorded from a bottom sheet, **any file** attached through the system picker,
+  and **videos shrunk to fit an MMS**.
 * Saved message **Templates** (optional titles, insert from inside a conversation).
 * **Expandable message input** with a full-screen editor.
 * **Read/unread swipe** toggle with a matching envelope icon; defaults are swipe right = mark read,
@@ -83,7 +106,13 @@ highlights:
   Notification settings.
 
 ### 🔒 Privacy
+* **No Google services or Firebase** in the app, and the Lato font ships inside it instead of being
+  downloaded.
 * The voice-input (speech-to-text) button is **off by default**.
+
+### 🌍 Languages & requirements
+* Available in **English and 45 other languages**, from Arabic and Chinese to Malayalam and Kurdish.
+* Runs on **Android 6.0 and later**, built for Android 16.
 
 ---
 
