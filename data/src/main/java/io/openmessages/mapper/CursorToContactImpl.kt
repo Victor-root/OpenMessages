@@ -20,9 +20,12 @@ package io.openmessages.mapper
 
 import android.content.Context
 import android.database.Cursor
+import android.net.Uri
 import android.provider.ContactsContract.CommonDataKinds.Organization
 import android.provider.ContactsContract.CommonDataKinds.Phone
+import android.provider.ContactsContract.Contacts
 import android.provider.ContactsContract.Data
+import android.provider.ContactsContract.DeletedContacts
 import io.openmessages.manager.PermissionManager
 import io.openmessages.model.Contact
 import io.openmessages.model.PhoneNumber
@@ -90,6 +93,15 @@ class CursorToContactImpl @Inject constructor(
                 }
             }
         }.orEmpty()
+    }
+
+    override fun changedSince(time: Long): Boolean {
+        if (!permissionManager.hasContacts()) return false
+        fun anySince(uri: Uri, column: String) = context.contentResolver
+            .query(uri, arrayOf(column), "$column >= ?", arrayOf(time.toString()), null)
+            ?.use { cursor -> cursor.count > 0 } == true
+        return anySince(Contacts.CONTENT_URI, Contacts.CONTACT_LAST_UPDATED_TIMESTAMP) ||
+                anySince(DeletedContacts.CONTENT_URI, DeletedContacts.CONTACT_DELETED_TIMESTAMP)
     }
 
     override fun getContactsCursor(): Cursor? {

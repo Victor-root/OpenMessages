@@ -118,6 +118,7 @@ base {
 
 dependencies {
     // lifecycle
+    implementation(libs.androidx.lifecycle.process)
     implementation(libs.androidx.lifecycle.viewmodel)
 
     // androidx

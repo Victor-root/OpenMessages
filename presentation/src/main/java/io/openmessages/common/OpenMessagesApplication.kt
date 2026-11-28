@@ -21,6 +21,9 @@ package io.openmessages.common
 import android.app.Application
 import androidx.emoji2.bundled.BundledEmojiCompatConfig
 import androidx.emoji2.text.EmojiCompat
+import androidx.lifecycle.DefaultLifecycleObserver
+import androidx.lifecycle.LifecycleOwner
+import androidx.lifecycle.ProcessLifecycleOwner
 import androidx.work.Configuration
 import androidx.work.WorkManager
 import androidx.work.WorkerFactory
@@ -32,6 +35,8 @@ import io.openmessages.common.util.FileLoggingTree
 import io.openmessages.injection.AppComponentManager
 import io.openmessages.injection.appComponent
 import io.openmessages.interactor.SpeakThreads
+import io.openmessages.interactor.SyncContacts
+import io.openmessages.manager.PermissionManager
 import io.openmessages.migration.AppMigration
 import io.openmessages.util.NightModeManager
 import io.openmessages.util.Preferences
@@ -51,7 +56,9 @@ class OpenMessagesApplication : Application(), HasAndroidInjector {
     @Inject lateinit var androidInjector: DispatchingAndroidInjector<Any>
     @Inject lateinit var fileLoggingTree: FileLoggingTree
     @Inject lateinit var nightModeManager: NightModeManager
+    @Inject lateinit var permissionManager: PermissionManager
     @Inject lateinit var prefs: Preferences
+    @Inject lateinit var syncContacts: SyncContacts
     @Inject lateinit var workerFactory: WorkerFactory
 
     override fun onCreate() {
@@ -102,6 +109,15 @@ class OpenMessagesApplication : Application(), HasAndroidInjector {
 
         // register, or re-register, the automatic backup according to the saved frequency
         AutoBackupWorker.register(applicationContext, prefs.backupFrequency.get())
+
+        // A contact edited while the app was away shows as soon as the app is back, whatever
+        // screen it comes back to, rather than once Android reports the change, which can come
+        // seconds later. Nothing is read again when no contact changed.
+        ProcessLifecycleOwner.get().lifecycle.addObserver(object : DefaultLifecycleObserver {
+            override fun onStart(owner: LifecycleOwner) {
+                if (permissionManager.hasContacts()) syncContacts.execute(Unit)
+            }
+        })
     }
 
     override fun androidInjector(): AndroidInjector<Any> = androidInjector

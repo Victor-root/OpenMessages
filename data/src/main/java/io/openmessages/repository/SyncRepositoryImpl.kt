@@ -352,8 +352,21 @@ class SyncRepositoryImpl @Inject constructor(
         }
     }
 
+    /** When the contacts were last read, see [syncContacts]; 0 before the first time */
+    private var contactsReadAt = 0L
+
+    /**
+     * Reads the contacts again, and the conversations' recipients with them, unless no contact has
+     * changed since the last time: it is asked for on every change Android reports and every time
+     * the app comes back, and with many conversations reading them all takes a while. One at a
+     * time, so that a second call finds the contacts the first one read.
+     */
+    @Synchronized
     override fun syncContacts() {
         val start = SystemClock.uptimeMillis()
+        val readAt = System.currentTimeMillis()
+        if (contactsReadAt != 0L && !cursorToContact.changedSince(contactsReadAt)) return
+
         // Load all the contacts
         val contacts = getContacts()
 
@@ -373,6 +386,7 @@ class SyncRepositoryImpl @Inject constructor(
             if (BuildConfig.DEBUG) Timber.d("contacts synced: ${contacts.size} contacts, " +
                     "${recipients.size} recipients in ${SystemClock.uptimeMillis() - start} ms")
         }
+        contactsReadAt = readAt
     }
 
     override fun hasSyncedMessages(): Boolean = syncDao.getSyncCount() > 0

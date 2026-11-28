@@ -28,4 +28,7 @@ interface CursorToContact : Mapper<Cursor, Contact> {
     /** The company each contact works for, by the contact's lookup key */
     fun getCompanies(): Map<String, String>
 
+    /** Whether a contact was added, changed or deleted at [time] or later, in milliseconds */
+    fun changedSince(time: Long): Boolean
+
 }
