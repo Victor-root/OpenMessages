@@ -59,7 +59,7 @@ import timber.log.Timber
 
 class MmsReceivedReceiver : BroadcastReceiver() {
     override fun onReceive(context: Context, intent: Intent) {
-        Timber.v("mms downloaded. create worker to process")
+        Timber.v("mms downloaded, result $resultCode. create worker to process")
 
         // start worker with message id as param
         WorkManager.getInstance(context).enqueue(

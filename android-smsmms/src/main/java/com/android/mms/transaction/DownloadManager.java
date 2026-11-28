@@ -3,19 +3,15 @@ package com.android.mms.transaction;
 
 import android.annotation.TargetApi;
 import android.app.PendingIntent;
-import android.content.BroadcastReceiver;
 import android.content.ContentResolver;
 import android.content.Context;
 import android.content.Intent;
-import android.content.IntentFilter;
 import android.net.Uri;
 import android.os.Build;
 import android.os.Bundle;
-import android.os.PowerManager;
 import android.telephony.SmsManager;
 import android.text.TextUtils;
 
-import androidx.core.content.ContextCompat;
 import com.android.mms.MmsConfig;
 import timber.log.Timber;
 
@@ -24,8 +20,9 @@ import com.klinker.android.send_message.MmsIntents;
 import com.klinker.android.send_message.SmsManagerFactory;
 
 import java.io.File;
+import java.util.Collections;
 import java.util.Random;
-import java.util.UUID;
+import java.util.Set;
 import java.util.concurrent.ConcurrentHashMap;
 
 /**
@@ -34,7 +31,9 @@ import java.util.concurrent.ConcurrentHashMap;
  */
 public class DownloadManager {
     private static DownloadManager ourInstance = new DownloadManager();
-    private static final ConcurrentHashMap<String, MmsDownloadReceiver> mMap = new ConcurrentHashMap<>();
+
+    /** The locations being downloaded, until the worker that processes them is done */
+    private static final Set<String> downloading = Collections.newSetFromMap(new ConcurrentHashMap<>());
 
     public static DownloadManager getInstance() {
         return ourInstance;
@@ -46,16 +45,9 @@ public class DownloadManager {
 
     @TargetApi(Build.VERSION_CODES.LOLLIPOP)
     public void downloadMultimediaMessage(final Context context, final String location, Uri uri, int subscriptionId) {
-        if (location == null || mMap.get(location) != null) {
+        if (location == null || !downloading.add(location)) {
             return;
         }
-
-        MmsDownloadReceiver receiver = new MmsDownloadReceiver();
-        mMap.put(location, receiver);
-
-        // Use unique action in order to avoid cancellation of notifying download result.
-        ContextCompat.registerReceiver(context.getApplicationContext(), receiver,
-                new IntentFilter(receiver.mAction), ContextCompat.RECEIVER_NOT_EXPORTED);
 
         Timber.v("receiving with system method");
         final String fileName = "download." + Math.abs(new Random().nextLong()) + ".dat";
@@ -65,13 +57,21 @@ public class DownloadManager {
                 .path(fileName)
                 .scheme(ContentResolver.SCHEME_CONTENT)
                 .build();
-        Intent download = new Intent(receiver.mAction);
+
+        // The result goes straight to the receiver the app declares, which Android starts or wakes
+        // the app for. A receiver registered while the app runs, as this used to go through, is
+        // held back from Android 14 on for as long as the app sits in the background, so a
+        // downloaded message waited there until the app was opened again.
+        Intent download = new Intent(MmsIntents.MMS_RECEIVED);
+        BroadcastUtils.addClassName(context, download, MmsIntents.MMS_RECEIVED);
         download.putExtra(MmsIntents.EXTRA_FILE_PATH, mDownloadFile.getPath());
         download.putExtra(MmsIntents.EXTRA_LOCATION_URL, location);
         download.putExtra(MmsIntents.EXTRA_URI, uri);
         download.putExtra(MmsIntents.EXTRA_SUBSCRIPTION_ID, subscriptionId);
+        // One pending intent per message being downloaded, so that two at once don't replace
+        // each other: their intents differ only by their extras, which don't tell them apart
         final PendingIntent pendingIntent = PendingIntent.getBroadcast(
-                context, 0, download, PendingIntent.FLAG_CANCEL_CURRENT | PendingIntent.FLAG_IMMUTABLE);
+                context, location.hashCode(), download, PendingIntent.FLAG_CANCEL_CURRENT | PendingIntent.FLAG_IMMUTABLE);
 
         final SmsManager smsManager = SmsManagerFactory.createSmsManager(context, subscriptionId);
 
@@ -94,31 +94,9 @@ public class DownloadManager {
                 Intent.FLAG_GRANT_WRITE_URI_PERMISSION);
     }
 
-    private static class MmsDownloadReceiver extends BroadcastReceiver {
-        private static final String ACTION_PREFIX = "com.android.mms.transaction.DownloadManager$MmsDownloadReceiver.";
-        private final String mAction;
-
-        MmsDownloadReceiver() {
-            mAction = ACTION_PREFIX + UUID.randomUUID().toString();
-        }
-
-        @Override
-        public void onReceive(Context context, Intent intent) {
-            context.unregisterReceiver(this);
-
-            PowerManager pm = (PowerManager)context.getSystemService(Context.POWER_SERVICE);
-            PowerManager.WakeLock wakeLock = pm.newWakeLock(PowerManager.PARTIAL_WAKE_LOCK, "smsmms:download-mms-lock");
-            wakeLock.acquire(60 * 1000);
-
-            Intent newIntent = (Intent) intent.clone();
-            newIntent.setAction(MmsIntents.MMS_RECEIVED);
-            BroadcastUtils.sendExplicitBroadcast(context, newIntent, MmsIntents.MMS_RECEIVED);
-        }
-    }
-
     public static void finishDownload(String location) {
         if (location != null) {
-            mMap.remove(location);
+            downloading.remove(location);
         }
     }
 }
