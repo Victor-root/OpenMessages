@@ -22,6 +22,7 @@ import androidx.lifecycle.viewModelScope
 import androidx.recyclerview.widget.ItemTouchHelper
 import autodispose2.androidx.lifecycle.scope
 import autodispose2.autoDispose
+import io.openmessages.BuildConfig
 import io.openmessages.R
 import io.openmessages.common.Navigator
 import io.openmessages.common.base.BaseViewModel
@@ -61,6 +62,7 @@ import kotlinx.coroutines.launch
 import java.util.Locale
 import java.util.concurrent.TimeUnit
 import javax.inject.Inject
+import timber.log.Timber
 
 class MainViewModel @Inject constructor(
     contactAddedListener: ContactAddedListener,
@@ -164,6 +166,7 @@ class MainViewModel @Inject constructor(
         // Sync contacts when we detect a change
         if (permissionManager.hasContacts()) {
             disposables += contactAddedListener.listen()
+                    .doOnNext { if (BuildConfig.DEBUG) Timber.d("contacts changed") }
                     .debounce(1, TimeUnit.SECONDS)
                     .subscribeOn(Schedulers.io())
                     .subscribe { syncContacts.execute(Unit) }

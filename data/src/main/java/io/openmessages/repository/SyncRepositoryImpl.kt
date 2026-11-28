@@ -21,7 +21,9 @@ package io.openmessages.repository
 import android.content.ContentResolver
 import android.content.ContentUris
 import android.net.Uri
+import android.os.SystemClock
 import android.provider.Telephony
+import io.openmessages.data.BuildConfig
 import io.openmessages.database.AppDatabase
 import io.openmessages.database.ConversationWithRelations
 import io.openmessages.database.RecipientWithContact
@@ -351,6 +353,7 @@ class SyncRepositoryImpl @Inject constructor(
     }
 
     override fun syncContacts() {
+        val start = SystemClock.uptimeMillis()
         // Load all the contacts
         val contacts = getContacts()
 
@@ -367,6 +370,8 @@ class SyncRepositoryImpl @Inject constructor(
             }
 
             conversationDao.upsertRecipients(recipients)
+            if (BuildConfig.DEBUG) Timber.d("contacts synced: ${contacts.size} contacts, " +
+                    "${recipients.size} recipients in ${SystemClock.uptimeMillis() - start} ms")
         }
     }
 
