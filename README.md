@@ -1,15 +1,21 @@
 <p align="center"><strong>📱 Screenshots</strong></p>
 <p align="center">
-  <img src="images/screenshots/light-inbox.png" width="200" alt="Conversation list"/>
-  <img src="images/screenshots/light-conversation.png" width="200" alt="A conversation"/>
-  <img src="images/screenshots/light-menu.png" width="200" alt="Conversation menu"/>
-  <img src="images/screenshots/light-drawer.png" width="200" alt="Side menu"/>
-</p>
-<p align="center">
-  <img src="images/screenshots/dark-inbox.png" width="200" alt="Conversation list in dark mode"/>
-  <img src="images/screenshots/dark-conversation.png" width="200" alt="A conversation in dark mode"/>
-  <img src="images/screenshots/dark-menu.png" width="200" alt="Conversation menu in dark mode"/>
-  <img src="images/screenshots/dark-drawer.png" width="200" alt="Side menu in dark mode"/>
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="images/screenshots/dark-inbox.png"/>
+    <img src="images/screenshots/light-inbox.png" width="200" alt="Conversation list"/>
+  </picture>
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="images/screenshots/dark-conversation.png"/>
+    <img src="images/screenshots/light-conversation.png" width="200" alt="A conversation"/>
+  </picture>
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="images/screenshots/dark-menu.png"/>
+    <img src="images/screenshots/light-menu.png" width="200" alt="Conversation menu"/>
+  </picture>
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="images/screenshots/dark-drawer.png"/>
+    <img src="images/screenshots/light-drawer.png" width="200" alt="Side menu"/>
+  </picture>
 </p>
 
 ## 📥 Installation
