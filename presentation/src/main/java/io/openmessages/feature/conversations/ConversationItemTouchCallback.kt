@@ -55,6 +55,9 @@ class ConversationItemTouchCallback @Inject constructor(
      */
     var adapter: RecyclerView.Adapter<*>? = null
 
+    /** Whether the list swiped is the archive, where archiving puts a conversation back instead */
+    var archive = false
+
     private val backgroundPaint = Paint(Paint.ANTI_ALIAS_FLAG)
     private var swipeColor = ContextCompat.getColor(context, R.color.colorBrand)
     private var rightAction = 0
@@ -64,6 +67,7 @@ class ConversationItemTouchCallback @Inject constructor(
     // Pre-tinted envelopes for the read/unread toggle action, picked per-row by read state
     private var mailOpenIcon: Bitmap? = null
     private var mailClosedIcon: Bitmap? = null
+    private var unarchiveIcon: Bitmap? = null
 
     private val iconLength = 24.dpToPx(context)
     private val swipeInset = SWIPE_INSET_DP.dpToPx(context).toFloat()
@@ -80,6 +84,7 @@ class ConversationItemTouchCallback @Inject constructor(
                     swipeLeftIcon = iconForAction(left, theme.textPrimary)
                     mailOpenIcon = iconBitmap(R.drawable.ic_mail_opened, theme.textPrimary)
                     mailClosedIcon = iconBitmap(R.drawable.ic_mail, theme.textPrimary)
+                    unarchiveIcon = iconBitmap(R.drawable.ic_inbox_black_24dp, theme.textPrimary)
                     swipeColor = theme.theme
                     setDefaultSwipeDirs((if (right == Preferences.SWIPE_ACTION_NONE) 0 else ItemTouchHelper.RIGHT)
                             or (if (left == Preferences.SWIPE_ACTION_NONE) 0 else ItemTouchHelper.LEFT))
@@ -186,12 +191,11 @@ class ConversationItemTouchCallback @Inject constructor(
      * For the read/unread toggle action, pick the envelope that reflects what the swipe will do:
      * an unread row will be marked read (opened envelope), and a read row marked unread (closed).
      */
-    private fun resolveIcon(action: Int, baseIcon: Bitmap?, position: Int): Bitmap? =
-        if (action == Preferences.SWIPE_ACTION_TOGGLE_READ) {
-            if (isUnreadAt(position)) mailOpenIcon else mailClosedIcon
-        } else {
-            baseIcon
-        }
+    private fun resolveIcon(action: Int, baseIcon: Bitmap?, position: Int): Bitmap? = when {
+        action == Preferences.SWIPE_ACTION_TOGGLE_READ -> if (isUnreadAt(position)) mailOpenIcon else mailClosedIcon
+        action == Preferences.SWIPE_ACTION_ARCHIVE && archive -> unarchiveIcon
+        else -> baseIcon
+    }
 
     companion object {
         private const val SWIPE_INSET_DP = 4

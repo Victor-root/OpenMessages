@@ -120,7 +120,7 @@
     <string name="drawer_scheduled">Scheduled</string>
     <string name="drawer_blocking">Blocking</string>
     <string name="drawer_more">More</string>
-    <string name="message_management_title">Message Management</string>
+    <string name="message_management_title">Message management</string>
     <string name="templates_title">Templates</string>
     <string name="templates_empty">No saved messages yet.\nTap + to save a message you send often, then tap it to choose who to send it to.</string>
     <string name="template_hint">Type your message…</string>
@@ -385,7 +385,7 @@
 
     <string name="settings_category_appearance">Appearance</string>
     <string name="settings_category_general">General</string>
-    <string name="settings_category_quick_reply">Quick Reply</string>
+    <string name="settings_category_quick_reply">Quick reply</string>
 
     <string name="settings_theme_title">Theme</string>
     <string name="settings_night_title">Night mode</string>
@@ -423,7 +423,7 @@
     <string name="settings_vibration_title">Vibration</string>
     <string name="settings_ringtone_title">Sound</string>
     <string name="settings_ringtone_none">None</string>
-    <string name="settings_quick_reply_title">Quick Reply</string>
+    <string name="settings_quick_reply_title">Quick reply</string>
     <string name="settings_quick_reply_summary">Popup for new messages</string>
     <string name="settings_quick_reply_tap_dismiss_title">Tap to dismiss</string>
     <string name="settings_quick_reply_tap_dismiss_summary">Tap outside of the popup to close it</string>
@@ -474,7 +474,7 @@
     <string name="settings_long_as_mms_summary">If your longer text messages are failing to send, or sending in the wrong order, you can send them as MMS messages instead. Additional charges may apply</string>
     <string name="settings_mms_size_title">Auto-compress MMS image attachments</string>
     <string name="settings_mms_weblink_title">Link handling in messages</string>
-    <string name="settings_disable_screenshots_title">Disable Screenshots</string>
+    <string name="settings_disable_screenshots_title">Disable screenshots</string>
     <string name="settings_diable_screenshots_summary">Prevent your OS and other apps from taking screenshots of the app.</string>
     <string name="settings_sync_title">Sync messages</string>
     <string name="settings_sync_summary">Re-sync your messages with the native Android SMS database</string>
@@ -503,7 +503,7 @@
     <string name="blocking_source_status_updated">Up to date · %1$d entries</string>
     <string name="blocking_source_status_failed">Download failed, the source stays off. Check your connection and try again.</string>
 
-    <string name="blocking_manager_title">Blocking Manager</string>
+    <string name="blocking_manager_title">Blocking manager</string>
     <string name="blocking_manager_built_in_summary">Built-in blocking functionality in Open Messages</string>
     <string name="blocking_manager_call_blocker_title" translatable="false">Call Blocker - Incoming/Outgoing</string>
     <string name="blocking_manager_call_blocker_summary">Block spam messages, numbers &amp; unknown calls with blacklist &amp; Schedule</string>
@@ -545,11 +545,11 @@
         <item quantity="other">Continue to %s and allow these numbers</item>
     </plurals>
 
-    <string name="deduplicate_messages_category">Deduplicate Messages</string>
-    <string name="deduplicate_messages_title">Remove Duplicate Messages</string>
+    <string name="deduplicate_messages_category">Duplicate messages</string>
+    <string name="deduplicate_messages_title">Remove duplicate messages</string>
     <string name="deduplicate_messages_summary">Scans through message database and deletes all messages that exactly match original messages</string>
     <string name="deduplicate_message_confirmation_dialog_message">Your message database will be scanned for duplicates, and then those duplicates will be removed.\nThis will automatically delete messages, only proceed if you understand the consequences.</string>
-    <string name="auto_deduplicate_messages_title">Automatically Deduplicate Messages</string>
+    <string name="auto_deduplicate_messages_title">Remove duplicates automatically</string>
     <string name="auto_deduplicate_messages_summary">Deduplication will be performed during sync. Please note, this will automatically delete messages, and while the chance of there being a false duplicate is very low, it is still possible.\nPlease exercise caution.</string>
     <string name="deduplicating_messages_finished">Finished deduplicating messages!</string>
     <string name="deduplicating_messages_no_messages">No duplicate messages found.</string>
@@ -566,7 +566,7 @@
 
     <string name="widget_loading">Loading…</string>
     <string name="widget_more">View more conversations</string>
-    <string name="all_conversations_widget_title">All Conversations</string>
+    <string name="all_conversations_widget_title">All conversations</string>
 
     <string name="quick_reply_menu_read">Mark read</string>
     <string name="quick_reply_menu_call">Call</string>
@@ -748,9 +748,9 @@
         <item>LOL</item>
         <item>That\'s okay</item>
     </string-array>
-    <string name="speak_no_messages">No Messages</string>
+    <string name="speak_no_messages">No messages</string>
     <string name="speak_unseen_messages">Speak unseen messages</string>
-    <string name="messageLinkHandling_dialog_title">External Link Warning</string>
+    <string name="messageLinkHandling_dialog_title">External link warning</string>
     <string name="messageLinkHandling_dialog_body">Some links may be unsafe or redirect you unexpectedly. Review the link below before proceeding:\n\n%1$s\n\nDo you want to continue?</string>
     <string name="messageLinkHandling_dialog_positive">Yes, open the link</string>
     <string name="messageLinkHandling_dialog_negative">No</string>

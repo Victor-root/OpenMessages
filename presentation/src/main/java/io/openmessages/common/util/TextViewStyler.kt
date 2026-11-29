@@ -55,6 +55,7 @@ class TextViewStyler @Inject constructor(
         const val SIZE_TOOLBAR = 3
         const val SIZE_DIALOG = 4
         const val SIZE_EMOJI = 5
+        const val SIZE_TOOLBAR_SUBTITLE = 6
 
         fun applyEditModeAttributes(textView: TextView, attrs: AttributeSet?) {
             textView.run {
@@ -91,6 +92,7 @@ class TextViewStyler @Inject constructor(
                     SIZE_TOOLBAR -> 20f
                     SIZE_DIALOG -> 18f
                     SIZE_EMOJI -> 32f
+                    SIZE_TOOLBAR_SUBTITLE -> 14f
                     else -> textSize / paint.density
                 }
             }
@@ -187,6 +189,14 @@ class TextViewStyler @Inject constructor(
                 // Larger than this a title no longer fits the 56dp toolbar
                 Preferences.TEXT_SIZE_SUPER -> 28f
                 else -> 20f
+            }
+
+            // Under a toolbar title, both held in the 56dp toolbar: it grows less than the rest
+            SIZE_TOOLBAR_SUBTITLE -> textView.textSize = when (textSizePref) {
+                Preferences.TEXT_SIZE_SMALL -> 12f
+                Preferences.TEXT_SIZE_NORMAL -> 14f
+                Preferences.TEXT_SIZE_LARGE -> 15f
+                else -> 16f
             }
 
             SIZE_DIALOG -> textView.textSize = when (textSizePref) {

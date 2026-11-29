@@ -18,22 +18,21 @@
  */
 package io.openmessages.feature.blocking.numbers
 
+import android.text.InputType
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
-import androidx.appcompat.app.AlertDialog
 import com.jakewharton.rxbinding4.view.clicks
 import io.openmessages.R
 import io.openmessages.common.base.BaseController
 import io.openmessages.common.util.Colors
 import io.openmessages.common.util.extensions.setBackgroundTint
 import io.openmessages.common.util.extensions.setTint
-import io.openmessages.common.util.extensions.themeButtons
+import io.openmessages.common.widget.TextInputDialog
 import io.openmessages.injection.appComponent
 import io.openmessages.util.DisplayNames
 import io.openmessages.util.PhoneNumberUtils
 import io.openmessages.databinding.BlockedNumbersControllerBinding
-import io.openmessages.databinding.BlockedNumbersAddDialogBinding
 import io.reactivex.rxjava3.core.Observable
 import io.reactivex.rxjava3.subjects.PublishSubject
 import io.reactivex.rxjava3.subjects.Subject
@@ -82,16 +81,14 @@ class BlockedNumbersController : BaseController<BlockedNumbersControllerBinding,
     override fun saveAddress(): Observable<String> = saveAddressSubject
 
     override fun showAddDialog() {
-        val layout = BlockedNumbersAddDialogBinding.inflate(LayoutInflater.from(activity))
-        val textWatcher = BlockedNumberTextWatcher(layout.input, phoneNumberUtils)
-        val dialog = AlertDialog.Builder(activity!!)
-                .setView(layout.root)
-                .setPositiveButton(R.string.blocked_numbers_dialog_block) { _, _ ->
-                    saveAddressSubject.onNext(layout.input.text.toString())
-                }
-                .setNegativeButton(R.string.button_cancel) { _, _ -> }
-                .setOnDismissListener { textWatcher.dispose() }
-        dialog.show().themeButtons(colors.theme().theme)
+        val dialog = TextInputDialog(activity!!, colors, colors.theme().theme,
+                activity!!.getString(R.string.blocked_numbers_dialog_title), clearable = false,
+                listener = saveAddressSubject::onNext)
+                .setInput(InputType.TYPE_CLASS_PHONE, R.string.blocked_numbers_dialog_hint)
+                .setSaveLabel(R.string.blocked_numbers_dialog_block)
+        val textWatcher = BlockedNumberTextWatcher(dialog.field, phoneNumberUtils)
+        dialog.setOnDismissListener { textWatcher.dispose() }
+        dialog.show()
     }
 
 }

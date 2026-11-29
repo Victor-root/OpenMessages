@@ -816,13 +816,18 @@ open class MessageRepositoryImpl @Inject constructor(
         // restore's already-present check for one, could never match them up.
         val receivedTime = System.currentTimeMillis()
 
+        // Read already when it lands in the conversation on screen, in both stores
+        val read = activeConversationManager.getActiveConversation() == threadId
+
         // insert the message to the native content provider
         val values = contentValuesOf(
             Sms.ADDRESS to address,
             Sms.BODY to body,
             Sms.DATE to receivedTime,
             Sms.DATE_SENT to sentTime,
-            Sms.THREAD_ID to threadId
+            Sms.THREAD_ID to threadId,
+            Sms.READ to if (read) 1 else 0,
+            Sms.SEEN to if (read) 1 else 0
         )
 
         if (prefs.canUseSubId.get())
@@ -847,7 +852,8 @@ open class MessageRepositoryImpl @Inject constructor(
             contentId = providerContentId
             boxId = Sms.MESSAGE_TYPE_INBOX
             type = TYPE_SMS
-            read = (activeConversationManager.getActiveConversation() == threadId)
+            this.read = read
+            seen = read
         }
 
         dao.upsert(message)

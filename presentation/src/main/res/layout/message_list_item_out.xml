@@ -107,6 +107,7 @@
                     android:id="@+id/cancelFrame"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
+                    android:contentDescription="@string/compose_message_cancel"
                     android:layout_alignBottom="@id/bodyBox"
                     android:layout_alignParentStart="true"
                     android:layout_marginEnd="12dp"

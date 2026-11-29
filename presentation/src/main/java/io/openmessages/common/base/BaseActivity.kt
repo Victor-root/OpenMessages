@@ -53,6 +53,7 @@ import io.openmessages.common.util.extensions.applyInsetPadding
 import io.openmessages.common.util.extensions.applyInsetTop
 import io.openmessages.common.util.extensions.resolveThemeColor
 import io.openmessages.util.Preferences
+import io.reactivex.rxjava3.disposables.Disposable
 import io.reactivex.rxjava3.subjects.BehaviorSubject
 import io.reactivex.rxjava3.subjects.Subject
 import javax.inject.Inject
@@ -111,6 +112,8 @@ abstract class BaseActivity : AppCompatActivity() {
     /** What the navigation bar is painted where it isn't the usual, see [setNavigationBarBackdrop] */
     private var navigationBarBackdrop: Int? = null
 
+    private var screenshotsSetting: Disposable? = null
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         if (isEdgeToEdge() || drawsOwnSystemBars) {
@@ -118,12 +121,13 @@ abstract class BaseActivity : AppCompatActivity() {
         }
         applySystemBars(prefs.theme().get())
         onNewIntent(intent)
-        disableScreenshots(prefs.disableScreenshots.get())
+        // Followed while the screen lives, so the setting also covers the screen it is changed on
+        screenshotsSetting = prefs.disableScreenshots.asObservable().subscribe(::disableScreenshots)
     }
 
-    override fun onResume() {
-        super.onResume()
-        disableScreenshots(prefs.disableScreenshots.get())
+    override fun onDestroy() {
+        screenshotsSetting?.dispose()
+        super.onDestroy()
     }
 
     /**

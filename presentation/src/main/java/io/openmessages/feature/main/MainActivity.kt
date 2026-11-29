@@ -569,6 +569,7 @@ class MainActivity : ThemedActivity(), MainView {
                 if (binding.recyclerView.adapter !== conversationsAdapter)
                     binding.recyclerView.adapter = conversationsAdapter
                 state.page.data?.let { conversationsAdapter.data = it }
+                itemTouchCallback.archive = false
                 itemTouchHelper.attachToRecyclerView(binding.recyclerView)
                 binding.empty.setText(R.string.inbox_empty_text)
             }
@@ -590,7 +591,8 @@ class MainActivity : ThemedActivity(), MainView {
                 if (binding.recyclerView.adapter !== conversationsAdapter)
                     binding.recyclerView.adapter = conversationsAdapter
                 state.page.data?.let { conversationsAdapter.data = it }
-                itemTouchHelper.attachToRecyclerView(null)
+                itemTouchCallback.archive = true
+                itemTouchHelper.attachToRecyclerView(binding.recyclerView)
                 binding.empty.setText(R.string.archived_empty_text)
             }
 

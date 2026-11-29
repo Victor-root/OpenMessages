@@ -466,7 +466,7 @@
                         style="@style/ToolbarText"
                         android:textColor="?android:attr/textColorTertiary"
                         android:visibility="gone"
-                        app:textSize="secondary"
+                        app:textSize="toolbarSubtitle"
                         tools:text="3 of 9 results" />
 
                 </LinearLayout>

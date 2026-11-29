@@ -29,8 +29,6 @@ import android.text.InputType
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
-import android.widget.EditText
-import android.widget.FrameLayout
 import androidx.activity.result.ActivityResultLauncher
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.appcompat.app.AlertDialog
@@ -48,6 +46,7 @@ import io.openmessages.common.util.extensions.setShowing
 import io.openmessages.common.util.extensions.themeButtons
 import io.openmessages.common.util.extensions.themeChoiceItems
 import io.openmessages.common.widget.PreferenceView
+import io.openmessages.common.widget.TextInputDialog
 import io.openmessages.injection.appComponent
 import io.openmessages.model.BackupCategory
 import io.openmessages.model.BackupFolder
@@ -382,27 +381,11 @@ class BackupController : BaseController<BackupControllerBinding, BackupView, Bac
     }
 
     private fun showRenameBackupDialog(item: BackupItem) {
-        val margin = (activity!!.resources.displayMetrics.density * 20).toInt()
-        val input = EditText(activity!!).apply {
-            inputType = InputType.TYPE_CLASS_TEXT
-            setText(item.name)
-            setSelection(text.length)
+        TextInputDialog(activity!!, colors, colors.theme().theme,
+                activity!!.getString(R.string.backup_manage_rename), clearable = false) { name ->
+            name.trim().takeIf { it.isNotEmpty() }?.let { renameBackupSelectedSubject.onNext(item to it) }
         }
-        val container = FrameLayout(activity!!).apply {
-            setPadding(margin, margin / 2, margin, 0)
-            addView(input)
-        }
-
-        AlertDialog.Builder(activity!!)
-                .setTitle(R.string.backup_manage_rename)
-                .setView(container)
-                .setPositiveButton(R.string.button_save) { _, _ ->
-                    val newName = input.text.toString().trim()
-                    if (newName.isNotEmpty()) renameBackupSelectedSubject.onNext(item to newName)
-                }
-                .setNegativeButton(R.string.button_cancel, null)
-                .create()
-                .themeButtons(colors.theme().theme)
+                .setText(item.name)
                 .show()
     }
 
@@ -454,29 +437,12 @@ class BackupController : BaseController<BackupControllerBinding, BackupView, Bac
 
     /** Lets the user type any number of days between automatic backups. */
     private fun showCustomFrequencyDialog(current: Int) {
-        val margin = (activity!!.resources.displayMetrics.density * 20).toInt()
-        val input = EditText(activity!!).apply {
-            inputType = InputType.TYPE_CLASS_NUMBER
-            setHint(R.string.backup_auto_custom_hint)
-            current.takeIf { it > 1 }?.let { setText(it.toString()) }
-            setSelection(text.length)
+        TextInputDialog(activity!!, colors, colors.theme().theme,
+                activity!!.getString(R.string.backup_auto_custom_title), clearable = false) { text ->
+            text.toIntOrNull()?.coerceIn(1, 365)?.let(autoBackupFrequencySelectedSubject::onNext)
         }
-        val container = FrameLayout(activity!!).apply {
-            setPadding(margin, margin / 2, margin, 0)
-            addView(input)
-        }
-
-        AlertDialog.Builder(activity!!)
-                .setTitle(R.string.backup_auto_custom_title)
-                .setView(container)
-                .setPositiveButton(R.string.button_save) { _, _ ->
-                    input.text.toString().toIntOrNull()?.coerceIn(1, 365)?.let { days ->
-                        autoBackupFrequencySelectedSubject.onNext(days)
-                    }
-                }
-                .setNegativeButton(R.string.button_cancel, null)
-                .create()
-                .themeButtons(colors.theme().theme)
+                .setInput(InputType.TYPE_CLASS_NUMBER, R.string.backup_auto_custom_hint)
+                .setText(current.takeIf { it > 1 }?.toString().orEmpty())
                 .show()
     }
 

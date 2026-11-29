@@ -21,6 +21,7 @@ package io.openmessages.feature.templates
 import android.app.Activity
 import android.content.Intent
 import android.os.Bundle
+import android.view.WindowManager
 import androidx.activity.addCallback
 import androidx.activity.result.contract.ActivityResultContracts.StartActivityForResult
 import androidx.appcompat.app.AlertDialog
@@ -32,6 +33,7 @@ import io.openmessages.R
 import io.openmessages.common.Navigator
 import io.openmessages.common.ViewModelFactory
 import io.openmessages.common.base.ThemedActivity
+import io.openmessages.common.util.extensions.keepAboveKeyboard
 import io.openmessages.common.util.extensions.outlinedFieldBackground
 import io.openmessages.common.util.extensions.setBackgroundTint
 import io.openmessages.common.util.extensions.setTint
@@ -129,6 +131,10 @@ class TemplatesActivity : ThemedActivity(), TemplatesView {
         }
         editor.actions.cancel.setOnClickListener { dialog.dismiss() }
 
+        // Opened to type the message in, so with the keyboard up
+        editor.field.requestFocus()
+        dialog.window?.setSoftInputMode(WindowManager.LayoutParams.SOFT_INPUT_STATE_ALWAYS_VISIBLE)
+        dialog.keepAboveKeyboard()
         dialog.show()
     }
 

@@ -63,7 +63,7 @@
                 android:layout_marginTop="2dp"
                 android:textColor="@color/textTertiaryDark"
                 android:visibility="gone"
-                app:textSize="secondary" />
+                app:textSize="toolbarSubtitle" />
 
         </LinearLayout>
 

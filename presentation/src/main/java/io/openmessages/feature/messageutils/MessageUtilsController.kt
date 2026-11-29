@@ -37,7 +37,7 @@ class MessageUtilsController : BaseController<MessageUtilsControllerBinding, Mes
     @Inject lateinit var colors: Colors
     @Inject override lateinit var presenter: MessageUtilsPresenter
     private val autoDeleteDialog: AutoDeleteDialog by lazy {
-        AutoDeleteDialog(activity!!, colors.theme().theme, autoDeleteSubject::onNext)
+        AutoDeleteDialog(activity!!, colors, colors.theme().theme, autoDeleteSubject::onNext)
     }
     private val autoDeleteSubject: Subject<Int> = PublishSubject.create()
     override val autoDeduplicateClickIntent by lazy { binding.autoDeduplicate.clicks() }

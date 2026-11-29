@@ -20,6 +20,7 @@ package io.openmessages.feature.blocking.filters
 
 import android.view.LayoutInflater
 import android.view.View
+import android.view.WindowManager
 import androidx.appcompat.app.AlertDialog
 import autodispose2.androidx.lifecycle.scope
 import autodispose2.autoDispose
@@ -27,6 +28,8 @@ import com.jakewharton.rxbinding4.view.clicks
 import io.openmessages.R
 import io.openmessages.common.base.BaseController
 import io.openmessages.common.util.Colors
+import io.openmessages.common.util.extensions.keepAboveKeyboard
+import io.openmessages.common.util.extensions.outlinedFieldBackground
 import io.openmessages.common.util.extensions.setBackgroundTint
 import io.openmessages.common.util.extensions.setTint
 import io.openmessages.common.util.extensions.themeButtons
@@ -113,7 +116,14 @@ class MessageContentFiltersController : BaseController<MessageContentFiltersCont
                     }
                 }
                 .setNegativeButton(R.string.button_cancel) { _, _ -> }
-        dialog.show().themeButtons(colors.theme().theme)
+                .create()
+        val theme = colors.theme().theme
+        layout.input.background = activity!!.outlinedFieldBackground(colors.readableOnBackground(activity!!, theme))
+        layout.input.requestFocus()
+        dialog.window?.setSoftInputMode(WindowManager.LayoutParams.SOFT_INPUT_STATE_ALWAYS_VISIBLE)
+        dialog.keepAboveKeyboard()
+        dialog.show()
+        dialog.themeButtons(theme)
     }
 
 }

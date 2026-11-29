@@ -19,14 +19,18 @@
 package io.openmessages.feature.settings.autodelete
 
 import android.app.Activity
-import android.content.DialogInterface
 import android.view.LayoutInflater
+import android.view.WindowManager
 import androidx.appcompat.app.AlertDialog
-import io.openmessages.R
+import io.openmessages.common.util.Colors
+import io.openmessages.common.util.extensions.keepAboveKeyboard
+import io.openmessages.common.util.extensions.outlinedFieldBackground
+import io.openmessages.common.util.extensions.setBackgroundTint
 import io.openmessages.databinding.SettingsAutoDeleteDialogBinding
 
 class AutoDeleteDialog(
     context: Activity,
+    private val colors: Colors,
     private val themeColor: Int,
     listener: (Int) -> Unit
 ) : AlertDialog(context) {
@@ -35,21 +39,31 @@ class AutoDeleteDialog(
 
     init {
         setView(layout.root)
-        setTitle(R.string.settings_auto_delete)
-        setMessage(context.getString(R.string.settings_auto_delete_dialog_message))
-        setButton(DialogInterface.BUTTON_NEUTRAL, context.getString(R.string.button_cancel)) { _, _ -> }
-        setButton(DialogInterface.BUTTON_NEGATIVE, context.getString(R.string.settings_auto_delete_never)) { _, _ -> listener(0) }
-        setButton(DialogInterface.BUTTON_POSITIVE, context.getString(R.string.button_save)) { _, _ ->
+        layout.never.setOnClickListener {
+            listener(0)
+            dismiss()
+        }
+        layout.cancel.setOnClickListener { dismiss() }
+        layout.save.setOnClickListener {
             listener(layout.field.text.toString().toIntOrNull() ?: 0)
+            dismiss()
         }
     }
 
     override fun onStart() {
         super.onStart()
-        // Buttons exist once shown — colour them with the user's theme color.
-        getButton(DialogInterface.BUTTON_POSITIVE)?.setTextColor(themeColor)
-        getButton(DialogInterface.BUTTON_NEGATIVE)?.setTextColor(themeColor)
-        getButton(DialogInterface.BUTTON_NEUTRAL)?.setTextColor(themeColor)
+        // As the app's other dialogs: saving filled in the theme colour, the rest in its shade that
+        // reads on the dialog, and the keyboard up to type the number in
+        val onDialog = colors.readableOnBackground(context, themeColor)
+        layout.field.background = context.outlinedFieldBackground(onDialog)
+        layout.never.setTextColor(onDialog)
+        layout.cancel.setTextColor(onDialog)
+        layout.save.setBackgroundTint(themeColor)
+        layout.save.setTextColor(colors.contentColorOnTheme(themeColor))
+        layout.field.requestFocus()
+        layout.field.setSelection(layout.field.length())
+        window?.setSoftInputMode(WindowManager.LayoutParams.SOFT_INPUT_STATE_ALWAYS_VISIBLE)
+        keepAboveKeyboard()
     }
 
     fun setExpiry(days: Int): AutoDeleteDialog {

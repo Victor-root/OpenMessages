@@ -18,6 +18,7 @@
  */
 package io.openmessages.common.util.extensions
 
+import android.app.Dialog
 import android.content.Context
 import android.content.res.ColorStateList
 import android.graphics.drawable.Drawable
@@ -30,6 +31,8 @@ import android.widget.CompoundButton
 import androidx.annotation.ColorInt
 import androidx.annotation.StringRes
 import androidx.appcompat.app.AlertDialog
+import androidx.core.view.ViewCompat
+import androidx.core.view.WindowInsetsCompat
 import androidx.core.widget.CompoundButtonCompat
 import androidx.core.widget.TextViewCompat
 import io.openmessages.common.util.Colors
@@ -133,4 +136,23 @@ fun Colors.styleDialogActions(themed: Context, @ColorInt accent: Int, actions: D
     val onDialog = readableOnBackground(themed, accent)
     actions.cancel.setTextColor(onDialog)
     actions.delete.setTint(onDialog)
+}
+
+/**
+ * Keeps the dialog above the keyboard, its actions in view while typing. The window is centred in
+ * the room the keyboard leaves only when it is laid out again, which a keyboard rising after the
+ * dialog opened no longer brings about since Android 15, so it is asked for each time the
+ * keyboard comes or goes.
+ */
+fun Dialog.keepAboveKeyboard() {
+    val window = window ?: return
+    var keyboardShown = false
+    ViewCompat.setOnApplyWindowInsetsListener(window.decorView) { decor, insets ->
+        val shown = insets.isVisible(WindowInsetsCompat.Type.ime())
+        if (shown != keyboardShown) {
+            keyboardShown = shown
+            window.attributes = window.attributes
+        }
+        ViewCompat.onApplyWindowInsets(decor, insets)
+    }
 }

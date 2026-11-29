@@ -38,6 +38,7 @@ import com.squareup.moshi.JsonAdapter
 import com.squareup.moshi.Moshi
 import io.openmessages.common.util.extensions.now
 import io.openmessages.compat.TelephonyCompat
+import io.openmessages.data.BuildConfig
 import io.openmessages.database.AppDatabase
 import io.openmessages.database.ConversationWithRelations
 import io.openmessages.manager.AlarmManager
@@ -1444,9 +1445,22 @@ class BackupRepositoryImpl @Inject constructor(
                     "${MediaStore.MediaColumns.RELATIVE_PATH}=? AND ${MediaStore.MediaColumns.DISPLAY_NAME}=?",
                     arrayOf("$basePath/", "${item.name}.zip")) > 0
         } else {
-            context.contentResolver.delete(mediaStoreCollection(),
-                    "${MediaStore.MediaColumns.RELATIVE_PATH} LIKE ?", arrayOf("$basePath/${item.name}/%")) > 0
+            (context.contentResolver.delete(mediaStoreCollection(),
+                    "${MediaStore.MediaColumns.RELATIVE_PATH} LIKE ?", arrayOf("$basePath/${item.name}/%")) > 0)
+                    .also { removeEmptyMediaStoreFolder(item.name) }
         }
+    }
+
+    /**
+     * Removes a backup's folder once its files went elsewhere: the media store moves and deletes
+     * files but leaves the folders that held them, empty, in the user's Documents
+     */
+    @Suppress("DEPRECATION")
+    private fun removeEmptyMediaStoreFolder(name: String) {
+        val folder = File(Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_DOCUMENTS), "$BACKUP_DIR/$name")
+        // Attachments sit a level down; a folder still holding anything is kept
+        folder.listFiles()?.filter(File::isDirectory)?.forEach(File::delete)
+        if (!folder.delete() && BuildConfig.DEBUG) Timber.d("backup folder $name left in place")
     }
 
     @RequiresApi(Build.VERSION_CODES.Q)
@@ -1480,6 +1494,7 @@ class BackupRepositoryImpl @Inject constructor(
                 }
             }
         }
+        if (moved > 0) removeEmptyMediaStoreFolder(item.name)
         return moved > 0
     }
 

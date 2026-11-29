@@ -88,7 +88,8 @@ class MainViewModel @Inject constructor(
     private val syncContacts: SyncContacts,
     private val syncMessages: SyncMessages
 ) : BaseViewModel<MainView, MainState>(MainState()) {
-    private var lastArchivedThreadIds = listOf<Long>(0)
+    /** The conversations last archived, or unarchived when false, which the snackbar can undo */
+    private var lastArchiving = emptyList<Long>() to true
 
     /**
      * Whether the conversation list shows the archived conversations rather than the inbox. Every
@@ -375,8 +376,8 @@ class MainViewModel @Inject constructor(
                 .filter { itemId -> itemId == R.id.archive }
                 .withLatestFrom(view.conversationsSelectedIntent) { _, conversations ->
                     markArchived.execute(conversations)
-                    lastArchivedThreadIds = conversations.toList()
-                    view.showArchivedSnackbar(lastArchivedThreadIds.count(), true)
+                    lastArchiving = conversations.toList() to true
+                    view.showArchivedSnackbar(conversations.count(), true)
                     view.clearSelection()
                 }
                 .autoDispose(view.scope())
@@ -386,6 +387,7 @@ class MainViewModel @Inject constructor(
                 .filter { itemId -> itemId == R.id.unarchive }
                 .withLatestFrom(view.conversationsSelectedIntent) { _, conversations ->
                     markUnarchived.execute(conversations.toList())
+                    lastArchiving = conversations.toList() to false
                     view.showArchivedSnackbar(conversations.count(), false)
                     view.clearSelection()
                 }
@@ -548,11 +550,17 @@ class MainViewModel @Inject constructor(
                         if (direction == ItemTouchHelper.RIGHT) prefs.swipeRight.get()
                         else prefs.swipeLeft.get()
                     when (action) {
-                        Preferences.SWIPE_ACTION_ARCHIVE ->
-                            markArchived.execute(listOf(threadId)) {
-                                lastArchivedThreadIds = listOf(threadId)
+                        // Swiped in the archive, it goes back to the inbox
+                        Preferences.SWIPE_ACTION_ARCHIVE -> when (state.page) {
+                            is Archived -> markUnarchived.execute(listOf(threadId)) {
+                                lastArchiving = listOf(threadId) to false
+                                view.showArchivedSnackbar(1, false)
+                            }
+                            else -> markArchived.execute(listOf(threadId)) {
+                                lastArchiving = listOf(threadId) to true
                                 view.showArchivedSnackbar(1, true)
                             }
+                        }
                         Preferences.SWIPE_ACTION_DELETE ->
                             newState { copy(dialog = MainDialog.DeleteConversations(listOf(threadId))) }
                         Preferences.SWIPE_ACTION_BLOCK ->
@@ -584,8 +592,9 @@ class MainViewModel @Inject constructor(
         view.undoArchiveIntent
                 .autoDispose(view.scope())
                 .subscribe {
-                    markUnarchived.execute(lastArchivedThreadIds.toList())
-                    lastArchivedThreadIds = listOf()
+                    val (threadIds, archived) = lastArchiving
+                    if (archived) markUnarchived.execute(threadIds) else markArchived.execute(threadIds)
+                    lastArchiving = emptyList<Long>() to true
                 }
 
         view.snackbarButtonIntent

@@ -1081,7 +1081,7 @@ class ComposeActivity : ThemedActivity(), ComposeView {
         }
 
         is ComposeDialog.RenameConversation -> TextInputDialog(
-            this, colors, conversationColor, getString(R.string.info_name), conversationNameIntent::onNext
+            this, colors, conversationColor, getString(R.string.info_name), listener = conversationNameIntent::onNext
         ).setText(spec.name)
 
         is ComposeDialog.DeleteConversation -> AlertDialog.Builder(this)
