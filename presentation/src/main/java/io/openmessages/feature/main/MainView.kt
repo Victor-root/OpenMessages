@@ -20,7 +20,6 @@ package io.openmessages.feature.main
 
 import android.content.Intent
 import io.openmessages.common.base.BaseView
-import io.openmessages.manager.ChangelogManager
 import io.reactivex.rxjava3.core.Observable
 
 interface MainView : BaseView<MainState> {
@@ -42,7 +41,6 @@ interface MainView : BaseView<MainState> {
     /** The conversation to rename and the name typed for it. */
     val renameConversationIntent: Observable<Pair<Long, String>>
     val swipeConversationIntent: Observable<Pair<Long, Int>>
-    val changelogMoreIntent: Observable<*>
     val undoArchiveIntent: Observable<Unit>
     val snackbarButtonIntent: Observable<Unit>
 
@@ -54,7 +52,6 @@ interface MainView : BaseView<MainState> {
     fun toggleSelectAll()
     fun themeChanged()
     fun showBlockingDialog(conversations: List<Long>, block: Boolean)
-    fun showChangelog(changelog: ChangelogManager.CumulativeChangelog)
     fun showArchivedSnackbar(countConversationsArchived: Int, isArchiving: Boolean)
     fun drawerToggled(opened: Boolean)
 }

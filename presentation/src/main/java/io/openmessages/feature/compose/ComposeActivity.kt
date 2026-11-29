@@ -1124,6 +1124,13 @@ class ComposeActivity : ThemedActivity(), ComposeView {
             .setMessage(spec.lines.joinToString("\n"))
             .create()
 
+        is ComposeDialog.ExactAlarms -> AlertDialog.Builder(this)
+            .setTitle(R.string.backup_exact_alarm_title)
+            .setMessage(if (spec.scheduled) R.string.compose_exact_alarm_scheduled else R.string.compose_exact_alarm_delay)
+            .setPositiveButton(R.string.backup_exact_alarm_grant) { _, _ -> navigator.showExactAlarmsSettings() }
+            .setNegativeButton(R.string.button_cancel, null)
+            .create()
+
         ComposeDialog.Schedule -> {
             binding.message.hideKeyboard()
             ScheduleDialog(this, colors, conversationColor.takeIf { it != 0 } ?: colors.theme().theme, scheduleSelectedIntent::onNext)

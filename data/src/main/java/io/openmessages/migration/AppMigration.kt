@@ -68,9 +68,6 @@ class AppMigration @Inject constructor(
     }
 
     private fun upgradeTo370() {
-        // Migrate changelog version
-        prefs.changelogVersion.set(prefs.version.get())
-
         // Migrate from old SIA preference to blocking manager preference
         val sia = rxPrefs.getBoolean("sia", false)
         if (sia.get()) {

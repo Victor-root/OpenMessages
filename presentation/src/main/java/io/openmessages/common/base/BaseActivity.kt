@@ -146,16 +146,16 @@ abstract class BaseActivity : AppCompatActivity() {
         // icons. Otherwise they sit over the bar colour, like the status icons.
         val lightNavIcons = colors.useDarkSystemBarIcons(navigationBarBackdrop
                 ?: if (edgeToEdge) resolveThemeColor(android.R.attr.windowBackground) else barColor)
-        val navigationBarColor = when {
-            drawsOwnSystemBars -> Color.TRANSPARENT
-            else -> navigationBarBackdrop ?: if (edgeToEdge) Color.TRANSPARENT else barColor
-        }
+        val navigationBandColor = navigationBarBackdrop ?: if (edgeToEdge) Color.TRANSPARENT else barColor
+        // A screen that paints its own bars paints the bottom band, not one on the side
+        val navigationBarColor = if (drawsOwnSystemBars) Color.TRANSPARENT else navigationBandColor
 
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.VANILLA_ICE_CREAM) {
             // Painted over the content: the nav bar always, the status bar only in the original
             // look, which in edge-to-edge shows the toolbar reaching up behind it.
             systemBarsBackground.topColor = barColor
             systemBarsBackground.bottomColor = navigationBarColor
+            systemBarsBackground.sideNavigationColor = navigationBandColor
         } else {
             paintSystemBars(if (edgeToEdge || drawsOwnSystemBars) Color.TRANSPARENT else barColor, navigationBarColor)
         }
@@ -243,6 +243,10 @@ abstract class BaseActivity : AppCompatActivity() {
             // The content frame lays its foreground out by its gravity, and one without a height of
             // its own came out at -1 tall: the nav bar strip was drawn above the screen
             content.foregroundGravity = Gravity.FILL
+            content.viewTreeObserver.addOnGlobalLayoutListener {
+                systemBarsBackground.toolbarBottom = toolbar?.takeIf(View::isShown)
+                    ?.let { bar -> bar.bottomIn(content) } ?: 0
+            }
         }
         ViewCompat.setOnApplyWindowInsetsListener(content) { _, insets ->
             val bars = insets.getInsets(WindowInsetsCompat.Type.systemBars())
@@ -250,6 +254,11 @@ abstract class BaseActivity : AppCompatActivity() {
             val sides = insets.getInsets(WindowInsetsCompat.Type.systemBars() or WindowInsetsCompat.Type.displayCutout())
             sideInsetLeft = sides.left
             sideInsetRight = sides.right
+            navigationBarOnRight = bars.right > 0
+            // A screen painting its own bars out of edge-to-edge paints the bands on the sides too
+            if (!drawsOwnSystemBars || isEdgeToEdge()) {
+                systemBarsBackground.setSides(sides.left, bars.left > 0, sides.right, bars.right > 0)
+            }
             systemBarsBackground.topHeight = if (isEdgeToEdge() || drawsOwnSystemBars) 0 else bars.top
             systemBarsBackground.bottomHeight = bars.bottom
             // max(nav, ime) keeps bottom content above the keyboard once the window stops auto-resizing.
@@ -272,6 +281,13 @@ abstract class BaseActivity : AppCompatActivity() {
         }
     }
 
+    /** Where this view ends, from the top of [ancestor] */
+    private fun View.bottomIn(ancestor: View): Int {
+        val position = IntArray(2).also(::getLocationInWindow)
+        val origin = IntArray(2).also(ancestor::getLocationInWindow)
+        return position[1] + height - origin[1]
+    }
+
     /**
      * Whether, in edge-to-edge, the screen runs on behind the navigation bar, see
      * [extendBehindNavigationBar]. A screen whose bottom holds something to type into, like a
@@ -289,6 +305,10 @@ abstract class BaseActivity : AppCompatActivity() {
     protected var sideInsetLeft = 0
         private set
     protected var sideInsetRight = 0
+        private set
+
+    /** Whether the navigation bar stands on the right, a phone held sideways one way */
+    protected var navigationBarOnRight = false
         private set
 
     /**
@@ -424,6 +444,7 @@ private class SystemBarsDrawable : Drawable() {
 
     private val topPaint = Paint()
     private val bottomPaint = Paint()
+    private val sidePaint = Paint()
 
     /** The status bar's band, the bar colour, which a sheet painting the bottom one leaves alone */
     var topColor: Int
@@ -452,23 +473,70 @@ private class SystemBarsDrawable : Drawable() {
             invalidateSelf()
         }
 
+    /** The navigation bar's band when it stands on one side, a phone held sideways */
+    var sideNavigationColor: Int
+        get() = sidePaint.color
+        set(value) {
+            sidePaint.color = value
+            invalidateSelf()
+        }
+
+    /** Where the toolbar ends, which the bands on either side carry on to the edge of the screen */
+    var toolbarBottom: Int = 0
+        set(value) {
+            if (field == value) return
+            field = value
+            invalidateSelf()
+        }
+
+    private var leftWidth = 0
+    private var leftNavigation = false
+    private var rightWidth = 0
+    private var rightNavigation = false
+
+    /**
+     * The bands the system takes on either side, and whether each is the navigation bar rather
+     * than a camera cut-out, which only shows the toolbar running on and the screen below it
+     */
+    fun setSides(leftWidth: Int, leftNavigation: Boolean, rightWidth: Int, rightNavigation: Boolean) {
+        this.leftWidth = leftWidth
+        this.leftNavigation = leftNavigation
+        this.rightWidth = rightWidth
+        this.rightNavigation = rightNavigation
+        invalidateSelf()
+    }
+
     override fun draw(canvas: Canvas) {
         val bounds = bounds
         canvas.drawRect(bounds.left.toFloat(), bounds.top.toFloat(),
                 bounds.right.toFloat(), (bounds.top + topHeight).toFloat(), topPaint)
         canvas.drawRect(bounds.left.toFloat(), (bounds.bottom - bottomHeight).toFloat(),
                 bounds.right.toFloat(), bounds.bottom.toFloat(), bottomPaint)
+        drawSide(canvas, bounds.left, bounds.left + leftWidth, leftNavigation)
+        drawSide(canvas, bounds.right - rightWidth, bounds.right, rightNavigation)
+    }
+
+    private fun drawSide(canvas: Canvas, left: Int, right: Int, navigation: Boolean) {
+        if (right <= left) return
+        val barBottom = bounds.top + maxOf(topHeight, toolbarBottom)
+        canvas.drawRect(left.toFloat(), bounds.top.toFloat(), right.toFloat(), barBottom.toFloat(), topPaint)
+        if (navigation) {
+            canvas.drawRect(left.toFloat(), barBottom.toFloat(), right.toFloat(),
+                    (bounds.bottom - bottomHeight).toFloat(), sidePaint)
+        }
     }
 
     override fun setAlpha(alpha: Int) {
         topPaint.alpha = alpha
         bottomPaint.alpha = alpha
+        sidePaint.alpha = alpha
         invalidateSelf()
     }
 
     override fun setColorFilter(colorFilter: ColorFilter?) {
         topPaint.colorFilter = colorFilter
         bottomPaint.colorFilter = colorFilter
+        sidePaint.colorFilter = colorFilter
         invalidateSelf()
     }
 

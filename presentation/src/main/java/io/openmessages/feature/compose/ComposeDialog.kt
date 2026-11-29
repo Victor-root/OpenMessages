@@ -50,4 +50,7 @@ sealed class ComposeDialog {
     data class Reactions(val lines: List<String>) : ComposeDialog()
 
     object Schedule : ComposeDialog()
+
+    /** Why sending needs exact alarms, for a message being [scheduled] or held for the send delay */
+    data class ExactAlarms(val scheduled: Boolean) : ComposeDialog()
 }

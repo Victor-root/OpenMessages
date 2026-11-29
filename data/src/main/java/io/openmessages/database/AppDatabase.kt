@@ -41,10 +41,12 @@ import io.openmessages.model.ScheduledMessage
 import io.openmessages.model.SyncLog
 
 @Database(
-    version = 2,
+    version = 3,
     autoMigrations = [
         // Contacts' companies
-        AutoMigration(from = 1, to = 2)
+        AutoMigration(from = 1, to = 2),
+        // The message each separately sent copy comes from
+        AutoMigration(from = 2, to = 3)
     ],
     entities = [
         Conversation::class,

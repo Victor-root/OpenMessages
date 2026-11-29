@@ -102,7 +102,9 @@ class ConversationWithRelations(
     @Relation(parentColumn = "id", entityColumn = "conversationId")
     val recipientLinks: List<ConversationRecipient>,
     @Relation(parentColumn = "lastMessageId", entityColumn = "id", entity = Message::class)
-    val lastMessage: MessageWithRelations?
+    val lastMessage: MessageWithRelations?,
+    @Relation(parentColumn = "lastMessageId", entityColumn = "reactionMessageId")
+    val lastReaction: List<EmojiReaction>
 ) {
     fun toModel(): Conversation = conversation.also {
         val positions = recipientLinks.associate { link -> link.recipientId to link.position }
@@ -110,6 +112,7 @@ class ConversationWithRelations(
             .sortedBy { recipient -> positions[recipient.recipient.id] }
             .map(RecipientWithContact::toModel)
         it.lastMessage = lastMessage?.toModel()
+        it.lastReaction = lastReaction.firstOrNull()
     }
 }
 

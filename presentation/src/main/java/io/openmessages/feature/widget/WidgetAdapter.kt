@@ -34,7 +34,7 @@ import io.openmessages.common.util.Colors
 import io.openmessages.common.util.DateFormatter
 import io.openmessages.common.util.extensions.dpToPx
 import io.openmessages.common.util.extensions.getColorCompat
-import io.openmessages.common.util.extensions.localiseSummary
+import io.openmessages.common.util.extensions.localiseSnippet
 import io.openmessages.injection.appComponent
 import io.openmessages.model.Contact
 import io.openmessages.model.Conversation
@@ -152,7 +152,7 @@ class WidgetAdapter(intent: Intent) : RemoteViewsService.RemoteViewsFactory {
         remoteViews.setTextViewText(R.id.date, boldText(timestamp, conversation.unread))
 
         // Snippet
-        val localSnippet = context.localiseSummary(conversation.snippet)
+        val localSnippet = context.localiseSnippet(conversation)
         val snippet = when {
             conversation.draft.isNotEmpty() -> context.getString(
                 R.string.main_sender_draft,

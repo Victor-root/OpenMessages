@@ -1400,7 +1400,7 @@ class ComposeViewModel @Inject constructor(
                     }
 
                     if ((delay != 0 || state.scheduled != 0L) && !permissionManager.hasExactAlarms()) {
-                        navigator.showExactAlarmsSettings()
+                        newState { copy(dialog = ComposeDialog.ExactAlarms(state.scheduled != 0L)) }
                         return@Function5 false
                     }
 

@@ -31,7 +31,7 @@ import io.openmessages.common.base.BindingViewHolder
 import io.openmessages.common.util.Colors
 import io.openmessages.common.util.DateFormatter
 import io.openmessages.common.util.RowGroups
-import io.openmessages.common.util.extensions.localiseSummary
+import io.openmessages.common.util.extensions.localiseSnippet
 import io.openmessages.common.util.extensions.setVisible
 import io.openmessages.extensions.removeAccents
 import io.openmessages.model.SearchResult
@@ -83,7 +83,7 @@ class SearchAdapter @Inject constructor(
             true -> {
                 holder.binding.date.setVisible(true)
                 holder.binding.date.text = dateFormatter.getConversationTimestamp(result.conversation.date)
-                val snippet = context.localiseSummary(result.conversation.snippet)
+                val snippet = context.localiseSnippet(result.conversation)
                 holder.binding.snippet.text = when (result.conversation.me) {
                     true -> context.getString(R.string.main_sender_you, snippet)
                     false -> snippet

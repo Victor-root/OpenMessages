@@ -87,10 +87,8 @@ import io.openmessages.feature.blocking.BlockingDialog
 import io.openmessages.databinding.MainActivityBinding
 import io.openmessages.databinding.MainPermissionHintBinding
 import io.openmessages.databinding.MainSyncingBinding
-import io.openmessages.feature.changelog.ChangelogDialog
 import io.openmessages.feature.conversations.ConversationItemTouchCallback
 import io.openmessages.feature.conversations.ConversationsAdapter
-import io.openmessages.manager.ChangelogManager
 import io.openmessages.repository.SyncRepository
 import io.reactivex.rxjava3.core.Observable
 import io.reactivex.rxjava3.disposables.CompositeDisposable
@@ -163,7 +161,6 @@ class MainActivity : ThemedActivity(), MainView {
     override val dialogDismissedIntent: Subject<MainDialog> = PublishSubject.create()
     override val renameConversationIntent: Subject<Pair<Long, String>> = PublishSubject.create()
     override val swipeConversationIntent by lazy { itemTouchCallback.swipes }
-    override val changelogMoreIntent by lazy { changelogDialog.moreClicks }
     override val undoArchiveIntent: Subject<Unit> = PublishSubject.create()
     override val snackbarButtonIntent: Subject<Unit> = PublishSubject.create()
 
@@ -184,7 +181,6 @@ class MainActivity : ThemedActivity(), MainView {
     private val progressAnimator by lazy {
         ObjectAnimator.ofInt(syncingBinding.syncingProgress, "progress", 0, 0)
     }
-    private val changelogDialog by lazy { ChangelogDialog(this) }
 
     private val dialogHost = DialogHost<MainDialog>(
         build = { spec -> buildDialog(spec).themeButtons(colors.theme().theme) },
@@ -440,12 +436,17 @@ class MainActivity : ThemedActivity(), MainView {
     }
 
     override fun onApplyEdgeToEdgeInsets(top: Int, bottom: Int) {
-        findViewById<View>(android.R.id.content)?.applyInsetPadding(left = sideInsetLeft, right = sideInsetRight)
+        val edgeToEdge = isEdgeToEdge()
+        // Out of edge-to-edge the screen reaches the sides itself and paints the bands there like
+        // the others, for the menu and its shade to cover them too
+        val contentLeft = if (edgeToEdge) sideInsetLeft else 0
+        val contentRight = if (edgeToEdge) sideInsetRight else 0
+        findViewById<View>(android.R.id.content)?.applyInsetPadding(left = contentLeft, right = contentRight)
         binding.drawer.drawerHeader.applyInsetTop(top)
-        binding.drawer.root.applyInsetPadding(bottom = bottom)
-        if (!isEdgeToEdge()) {
-            // Clear of both bars, over the bands of the bar colour painted behind it
-            binding.mainContent.applyInsetMargins(top = top, bottom = bottom)
+        binding.drawer.root.applyInsetPadding(left = sideInsetLeft - contentLeft, bottom = bottom)
+        if (!edgeToEdge) {
+            // Clear of the bars, over the bands of the bar colour painted behind it
+            binding.mainContent.applyInsetMargins(sideInsetLeft, top, sideInsetRight, bottom)
             updateSystemBarBackdrops()
             return
         }
@@ -478,7 +479,8 @@ class MainActivity : ThemedActivity(), MainView {
      */
     private fun updateSystemBarBackdrops() {
         val drawer = resolveThemeColor(R.attr.bubbleColor).takeIf { drawerOffset >= 0.5f }
-        setNavigationBarBackdrop(drawer)
+        // The menu opens from the left, away from a navigation bar standing on the right
+        setNavigationBarBackdrop(drawer.takeUnless { navigationBarOnRight })
         val backdrop = when {
             drawer != null -> drawer
             !isEdgeToEdge() -> null
@@ -912,10 +914,6 @@ class MainActivity : ThemedActivity(), MainView {
             }
         }
     }
-
-
-    override fun showChangelog(changelog: ChangelogManager.CumulativeChangelog) =
-        changelogDialog.show(changelog)
 
     override fun showArchivedSnackbar(countConversationsArchived: Int, isArchiving: Boolean) =
         Snackbar.make(

@@ -52,6 +52,8 @@ data class Conversation(
 
     @Ignore var recipients: List<Recipient> = emptyList()
     @Ignore var lastMessage: Message? = null
+    /** The emoji reaction the latest message is, if it is one */
+    @Ignore var lastReaction: EmojiReaction? = null
 
     val date: Long get() = lastMessage?.date ?: if (draft.isNotEmpty()) draftDate else 0
     val snippet: String? get() = lastMessage?.getSummary()

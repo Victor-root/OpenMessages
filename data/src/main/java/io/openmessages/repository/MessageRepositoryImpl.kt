@@ -717,18 +717,21 @@ open class MessageRepositoryImpl @Inject constructor(
 
             // if multiple messages to send, create each and recurse to send
             if (explodedMessages.size > 1) {
-                explodedMessages.forEach { explodedMessageUri ->
-                    val childMessage = syncProviderMessage(explodedMessageUri, message.sendAsGroup)
-                    if (childMessage != null) {
-                        Timber.v("created message id ${childMessage.id} from uri $explodedMessageUri")
-                        retVal.addAll(sendMessage(childMessage))
-                    }
-                    else
-                        Timber.e("sync failed for uri $explodedMessageUri")
-                }
+                // On its way until each copy has gone out or failed, see updateFromCopies
+                markSending(message.id)
 
-                // mark original message as sent
-                markSent(message.id)
+                val copies = explodedMessages.mapNotNull { explodedMessageUri ->
+                    val copy = syncProviderMessage(explodedMessageUri, message.sendAsGroup)
+                    if (copy == null) Timber.e("sync failed for uri $explodedMessageUri")
+                    copy?.apply {
+                        Timber.v("created message id $id from uri $explodedMessageUri")
+                        parentId = message.id
+                        dao.setParentId(id, message.id)
+                    }
+                }
+                copies.forEach { copy -> retVal.addAll(sendMessage(copy)) }
+
+                if (copies.isEmpty()) markFailed(message.id, 0)
             } else {
                 markSending(message.id)
 
@@ -756,6 +759,14 @@ open class MessageRepositoryImpl @Inject constructor(
     override fun sendMessage(messageId: Long): Collection<Message> {
         val message = getMessage(messageId) ?: return listOf()
 
+        // A message sent to each recipient separately went out as copies, and sending it again
+        // means sending again the copies that failed, not a new copy to everyone
+        val failedCopies = dao.getCopies(messageId).filter(Message::isFailedMessage)
+        if (failedCopies.isNotEmpty()) {
+            markSending(messageId)
+            return failedCopies.flatMap { copy -> sendMessage(copy.id) }
+        }
+
         // Retrying used to hand the stored record back to the provider untouched, so a message it
         // had already refused could only be refused again, however many times it was tried. That is
         // what an MMS too large for the carrier does: nothing about it changes between attempts, and
@@ -780,6 +791,9 @@ open class MessageRepositoryImpl @Inject constructor(
                 // Only once the replacement exists, so a rebuild that comes to nothing leaves the
                 // message where it was rather than losing it.
                 if (rebuilt.isNotEmpty()) {
+                    message.parentId?.let { parentId ->
+                        rebuilt.forEach { copy -> dao.setParentId(copy.id, parentId) }
+                    }
                     deleteMessages(listOf(messageId))
                     return rebuilt
                 }
@@ -921,6 +935,21 @@ open class MessageRepositoryImpl @Inject constructor(
                 null
             )
         }
+
+        message.parentId?.let(::updateFromCopies)
+    }
+
+    /**
+     * A message sent to each recipient separately has gone out once each of its copies has, and
+     * failed as soon as one of them did
+     */
+    private fun updateFromCopies(parentId: Long) {
+        val copies = dao.getCopies(parentId)
+        val failed = copies.firstOrNull(Message::isFailedMessage)
+        when {
+            failed != null -> markFailed(parentId, failed.errorCode)
+            copies.none(Message::isSending) -> markSent(parentId)
+        }
     }
 
     override fun markFailed(messageId: Long, resultCode: Int): Boolean {
@@ -972,6 +1001,8 @@ open class MessageRepositoryImpl @Inject constructor(
                 arrayOf(message.id.toString())
             )
         }
+
+        message.parentId?.let(::updateFromCopies)
 
         return true
     }

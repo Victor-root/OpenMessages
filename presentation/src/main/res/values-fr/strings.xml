@@ -510,14 +510,6 @@
     <string name="about_changelog" translatable="false">https://github.com/victor-root/openmessages/releases</string>
     <string name="about_contact" translatable="false">https://github.com/victor-root/openmessages/issues</string>
     <string name="about_license" translatable="false">GNU General Public License v3.0</string>
-    <string name="changelog_title" translatable="false">New in Open Messages</string>
-    <string name="changelog_version" translatable="false">Version %s</string>
-    <string name="changelog_added" translatable="false">Added</string>
-    <string name="changelog_improved" translatable="false">Improved</string>
-    <string name="changelog_fixed" translatable="false">Fixed</string>
-    <string name="changelog_removed" translatable="false">Removed</string>
-    <string name="changelog_more" translatable="false">More</string>
-    <string name="changelog_dismiss" translatable="false">Dismiss</string>
     <string-array name="notification_actions">
         <item>Aucune</item>
         <item>Archiver</item>
@@ -663,7 +655,10 @@
     <string name="snippet_video">Vidéo</string>
     <string name="snippet_audio">Audio</string>
     <string name="snippet_contact_card">Carte de contact</string>
+    <string name="snippet_reaction">%1$s à « %2$s »</string>
     <string name="compose_scheduled_view">Messages programmés pour cette conversation</string>
+    <string name="compose_exact_alarm_scheduled">Pour envoyer ce message à l\'heure choisie, Open Messages a besoin de l\'autorisation de définir des alarmes exactes. Une fois l\'autorisation accordée, appuyez de nouveau sur Envoyer.</string>
+    <string name="compose_exact_alarm_delay">Pour retenir vos messages pendant le délai d\'envoi choisi, Open Messages a besoin de l\'autorisation de définir des alarmes exactes. Une fois l\'autorisation accordée, appuyez de nouveau sur Envoyer.</string>
     <string name="compose_scheduled_bubble">Envoi prévu à %s</string>
     <plurals name="compose_scheduled_bubble_attachments">
         <item quantity="one">%d pièce jointe</item>

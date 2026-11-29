@@ -38,7 +38,7 @@ import io.openmessages.common.base.BaseAdapter
 import io.openmessages.common.util.Colors
 import io.openmessages.common.util.DateFormatter
 import io.openmessages.common.util.extensions.isPictureSummary
-import io.openmessages.common.util.extensions.localiseSummary
+import io.openmessages.common.util.extensions.localiseSnippet
 import io.openmessages.common.util.extensions.looksLike
 import io.openmessages.common.util.extensions.resolveThemeAttribute
 import io.openmessages.common.util.extensions.resolveThemeColor
@@ -163,7 +163,7 @@ class ConversationsAdapter @Inject constructor(
             }
         }
 
-        val localSnippet = context.localiseSummary(conversation.snippet)
+        val localSnippet = context.localiseSnippet(conversation)
         val snippetText = when {
             conversation.draft.isNotEmpty() -> context.getString(R.string.main_sender_draft, conversation.draft)
             conversation.me -> context.getString(R.string.main_sender_you, localSnippet)

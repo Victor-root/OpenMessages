@@ -84,6 +84,7 @@
     <string name="snippet_video">Video</string>
     <string name="snippet_audio">Audio</string>
     <string name="snippet_contact_card">Contact card</string>
+    <string name="snippet_reaction">%1$s to “%2$s”</string>
     <string name="search_group_conversations">Conversations</string>
     <string name="main_message_results_title">Results in messages</string>
     <plurals name="main_message_results">
@@ -180,6 +181,8 @@
     <string name="compose_scheduled_future">Selected time must be in the future!</string>
     <string name="compose_scheduled_toast">Added to scheduled messages</string>
     <string name="compose_scheduled_view">Scheduled messages for this conversation</string>
+    <string name="compose_exact_alarm_scheduled">To send this message at the time you chose, Open Messages needs permission to set exact alarms. Once it is allowed, tap send again.</string>
+    <string name="compose_exact_alarm_delay">To hold your messages for the send delay you chose, Open Messages needs permission to set exact alarms. Once it is allowed, tap send again.</string>
     <!-- Caption under a message shown in the conversation while it waits for its send time -->
     <string name="compose_scheduled_bubble">Sending at %s</string>
     <plurals name="compose_scheduled_bubble_attachments">
@@ -586,14 +589,6 @@
     <string name="about_contact" translatable="false">https://github.com/victor-root/openmessages/issues</string>
     <string name="about_license" translatable="false">GNU General Public License v3.0</string>
 
-    <string name="changelog_title" translatable="false">New in Open Messages</string>
-    <string name="changelog_version" translatable="false">Version %s</string>
-    <string name="changelog_added" translatable="false">Added</string>
-    <string name="changelog_improved" translatable="false">Improved</string>
-    <string name="changelog_fixed" translatable="false">Fixed</string>
-    <string name="changelog_removed" translatable="false">Removed</string>
-    <string name="changelog_more" translatable="false">More</string>
-    <string name="changelog_dismiss" translatable="false">Dismiss</string>
 
     <string-array name="notification_actions">
         <item>None</item>

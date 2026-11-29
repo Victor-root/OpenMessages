@@ -265,6 +265,16 @@ abstract class MessageDao {
     @Query("UPDATE message SET boxId = :boxId, errorCode = :errorCode WHERE id = :id")
     abstract fun setFailed(id: Long, boxId: Int, errorCode: Int)
 
+    @Query("UPDATE message SET parentId = :parentId WHERE id = :id")
+    abstract fun setParentId(id: Long, parentId: Long?)
+
+    @Query("SELECT parentId FROM message WHERE id = :id")
+    abstract fun getParentId(id: Long): Long?
+
+    /** The copies the message with [parentId] was sent as, one per recipient */
+    @Query("SELECT * FROM message WHERE parentId = :parentId")
+    abstract fun getCopies(parentId: Long): List<Message>
+
     @Query("UPDATE message SET deliveryStatus = :status, dateSent = :dateSent, read = 1 WHERE id = :id")
     abstract fun setDelivered(id: Long, status: Int, dateSent: Long)
 

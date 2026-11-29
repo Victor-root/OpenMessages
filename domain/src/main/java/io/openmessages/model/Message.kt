@@ -29,7 +29,7 @@ import androidx.room.Ignore
 import androidx.room.Index
 import androidx.room.PrimaryKey
 
-@Entity(tableName = "message", indices = [Index("threadId", "date"), Index("type", "contentId")])
+@Entity(tableName = "message", indices = [Index("threadId", "date"), Index("type", "contentId"), Index("parentId")])
 data class Message(
     @PrimaryKey var id: Long = 0,
 
@@ -67,7 +67,10 @@ data class Message(
     var textContentType: String = "",
     var isEmojiReaction: Boolean = false,
 
-    var sendAsGroup: Boolean = false
+    var sendAsGroup: Boolean = false,
+
+    /** For the copy each recipient gets of a message sent to them separately, that message */
+    var parentId: Long? = null
 ) {
     companion object {
         const val TYPE_SMS = "sms"

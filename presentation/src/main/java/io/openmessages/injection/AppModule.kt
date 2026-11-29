@@ -40,8 +40,6 @@ import io.openmessages.manager.ActiveConversationManager
 import io.openmessages.manager.ActiveConversationManagerImpl
 import io.openmessages.manager.AlarmManager
 import io.openmessages.manager.AlarmManagerImpl
-import io.openmessages.manager.ChangelogManager
-import io.openmessages.manager.ChangelogManagerImpl
 import io.openmessages.manager.KeyManager
 import io.openmessages.manager.KeyManagerImpl
 import io.openmessages.manager.NotificationManager
@@ -153,9 +151,6 @@ class AppModule(private var application: Application) {
 
     @Provides
     fun blockingClient(manager: BlockingManager): BlockingClient = manager
-
-    @Provides
-    fun changelogManager(manager: ChangelogManagerImpl): ChangelogManager = manager
 
     @Provides
     fun provideKeyManager(manager: KeyManagerImpl): KeyManager = manager

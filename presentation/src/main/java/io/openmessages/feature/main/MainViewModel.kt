@@ -18,7 +18,6 @@
  */
 package io.openmessages.feature.main
 
-import androidx.lifecycle.viewModelScope
 import androidx.recyclerview.widget.ItemTouchHelper
 import autodispose2.androidx.lifecycle.scope
 import autodispose2.autoDispose
@@ -40,7 +39,6 @@ import io.openmessages.interactor.SpeakThreads
 import io.openmessages.interactor.SyncContacts
 import io.openmessages.interactor.SyncMessages
 import io.openmessages.listener.ContactAddedListener
-import io.openmessages.manager.ChangelogManager
 import io.openmessages.manager.PermissionManager
 import io.openmessages.manager.RatingManager
 import io.openmessages.model.Conversation
@@ -58,8 +56,6 @@ import io.reactivex.rxjava3.kotlin.withLatestFrom
 import io.reactivex.rxjava3.schedulers.Schedulers
 import io.reactivex.rxjava3.subjects.BehaviorSubject
 import io.reactivex.rxjava3.subjects.Subject
-import kotlinx.coroutines.launch
-import java.util.Locale
 import java.util.concurrent.TimeUnit
 import javax.inject.Inject
 import timber.log.Timber
@@ -69,7 +65,6 @@ class MainViewModel @Inject constructor(
     markAllSeen: MarkAllSeen,
     migratePreferences: MigratePreferences,
     syncRepository: SyncRepository,
-    private val changelogManager: ChangelogManager,
     private val conversationRepo: ConversationRepository,
     private val messageRepo: MessageRepository,
     private val deleteConversations: DeleteConversations,
@@ -246,29 +241,6 @@ class MainViewModel @Inject constructor(
                         "blocking" -> navigator.showBlockedConversations()
                     }
                 }
-
-        // Show changelog
-        if (changelogManager.didUpdate()) {
-            if (Locale.getDefault().language.startsWith("en")) {
-                viewModelScope.launch {
-                    val changelog = changelogManager.getChangelog()
-                    changelogManager.markChangelogSeen()
-                    // Nothing recorded for this version means nothing to say. The dialog would
-                    // otherwise open empty on every update until entries are written for it.
-                    val hasEntries = changelog.added.isNotEmpty() || changelog.improved.isNotEmpty() ||
-                            changelog.removed.isNotEmpty() || changelog.fixed.isNotEmpty()
-                    if (hasEntries) view.showChangelog(changelog)
-                }
-            } else {
-                changelogManager.markChangelogSeen()
-            }
-        } else {
-            changelogManager.markChangelogSeen()
-        }
-
-        view.changelogMoreIntent
-                .autoDispose(view.scope())
-                .subscribe { navigator.showChangelog() }
 
         view.queryChangedIntent
                 .debounce(200, TimeUnit.MILLISECONDS)

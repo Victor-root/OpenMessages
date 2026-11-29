@@ -20,6 +20,7 @@ package io.openmessages.common.util.extensions
 
 import android.content.Context
 import io.openmessages.R
+import io.openmessages.model.Conversation
 import io.openmessages.model.MmsPart
 
 /**
@@ -45,6 +46,14 @@ fun Context.localiseSummary(summary: String?): String? = summary
             else -> line
         }
     }
+
+/**
+ * The preview of the conversation's latest message in the reader's language. A reaction reads as
+ * its emoji and the message it answers, rather than the sentence the sender's phone wrote for it.
+ */
+fun Context.localiseSnippet(conversation: Conversation): String? = conversation.lastReaction
+    ?.let { reaction -> getString(R.string.snippet_reaction, reaction.emoji, reaction.originalMessageText) }
+    ?: localiseSummary(conversation.snippet)
 
 /**
  * Whether [summary] is nothing but pictures, which is what earns the conversation list its little

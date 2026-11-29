@@ -333,7 +333,10 @@ class SyncRepositoryImpl @Inject constructor(
 
             val columnsMap = CursorToMessage.MessageColumns(cursor)
             cursorToMessage.map(Pair(cursor, columnsMap)).apply {
-                existingId?.let { this.id = it }
+                existingId?.let { existing ->
+                    id = existing
+                    parentId = messageDao.getParentId(existing)
+                }
 
                 if (isMms()) {
                     parts = cursorToPart.getPartsCursor(contentId)?.use { it.map(cursorToPart::map) }.orEmpty()
