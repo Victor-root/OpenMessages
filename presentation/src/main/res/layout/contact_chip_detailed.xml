@@ -24,7 +24,7 @@
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
     android:layout_margin="8dp"
-    android:background="@drawable/rounded_rectangle_2dp"
+    android:background="@drawable/rounded_rectangle_22dp"
     android:elevation="8dp"
     android:gravity="center_vertical"
     android:paddingStart="16dp"

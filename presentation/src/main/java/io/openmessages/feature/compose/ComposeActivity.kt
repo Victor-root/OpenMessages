@@ -342,6 +342,8 @@ class ComposeActivity : ThemedActivity(), ComposeView {
             disableTransitionType(LayoutTransition.CHANGING)
         }
             chipsAdapter.view = binding.chips
+            // The whole row turns group sending on and off, not just its switch
+            binding.sendAsGroupBackground.setOnClickListener { binding.sendAsGroupSwitch.performClick() }
 
             binding.chips.itemAnimator = null
             binding.chips.layoutManager = FlexboxLayoutManager(this)

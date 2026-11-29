@@ -21,6 +21,7 @@ package io.openmessages.feature.compose.editing
 import android.content.Context
 import android.view.LayoutInflater
 import android.view.View
+import android.view.ViewGroup
 import android.view.animation.AlphaAnimation
 import android.widget.RelativeLayout
 import io.openmessages.common.util.Colors
@@ -78,6 +79,8 @@ class DetailedChipView(context: Context) : RelativeLayout(context) {
         visibility = View.GONE
         clearFocus()
         isClickable = false
+        // Made again at each tap, so not kept once closed
+        post { (parent as? ViewGroup)?.removeView(this) }
     }
 
     fun setOnDeleteListener(listener: (View) -> Unit) {

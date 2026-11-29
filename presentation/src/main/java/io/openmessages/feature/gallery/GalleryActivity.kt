@@ -19,6 +19,7 @@
 package io.openmessages.feature.gallery
 
 import android.Manifest
+import android.graphics.Color
 import android.os.Bundle
 import android.view.Menu
 import android.view.MenuItem
@@ -43,7 +44,7 @@ import javax.inject.Inject
 
 class GalleryActivity : BaseActivity(), GalleryView {
 
-    // Full-screen media viewer with its own chrome: leave the bars as-is for now.
+    // Full-screen media viewer with its own chrome, its bars black like its background
     override val supportsEdgeToEdge get() = false
 
     private lateinit var binding: GalleryActivityBinding
@@ -63,6 +64,7 @@ class GalleryActivity : BaseActivity(), GalleryView {
         super.onCreate(savedInstanceState)
         binding = GalleryActivityBinding.inflate(layoutInflater)
         setContentView(binding.root)
+        applySystemBars(Color.BLACK)
         showBackButton(true)
         viewModel.bindView(this)
 

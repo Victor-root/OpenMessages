@@ -21,7 +21,7 @@ package io.openmessages.feature.compose.editing
 import android.content.Context
 import android.view.LayoutInflater
 import android.view.ViewGroup
-import android.widget.RelativeLayout
+import android.widget.FrameLayout
 import androidx.recyclerview.widget.RecyclerView
 import io.openmessages.common.base.BaseAdapter
 import io.openmessages.common.base.BindingViewHolder
@@ -64,16 +64,18 @@ class ChipsAdapter @Inject constructor(
         val detailedChipView = DetailedChipView(context)
         detailedChipView.setRecipient(recipient)
 
-        val rootView = view?.rootView as ViewGroup
+        // Over the screen's content rather than beside it in the window's frame, where it was laid
+        // out but never drawn
+        val content = view?.rootView?.findViewById<ViewGroup>(android.R.id.content) ?: return
 
-        val layoutParams = RelativeLayout.LayoutParams(
+        val layoutParams = FrameLayout.LayoutParams(
                 ViewGroup.LayoutParams.MATCH_PARENT,
                 ViewGroup.LayoutParams.WRAP_CONTENT)
 
         layoutParams.topMargin = 24.dpToPx(context)
         layoutParams.marginStart = 56.dpToPx(context)
 
-        rootView.addView(detailedChipView, layoutParams)
+        content.addView(detailedChipView, layoutParams)
         detailedChipView.show()
 
         detailedChipView.setOnDeleteListener {
