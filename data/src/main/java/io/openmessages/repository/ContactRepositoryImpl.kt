@@ -27,14 +27,10 @@ import android.provider.ContactsContract.CommonDataKinds.Phone
 import io.openmessages.database.AppDatabase
 import io.openmessages.database.ContactGroupWithContacts
 import io.openmessages.database.ContactWithNumbers
-import io.openmessages.extensions.asFlowable
-import io.openmessages.extensions.mapNotNull
 import io.openmessages.model.Contact
 import io.openmessages.model.ContactGroup
 import io.openmessages.util.Preferences
-import io.reactivex.rxjava3.core.Flowable
 import io.reactivex.rxjava3.core.Observable
-import io.reactivex.rxjava3.core.Single
 import javax.inject.Inject
 import javax.inject.Singleton
 
@@ -46,26 +42,6 @@ class ContactRepositoryImpl @Inject constructor(
 ) : ContactRepository {
 
     private val dao = db.contactDao()
-
-    override fun findContactUri(address: String): Single<Uri> {
-        return Flowable.just(address)
-                .map {
-                    when {
-                        address.contains('@') -> {
-                            Uri.withAppendedPath(Email.CONTENT_FILTER_URI, Uri.encode(address))
-                        }
-
-                        else -> {
-                            Uri.withAppendedPath(ContactsContract.PhoneLookup.CONTENT_FILTER_URI, Uri.encode(address))
-                        }
-                    }
-                }
-                .mapNotNull { uri -> context.contentResolver.query(uri, arrayOf(BaseColumns._ID), null, null, null) }
-                .flatMap { cursor -> cursor.asFlowable() }
-                .firstOrError()
-                .map { cursor -> cursor.getString(cursor.getColumnIndexOrThrow(BaseColumns._ID)) }
-                .map { id -> Uri.withAppendedPath(ContactsContract.Contacts.CONTENT_URI, id) }
-    }
 
     override fun getContacts(): List<Contact> {
         return dao.getAll().map(ContactWithNumbers::toModel)

@@ -367,7 +367,7 @@ open class MessageRepositoryImpl @Inject constructor(
 
                 if (isMms()) {
                     parts = cursorToPart.getPartsCursor(contentId)
-                        ?.map { cursorToPart.map(it) }
+                        ?.use { it.map(cursorToPart::map) }
                         .orEmpty()
                 }
 

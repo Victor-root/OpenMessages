@@ -18,15 +18,11 @@
  */
 package io.openmessages.repository
 
-import android.net.Uri
 import io.openmessages.model.Contact
 import io.openmessages.model.ContactGroup
 import io.reactivex.rxjava3.core.Observable
-import io.reactivex.rxjava3.core.Single
 
 interface ContactRepository {
-
-    fun findContactUri(address: String): Single<Uri>
 
     fun getContacts(): List<Contact>
 

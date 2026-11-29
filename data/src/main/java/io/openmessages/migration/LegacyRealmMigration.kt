@@ -145,7 +145,7 @@ class LegacyRealmMigration @Inject constructor(
                 ?.addField("isDefault", Boolean::class.java, FieldAttribute.REQUIRED)
 
             val phoneNumbers = cursorToContact.getContactsCursor()
-                ?.map(cursorToContact::map)
+                ?.use { it.map(cursorToContact::map) }
                 ?.distinctBy { contact -> contact.numbers.firstOrNull()?.id } // Each row has only one number
                 ?.groupBy { contact -> contact.lookupKey }
                 ?: mapOf()

@@ -405,8 +405,8 @@
     <string name="settings_send_sound_volume_title">Volume</string>
     <string name="settings_header_quick_action_title">Action rapide de l\'en-tête</string>
     <string name="settings_header_quick_action_summary">Ajouter un bouton de raccourci à l\'en-tête de la conversation</string>
-    <string name="settings_unread_at_top_title">Non lu en haut de page</string>
-    <string name="settings_unread_at_top_summary">Afficher les conversations non lues en haut de la page</string>
+    <string name="settings_unread_at_top_title">Non lus en haut</string>
+    <string name="settings_unread_at_top_summary">Afficher les conversations non lues en haut de la liste</string>
     <string name="settings_signature_title">Signature</string>
     <string name="settings_signature_summary">Ajouter une signature à la fin de vos messages</string>
     <string name="settings_unicode_title">Enlever les accents</string>

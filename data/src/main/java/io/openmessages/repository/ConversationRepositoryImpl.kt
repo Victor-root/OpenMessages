@@ -251,7 +251,7 @@ class ConversationRepositoryImpl @Inject constructor(
     ) =
         tryOrNull(true) {
             cursorToConversation.getConversationsCursor()
-                ?.map(cursorToConversation::map)
+                ?.use { it.map(cursorToConversation::map) }
                 ?.firstOrNull { conversation -> conversation.id == threadId }
                 ?.also { conversation ->
                     val contacts = db.contactDao().getAll().map(ContactWithNumbers::toModel)

@@ -336,7 +336,7 @@ class SyncRepositoryImpl @Inject constructor(
                 existingId?.let { this.id = it }
 
                 if (isMms()) {
-                    parts = cursorToPart.getPartsCursor(contentId)?.map { cursorToPart.map(it) }.orEmpty()
+                    parts = cursorToPart.getPartsCursor(contentId)?.use { it.map(cursorToPart::map) }.orEmpty()
                 }
 
                 conversationRepo.getOrCreateConversation(threadId)
@@ -405,7 +405,7 @@ class SyncRepositoryImpl @Inject constructor(
         val companies = cursorToContact.getCompanies()
 
         return cursorToContact.getContactsCursor()
-                ?.map { cursor -> cursorToContact.map(cursor) }
+                ?.use { it.map(cursorToContact::map) }
                 ?.groupBy { contact -> contact.lookupKey }
                 ?.map { contacts ->
                     // Sometimes, contacts providers on the phone will create duplicate phone number entries. This
@@ -435,11 +435,11 @@ class SyncRepositoryImpl @Inject constructor(
 
     private fun getContactGroups(contacts: List<Contact>): List<ContactGroup> {
         val groupMembers = cursorToContactGroupMember.getGroupMembersCursor()
-                ?.map(cursorToContactGroupMember::map)
+                ?.use { it.map(cursorToContactGroupMember::map) }
                 .orEmpty()
 
         val groups = cursorToContactGroup.getContactGroupsCursor()
-                ?.map(cursorToContactGroup::map)
+                ?.use { it.map(cursorToContactGroup::map) }
                 .orEmpty()
 
         groups.forEach { group ->
