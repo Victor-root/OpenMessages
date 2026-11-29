@@ -45,8 +45,12 @@
             android:layout_width="match_parent"
             android:layout_height="match_parent"
             android:background="#a7ffffff"
+            android:ellipsize="end"
             android:gravity="center"
+            android:maxLines="3"
+            android:padding="4dp"
             android:textColor="@color/black"
+            android:textSize="11sp"
             android:visibility="gone"
             tools:visibility="visible" />
 

@@ -917,7 +917,7 @@ class MainActivity : ThemedActivity(), MainView {
 
     override fun showArchivedSnackbar(countConversationsArchived: Int, isArchiving: Boolean) =
         Snackbar.make(
-            binding.drawerLayout,
+            binding.mainContent,
             if (isArchiving) {
                 resources.getQuantityString(R.plurals.toast_archived, countConversationsArchived, countConversationsArchived)
             } else {

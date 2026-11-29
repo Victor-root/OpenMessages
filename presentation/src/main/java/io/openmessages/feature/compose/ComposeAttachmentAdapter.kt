@@ -19,6 +19,7 @@
 package io.openmessages.feature.compose
 
 import android.content.Context
+import android.text.format.DateUtils
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
@@ -95,8 +96,14 @@ class ComposeAttachmentAdapter @Inject constructor(
                 binding.fileName.text = context.getString(R.string.attachment_missing)
                 binding.fileName.visibility = View.VISIBLE
             }
+            // A recording's own name means nothing, how long it lasts does
+            LoadBestIconIntoImageView.DefaultAudioIcon -> {
+                binding.fileName.text = attachment.getDuration(context)
+                    ?.let { DateUtils.formatElapsedTime(it / 1000) }
+                    ?: attachment.uri.getName(context)
+                binding.fileName.visibility = View.VISIBLE
+            }
             LoadBestIconIntoImageView.ActivityIcon,
-            LoadBestIconIntoImageView.DefaultAudioIcon,
             LoadBestIconIntoImageView.GenericIcon -> {
                 // generic style icon used, also show name
                 binding.fileName.text = attachment.uri.getName(context)

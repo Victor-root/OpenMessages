@@ -102,6 +102,8 @@ class BlockedMessagesAdapter @Inject constructor(
         return if (getItem(position).unread) 0 else 1
     }
 
+    override fun getItemId(position: Int): Long = getItemOrNull(position)?.id ?: -1
+
     override fun areItemsTheSame(old: Conversation, new: Conversation) = old.id == new.id
 
     override fun areContentsTheSame(old: Conversation, new: Conversation) = old.looksLike(new)

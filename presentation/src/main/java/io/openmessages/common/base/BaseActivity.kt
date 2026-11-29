@@ -150,7 +150,8 @@ abstract class BaseActivity : AppCompatActivity() {
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.VANILLA_ICE_CREAM) {
             // Painted over the content: the nav bar always, the status bar only in the original
             // look, which in edge-to-edge shows the toolbar reaching up behind it.
-            systemBarsBackground.color = navigationBarColor
+            systemBarsBackground.topColor = barColor
+            systemBarsBackground.bottomColor = navigationBarColor
         } else {
             paintSystemBars(if (edgeToEdge || drawsOwnSystemBars) Color.TRANSPARENT else barColor, navigationBarColor)
         }
@@ -417,12 +418,21 @@ abstract class BaseActivity : AppCompatActivity() {
  */
 private class SystemBarsDrawable : Drawable() {
 
-    private val paint = Paint()
+    private val topPaint = Paint()
+    private val bottomPaint = Paint()
 
-    var color: Int
-        get() = paint.color
+    /** The status bar's band, the bar colour, which a sheet painting the bottom one leaves alone */
+    var topColor: Int
+        get() = topPaint.color
         set(value) {
-            paint.color = value
+            topPaint.color = value
+            invalidateSelf()
+        }
+
+    var bottomColor: Int
+        get() = bottomPaint.color
+        set(value) {
+            bottomPaint.color = value
             invalidateSelf()
         }
 
@@ -441,18 +451,20 @@ private class SystemBarsDrawable : Drawable() {
     override fun draw(canvas: Canvas) {
         val bounds = bounds
         canvas.drawRect(bounds.left.toFloat(), bounds.top.toFloat(),
-                bounds.right.toFloat(), (bounds.top + topHeight).toFloat(), paint)
+                bounds.right.toFloat(), (bounds.top + topHeight).toFloat(), topPaint)
         canvas.drawRect(bounds.left.toFloat(), (bounds.bottom - bottomHeight).toFloat(),
-                bounds.right.toFloat(), bounds.bottom.toFloat(), paint)
+                bounds.right.toFloat(), bounds.bottom.toFloat(), bottomPaint)
     }
 
     override fun setAlpha(alpha: Int) {
-        paint.alpha = alpha
+        topPaint.alpha = alpha
+        bottomPaint.alpha = alpha
         invalidateSelf()
     }
 
     override fun setColorFilter(colorFilter: ColorFilter?) {
-        paint.colorFilter = colorFilter
+        topPaint.colorFilter = colorFilter
+        bottomPaint.colorFilter = colorFilter
         invalidateSelf()
     }
 

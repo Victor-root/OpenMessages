@@ -87,9 +87,12 @@ class ScheduledMessageAdapter @Inject constructor(
         val message = getItemOrNull(position) ?: return
         joinBlock(holder, position)
 
-        // GroupAvatarView only accepts recipients, so map the phone numbers to recipients
-        holder.binding.avatars.recipients =
-            message.recipients.map { address -> Recipient(address = address) }
+        // GroupAvatarView only accepts recipients, so map the phone numbers to recipients, with
+        // their contact so the avatar shows its photo or initials
+        holder.binding.avatars.recipients = message.recipients.map { address ->
+            val contact = contactCache[address]
+            Recipient(address = address, contactLookupKey = contact?.lookupKey).apply { this.contact = contact }
+        }
 
         holder.binding.recipients.text = message.recipients.joinToString(",") { address ->
             contactCache[address]?.name?.takeIf { it.isNotBlank() } ?: displayNames.number(address)

@@ -57,6 +57,7 @@
         <item name="colorAccent">@color/colorBrand</item>
         <item name="android:textColorPrimary">@color/textPrimaryDark</item>
         <item name="android:textColorSecondary">@color/textSecondaryDark</item>
+        <item name="buttonBarButtonStyle">@style/AlertDialogButton</item>
     </style>
 
     <style name="PopupTheme.Black" parent="ThemeOverlay.AppCompat.Dark">

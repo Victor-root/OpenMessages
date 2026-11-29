@@ -38,6 +38,7 @@ abstract class BaseAdapter<T, VHT : RecyclerView.ViewHolder> : RecyclerView.Adap
             val diff = DiffUtil.calculateDiff(getDiffUtilCallback(field, value))
             field = value
             loaded = true
+            dropSelectionGone()
             diff.dispatchUpdatesTo(this)
             onDatasetChanged()
 
@@ -84,6 +85,13 @@ abstract class BaseAdapter<T, VHT : RecyclerView.ViewHolder> : RecyclerView.Adap
 
     protected fun isSelected(id: Long): Boolean {
         return selection.contains(id)
+    }
+
+    /** Unselects what left the list, such as a scheduled message once sent */
+    private fun dropSelectionGone() {
+        if (selection.isEmpty()) return
+        val ids = (0 until itemCount).mapTo(HashSet(), ::getItemId)
+        if (selection.retainAll(ids)) selectionChanges.onNext(selection)
     }
 
     fun clearSelection() {

@@ -269,6 +269,7 @@
             android:padding="8dp"
             android:src="@drawable/ic_keyboard_arrow_up_black_24dp"
             android:visibility="gone"
+            app:layout_dodgeInsetEdges="bottom"
             app:tint="@color/white" />
 
         <ImageView
@@ -282,6 +283,7 @@
             android:elevation="8dp"
             android:padding="14dp"
             android:src="@drawable/ic_add_black_24dp"
+            app:layout_dodgeInsetEdges="bottom"
             app:tint="@color/white" />
 
     </androidx.coordinatorlayout.widget.CoordinatorLayout>

@@ -30,12 +30,15 @@ import android.text.Layout
 import android.text.Spannable
 import android.text.SpannableString
 import android.text.SpannableStringBuilder
+import android.text.Spanned
 import android.text.method.LinkMovementMethod
 import android.text.style.ClickableSpan
 import android.text.style.StyleSpan
 import android.text.style.URLSpan
 import android.text.util.Linkify
+import android.view.GestureDetector
 import android.view.LayoutInflater
+import android.view.MotionEvent
 import android.view.View
 import android.view.ViewGroup
 import android.widget.ImageView
@@ -208,7 +211,46 @@ class MessagesAdapter @Inject constructor(
                 }
                 true
             }
+            body.passGesturesTo(view)
         }
+    }
+
+    /**
+     * A bubble's text can be selected, which keeps its row from seeing the touches on it. A long
+     * press on it selects the message as beside it does, and a tap adds or removes the message
+     * while some are selected. A link keeps its tap, and a double tap still selects words.
+     */
+    private fun TextView.passGesturesTo(row: View) {
+        var longPressed = false
+        setOnLongClickListener {
+            longPressed = true
+            row.performLongClick()
+        }
+
+        val taps = GestureDetector(context, object : GestureDetector.SimpleOnGestureListener() {
+            override fun onSingleTapConfirmed(e: MotionEvent): Boolean {
+                if (!isLinkAt(e)) row.performClick()
+                return true
+            }
+        })
+
+        setOnTouchListener { _, event ->
+            if (event.actionMasked == MotionEvent.ACTION_DOWN) longPressed = false
+            taps.onTouchEvent(event)
+            // Lifting the finger after a long press must not also open a link under it
+            if (longPressed && event.actionMasked == MotionEvent.ACTION_UP) {
+                val cancel = MotionEvent.obtain(event).apply { action = MotionEvent.ACTION_CANCEL }
+                onTouchEvent(cancel)
+                cancel.recycle()
+                true
+            } else false
+        }
+    }
+
+    private fun TextView.isLinkAt(event: MotionEvent): Boolean {
+        val spanned = text as? Spanned ?: return false
+        val offset = getOffsetForPosition(event.x, event.y)
+        return spanned.getSpans(offset, offset, ClickableSpan::class.java).isNotEmpty()
     }
 
     override fun onBindViewHolder(holder: BaseViewHolder, position: Int) {
@@ -378,22 +420,18 @@ class MessagesAdapter @Inject constructor(
         val subscription = subs.find { it.subscriptionId == message.subId }
         val day = dayLabel(message.date)
 
+        // The SIM is only marked, and the day shown again for it, when there is more than one
+        val simChanged = message.subId != previous?.subId && subscription != null && subs.size > 1
+
         timestamp.apply {
             text = day
-            setVisible(
-                    (previous == null || dayLabel(previous.date) != day) ||
-                            (message.subId != previous.subId) &&
-                            (subscription != null)
-            )
+            setVisible(previous == null || dayLabel(previous.date) != day || simChanged)
         }
 
         simIndex.text = subscription?.simSlotIndex?.plus(1)?.toString()
         sim.setTint(colors.sim(context, subscription) ?: context.resolveThemeColor(android.R.attr.textColorSecondary))
-
-        ((message.subId != previous?.subId) && (subscription != null) && (subs.size > 1)).also {
-            sim.setVisible(it)
-            simIndex.setVisible(it)
-        }
+        sim.setVisible(simChanged)
+        simIndex.setVisible(simChanged)
 
         // Bind the grouping
         holder.itemView.setPadding(

@@ -95,8 +95,9 @@ class MessageDetailsFormatter @Inject constructor(
             ?.let { context.getString(R.string.compose_details_delivered, it) }
             ?.let(builder::appendLine)
 
+        // Android stores -1 for a message without an error
         message.errorCode
-            .takeIf { it != 0 && message.isSms() }
+            .takeIf { it > 0 && message.isSms() }
             ?.let { context.getString(R.string.compose_details_error_code, it) }
             ?.let(builder::appendLine)
 
