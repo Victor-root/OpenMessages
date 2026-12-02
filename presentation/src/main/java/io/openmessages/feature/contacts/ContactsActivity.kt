@@ -132,6 +132,8 @@ class ContactsActivity : ThemedActivity(), ContactsContract {
 
         contactsAdapter.data = state.composeItems
         binding.letterRail.letters = contactsAdapter.initials().keys.toList()
+        // A lone letter has nothing to jump to, and floated on its own mid-screen
+        binding.letterRail.isVisible = binding.letterRail.letters.size > 1
         updateRailSelection()
 
         if (state.selectedContact != null && !phoneNumberDialog.isShowing) {
