@@ -387,7 +387,9 @@ class NotificationManagerImpl @Inject constructor(
 
                         Preferences.NOTIFICATION_ACTION_SPEAK -> {
                             val intent = Intent(context, SpeakThreadsReceiver::class.java).putExtra("threadId", threadId)
-                            val pi = PendingIntent.getBroadcast(context, 0, intent,
+                            // One per conversation, or every notification and the widget would share
+                            // the last conversation's, as the same intent to Android
+                            val pi = PendingIntent.getBroadcast(context, threadId.toInt(), intent,
                                 PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE)
                             NotificationCompat.Action.Builder(R.drawable.ic_speaker_black_24dp, actionLabels[action], pi)
                                 .setSemanticAction(NotificationCompat.Action.SEMANTIC_ACTION_NONE).build()
@@ -525,7 +527,7 @@ class NotificationManagerImpl @Inject constructor(
             0L -> listOf(
                 NotificationChannel(
                     DEFAULT_CHANNEL_ID,
-                    "Default",
+                    context.getString(R.string.launcher_name),
                     NotificationManager.IMPORTANCE_HIGH
                 ).apply {
                     enableLights(true)
