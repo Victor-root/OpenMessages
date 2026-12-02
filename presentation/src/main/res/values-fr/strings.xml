@@ -393,7 +393,7 @@
     <string name="settings_swipe_actions_summary">Configurer les actions de balayage pour les conversations</string>
     <string name="settings_swipe_actions_right">Balayage droite</string>
     <string name="settings_swipe_actions_left">Balayage gauche</string>
-    <string name="settings_swipe_actions_change">MODIFIER</string>
+    <string name="settings_swipe_actions_change">Modifier</string>
     <string-array name="settings_swipe_actions">
         <item>Aucune</item>
         <item>Archiver</item>

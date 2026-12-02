@@ -440,7 +440,7 @@
     <string name="settings_swipe_actions_summary">Configure swipe actions for conversations</string>
     <string name="settings_swipe_actions_right">Right swipe</string>
     <string name="settings_swipe_actions_left">Left swipe</string>
-    <string name="settings_swipe_actions_change">CHANGE</string>
+    <string name="settings_swipe_actions_change">Change</string>
     <string-array name="settings_swipe_actions">
         <item>None</item>
         <item>Archive</item>
