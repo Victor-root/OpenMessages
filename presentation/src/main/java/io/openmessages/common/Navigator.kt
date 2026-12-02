@@ -208,7 +208,7 @@ class Navigator @Inject constructor(
     }
 
     fun showLicense() {
-        val intent = Intent(Intent.ACTION_VIEW, Uri.parse("https://github.com/victor-root/openmessages/blob/master/LICENSE"))
+        val intent = Intent(Intent.ACTION_VIEW, Uri.parse("https://github.com/victor-root/openmessages/blob/main/LICENSE"))
         startActivityExternal(intent)
     }
 
