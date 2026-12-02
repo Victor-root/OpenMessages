@@ -45,7 +45,6 @@ import android.widget.ImageView
 import android.widget.TextView
 import androidx.core.content.ContextCompat
 import androidx.core.net.toUri
-import com.jakewharton.rxbinding4.view.clicks
 import io.openmessages.common.AppMediaPlayer
 import io.openmessages.R
 import io.openmessages.common.base.BaseAdapter
@@ -332,12 +331,13 @@ class MessagesAdapter @Inject constructor(
             // bind the resend icon view
             if (message.isFailedMessage()) {
                 binding.resendIcon.visibility = View.VISIBLE
-                binding.resendIcon.clicks().subscribe {
+                binding.resendIcon.setOnClickListener {
                     resendClicks.onNext(message.id)
                     binding.resendIcon.visibility = View.GONE
                 }
             } else {
                 binding.resendIcon.visibility = View.GONE
+                binding.resendIcon.setOnClickListener(null)
             }
 
             body.apply {
