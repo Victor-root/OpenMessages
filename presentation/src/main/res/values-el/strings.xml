@@ -52,7 +52,9 @@
     <string name="main_search_close_cd">Κλείσιμο αναζήτησης</string>
     <string name="main_search_clear_cd">Απαλοιφή αναζήτησης</string>
     <string name="main_sim_cd">SIM %d</string>
-    <string name="main_title_selected">Επιλεγμένα: %d</string>
+    <plurals name="main_title_selected">
+        <item quantity="other">Επιλεγμένα: %d</item>
+    </plurals>
     <string name="main_menu_clear">Εκκαθάριση</string>
     <string name="main_menu_select_all">Επιλογή όλων</string>
     <string name="main_menu_archive">Αρχειοθέτηση</string>
@@ -152,7 +154,9 @@
     <string name="compose_number_picker_default">%s ∙ Προεπιλεγμένος</string>
     <string name="compose_number_picker_once">Μόνο μια φορά</string>
     <string name="compose_number_picker_always">Πάντα</string>
-    <string name="compose_title_selected">Επιλέχθηκαν: %d</string>
+    <plurals name="compose_title_selected">
+        <item quantity="other">Επιλέχθηκαν: %d</item>
+    </plurals>
     <string name="compose_subtitle_results">%1$d από %2$d αποτελέσματα</string>
     <string name="compose_send_group_title">Αποστολή ως ομαδικό μήνυμα</string>
     <string name="compose_send_group_summary">Οι παραλήπτες και απαντήσεις θα είναι ορατοί σε όλους</string>

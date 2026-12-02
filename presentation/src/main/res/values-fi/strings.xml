@@ -52,7 +52,9 @@
     <string name="main_search_close_cd">Sulje haku</string>
     <string name="main_search_clear_cd">Tyhjennä haku</string>
     <string name="main_sim_cd">SIM %d</string>
-    <string name="main_title_selected">%d valittu</string>
+    <plurals name="main_title_selected">
+        <item quantity="other">%d valittu</item>
+    </plurals>
     <string name="main_menu_clear">Tyhjennä</string>
     <string name="main_menu_select_all">Valitse kaikki</string>
     <string name="main_menu_archive">Arkistoi</string>
@@ -152,7 +154,9 @@
     <string name="compose_number_picker_default">%s ∙ Oletus</string>
     <string name="compose_number_picker_once">Vain kerran</string>
     <string name="compose_number_picker_always">Aina</string>
-    <string name="compose_title_selected">%d valittu</string>
+    <plurals name="compose_title_selected">
+        <item quantity="other">%d valittu</item>
+    </plurals>
     <string name="compose_subtitle_results">%1$d / %2$d tuloksesta</string>
     <string name="compose_send_group_title">Lähetä ryhmäviestinä</string>
     <string name="compose_send_group_summary">Vastaanottajat ja vastaukset näkyvät kaikille</string>

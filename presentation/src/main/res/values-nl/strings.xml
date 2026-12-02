@@ -49,7 +49,9 @@
     <string name="main_search_close_cd">Zoeken sluiten</string>
     <string name="main_search_clear_cd">Zoekopdracht wissen</string>
     <string name="main_sim_cd">SIM %d</string>
-    <string name="main_title_selected">%d geselecteerd</string>
+    <plurals name="main_title_selected">
+        <item quantity="other">%d geselecteerd</item>
+    </plurals>
     <string name="main_menu_clear">Wissen</string>
     <string name="main_menu_archive">Archiveren</string>
     <string name="main_menu_unarchive">Terugzetten uit archief</string>
@@ -123,7 +125,9 @@
     <string name="compose_number_picker_default">%s ∙ Standaard</string>
     <string name="compose_number_picker_once">Eén keer</string>
     <string name="compose_number_picker_always">Altijd</string>
-    <string name="compose_title_selected">%d geselecteerd</string>
+    <plurals name="compose_title_selected">
+        <item quantity="other">%d geselecteerd</item>
+    </plurals>
     <string name="compose_subtitle_results">%1$d van de %2$d resultaten</string>
     <string name="compose_send_group_title">Versturen als groepsbericht</string>
     <string name="compose_send_group_summary">Ontvangers en antwoorden zijn zichtbaar voor iedereen</string>

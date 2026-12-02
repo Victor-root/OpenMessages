@@ -96,7 +96,7 @@ class ScheduledActivity : ThemedActivity(), ScheduledView {
 
         setTitle(when {
             (state.selectedMessages > 0) ->
-                getString(R.string.compose_title_selected, state.selectedMessages)
+                resources.getQuantityString(R.plurals.compose_title_selected, state.selectedMessages, state.selectedMessages)
             else -> getString(R.string.scheduled_title)
         })
 

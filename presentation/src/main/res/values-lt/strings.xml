@@ -52,7 +52,9 @@
     <string name="main_search_close_cd">Uždaryti paiešką</string>
     <string name="main_search_clear_cd">Išvalyti paiešką</string>
     <string name="main_sim_cd">SIM %d</string>
-    <string name="main_title_selected">%d pasirinkta(s)</string>
+    <plurals name="main_title_selected">
+        <item quantity="other">%d pasirinkta(s)</item>
+    </plurals>
     <string name="main_menu_clear">Ištrinti</string>
     <string name="main_menu_select_all">Pažymėti viską</string>
     <string name="main_menu_archive">Archyvuoti</string>
@@ -162,7 +164,9 @@
     <string name="compose_number_picker_default">%s ∙ Numatytasis</string>
     <string name="compose_number_picker_once">Tik kartą</string>
     <string name="compose_number_picker_always">Visada</string>
-    <string name="compose_title_selected">%d parinktas</string>
+    <plurals name="compose_title_selected">
+        <item quantity="other">%d parinktas</item>
+    </plurals>
     <string name="compose_subtitle_results">%1$d iš %2$d rezultatų</string>
     <string name="compose_send_group_title">Siųsti kaip grupinę žinutę</string>
     <string name="compose_send_group_summary">Gavėjai ir atsakymai bus matomi visiems</string>

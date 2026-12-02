@@ -52,7 +52,9 @@
     <string name="main_search_close_cd">खोज बन्द गर्नुहोस्</string>
     <string name="main_search_clear_cd">खोज मेटाउनुहोस्</string>
     <string name="main_sim_cd">SIM %d</string>
-    <string name="main_title_selected">%d छानिएको</string>
+    <plurals name="main_title_selected">
+        <item quantity="other">%d छानिएको</item>
+    </plurals>
     <string name="main_menu_clear">मेटाउनुहोस्</string>
     <string name="main_menu_select_all">सबै छान्नुहोस्</string>
     <string name="main_menu_archive">आर्काइभ गर्नुहोस्</string>
@@ -152,7 +154,9 @@
     <string name="compose_number_picker_default">%s ∙ पूर्वनिर्धारित</string>
     <string name="compose_number_picker_once">एक पटक मात्र</string>
     <string name="compose_number_picker_always">सधैं</string>
-    <string name="compose_title_selected">%d छानिएको</string>
+    <plurals name="compose_title_selected">
+        <item quantity="other">%d छानिएको</item>
+    </plurals>
     <string name="compose_subtitle_results">%2$d मध्ये %1$d नतिजा</string>
     <string name="compose_send_group_title">समूह सन्देशको रूपमा पठाउनुहोस्</string>
     <string name="compose_send_group_summary">प्रापकहरू र जवाफहरू सबैले देख्नेछन्</string>

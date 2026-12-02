@@ -52,7 +52,9 @@
     <string name="main_search_close_cd">關閉搜尋</string>
     <string name="main_search_clear_cd">清除搜尋</string>
     <string name="main_sim_cd">SIM %d</string>
-    <string name="main_title_selected">已選擇%d項</string>
+    <plurals name="main_title_selected">
+        <item quantity="other">已選擇%d項</item>
+    </plurals>
     <string name="main_menu_clear">清除</string>
     <string name="main_menu_select_all">全選</string>
     <string name="main_menu_archive">封存</string>
@@ -147,7 +149,9 @@
     <string name="compose_number_picker_default">%s ∙ 預設</string>
     <string name="compose_number_picker_once">就這一次</string>
     <string name="compose_number_picker_always">總是如此</string>
-    <string name="compose_title_selected">已選取 %d 個項目</string>
+    <plurals name="compose_title_selected">
+        <item quantity="other">已選取 %d 個項目</item>
+    </plurals>
     <string name="compose_subtitle_results">已顯示 %2$d 條中的 %1$d 條結果</string>
     <string name="compose_send_group_title">群發訊息</string>
     <string name="compose_send_group_summary">收件人和回復對每個人都是可見的</string>

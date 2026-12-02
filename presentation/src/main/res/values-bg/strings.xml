@@ -34,7 +34,9 @@
     <string name="main_search_close_cd">Затваряне на търсенето</string>
     <string name="main_search_clear_cd">Изчистване на търсенето</string>
     <string name="main_sim_cd">SIM %d</string>
-    <string name="main_title_selected">Избрани: %d</string>
+    <plurals name="main_title_selected">
+        <item quantity="other">Избрани: %d</item>
+    </plurals>
     <string name="main_menu_clear">Изчистване</string>
     <string name="main_menu_select_all">Избиране на всички</string>
     <string name="main_menu_archive">Архивиране</string>
@@ -143,7 +145,9 @@
     <string name="compose_number_picker_default">%s ∙ стандартно</string>
     <string name="compose_number_picker_once">Веднъж</string>
     <string name="compose_number_picker_always">Винаги</string>
-    <string name="compose_title_selected">Избрани: %d</string>
+    <plurals name="compose_title_selected">
+        <item quantity="other">Избрани: %d</item>
+    </plurals>
     <string name="compose_subtitle_results">%1$d от %2$d резултата</string>
     <string name="compose_send_group_title">Изпращане като групово съобщение</string>
     <string name="compose_send_group_summary">Получателите и отговорите ще са видими за всички</string>

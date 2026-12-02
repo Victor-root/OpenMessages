@@ -52,7 +52,9 @@
     <string name="main_search_close_cd">ปิดการค้นหา</string>
     <string name="main_search_clear_cd">ล้างการค้นหา</string>
     <string name="main_sim_cd">SIM %d</string>
-    <string name="main_title_selected">%d ถูกเลือก</string>
+    <plurals name="main_title_selected">
+        <item quantity="other">%d ถูกเลือก</item>
+    </plurals>
     <string name="main_menu_clear">ลบออก</string>
     <string name="main_menu_select_all">เลือกทั้งหมด</string>
     <string name="main_menu_archive">จัดเก็บ</string>
@@ -147,7 +149,9 @@
     <string name="compose_number_picker_default">%s ∙ ค่าเริ่มต้น</string>
     <string name="compose_number_picker_once">ครั้งเดียว</string>
     <string name="compose_number_picker_always">ทุกครั้ง</string>
-    <string name="compose_title_selected">%d ถูกเลือก</string>
+    <plurals name="compose_title_selected">
+        <item quantity="other">%d ถูกเลือก</item>
+    </plurals>
     <string name="compose_subtitle_results">%1$d ใน %2$d ของผลลัพท์</string>
     <string name="compose_send_group_title">ส่งเป็นข้อความกลุ่ม</string>
     <string name="compose_send_group_summary">ผู้รับและการตอบกลับจะแสดงให้ทุกคนเห็นทุกคน</string>

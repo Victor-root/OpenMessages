@@ -52,7 +52,9 @@
     <string name="main_search_close_cd">Isara ang paghahanap</string>
     <string name="main_search_clear_cd">I-clear ang paghahanap</string>
     <string name="main_sim_cd">SIM %d</string>
-    <string name="main_title_selected">%d napili</string>
+    <plurals name="main_title_selected">
+        <item quantity="other">%d napili</item>
+    </plurals>
     <string name="main_menu_clear">Malinaw</string>
     <string name="main_menu_select_all">Piliin lahat</string>
     <string name="main_menu_archive">Itabi</string>
@@ -152,7 +154,9 @@
     <string name="compose_number_picker_default">%s - Default</string>
     <string name="compose_number_picker_once">Isang beses lang</string>
     <string name="compose_number_picker_always">Palagi</string>
-    <string name="compose_title_selected">%d napili</string>
+    <plurals name="compose_title_selected">
+        <item quantity="other">%d napili</item>
+    </plurals>
     <string name="compose_subtitle_results">%1$d ng %2$d mga resulta</string>
     <string name="compose_send_group_title">Magpadala bilang group message</string>
     <string name="compose_send_group_summary">Ang mga tatanggap at tugon ay makikita ng lahat</string>

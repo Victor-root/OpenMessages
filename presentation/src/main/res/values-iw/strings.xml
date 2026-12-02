@@ -52,7 +52,9 @@
     <string name="main_search_close_cd">סגור חיפוש</string>
     <string name="main_search_clear_cd">נקה חיפוש</string>
     <string name="main_sim_cd">SIM %d</string>
-    <string name="main_title_selected">%d נבחרו</string>
+    <plurals name="main_title_selected">
+        <item quantity="other">%d נבחרו</item>
+    </plurals>
     <string name="main_menu_clear">נקה</string>
     <string name="main_menu_select_all">בחר הכול</string>
     <string name="main_menu_archive">לארכיון</string>
@@ -161,7 +163,9 @@
     <string name="compose_number_picker_default">%s ∙ ברירת מחדל</string>
     <string name="compose_number_picker_once">פעם אחד בלבד</string>
     <string name="compose_number_picker_always">תמיד</string>
-    <string name="compose_title_selected">%d נבחרו</string>
+    <plurals name="compose_title_selected">
+        <item quantity="other">%d נבחרו</item>
+    </plurals>
     <string name="compose_subtitle_results">%1$d מתוך %2$d תוצאות</string>
     <string name="compose_send_group_title">שליחה כהודעה קבוצתית</string>
     <string name="compose_send_group_summary">הנמענים והתגובות יהיו חשופים בפני כולם</string>

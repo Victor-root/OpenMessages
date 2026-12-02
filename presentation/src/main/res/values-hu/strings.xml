@@ -49,7 +49,9 @@
     <string name="main_search_close_cd">Keresés bezárása</string>
     <string name="main_search_clear_cd">Keresés törlése</string>
     <string name="main_sim_cd">SIM %d</string>
-    <string name="main_title_selected">%d kijelölve</string>
+    <plurals name="main_title_selected">
+        <item quantity="other">%d kijelölve</item>
+    </plurals>
     <string name="main_menu_clear">Törlés</string>
     <string name="main_menu_archive">Archiválás</string>
     <string name="main_menu_unarchive">Archiválás visszavonása</string>
@@ -114,7 +116,9 @@
     <string name="compose_number_picker_default">%s · Alapértelmezett</string>
     <string name="compose_number_picker_once">Csak egyszer</string>
     <string name="compose_number_picker_always">Mindig</string>
-    <string name="compose_title_selected">%d kijelölve</string>
+    <plurals name="compose_title_selected">
+        <item quantity="other">%d kijelölve</item>
+    </plurals>
     <string name="compose_subtitle_results">%1$d. a %2$d találatból</string>
     <string name="compose_send_group_title">Küldés csoportos üzenetként</string>
     <string name="compose_send_group_summary">A címzettek és a válaszok mindenkinek láthatóak lesznek</string>

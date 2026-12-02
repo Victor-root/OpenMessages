@@ -34,7 +34,9 @@
     <string name="main_search_close_cd">داخستنی گەڕان</string>
     <string name="main_search_clear_cd">سڕینەوەی گەڕان</string>
     <string name="main_sim_cd">SIM %d</string>
-    <string name="main_title_selected">%d هەڵبژێردراو</string>
+    <plurals name="main_title_selected">
+        <item quantity="other">%d هەڵبژێردراو</item>
+    </plurals>
     <string name="main_menu_clear">پاککردنەوە</string>
     <string name="main_menu_select_all">هەڵبژاردنی هەمووی</string>
     <string name="main_menu_archive">ئەرشیفکردن</string>
@@ -134,7 +136,9 @@
     <string name="compose_number_picker_default">%s ∙ بنەڕەت</string>
     <string name="compose_number_picker_once">تەنها یەک جار</string>
     <string name="compose_number_picker_always">هەمیشە</string>
-    <string name="compose_title_selected">%d هەڵبژێردراو</string>
+    <plurals name="compose_title_selected">
+        <item quantity="other">%d هەڵبژێردراو</item>
+    </plurals>
     <string name="compose_subtitle_results">%1$d لە %2$d ئەنجام</string>
     <string name="compose_send_group_title">ناردن وەک نامەی گرووپ</string>
     <string name="compose_send_group_summary">وەرگران و وەڵامەکان بۆ هەمووان دیار دەبن</string>

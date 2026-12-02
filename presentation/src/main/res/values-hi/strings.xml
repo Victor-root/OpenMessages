@@ -49,7 +49,9 @@
     <string name="main_search_close_cd">खोज बंद करें</string>
     <string name="main_search_clear_cd">खोज साफ़ करें</string>
     <string name="main_sim_cd">SIM %d</string>
-    <string name="main_title_selected">%d चयनित</string>
+    <plurals name="main_title_selected">
+        <item quantity="other">%d चयनित</item>
+    </plurals>
     <string name="main_menu_clear">साफ करें</string>
     <string name="main_menu_archive">संग्रह</string>
     <string name="main_menu_unarchive">असंग्रहित</string>
@@ -114,7 +116,9 @@
     <string name="compose_number_picker_default">%s ∙ चूक</string>
     <string name="compose_number_picker_once">सिर्फ एक बार</string>
     <string name="compose_number_picker_always">हमेशा</string>
-    <string name="compose_title_selected">%d चयनित</string>
+    <plurals name="compose_title_selected">
+        <item quantity="other">%d चयनित</item>
+    </plurals>
     <string name="compose_subtitle_results">%1$d के %2$d परिणाम</string>
     <string name="compose_send_group_title">समूह संदेश के रूप में भेजें</string>
     <string name="compose_send_group_summary">प्राप्तकर्ता और उत्तर सभी को दिखाई देंगे</string>

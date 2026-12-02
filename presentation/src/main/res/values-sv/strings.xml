@@ -49,7 +49,9 @@
     <string name="main_search_close_cd">Stäng sökningen</string>
     <string name="main_search_clear_cd">Rensa sökningen</string>
     <string name="main_sim_cd">SIM %d</string>
-    <string name="main_title_selected">%d vald</string>
+    <plurals name="main_title_selected">
+        <item quantity="other">%d vald</item>
+    </plurals>
     <string name="main_menu_clear">Rensa</string>
     <string name="main_menu_archive">Arkiv</string>
     <string name="main_menu_unarchive">Avarkivera</string>
@@ -130,7 +132,9 @@
     <string name="compose_number_picker_default">%s ∙ Standard</string>
     <string name="compose_number_picker_once">Bara en gång</string>
     <string name="compose_number_picker_always">Alltid</string>
-    <string name="compose_title_selected">%d vald</string>
+    <plurals name="compose_title_selected">
+        <item quantity="other">%d vald</item>
+    </plurals>
     <string name="compose_subtitle_results">%1$d av %2$d resultat</string>
     <string name="compose_send_group_title">Skicka som ett grupp-meddelande</string>
     <string name="compose_send_group_summary">Mottagare och svar kommer att vara synligt för alla</string>

@@ -52,7 +52,9 @@
     <string name="main_search_close_cd">Zatvori pretraživanje</string>
     <string name="main_search_clear_cd">Očisti pretraživanje</string>
     <string name="main_sim_cd">SIM %d</string>
-    <string name="main_title_selected">%d odabrano</string>
+    <plurals name="main_title_selected">
+        <item quantity="other">%d odabrano</item>
+    </plurals>
     <string name="main_menu_clear">Očisti</string>
     <string name="main_menu_select_all">Odaberi sve</string>
     <string name="main_menu_archive">Arhiviraj</string>
@@ -157,7 +159,9 @@
     <string name="compose_number_picker_default">%s ∙ zadano</string>
     <string name="compose_number_picker_once">Samo jednom</string>
     <string name="compose_number_picker_always">Uvijek</string>
-    <string name="compose_title_selected">%d odabrano</string>
+    <plurals name="compose_title_selected">
+        <item quantity="other">%d odabrano</item>
+    </plurals>
     <string name="compose_subtitle_results">Rezultat %1$d od %2$d</string>
     <string name="compose_send_group_title">Pošalji kao grupnu poruku</string>
     <string name="compose_send_group_summary">Primatelji i odgovori bit će vidljivi svima</string>

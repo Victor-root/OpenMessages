@@ -49,7 +49,9 @@
     <string name="main_search_close_cd">إغلاق البحث</string>
     <string name="main_search_clear_cd">مسح البحث</string>
     <string name="main_sim_cd">SIM %d</string>
-    <string name="main_title_selected">%d محددة</string>
+    <plurals name="main_title_selected">
+        <item quantity="other">%d محددة</item>
+    </plurals>
     <string name="main_menu_clear">مسح</string>
     <string name="main_menu_archive">أرشفة</string>
     <string name="main_menu_unarchive">إلغاء الأرشفة</string>
@@ -126,7 +128,9 @@
     <string name="compose_number_picker_default">%s ∙ افتراضي</string>
     <string name="compose_number_picker_once">فقط واحد</string>
     <string name="compose_number_picker_always">دائما</string>
-    <string name="compose_title_selected">%d مختارة</string>
+    <plurals name="compose_title_selected">
+        <item quantity="other">%d مختارة</item>
+    </plurals>
     <string name="compose_subtitle_results">%1$d من %2$d النتائج</string>
     <string name="compose_send_group_title">إرسال رسالة جماعية</string>
     <string name="compose_send_group_summary">المتلقون والردود سيكونان مرئيين للجميع</string>

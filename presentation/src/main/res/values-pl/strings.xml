@@ -51,7 +51,9 @@
     <string name="main_search_close_cd">Zamknij wyszukiwanie</string>
     <string name="main_search_clear_cd">Wyczyść wyszukiwanie</string>
     <string name="main_sim_cd">SIM %d</string>
-    <string name="main_title_selected">%d wybrano</string>
+    <plurals name="main_title_selected">
+        <item quantity="other">%d wybrano</item>
+    </plurals>
     <string name="main_menu_clear">Wyczyść</string>
     <string name="main_menu_select_all">Zaznacz wszystko</string>
     <string name="main_menu_archive">Archiwizuj</string>
@@ -145,7 +147,9 @@
     <string name="compose_number_picker_default">%s ∙ Domyślny</string>
     <string name="compose_number_picker_once">Tylko raz</string>
     <string name="compose_number_picker_always">Zawsze</string>
-    <string name="compose_title_selected">Wybrano %d</string>
+    <plurals name="compose_title_selected">
+        <item quantity="other">Wybrano %d</item>
+    </plurals>
     <string name="compose_subtitle_results">Wyniki: %1$d z %2$d</string>
     <string name="compose_send_group_title">Wyślij jako wiadomość grupową</string>
     <string name="compose_send_group_summary">Odbiorcy i odpowiedzi będą widoczne dla wszystkich</string>

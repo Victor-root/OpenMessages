@@ -567,7 +567,7 @@ class MainActivity : ThemedActivity(), MainView {
             is Inbox -> {
                 showBackButton(state.page.selected > 0)
                 title = if (state.page.selected == 0) getString(R.string.launcher_name)
-                        else getString(R.string.main_title_selected, state.page.selected)
+                        else resources.getQuantityString(R.plurals.main_title_selected, state.page.selected, state.page.selected)
                 if (binding.recyclerView.adapter !== conversationsAdapter)
                     binding.recyclerView.adapter = conversationsAdapter
                 state.page.data?.let { conversationsAdapter.data = it }
@@ -587,7 +587,7 @@ class MainActivity : ThemedActivity(), MainView {
             is Archived -> {
                 showBackButton(state.page.selected > 0)
                 title = when (state.page.selected != 0) {
-                    true -> getString(R.string.main_title_selected, state.page.selected)
+                    true -> resources.getQuantityString(R.plurals.main_title_selected, state.page.selected, state.page.selected)
                     false -> getString(R.string.title_archived)
                 }
                 if (binding.recyclerView.adapter !== conversationsAdapter)

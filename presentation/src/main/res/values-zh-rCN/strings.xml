@@ -49,7 +49,9 @@
     <string name="main_search_close_cd">关闭搜索</string>
     <string name="main_search_clear_cd">清除搜索</string>
     <string name="main_sim_cd">SIM %d</string>
-    <string name="main_title_selected">已选择 %d 项</string>
+    <plurals name="main_title_selected">
+        <item quantity="other">已选择 %d 项</item>
+    </plurals>
     <string name="main_menu_clear">清除</string>
     <string name="main_menu_archive">存档</string>
     <string name="main_menu_unarchive">取消存档</string>
@@ -120,7 +122,9 @@
     <string name="compose_number_picker_default">%s ∙ 默认</string>
     <string name="compose_number_picker_once">仅一次</string>
     <string name="compose_number_picker_always">始终</string>
-    <string name="compose_title_selected">已选择 %d 个项目</string>
+    <plurals name="compose_title_selected">
+        <item quantity="other">已选择 %d 个项目</item>
+    </plurals>
     <string name="compose_subtitle_results">已显示 %2$d 中的 %1$d 条结果</string>
     <string name="compose_send_group_title">群发消息</string>
     <string name="compose_send_group_summary">收件人和回复将对所有人可见</string>

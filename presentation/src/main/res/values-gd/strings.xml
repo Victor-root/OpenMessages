@@ -52,7 +52,9 @@
     <string name="main_search_close_cd">Dùin an lorg</string>
     <string name="main_search_clear_cd">Falamhaich an lorg</string>
     <string name="main_sim_cd">SIM %d</string>
-    <string name="main_title_selected">%d air an taghadh</string>
+    <plurals name="main_title_selected">
+        <item quantity="other">%d air an taghadh</item>
+    </plurals>
     <string name="main_menu_clear">Falamhaich</string>
     <string name="main_menu_select_all">Tagh na h-uile</string>
     <string name="main_menu_archive">Cuir san tasglann</string>
@@ -162,7 +164,9 @@
     <string name="compose_number_picker_default">%s ∙ Bun-roghainn</string>
     <string name="compose_number_picker_once">An turas seo a-mhàin</string>
     <string name="compose_number_picker_always">An-còmhnaidh</string>
-    <string name="compose_title_selected">%d air an taghadh</string>
+    <plurals name="compose_title_selected">
+        <item quantity="other">%d air an taghadh</item>
+    </plurals>
     <string name="compose_subtitle_results">Toradh %1$d à %2$d</string>
     <string name="compose_send_group_title">Cuir mar theachdaireachd buidhinn</string>
     <string name="compose_send_group_summary">Chì a h-uile duine na faightearan agus na freagairtean</string>

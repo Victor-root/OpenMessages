@@ -51,7 +51,9 @@
     <string name="main_search_close_cd">Închide căutarea</string>
     <string name="main_search_clear_cd">Șterge căutarea</string>
     <string name="main_sim_cd">SIM %d</string>
-    <string name="main_title_selected">%d selectate</string>
+    <plurals name="main_title_selected">
+        <item quantity="other">%d selectate</item>
+    </plurals>
     <string name="main_menu_clear">Șterge</string>
     <string name="main_menu_select_all">Selectează tot</string>
     <string name="main_menu_archive">Arhivează</string>
@@ -156,7 +158,9 @@
     <string name="compose_number_picker_default">%s · Implicit</string>
     <string name="compose_number_picker_once">Doar o dată</string>
     <string name="compose_number_picker_always">Întotdeauna</string>
-    <string name="compose_title_selected">%d selectate</string>
+    <plurals name="compose_title_selected">
+        <item quantity="other">%d selectate</item>
+    </plurals>
     <string name="compose_subtitle_results">%1$d din %2$d rezultate</string>
     <string name="compose_send_group_title">Trimite ca mesaj de grup</string>
     <string name="compose_send_group_summary">Destinatarii si răspunsurile vor fi vizibile tuturor</string>

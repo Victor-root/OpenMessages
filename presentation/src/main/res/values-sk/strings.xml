@@ -52,7 +52,9 @@
     <string name="main_search_close_cd">Zavrieť vyhľadávanie</string>
     <string name="main_search_clear_cd">Vymazať vyhľadávanie</string>
     <string name="main_sim_cd">SIM %d</string>
-    <string name="main_title_selected">%d vybraných</string>
+    <plurals name="main_title_selected">
+        <item quantity="other">%d vybraných</item>
+    </plurals>
     <string name="main_menu_clear">Vymazať</string>
     <string name="main_menu_select_all">Vybrať všetko</string>
     <string name="main_menu_archive">Archivovať</string>
@@ -162,7 +164,9 @@
     <string name="compose_number_picker_default">%s ∙ Východzie</string>
     <string name="compose_number_picker_once">Iba raz</string>
     <string name="compose_number_picker_always">Vždy</string>
-    <string name="compose_title_selected">%d vybratých</string>
+    <plurals name="compose_title_selected">
+        <item quantity="other">%d vybratých</item>
+    </plurals>
     <string name="compose_subtitle_results">%1$d z %2$d výsledkov</string>
     <string name="compose_send_group_title">Poslať ako skupinovú správu</string>
     <string name="compose_send_group_summary">Príjemcovia a odpovede budú viditeľné všetkým</string>

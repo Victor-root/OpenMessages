@@ -52,7 +52,9 @@
     <string name="main_search_close_cd">খোঁজা বন্ধ করো</string>
     <string name="main_search_clear_cd">খোঁজা মুছে ফেলো</string>
     <string name="main_sim_cd">SIM %d</string>
-    <string name="main_title_selected">%d নির্বাচিত</string>
+    <plurals name="main_title_selected">
+        <item quantity="other">%d নির্বাচিত</item>
+    </plurals>
     <string name="main_menu_clear">পরিষ্কার</string>
     <string name="main_menu_select_all">সব বেছে নাও</string>
     <string name="main_menu_archive">আর্কাইভ</string>
@@ -152,7 +154,9 @@
     <string name="compose_number_picker_default">%s ∙ পূর্বনির্ধারিত</string>
     <string name="compose_number_picker_once">মাত্র একবার</string>
     <string name="compose_number_picker_always">সর্বদা</string>
-    <string name="compose_title_selected">%d নির্বাচিত</string>
+    <plurals name="compose_title_selected">
+        <item quantity="other">%d নির্বাচিত</item>
+    </plurals>
     <string name="compose_subtitle_results">%2$d এর %1$d টি ফলাফল </string>
     <string name="compose_send_group_title">গ্রুপ বার্তা হিসেবে পাঠাও</string>
     <string name="compose_send_group_summary">প্রাপক এবং উত্তর সবার চোখে পড়বে</string>

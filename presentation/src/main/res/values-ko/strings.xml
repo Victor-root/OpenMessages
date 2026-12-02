@@ -52,7 +52,9 @@
     <string name="main_search_close_cd">검색 닫기</string>
     <string name="main_search_clear_cd">검색어 지우기</string>
     <string name="main_sim_cd">SIM %d</string>
-    <string name="main_title_selected">%d 개가 선택됨</string>
+    <plurals name="main_title_selected">
+        <item quantity="other">%d 개가 선택됨</item>
+    </plurals>
     <string name="main_menu_clear">삭제하기</string>
     <string name="main_menu_select_all">모두 선택</string>
     <string name="main_menu_archive">보관하기</string>
@@ -147,7 +149,9 @@
     <string name="compose_number_picker_default">%s ∙ 기본</string>
     <string name="compose_number_picker_once">한 번만</string>
     <string name="compose_number_picker_always">항상</string>
-    <string name="compose_title_selected">%d 개 선택됨</string>
+    <plurals name="compose_title_selected">
+        <item quantity="other">%d 개 선택됨</item>
+    </plurals>
     <string name="compose_subtitle_results">%2$d 중 %1$d 결과</string>
     <string name="compose_send_group_title">그룹 메시지 보내기</string>
     <string name="compose_send_group_summary">받는 사람 및 답장이 모든 사람에게 표시됩니다.</string>

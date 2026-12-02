@@ -52,7 +52,9 @@
     <string name="main_search_close_cd">Luk søgning</string>
     <string name="main_search_clear_cd">Ryd søgning</string>
     <string name="main_sim_cd">SIM %d</string>
-    <string name="main_title_selected">%d valgt</string>
+    <plurals name="main_title_selected">
+        <item quantity="other">%d valgt</item>
+    </plurals>
     <string name="main_menu_clear">Ryd</string>
     <string name="main_menu_select_all">Vælg alle</string>
     <string name="main_menu_archive">Arkivér</string>
@@ -152,7 +154,9 @@
     <string name="compose_number_picker_default">%s ∙ Standard</string>
     <string name="compose_number_picker_once">Kun én gang</string>
     <string name="compose_number_picker_always">Altid</string>
-    <string name="compose_title_selected">%d valgt</string>
+    <plurals name="compose_title_selected">
+        <item quantity="other">%d valgt</item>
+    </plurals>
     <string name="compose_subtitle_results">%1$d af %2$d resultater</string>
     <string name="compose_send_group_title">Send som gruppe besked</string>
     <string name="compose_send_group_summary">Modtagere og besvarelser vil være synlige for alle</string>

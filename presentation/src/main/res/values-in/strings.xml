@@ -52,7 +52,9 @@
     <string name="main_search_close_cd">Tutup pencarian</string>
     <string name="main_search_clear_cd">Hapus pencarian</string>
     <string name="main_sim_cd">SIM %d</string>
-    <string name="main_title_selected">%d dipilih</string>
+    <plurals name="main_title_selected">
+        <item quantity="other">%d dipilih</item>
+    </plurals>
     <string name="main_menu_clear">Bersihkan</string>
     <string name="main_menu_select_all">Pilih semua</string>
     <string name="main_menu_archive">Arsipkan</string>
@@ -147,7 +149,9 @@
     <string name="compose_number_picker_default">%s ∙ Bawaan</string>
     <string name="compose_number_picker_once">Hanya sekali</string>
     <string name="compose_number_picker_always">Selalu</string>
-    <string name="compose_title_selected">%d dipilih</string>
+    <plurals name="compose_title_selected">
+        <item quantity="other">%d dipilih</item>
+    </plurals>
     <string name="compose_subtitle_results">%1$d dari %2$d hasil</string>
     <string name="compose_send_group_title">Kirim sebagai pesan grup</string>
     <string name="compose_send_group_summary">Penerima dan balasan akan ditampilkan ke semua orang</string>

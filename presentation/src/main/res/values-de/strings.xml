@@ -49,7 +49,9 @@
     <string name="main_search_close_cd">Suche schließen</string>
     <string name="main_search_clear_cd">Suche löschen</string>
     <string name="main_sim_cd">SIM %d</string>
-    <string name="main_title_selected">%d ausgewählt</string>
+    <plurals name="main_title_selected">
+        <item quantity="other">%d ausgewählt</item>
+    </plurals>
     <string name="main_menu_clear">Zurücksetzen</string>
     <string name="main_menu_archive">Archivieren</string>
     <string name="main_menu_unarchive">Wiederherstellen</string>
@@ -114,7 +116,9 @@
     <string name="compose_number_picker_default">%s - Standard</string>
     <string name="compose_number_picker_once">Nur einmal</string>
     <string name="compose_number_picker_always">Immer</string>
-    <string name="compose_title_selected">%d ausgewählt</string>
+    <plurals name="compose_title_selected">
+        <item quantity="other">%d ausgewählt</item>
+    </plurals>
     <string name="compose_subtitle_results">%1$d von %2$d Ergebnissen</string>
     <string name="compose_send_group_title">Als Gruppennachricht senden</string>
     <string name="compose_send_group_summary">Empfänger und Antworten werden für jeden sichtbar sein</string>

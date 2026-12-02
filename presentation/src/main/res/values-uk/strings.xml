@@ -49,7 +49,9 @@
     <string name="main_search_close_cd">Закрити пошук</string>
     <string name="main_search_clear_cd">Очистити пошук</string>
     <string name="main_sim_cd">SIM %d</string>
-    <string name="main_title_selected">Обрано: %d</string>
+    <plurals name="main_title_selected">
+        <item quantity="other">Обрано: %d</item>
+    </plurals>
     <string name="main_menu_clear">Очистити</string>
     <string name="main_menu_archive">Архівувати</string>
     <string name="main_menu_unarchive">Розархівувати</string>
@@ -120,7 +122,9 @@
     <string name="compose_number_picker_default">%s ∙ початково</string>
     <string name="compose_number_picker_once">Один раз</string>
     <string name="compose_number_picker_always">Завжди</string>
-    <string name="compose_title_selected">Обрано: %d</string>
+    <plurals name="compose_title_selected">
+        <item quantity="other">Обрано: %d</item>
+    </plurals>
     <string name="compose_subtitle_results">%1$d із %2$d результатів</string>
     <string name="compose_send_group_title">Надіслати як групове повідомлення</string>
     <string name="compose_send_group_summary">Отримувачі та відповіді будуть видимі для всіх</string>

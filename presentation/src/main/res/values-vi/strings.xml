@@ -49,7 +49,9 @@
     <string name="main_search_close_cd">Đóng tìm kiếm</string>
     <string name="main_search_clear_cd">Xóa nội dung tìm kiếm</string>
     <string name="main_sim_cd">SIM %d</string>
-    <string name="main_title_selected">Đã chọn %d</string>
+    <plurals name="main_title_selected">
+        <item quantity="other">Đã chọn %d</item>
+    </plurals>
     <string name="main_menu_clear">Dọn sạch</string>
     <string name="main_menu_archive">Lưu trữ</string>
     <string name="main_menu_unarchive">Hủy lưu trữ</string>
@@ -111,7 +113,9 @@
     <string name="compose_number_picker_default">%s ∙ Mặc định</string>
     <string name="compose_number_picker_once">Chỉ lần này</string>
     <string name="compose_number_picker_always">Luôn luôn</string>
-    <string name="compose_title_selected">%d đã chọn</string>
+    <plurals name="compose_title_selected">
+        <item quantity="other">%d đã chọn</item>
+    </plurals>
     <string name="compose_subtitle_results">%1$d trên %2$d kết quả</string>
     <string name="compose_send_group_title">Gửi theo nhóm tin nhắn</string>
     <string name="compose_send_group_summary">Người nhận và các câu trả lời sẽ được hiển thị với mọi người</string>

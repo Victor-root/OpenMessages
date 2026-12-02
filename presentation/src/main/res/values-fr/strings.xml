@@ -52,7 +52,11 @@
     <string name="main_search_close_cd">Fermer la recherche</string>
     <string name="main_search_clear_cd">Effacer la recherche</string>
     <string name="main_sim_cd">Carte SIM %d</string>
-    <string name="main_title_selected">%d sélectionnée</string>
+    <plurals name="main_title_selected">
+        <item quantity="one">%d sélectionnée</item>
+        <item quantity="many">%d sélectionnées</item>
+        <item quantity="other">%d sélectionnées</item>
+    </plurals>
     <string name="main_menu_clear">Effacer</string>
     <string name="main_menu_select_all">Sélectionner tout</string>
     <string name="main_menu_archive">Archiver</string>
@@ -143,7 +147,11 @@
     <string name="compose_number_picker_default">%s • Défaut</string>
     <string name="compose_number_picker_once">Une seule fois</string>
     <string name="compose_number_picker_always">Toujours</string>
-    <string name="compose_title_selected">%d sélectionnée</string>
+    <plurals name="compose_title_selected">
+        <item quantity="one">%d sélectionné</item>
+        <item quantity="many">%d sélectionnés</item>
+        <item quantity="other">%d sélectionnés</item>
+    </plurals>
     <string name="compose_subtitle_results">%1$d sur %2$d résultats</string>
     <string name="compose_send_group_title">Envoyer en tant que message groupé</string>
     <string name="compose_send_group_summary">Les destinataires et les réponses seront visibles par tout le monde</string>
