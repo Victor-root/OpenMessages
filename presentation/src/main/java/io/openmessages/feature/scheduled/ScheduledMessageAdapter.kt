@@ -47,7 +47,10 @@ class ScheduledMessageAdapter @Inject constructor(
     private val colors: Colors
 ) : BlockAdapter<ScheduledMessage, BindingViewHolder<ScheduledMessageListItemBinding>>(context) {
 
-    override val selectedTint: Int get() = ColorUtils.setAlphaComponent(colors.theme().theme, 0x29)
+    /** The colour selected rows are tinted in */
+    var accent: Int = colors.theme().theme
+
+    override val selectedTint: Int get() = ColorUtils.setAlphaComponent(accent, 0x29)
 
     /**
      * The contacts the recipients are named after

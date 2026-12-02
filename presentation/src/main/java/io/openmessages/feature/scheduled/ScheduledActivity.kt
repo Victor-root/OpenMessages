@@ -25,6 +25,8 @@ import androidx.activity.addCallback
 import androidx.appcompat.app.AlertDialog
 import androidx.core.view.isVisible
 import androidx.lifecycle.ViewModelProvider
+import autodispose2.androidx.lifecycle.scope
+import autodispose2.autoDispose
 import com.jakewharton.rxbinding4.view.clicks
 import dagger.android.AndroidInjection
 import io.openmessages.R
@@ -42,6 +44,9 @@ import javax.inject.Inject
 class ScheduledActivity : ThemedActivity(), ScheduledView {
 
     private lateinit var binding: ScheduledActivityBinding
+
+    /** The colour of the conversation the page is for, or the app's */
+    private var accent = 0
 
     @Inject lateinit var scheduledMessageAdapter: ScheduledMessageAdapter
     @Inject lateinit var viewModelFactory: ViewModelFactory
@@ -65,18 +70,24 @@ class ScheduledActivity : ThemedActivity(), ScheduledView {
         setContentView(binding.root)
         setTitle(R.string.scheduled_title)
         showBackButton(true)
+        // Those of a conversation are shown in its colour, as the rest of its screens
+        intent.extras?.getLong("conversationId")?.takeIf { it != 0L }?.let(threadId::onNext)
         viewModel.bindView(this)
         onBackPressedDispatcher.addCallback(this) { backPressedIntent.onNext(Unit) }
 
         scheduledMessageAdapter.emptyView = binding.empty
         binding.messages.adapter = scheduledMessageAdapter
 
-        colors.theme().let { theme ->
-            binding.sampleMessage.setBackgroundTint(theme.theme)
-            binding.sampleMessage.setTextColor(theme.textPrimary)
-            binding.compose.setTint(theme.textPrimary)
-            binding.compose.setBackgroundTint(theme.theme)
-        }
+        theme
+            .autoDispose(scope())
+            .subscribe { theme ->
+                accent = theme.theme
+                scheduledMessageAdapter.accent = theme.theme
+                binding.sampleMessage.setBackgroundTint(theme.theme)
+                binding.sampleMessage.setTextColor(theme.textPrimary)
+                binding.compose.setTint(theme.textPrimary)
+                binding.compose.setBackgroundTint(theme.theme)
+            }
     }
 
     override fun render(state: ScheduledState) {
@@ -117,7 +128,7 @@ class ScheduledActivity : ThemedActivity(), ScheduledView {
             .setPositiveButton(R.string.button_delete) { _, _ -> deleteScheduledMessages.onNext(messages) }
             .setNegativeButton(R.string.button_cancel, null)
             .show()
-            .themeButtons(colors.theme().theme)
+            .themeButtons(accent)
     }
 
     override fun showSendNowDialog(messages: List<Long>) {
@@ -128,7 +139,7 @@ class ScheduledActivity : ThemedActivity(), ScheduledView {
             .setPositiveButton(R.string.main_menu_send_now) { _, _ -> sendScheduledMessages.onNext(messages) }
             .setNegativeButton(R.string.button_cancel, null)
             .show()
-            .themeButtons(colors.theme().theme)
+            .themeButtons(accent)
     }
 
     override fun showEditMessageDialog(message: Long) {
@@ -140,7 +151,7 @@ class ScheduledActivity : ThemedActivity(), ScheduledView {
             }
             .setNegativeButton(R.string.button_cancel, null)
             .show()
-            .themeButtons(colors.theme().theme)
+            .themeButtons(accent)
     }
 
     override fun onCreateOptionsMenu(menu: Menu?): Boolean {
