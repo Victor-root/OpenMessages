@@ -1467,10 +1467,15 @@ class BackupRepositoryImpl @Inject constructor(
     private fun renameMediaStoreBackup(item: BackupItem, newName: String): Boolean {
         val basePath = "${Environment.DIRECTORY_DOCUMENTS}/$BACKUP_DIR"
         if (item.isZip) {
-            val values = ContentValues().apply { put(MediaStore.MediaColumns.DISPLAY_NAME, "$newName.zip") }
-            return context.contentResolver.update(mediaStoreCollection(), values,
+            // Renamed through its own uri: the provider refuses to rename through the whole collection
+            val id = context.contentResolver.query(mediaStoreCollection(), arrayOf(MediaStore.MediaColumns._ID),
                     "${MediaStore.MediaColumns.RELATIVE_PATH}=? AND ${MediaStore.MediaColumns.DISPLAY_NAME}=?",
-                    arrayOf("$basePath/", "${item.name}.zip")) > 0
+                    arrayOf("$basePath/", "${item.name}.zip"), null)
+                    ?.use { cursor -> if (cursor.moveToFirst()) cursor.getLong(0) else null }
+                    ?: return false
+            val values = ContentValues().apply { put(MediaStore.MediaColumns.DISPLAY_NAME, "$newName.zip") }
+            return context.contentResolver.update(
+                    ContentUris.withAppendedId(mediaStoreCollection(), id), values, null, null) > 0
         }
         // Folder rename: move every file from .../<old>/... to .../<new>/... via its RELATIVE_PATH
         val projection = arrayOf(MediaStore.MediaColumns._ID, MediaStore.MediaColumns.RELATIVE_PATH)
