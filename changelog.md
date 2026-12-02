@@ -42,8 +42,13 @@ A redesign and a rebuild. The whole app has a new look, sending and opening conv
 - **Restoring a backup no longer duplicates** content filters or scheduled messages.
 - **Drafts survive a message sync.**
 - **Choosing a conversation's colour** no longer shows the app icon tab, and conversations not yet holding a message no longer share one colour.
-- **"1 message"** instead of "1 messages" in search results.
+- **"1 message"** instead of "1 messages" in search results and when old messages are about to be deleted.
 - **Replying from a notification** now dismisses it.
+- **A tap on a conversation in the home screen widget** opens it again on Android 16.
+- **Search finds a name typed with its accents**, and a contact from the start of their number as dialled at home ("06 12…").
+- **A link no app on the phone can open** says so instead of closing the app.
+- **The conversation list stays at its top** when its first conversation is read with unread conversations shown first.
+- **A tap on the custom colour square** picks that colour, without having to drag.
 - **The screen keeps clear of side system bars and camera cut-outs**, and the keyboard no longer takes the whole screen held sideways.
 - **Missing accessibility descriptions** added on several buttons.
 
