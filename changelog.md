@@ -49,6 +49,7 @@ A redesign and a rebuild. The whole app has a new look, sending and opening conv
 - **A link no app on the phone can open** says so instead of closing the app.
 - **The conversation list stays at its top** when its first conversation is read with unread conversations shown first.
 - **A tap on the custom colour square** picks that colour, without having to drag.
+- **A reply sent from the quick reply popup** no longer stays behind as a draft, on Android 9 and older.
 - **The screen keeps clear of side system bars and camera cut-outs**, and the keyboard no longer takes the whole screen held sideways.
 - **Missing accessibility descriptions** added on several buttons.
 
