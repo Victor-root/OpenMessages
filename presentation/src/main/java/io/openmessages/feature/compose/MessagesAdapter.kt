@@ -291,9 +291,11 @@ class MessagesAdapter @Inject constructor(
             reactionText = binding.reactionText
             status = binding.status
 
-            binding.cancel.setTint(theme.theme)
+            // On their light circles, so a light conversation colour is darkened enough to show
+            val controls = colors.readableOnBackground(holder.itemView.context, theme.theme)
+            binding.cancel.setTint(controls)
             listOf(binding.cancelIcon, binding.sendNowIcon, binding.resendIcon)
-                .forEach { control -> control.setTint(theme.theme) }
+                .forEach { control -> control.setTint(controls) }
 
             // bind the cancelFrame (cancel button) and send now button
             val isCancellable = message.isSending() && message.date > System.currentTimeMillis()
