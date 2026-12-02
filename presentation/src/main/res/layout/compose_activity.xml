@@ -55,6 +55,7 @@
             android:layout_height="match_parent"
             android:layout_gravity="center"
             android:background="@drawable/circle"
+            android:contentDescription="@string/compose_stt_cd"
             android:elevation="1dp"
             android:padding="8dp"
             app:srcCompat="@drawable/ic_speech_to_text_black"

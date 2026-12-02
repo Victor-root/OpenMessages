@@ -234,6 +234,7 @@
     <string name="compose_message_sim">Numéro SIM</string>
     <string name="compose_message_item">Objet du message</string>
     <string name="compose_toast_drag_stt">Déplacez le bouton de saisie vocale où vous le souhaitez</string>
+    <string name="compose_stt_cd">Dicter un message</string>
     <string name="message_status_sending">Envoi…</string>
     <string name="message_status_delivered">Livré %s</string>
     <string name="message_status_failed">Échec de l’envoi. Appuyer pour réessayer</string>

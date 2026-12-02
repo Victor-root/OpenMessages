@@ -272,6 +272,7 @@
     <string name="compose_message_item">Message item</string>
 
     <string name="compose_toast_drag_stt">Move the speech-to-text button anywhere you like</string>
+    <string name="compose_stt_cd">Dictate a message</string>
 
     <string name="message_status_sending">Sending…</string>
     <string name="message_status_delivered">Delivered %s</string>
