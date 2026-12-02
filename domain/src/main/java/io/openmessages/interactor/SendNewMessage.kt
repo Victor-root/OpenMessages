@@ -42,7 +42,9 @@ class SendNewMessage @Inject constructor(
         val body: String,
         val sendAsGroup: Boolean,
         val attachments: Collection<Attachment> = listOf(),
-        val delay: Int = 0
+        val delay: Int = 0,
+        /** False where the files are still needed afterwards, as a scheduled message's for its next recipient */
+        val removeAttachmentFiles: Boolean = true
     )
 
     override fun buildObservable(params: Params): Flowable<*> = Flowable.just(Unit)
@@ -97,7 +99,7 @@ class SendNewMessage @Inject constructor(
             threadIds.forEach { shortcutManager.getOrCreateShortcut(it) }
 
             // delete attachment local files, if any, because they're saved to mms db by now
-            params.attachments.forEach { it.removeCacheFile() }
+            if (params.removeAttachmentFiles) params.attachments.forEach { it.removeCacheFile() }
         }
         .flatMap { updateBadge.buildObservable(Unit) } // Update the widget
 

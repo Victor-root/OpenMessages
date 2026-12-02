@@ -48,13 +48,15 @@ class SendScheduledMessage @Inject constructor(
             .map { message ->
                 val threadId = TelephonyCompat.getOrCreateThreadId(context, message.recipients)
                 val attachments = message.attachments.mapNotNull(Uri::parse).map { Attachment(context, it) }
+                // The files are the scheduled message's own, removed with it once every copy is sent
                 SendNewMessage.Params(
                     message.subId, threadId, message.recipients, message.body,
-                    message.sendAsGroup, attachments
+                    message.sendAsGroup, attachments, removeAttachmentFiles = false
                 )
             }
-            .flatMap(sendNewMessage::buildObservable)
-            .doOnNext { deleteScheduledMessagesInteractor.execute(listOf(params)) }
+            .concatMap(sendNewMessage::buildObservable)
+            // Once every recipient has had their copy, not after the first: its files go with it
+            .doOnComplete { deleteScheduledMessagesInteractor.execute(listOf(params)) }
     }
 
 }
