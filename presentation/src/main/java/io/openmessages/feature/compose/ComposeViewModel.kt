@@ -1078,8 +1078,10 @@ class ComposeViewModel @Inject constructor(
 
         view.templateIntent
                 .doOnNext { newState { copy(attaching = false) } }
+                .map { Unit }
+                .withLatestFrom(state) { _, state -> state.threadId }
                 .autoDispose(view.scope())
-                .subscribe { view.showTemplatePicker() }
+                .subscribe { threadId -> view.showTemplatePicker(threadId) }
 
         // Contact was selected for attachment
         view.contactSelectedIntent

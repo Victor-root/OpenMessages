@@ -27,6 +27,8 @@ import androidx.activity.result.contract.ActivityResultContracts.StartActivityFo
 import androidx.appcompat.app.AlertDialog
 import androidx.core.view.isVisible
 import androidx.lifecycle.ViewModelProvider
+import autodispose2.androidx.lifecycle.scope
+import autodispose2.autoDispose
 import com.jakewharton.rxbinding4.view.clicks
 import dagger.android.AndroidInjection
 import io.openmessages.R
@@ -52,6 +54,9 @@ class TemplatesActivity : ThemedActivity(), TemplatesView {
     @Inject lateinit var navigator: Navigator
 
     private lateinit var binding: TemplatesActivityBinding
+
+    /** The colour of the conversation the templates are picked for, or the app's */
+    private var accent = 0
 
     /** Body of the template awaiting a recipient, held between the picker launch and its result. */
     private var pendingTemplateBody: String? = null
@@ -85,16 +90,21 @@ class TemplatesActivity : ThemedActivity(), TemplatesView {
         setContentView(binding.root)
         setTitle(R.string.templates_title)
         showBackButton(true)
+        // Picked from a conversation, they are shown in its colour, as the rest of its screens
+        intent.extras?.getLong("threadId")?.takeIf { it != 0L }?.let(threadId::onNext)
         viewModel.bindView(this)
         onBackPressedDispatcher.addCallback(this) { backPressedIntent.onNext(Unit) }
 
         templatesAdapter.emptyView = binding.empty
         binding.templates.adapter = templatesAdapter
 
-        colors.theme().let { theme ->
-            binding.add.setBackgroundTint(theme.theme)
-            binding.add.setTint(theme.textPrimary)
-        }
+        theme
+            .autoDispose(scope())
+            .subscribe { theme ->
+                accent = theme.theme
+                binding.add.setBackgroundTint(theme.theme)
+                binding.add.setTint(theme.textPrimary)
+            }
     }
 
     override fun render(state: TemplatesState) {
@@ -113,11 +123,10 @@ class TemplatesActivity : ThemedActivity(), TemplatesView {
             .setView(editor.root)
             .create()
 
-        val themeColor = colors.theme().theme
         listOf(editor.titleField, editor.field).forEach { field ->
-            field.background = outlinedFieldBackground(colors.readableOnBackground(this, themeColor))
+            field.background = outlinedFieldBackground(colors.readableOnBackground(this, accent))
         }
-        colors.styleDialogActions(this, themeColor, editor.actions)
+        colors.styleDialogActions(this, accent, editor.actions)
 
         editor.actions.save.setOnClickListener {
             saveTemplateIntent.onNext(

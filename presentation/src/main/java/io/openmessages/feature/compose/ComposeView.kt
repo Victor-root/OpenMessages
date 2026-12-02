@@ -110,7 +110,7 @@ interface ComposeView : BaseView<ComposeState> {
     fun requestFile()
     fun requestContact()
     fun setDraft(draft: String)
-    fun showTemplatePicker()
+    fun showTemplatePicker(threadId: Long)
     fun scrollToMessage(id: Long)
     fun startSpeechRecognition()
     fun focusMessage()

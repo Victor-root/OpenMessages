@@ -969,8 +969,10 @@ class ComposeActivity : ThemedActivity(), ComposeView {
     }
 
     /** Opens the full Templates screen in pick mode; the chosen template returns to [templatePicker]. */
-    override fun showTemplatePicker() {
-        templatePicker.launch(Intent(this, TemplatesActivity::class.java).putExtra(TemplatesActivity.EXTRA_PICK, true))
+    override fun showTemplatePicker(threadId: Long) {
+        templatePicker.launch(Intent(this, TemplatesActivity::class.java)
+            .putExtra(TemplatesActivity.EXTRA_PICK, true)
+            .putExtra("threadId", threadId))
     }
 
     /** Show/hide the bubble's expand chevron — only useful once the message spans multiple lines. */
