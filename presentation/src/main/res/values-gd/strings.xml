@@ -167,7 +167,9 @@
     <plurals name="compose_title_selected">
         <item quantity="other">%d air an taghadh</item>
     </plurals>
-    <string name="compose_subtitle_results">Toradh %1$d à %2$d</string>
+    <plurals name="compose_subtitle_results">
+        <item quantity="other">Toradh %1$d à %2$d</item>
+    </plurals>
     <string name="compose_send_group_title">Cuir mar theachdaireachd buidhinn</string>
     <string name="compose_send_group_summary">Chì a h-uile duine na faightearan agus na freagairtean</string>
     <string name="compose_send_group_summary_on">Chì a h-uile duine na faightearan agus na freagairtean</string>

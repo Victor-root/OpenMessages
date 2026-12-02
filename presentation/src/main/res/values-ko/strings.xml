@@ -152,7 +152,9 @@
     <plurals name="compose_title_selected">
         <item quantity="other">%d 개 선택됨</item>
     </plurals>
-    <string name="compose_subtitle_results">%2$d 중 %1$d 결과</string>
+    <plurals name="compose_subtitle_results">
+        <item quantity="other">%2$d 중 %1$d 결과</item>
+    </plurals>
     <string name="compose_send_group_title">그룹 메시지 보내기</string>
     <string name="compose_send_group_summary">받는 사람 및 답장이 모든 사람에게 표시됩니다.</string>
     <string name="compose_send_group_summary_on">받는 사람과 답장이 모두에게 표시됩니다</string>

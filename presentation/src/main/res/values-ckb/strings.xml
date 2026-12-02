@@ -139,7 +139,9 @@
     <plurals name="compose_title_selected">
         <item quantity="other">%d هەڵبژێردراو</item>
     </plurals>
-    <string name="compose_subtitle_results">%1$d لە %2$d ئەنجام</string>
+    <plurals name="compose_subtitle_results">
+        <item quantity="other">%1$d لە %2$d ئەنجام</item>
+    </plurals>
     <string name="compose_send_group_title">ناردن وەک نامەی گرووپ</string>
     <string name="compose_send_group_summary">وەرگران و وەڵامەکان بۆ هەمووان دیار دەبن</string>
     <string name="compose_send_group_summary_on">وەرگران و وەڵامەکان بۆ هەمووان دیار دەبن</string>

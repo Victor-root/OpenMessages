@@ -166,7 +166,9 @@
     <plurals name="compose_title_selected">
         <item quantity="other">%d נבחרו</item>
     </plurals>
-    <string name="compose_subtitle_results">%1$d מתוך %2$d תוצאות</string>
+    <plurals name="compose_subtitle_results">
+        <item quantity="other">%1$d מתוך %2$d תוצאות</item>
+    </plurals>
     <string name="compose_send_group_title">שליחה כהודעה קבוצתית</string>
     <string name="compose_send_group_summary">הנמענים והתגובות יהיו חשופים בפני כולם</string>
     <string name="compose_send_group_summary_on">הנמענים והתשובות יהיו גלויים לכולם</string>

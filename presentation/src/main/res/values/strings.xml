@@ -177,7 +177,10 @@
         <item quantity="one">%d selected</item>
         <item quantity="other">%d selected</item>
     </plurals>
-    <string name="compose_subtitle_results">%1$d of %2$d results</string>
+    <plurals name="compose_subtitle_results">
+        <item quantity="one">%1$d of %2$d result</item>
+        <item quantity="other">%1$d of %2$d results</item>
+    </plurals>
     <string name="compose_send_group_title">Send as group message</string>
     <string name="compose_send_group_summary">Recipients and replies will be visible to everyone</string>
     <string name="compose_send_group_summary_on">Recipients and replies will be visible to everyone</string>

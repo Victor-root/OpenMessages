@@ -157,7 +157,9 @@
     <plurals name="compose_title_selected">
         <item quantity="other">%d தேர்ந்தெடுக்கப்பட்டது</item>
     </plurals>
-    <string name="compose_subtitle_results">%2$d-ல் %1$d ஆம் முடிவு</string>
+    <plurals name="compose_subtitle_results">
+        <item quantity="other">%2$d-ல் %1$d ஆம் முடிவு</item>
+    </plurals>
     <string name="compose_send_group_title">குழு தகவலாக அனுப்பு</string>
     <string name="compose_send_group_summary">பெறுநர்கள் மற்றும் பதில்கள் அனைவருக்கும் தெரியும்</string>
     <string name="compose_send_group_summary_on">பெறுநர்களும் பதில்களும் அனைவருக்கும் தெரியும்</string>

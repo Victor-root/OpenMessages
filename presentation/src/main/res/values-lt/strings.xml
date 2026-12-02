@@ -167,7 +167,9 @@
     <plurals name="compose_title_selected">
         <item quantity="other">%d parinktas</item>
     </plurals>
-    <string name="compose_subtitle_results">%1$d iš %2$d rezultatų</string>
+    <plurals name="compose_subtitle_results">
+        <item quantity="other">%1$d iš %2$d rezultatų</item>
+    </plurals>
     <string name="compose_send_group_title">Siųsti kaip grupinę žinutę</string>
     <string name="compose_send_group_summary">Gavėjai ir atsakymai bus matomi visiems</string>
     <string name="compose_send_group_summary_on">Gavėjai ir atsakymai bus matomi visiems</string>

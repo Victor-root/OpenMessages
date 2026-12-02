@@ -128,7 +128,9 @@
     <plurals name="compose_title_selected">
         <item quantity="other">%d geselecteerd</item>
     </plurals>
-    <string name="compose_subtitle_results">%1$d van de %2$d resultaten</string>
+    <plurals name="compose_subtitle_results">
+        <item quantity="other">%1$d van de %2$d resultaten</item>
+    </plurals>
     <string name="compose_send_group_title">Versturen als groepsbericht</string>
     <string name="compose_send_group_summary">Ontvangers en antwoorden zijn zichtbaar voor iedereen</string>
     <string name="compose_send_group_summary_on">Ontvangers en antwoorden zijn voor iedereen zichtbaar</string>

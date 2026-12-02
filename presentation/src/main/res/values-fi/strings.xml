@@ -157,7 +157,9 @@
     <plurals name="compose_title_selected">
         <item quantity="other">%d valittu</item>
     </plurals>
-    <string name="compose_subtitle_results">%1$d / %2$d tuloksesta</string>
+    <plurals name="compose_subtitle_results">
+        <item quantity="other">%1$d / %2$d tuloksesta</item>
+    </plurals>
     <string name="compose_send_group_title">Lähetä ryhmäviestinä</string>
     <string name="compose_send_group_summary">Vastaanottajat ja vastaukset näkyvät kaikille</string>
     <string name="compose_send_group_summary_on">Vastaanottajat ja vastaukset näkyvät kaikille</string>

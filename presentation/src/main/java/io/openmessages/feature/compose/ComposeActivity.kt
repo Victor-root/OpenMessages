@@ -659,8 +659,8 @@ class ComposeActivity : ThemedActivity(), ComposeView {
             .joinToString(" · ").takeIf { it.isNotEmpty() }
         binding.toolbarSubtitle.setVisible(state.query.isNotEmpty() || (showIdentity && identity != null))
         binding.toolbarSubtitle.text = when {
-            state.query.isNotEmpty() -> getString(R.string.compose_subtitle_results,
-                state.searchSelectionPosition, state.searchResults)
+            state.query.isNotEmpty() -> resources.getQuantityString(R.plurals.compose_subtitle_results,
+                state.searchResults, state.searchSelectionPosition, state.searchResults)
             else -> identity
         }
 

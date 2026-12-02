@@ -157,7 +157,9 @@
     <plurals name="compose_title_selected">
         <item quantity="other">%d নির্বাচিত</item>
     </plurals>
-    <string name="compose_subtitle_results">%2$d এর %1$d টি ফলাফল </string>
+    <plurals name="compose_subtitle_results">
+        <item quantity="other">%2$d এর %1$d টি ফলাফল </item>
+    </plurals>
     <string name="compose_send_group_title">গ্রুপ বার্তা হিসেবে পাঠাও</string>
     <string name="compose_send_group_summary">প্রাপক এবং উত্তর সবার চোখে পড়বে</string>
     <string name="compose_send_group_summary_on">প্রাপক ও উত্তর সবাই দেখতে পাবে</string>

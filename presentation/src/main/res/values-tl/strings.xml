@@ -157,7 +157,9 @@
     <plurals name="compose_title_selected">
         <item quantity="other">%d napili</item>
     </plurals>
-    <string name="compose_subtitle_results">%1$d ng %2$d mga resulta</string>
+    <plurals name="compose_subtitle_results">
+        <item quantity="other">%1$d ng %2$d mga resulta</item>
+    </plurals>
     <string name="compose_send_group_title">Magpadala bilang group message</string>
     <string name="compose_send_group_summary">Ang mga tatanggap at tugon ay makikita ng lahat</string>
     <string name="compose_send_group_summary_on">Makikita ng lahat ang mga tatanggap at mga sagot</string>

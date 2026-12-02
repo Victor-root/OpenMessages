@@ -161,7 +161,9 @@
     <plurals name="compose_title_selected">
         <item quantity="other">%d selectate</item>
     </plurals>
-    <string name="compose_subtitle_results">%1$d din %2$d rezultate</string>
+    <plurals name="compose_subtitle_results">
+        <item quantity="other">%1$d din %2$d rezultate</item>
+    </plurals>
     <string name="compose_send_group_title">Trimite ca mesaj de grup</string>
     <string name="compose_send_group_summary">Destinatarii si răspunsurile vor fi vizibile tuturor</string>
     <string name="compose_send_group_summary_on">Destinatarii și răspunsurile vor fi vizibile pentru toți</string>

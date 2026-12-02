@@ -127,7 +127,9 @@
     <plurals name="compose_title_selected">
         <item quantity="other">%d گزیده شده</item>
     </plurals>
-    <string name="compose_subtitle_results">اَبدُمان %1$d از %2$d</string>
+    <plurals name="compose_subtitle_results">
+        <item quantity="other">اَبدُمان %1$d از %2$d</item>
+    </plurals>
     <string name="compose_send_group_title">فرستادن پیام گروهی</string>
     <string name="compose_send_group_summary">گیرندگان اود پاسخ‌ها برای همه هویدا خواهد بود</string>
     <string name="compose_messages_empty">این آغاز گفتگوی شماست. چیز خوبی بگویید!</string>

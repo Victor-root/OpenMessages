@@ -125,7 +125,9 @@
     <plurals name="compose_title_selected">
         <item quantity="other">Vybráno: %d</item>
     </plurals>
-    <string name="compose_subtitle_results">%1$d z %2$d výsledků</string>
+    <plurals name="compose_subtitle_results">
+        <item quantity="other">%1$d z %2$d výsledků</item>
+    </plurals>
     <string name="compose_send_group_title">Odeslat jako skupinovou zprávu</string>
     <string name="compose_send_group_summary">Příjemci a odpovědi budou viditelné všem</string>
     <string name="compose_messages_empty">Toto je začátek vaší konverzace. Řekněte něco hezkého!</string>

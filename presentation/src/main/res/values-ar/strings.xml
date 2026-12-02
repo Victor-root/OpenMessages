@@ -131,7 +131,9 @@
     <plurals name="compose_title_selected">
         <item quantity="other">%d مختارة</item>
     </plurals>
-    <string name="compose_subtitle_results">%1$d من %2$d النتائج</string>
+    <plurals name="compose_subtitle_results">
+        <item quantity="other">%1$d من %2$d النتائج</item>
+    </plurals>
     <string name="compose_send_group_title">إرسال رسالة جماعية</string>
     <string name="compose_send_group_summary">المتلقون والردود سيكونان مرئيين للجميع</string>
     <string name="compose_messages_empty">هذا أول المحادثة. قل شيئا لطيفاً!</string>

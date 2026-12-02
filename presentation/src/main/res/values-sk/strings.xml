@@ -167,7 +167,9 @@
     <plurals name="compose_title_selected">
         <item quantity="other">%d vybratých</item>
     </plurals>
-    <string name="compose_subtitle_results">%1$d z %2$d výsledkov</string>
+    <plurals name="compose_subtitle_results">
+        <item quantity="other">%1$d z %2$d výsledkov</item>
+    </plurals>
     <string name="compose_send_group_title">Poslať ako skupinovú správu</string>
     <string name="compose_send_group_summary">Príjemcovia a odpovede budú viditeľné všetkým</string>
     <string name="compose_send_group_summary_on">Príjemcovia a odpovede budú viditeľné pre všetkých</string>

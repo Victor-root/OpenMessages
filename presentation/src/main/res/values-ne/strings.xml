@@ -157,7 +157,9 @@
     <plurals name="compose_title_selected">
         <item quantity="other">%d छानिएको</item>
     </plurals>
-    <string name="compose_subtitle_results">%2$d मध्ये %1$d नतिजा</string>
+    <plurals name="compose_subtitle_results">
+        <item quantity="other">%2$d मध्ये %1$d नतिजा</item>
+    </plurals>
     <string name="compose_send_group_title">समूह सन्देशको रूपमा पठाउनुहोस्</string>
     <string name="compose_send_group_summary">प्रापकहरू र जवाफहरू सबैले देख्नेछन्</string>
     <string name="compose_send_group_summary_on">प्रापक र जवाफहरू सबैले देख्नेछन्</string>

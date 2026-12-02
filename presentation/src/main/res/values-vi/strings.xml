@@ -116,7 +116,9 @@
     <plurals name="compose_title_selected">
         <item quantity="other">%d đã chọn</item>
     </plurals>
-    <string name="compose_subtitle_results">%1$d trên %2$d kết quả</string>
+    <plurals name="compose_subtitle_results">
+        <item quantity="other">%1$d trên %2$d kết quả</item>
+    </plurals>
     <string name="compose_send_group_title">Gửi theo nhóm tin nhắn</string>
     <string name="compose_send_group_summary">Người nhận và các câu trả lời sẽ được hiển thị với mọi người</string>
     <string name="compose_messages_empty">Đây là sự khởi đầu của một cuộc trò chuyện. Hãy nói điều gì đó tốt đẹp nhé!</string>

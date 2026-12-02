@@ -152,7 +152,9 @@
     <plurals name="compose_title_selected">
         <item quantity="other">%d dipilih</item>
     </plurals>
-    <string name="compose_subtitle_results">%1$d dari %2$d hasil</string>
+    <plurals name="compose_subtitle_results">
+        <item quantity="other">%1$d dari %2$d hasil</item>
+    </plurals>
     <string name="compose_send_group_title">Kirim sebagai pesan grup</string>
     <string name="compose_send_group_summary">Penerima dan balasan akan ditampilkan ke semua orang</string>
     <string name="compose_send_group_summary_on">Penerima dan balasan akan terlihat oleh semua orang</string>

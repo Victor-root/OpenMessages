@@ -119,7 +119,9 @@
     <plurals name="compose_title_selected">
         <item quantity="other">%d Seçili</item>
     </plurals>
-    <string name="compose_subtitle_results">%1$d / %2$d sonuçlar</string>
+    <plurals name="compose_subtitle_results">
+        <item quantity="other">%1$d / %2$d sonuçlar</item>
+    </plurals>
     <string name="compose_send_group_title">Grup iletisi olarak gönder</string>
     <string name="compose_send_group_summary">Alıcılar ve yanıtlar herkese görünür olacak</string>
     <string name="compose_messages_empty">Senin konuşma başlıyor. Güzel bir şey söyle!</string>

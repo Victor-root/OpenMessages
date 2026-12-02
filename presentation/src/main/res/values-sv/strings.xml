@@ -135,7 +135,9 @@
     <plurals name="compose_title_selected">
         <item quantity="other">%d vald</item>
     </plurals>
-    <string name="compose_subtitle_results">%1$d av %2$d resultat</string>
+    <plurals name="compose_subtitle_results">
+        <item quantity="other">%1$d av %2$d resultat</item>
+    </plurals>
     <string name="compose_send_group_title">Skicka som ett grupp-meddelande</string>
     <string name="compose_send_group_summary">Mottagare och svar kommer att vara synligt för alla</string>
     <string name="compose_send_group_summary_on">Mottagare och svar blir synliga för alla</string>

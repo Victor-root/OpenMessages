@@ -125,7 +125,9 @@
     <plurals name="compose_title_selected">
         <item quantity="other">Обрано: %d</item>
     </plurals>
-    <string name="compose_subtitle_results">%1$d із %2$d результатів</string>
+    <plurals name="compose_subtitle_results">
+        <item quantity="other">%1$d із %2$d результатів</item>
+    </plurals>
     <string name="compose_send_group_title">Надіслати як групове повідомлення</string>
     <string name="compose_send_group_summary">Отримувачі та відповіді будуть видимі для всіх</string>
     <string name="compose_messages_empty">Це початок вашої бесіди. Скажіть, що-небудь приємне!</string>

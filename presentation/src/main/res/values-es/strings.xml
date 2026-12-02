@@ -120,7 +120,9 @@
     <plurals name="compose_title_selected">
         <item quantity="other">%d seleccionados</item>
     </plurals>
-    <string name="compose_subtitle_results">%1$d de %2$d resultados</string>
+    <plurals name="compose_subtitle_results">
+        <item quantity="other">%1$d de %2$d resultados</item>
+    </plurals>
     <string name="compose_send_group_title">Enviar como mensaje de grupo</string>
     <string name="compose_send_group_summary">Los destinatarios y las respuestas serán visibles a todos</string>
     <string name="compose_messages_empty">Este es el comienzo de su conversación. ¡Di algo bonito!</string>

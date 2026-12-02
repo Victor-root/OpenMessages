@@ -152,7 +152,9 @@
     <plurals name="compose_title_selected">
         <item quantity="other">%d ถูกเลือก</item>
     </plurals>
-    <string name="compose_subtitle_results">%1$d ใน %2$d ของผลลัพท์</string>
+    <plurals name="compose_subtitle_results">
+        <item quantity="other">%1$d ใน %2$d ของผลลัพท์</item>
+    </plurals>
     <string name="compose_send_group_title">ส่งเป็นข้อความกลุ่ม</string>
     <string name="compose_send_group_summary">ผู้รับและการตอบกลับจะแสดงให้ทุกคนเห็นทุกคน</string>
     <string name="compose_send_group_summary_on">ผู้รับและการตอบกลับจะแสดงให้ทุกคนเห็น</string>

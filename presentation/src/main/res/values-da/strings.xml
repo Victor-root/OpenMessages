@@ -157,7 +157,9 @@
     <plurals name="compose_title_selected">
         <item quantity="other">%d valgt</item>
     </plurals>
-    <string name="compose_subtitle_results">%1$d af %2$d resultater</string>
+    <plurals name="compose_subtitle_results">
+        <item quantity="other">%1$d af %2$d resultater</item>
+    </plurals>
     <string name="compose_send_group_title">Send som gruppe besked</string>
     <string name="compose_send_group_summary">Modtagere og besvarelser vil være synlige for alle</string>
     <string name="compose_send_group_summary_on">Modtagere og svar vil være synlige for alle</string>
