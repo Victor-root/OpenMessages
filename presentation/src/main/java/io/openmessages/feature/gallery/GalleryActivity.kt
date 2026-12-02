@@ -90,6 +90,7 @@ class GalleryActivity : BaseActivity(), GalleryView {
     }
 
     fun onPageSelected(position: Int) {
+        pagerAdapter.pause()
         binding.toolbarSubtitle.text = pagerAdapter.getItemOrNull(position)?.messages?.firstOrNull()?.date
                 ?.let(dateFormatter::getDetailedTimestamp)
         binding.toolbarSubtitle.isVisible = binding.toolbarTitle.text.isNotBlank()
@@ -125,6 +126,11 @@ class GalleryActivity : BaseActivity(), GalleryView {
             else -> optionsItemSubject.onNext(item.itemId)
         }
         return true
+    }
+
+    override fun onPause() {
+        super.onPause()
+        pagerAdapter.pause()
     }
 
     override fun onDestroy() {

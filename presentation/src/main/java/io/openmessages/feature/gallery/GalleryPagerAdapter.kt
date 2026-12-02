@@ -109,6 +109,7 @@ class GalleryPagerAdapter @Inject constructor(private val context: Context) : Ba
 
             VIEW_TYPE_VIDEO -> {
                 val binding = GalleryVideoPageBinding.bind(holder.itemView)
+                releasePlayer(binding)
                 val exoPlayer = ExoPlayer.Builder(context).build()
                 binding.video.player = exoPlayer
                 exoPlayers.add(exoPlayer)
@@ -126,6 +127,23 @@ class GalleryPagerAdapter @Inject constructor(private val context: Context) : Ba
             part.isVideo() -> VIEW_TYPE_VIDEO
             else -> VIEW_TYPE_INVALID
         }
+    }
+
+    override fun onViewRecycled(holder: BaseViewHolder) {
+        if (holder.itemViewType == VIEW_TYPE_VIDEO) releasePlayer(GalleryVideoPageBinding.bind(holder.itemView))
+    }
+
+    private fun releasePlayer(binding: GalleryVideoPageBinding) {
+        (binding.video.player as? ExoPlayer)?.let { exoPlayer ->
+            exoPlayers.remove(exoPlayer)
+            exoPlayer.release()
+        }
+        binding.video.player = null
+    }
+
+    /** Stops the videos playing, which go on behind another page or once the app is left */
+    fun pause() {
+        exoPlayers.forEach { exoPlayer -> exoPlayer?.pause() }
     }
 
     fun destroy() {
