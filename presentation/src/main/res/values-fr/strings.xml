@@ -417,7 +417,11 @@
     <string name="settings_auto_delete_dialog_hint">Nombre de jours</string>
     <string name="settings_auto_delete_never">Jamais</string>
     <string name="settings_auto_delete_warning">Supprimer les anciens messages automatiquement ?</string>
-    <string name="settings_auto_delete_warning_message">Si vous continuez, %1$d messages seront supprimés maintenant</string>
+    <plurals name="settings_auto_delete_warning_message">
+        <item quantity="one">Si vous continuez, %1$d message sera supprimé maintenant</item>
+        <item quantity="many">Si vous continuez, %1$d messages seront supprimés maintenant</item>
+        <item quantity="other">Si vous continuez, %1$d messages seront supprimés maintenant</item>
+    </plurals>
     <plurals name="settings_auto_delete_summary">
         <item quantity="one">Après %d jour</item>
         <item quantity="many">Après %d jours</item>

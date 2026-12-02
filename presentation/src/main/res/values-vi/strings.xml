@@ -340,7 +340,9 @@
     <string name="settings_auto_delete_dialog_hint">Số ngày</string>
     <string name="settings_auto_delete_never">Không bao giờ</string>
     <string name="settings_auto_delete_warning">Tự động xoá các tin nhắn cũ?</string>
-    <string name="settings_auto_delete_warning_message">Nếu bạn tiếp tục, %1$d tin nhắn sẽ bị xoá ngay bây giờ</string>
+    <plurals name="settings_auto_delete_warning_message">
+        <item quantity="other">Nếu bạn tiếp tục, %1$d tin nhắn sẽ bị xoá ngay bây giờ</item>
+    </plurals>
     <plurals name="settings_auto_delete_summary">
         <item quantity="other">Sau %d ngày</item>
     </plurals>

@@ -432,7 +432,9 @@
     <string name="settings_auto_delete_dialog_hint">Antal dage</string>
     <string name="settings_auto_delete_never">Aldrig</string>
     <string name="settings_auto_delete_warning">Slet automatisk gamle beskeder?</string>
-    <string name="settings_auto_delete_warning_message">Fortsætter du, slettes %1$d beskeder nu</string>
+    <plurals name="settings_auto_delete_warning_message">
+        <item quantity="other">Fortsætter du, slettes %1$d beskeder nu</item>
+    </plurals>
     <plurals name="settings_auto_delete_summary">
         <item quantity="one">Efter 1 dag</item>
         <item quantity="other">Efter %d dage</item>

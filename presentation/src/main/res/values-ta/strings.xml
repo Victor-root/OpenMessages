@@ -432,7 +432,9 @@
     <string name="settings_auto_delete_dialog_hint">நாட்களின் எண்ணிக்கை</string>
     <string name="settings_auto_delete_never">எப்போதும் வேண்டாம்</string>
     <string name="settings_auto_delete_warning">பழைய செய்திகளை தானாக நீக்கவா?</string>
-    <string name="settings_auto_delete_warning_message">தொடர்ந்தால், %1$d செய்திகள் இப்போது நீக்கப்படும்</string>
+    <plurals name="settings_auto_delete_warning_message">
+        <item quantity="other">தொடர்ந்தால், %1$d செய்திகள் இப்போது நீக்கப்படும்</item>
+    </plurals>
     <plurals name="settings_auto_delete_summary">
         <item quantity="one">1 நாள் கழித்து</item>
         <item quantity="other">%d நாட்கள் கழித்து</item>

@@ -411,7 +411,9 @@
     <string name="settings_auto_delete_dialog_message">Съобщенията ще бъдат премахвани след определен брой дни</string>
     <string name="settings_auto_delete_dialog_hint">Брой дни</string>
     <string name="settings_auto_delete_warning">Автоматично премахване на старите съобщения?</string>
-    <string name="settings_auto_delete_warning_message">Ако продължите %1$d съобщения ще бъдат премахнати сега</string>
+    <plurals name="settings_auto_delete_warning_message">
+        <item quantity="other">Ако продължите %1$d съобщения ще бъдат премахнати сега</item>
+    </plurals>
     <plurals name="settings_auto_delete_summary">
         <item quantity="one">След един ден</item>
         <item quantity="other">След %d дена</item>

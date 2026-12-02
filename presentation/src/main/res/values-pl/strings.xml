@@ -412,7 +412,9 @@
     <string name="settings_auto_delete_dialog_hint">Liczba dni</string>
     <string name="settings_auto_delete_never">Nigdy</string>
     <string name="settings_auto_delete_warning">Usunąć automatycznie stare wiadomości?</string>
-    <string name="settings_auto_delete_warning_message">Jeśli przejdziesz dalej, %1$d wiadomość(-ci) zostanie usuniętych</string>
+    <plurals name="settings_auto_delete_warning_message">
+        <item quantity="other">Jeśli przejdziesz dalej, %1$d wiadomość(-ci) zostanie usuniętych</item>
+    </plurals>
     <plurals name="settings_auto_delete_summary">
         <item quantity="one">Po 1 dniu</item>
         <item quantity="few">Po %d dniach</item>

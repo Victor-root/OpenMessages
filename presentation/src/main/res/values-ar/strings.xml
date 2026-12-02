@@ -365,7 +365,9 @@
     <string name="settings_auto_delete_dialog_hint">عدد الايام</string>
     <string name="settings_auto_delete_never">لا نهائيا</string>
     <string name="settings_auto_delete_warning">مسح الرسائل القديمة تلقائيا؟</string>
-    <string name="settings_auto_delete_warning_message">إذا قمت بالمتابعة، سيتم حذف %1$d رسالة الآن</string>
+    <plurals name="settings_auto_delete_warning_message">
+        <item quantity="other">إذا قمت بالمتابعة، سيتم حذف %1$d رسالة الآن</item>
+    </plurals>
     <plurals name="settings_auto_delete_summary">
         <item quantity="zero">بعد %d يوم</item>
         <item quantity="one">بعد %d يوم</item>

@@ -413,7 +413,9 @@
     <string name="settings_auto_delete_dialog_hint">ژمارەی ڕۆژەکان</string>
     <string name="settings_auto_delete_never">هەرگیز</string>
     <string name="settings_auto_delete_warning">نامە کۆنەکان بە خۆکاری بسڕدرێنەوە؟</string>
-    <string name="settings_auto_delete_warning_message">ئەگەر بەردەوام بیت، %1$d نامە ئێستا دەسڕدرێنەوە</string>
+    <plurals name="settings_auto_delete_warning_message">
+        <item quantity="other">ئەگەر بەردەوام بیت، %1$d نامە ئێستا دەسڕدرێنەوە</item>
+    </plurals>
     <plurals name="settings_auto_delete_summary">
         <item quantity="one">دوای ١ ڕۆژ</item>
         <item quantity="other">دوای %d ڕۆژ</item>

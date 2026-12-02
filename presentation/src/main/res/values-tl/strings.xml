@@ -432,7 +432,9 @@
     <string name="settings_auto_delete_dialog_hint">Bilang ng araw</string>
     <string name="settings_auto_delete_never">Hindi kailanman</string>
     <string name="settings_auto_delete_warning">Awtomatikong burahin ang mga lumang mensahe?</string>
-    <string name="settings_auto_delete_warning_message">Kapag nagpatuloy ka, %1$d mensahe ang buburahin ngayon</string>
+    <plurals name="settings_auto_delete_warning_message">
+        <item quantity="other">Kapag nagpatuloy ka, %1$d mensahe ang buburahin ngayon</item>
+    </plurals>
     <plurals name="settings_auto_delete_summary">
         <item quantity="one">Pagkalipas ng %d araw</item>
         <item quantity="other">Pagkalipas ng %d araw</item>

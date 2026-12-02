@@ -432,7 +432,9 @@
     <string name="settings_auto_delete_dialog_hint">দিন সংখ্যা</string>
     <string name="settings_auto_delete_never">কখনো না</string>
     <string name="settings_auto_delete_warning">স্বয়ংক্রিয়ভাবে পুরান বার্তা মুছো?</string>
-    <string name="settings_auto_delete_warning_message">যদি আগাও, %1$dটি বার্তা মুছে যাবে এখনই</string>
+    <plurals name="settings_auto_delete_warning_message">
+        <item quantity="other">যদি আগাও, %1$dটি বার্তা মুছে যাবে এখনই</item>
+    </plurals>
     <plurals name="settings_auto_delete_summary">
         <item quantity="one">%d দিন পরে</item>
         <item quantity="other">%d দিন পরে</item>

@@ -326,7 +326,9 @@
     <string name="settings_auto_delete_dialog_hint">شمار روزها</string>
     <string name="settings_auto_delete_never">هرگز</string>
     <string name="settings_auto_delete_warning">پیام‌های کهنه خودکار سترده شوند؟</string>
-    <string name="settings_auto_delete_warning_message">اگر ادامه دهید، اکنون %1$d پیام سترده خواهند شد</string>
+    <plurals name="settings_auto_delete_warning_message">
+        <item quantity="other">اگر ادامه دهید، اکنون %1$d پیام سترده خواهند شد</item>
+    </plurals>
     <plurals name="settings_auto_delete_summary">
         <item quantity="one">پس از %d روز</item>
         <item quantity="other">پس از %d روز</item>

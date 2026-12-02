@@ -448,7 +448,9 @@
     <string name="settings_auto_delete_dialog_hint">Počet dní</string>
     <string name="settings_auto_delete_never">Nikdy</string>
     <string name="settings_auto_delete_warning">Automaticky odstraňovať staré správy?</string>
-    <string name="settings_auto_delete_warning_message">Ak budete pokračovať, počet správ, ktoré sa teraz odstránia: %1$d</string>
+    <plurals name="settings_auto_delete_warning_message">
+        <item quantity="other">Ak budete pokračovať, počet správ, ktoré sa teraz odstránia: %1$d</item>
+    </plurals>
     <plurals name="settings_auto_delete_summary">
         <item quantity="one">Po 1 dni</item>
         <item quantity="few">Po %d dňoch</item>

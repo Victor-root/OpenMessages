@@ -440,7 +440,9 @@
     <string name="settings_auto_delete_dialog_hint">Број дана</string>
     <string name="settings_auto_delete_never">Никада</string>
     <string name="settings_auto_delete_warning">Аутоматски обрисати старе поруке?</string>
-    <string name="settings_auto_delete_warning_message">Ако наставите, %1$d порука ће одмах бити обрисано.</string>
+    <plurals name="settings_auto_delete_warning_message">
+        <item quantity="other">Ако наставите, %1$d порука ће одмах бити обрисано.</item>
+    </plurals>
     <plurals name="settings_auto_delete_summary">
         <item quantity="one">Након %d дана</item>
         <item quantity="few">Након %d дана</item>

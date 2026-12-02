@@ -424,7 +424,9 @@
     <string name="settings_auto_delete_dialog_hint">Rentang hari</string>
     <string name="settings_auto_delete_never">Tidak pernah</string>
     <string name="settings_auto_delete_warning">Otomatis hapus pesan lama?</string>
-    <string name="settings_auto_delete_warning_message">Jika anda lanjutkan, %1$d pesan akan dihapus sekarang</string>
+    <plurals name="settings_auto_delete_warning_message">
+        <item quantity="other">Jika anda lanjutkan, %1$d pesan akan dihapus sekarang</item>
+    </plurals>
     <plurals name="settings_auto_delete_summary">
         <item quantity="other">Setelah %d hari</item>
     </plurals>

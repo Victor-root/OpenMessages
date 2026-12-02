@@ -432,7 +432,9 @@
     <string name="settings_auto_delete_dialog_hint">دنوں کی تعداد</string>
     <string name="settings_auto_delete_never">کبھی نہیں</string>
     <string name="settings_auto_delete_warning">پرانے پیغامات خودکار طور پر حذف کریں؟</string>
-    <string name="settings_auto_delete_warning_message">جاری رکھنے پر %1$d پیغامات ابھی حذف ہو جائیں گے</string>
+    <plurals name="settings_auto_delete_warning_message">
+        <item quantity="other">جاری رکھنے پر %1$d پیغامات ابھی حذف ہو جائیں گے</item>
+    </plurals>
     <plurals name="settings_auto_delete_summary">
         <item quantity="one">1 دن بعد</item>
         <item quantity="other">%d دن بعد</item>

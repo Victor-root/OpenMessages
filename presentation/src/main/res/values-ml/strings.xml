@@ -413,7 +413,9 @@
     <string name="settings_auto_delete_dialog_hint">ദിവസങ്ങളുടെ എണ്ണം</string>
     <string name="settings_auto_delete_never">ഒരിക്കലുമില്ല</string>
     <string name="settings_auto_delete_warning">പഴയ സന്ദേശങ്ങൾ സ്വയമേവ ഇല്ലാതാക്കണോ?</string>
-    <string name="settings_auto_delete_warning_message">തുടർന്നാൽ, %1$d സന്ദേശങ്ങൾ ഇപ്പോൾ ഇല്ലാതാക്കും</string>
+    <plurals name="settings_auto_delete_warning_message">
+        <item quantity="other">തുടർന്നാൽ, %1$d സന്ദേശങ്ങൾ ഇപ്പോൾ ഇല്ലാതാക്കും</item>
+    </plurals>
     <plurals name="settings_auto_delete_summary">
         <item quantity="zero">ഒരിക്കലുമില്ല</item>
         <item quantity="one">1 ദിവസത്തിന് ശേഷം</item>

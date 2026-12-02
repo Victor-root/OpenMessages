@@ -447,7 +447,9 @@
     <string name="settings_auto_delete_dialog_hint">מספר הימים</string>
     <string name="settings_auto_delete_never">אף פעם</string>
     <string name="settings_auto_delete_warning">למחוק הודעות ישנות אוטומטית?</string>
-    <string name="settings_auto_delete_warning_message">המשך הפעולה יוביל למחיקת %1$d הודעות כעת</string>
+    <plurals name="settings_auto_delete_warning_message">
+        <item quantity="other">המשך הפעולה יוביל למחיקת %1$d הודעות כעת</item>
+    </plurals>
     <plurals name="settings_auto_delete_summary">
         <item quantity="one">לאחר יום</item>
         <item quantity="two">לאחר יומיים</item>

@@ -357,7 +357,9 @@
     <string name="settings_auto_delete_dialog_hint">Aantal dagen</string>
     <string name="settings_auto_delete_never">Nooit</string>
     <string name="settings_auto_delete_warning">Oude berichten automatisch verwijderen?</string>
-    <string name="settings_auto_delete_warning_message">Als u doorgaat, worden er nu %1$d berichten verwijderd</string>
+    <plurals name="settings_auto_delete_warning_message">
+        <item quantity="other">Als u doorgaat, worden er nu %1$d berichten verwijderd</item>
+    </plurals>
     <plurals name="settings_auto_delete_summary">
         <item quantity="one">Na 1 dag</item>
         <item quantity="other">Na %d dagen</item>

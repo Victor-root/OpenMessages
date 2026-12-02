@@ -340,7 +340,9 @@
     <string name="settings_auto_delete_dialog_hint">天數</string>
     <string name="settings_auto_delete_never">永不</string>
     <string name="settings_auto_delete_warning">要自動刪除舊訊息嗎？</string>
-    <string name="settings_auto_delete_warning_message">如果繼續，現在會刪除 %1$d 條訊息</string>
+    <plurals name="settings_auto_delete_warning_message">
+        <item quantity="other">如果繼續，現在會刪除 %1$d 條訊息</item>
+    </plurals>
     <plurals name="settings_auto_delete_summary">
         <item quantity="other">%d 天後</item>
     </plurals>

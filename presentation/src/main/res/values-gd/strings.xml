@@ -448,7 +448,9 @@
     <string name="settings_auto_delete_dialog_hint">Àireamh de làithean</string>
     <string name="settings_auto_delete_never">Chan ann idir</string>
     <string name="settings_auto_delete_warning">A bheil thu airson seann teachdaireachdan a sguabadh às gu fèin-obrachail?</string>
-    <string name="settings_auto_delete_warning_message">Ma leanas tu air adhart, thèid %1$d teachdaireachd(an) a sguabadh às an-dràsta</string>
+    <plurals name="settings_auto_delete_warning_message">
+        <item quantity="other">Ma leanas tu air adhart, thèid %1$d teachdaireachd(an) a sguabadh às an-dràsta</item>
+    </plurals>
     <plurals name="settings_auto_delete_summary">
         <item quantity="one">An ceann %d latha</item>
         <item quantity="two">An ceann %d latha</item>

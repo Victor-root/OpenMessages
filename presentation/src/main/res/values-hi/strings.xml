@@ -345,7 +345,9 @@
     <string name="settings_auto_delete_dialog_hint">दिनों की संख्या</string>
     <string name="settings_auto_delete_never">कभी नहीं</string>
     <string name="settings_auto_delete_warning">पुराने संदेशों को स्वचालित रूप से हटाएं?</string>
-    <string name="settings_auto_delete_warning_message">अगर आप आगे बढ़ते हैं, तो %1$d संदेशों को अभी हटा दिया जाएगा</string>
+    <plurals name="settings_auto_delete_warning_message">
+        <item quantity="other">अगर आप आगे बढ़ते हैं, तो %1$d संदेशों को अभी हटा दिया जाएगा</item>
+    </plurals>
     <plurals name="settings_auto_delete_summary">
         <item quantity="one">%d दिन के बाद</item>
         <item quantity="other">%d दिनों के बाद</item>

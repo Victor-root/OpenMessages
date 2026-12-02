@@ -432,7 +432,9 @@
     <string name="settings_auto_delete_dialog_hint">दिनको सङ्ख्या</string>
     <string name="settings_auto_delete_never">कहिल्यै होइन</string>
     <string name="settings_auto_delete_warning">पुराना सन्देशहरू स्वचालित रूपमा मेटाउने?</string>
-    <string name="settings_auto_delete_warning_message">जारी राखेमा, %1$d सन्देशहरू अहिले नै मेटिनेछन्</string>
+    <plurals name="settings_auto_delete_warning_message">
+        <item quantity="other">जारी राखेमा, %1$d सन्देशहरू अहिले नै मेटिनेछन्</item>
+    </plurals>
     <plurals name="settings_auto_delete_summary">
         <item quantity="one">१ दिनपछि</item>
         <item quantity="other">%d दिनपछि</item>

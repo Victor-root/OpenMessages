@@ -397,7 +397,9 @@
     <string name="settings_auto_delete_dialog_hint">天数</string>
     <string name="settings_auto_delete_never">从不</string>
     <string name="settings_auto_delete_warning">自动删除旧消息吗？</string>
-    <string name="settings_auto_delete_warning_message">如果您继续，现在将删除 %1$d 条消息</string>
+    <plurals name="settings_auto_delete_warning_message">
+        <item quantity="other">如果您继续，现在将删除 %1$d 条消息</item>
+    </plurals>
     <plurals name="settings_auto_delete_summary">
         <item quantity="other">%d 天后</item>
     </plurals>

@@ -345,7 +345,9 @@
     <string name="settings_auto_delete_dialog_hint">Gün sayısı</string>
     <string name="settings_auto_delete_never">Asla</string>
     <string name="settings_auto_delete_warning">Eski iletiler otomatik olarak silinsin mi?</string>
-    <string name="settings_auto_delete_warning_message">Devam ederseniz %1$d ileti şimdi silinecek</string>
+    <plurals name="settings_auto_delete_warning_message">
+        <item quantity="other">Devam ederseniz %1$d ileti şimdi silinecek</item>
+    </plurals>
     <plurals name="settings_auto_delete_summary">
         <item quantity="one">1 gün sonra</item>
         <item quantity="other">%d gün sonra</item>

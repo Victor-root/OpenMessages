@@ -410,7 +410,9 @@
     <string name="settings_auto_delete_dialog_hint">Antal dagar</string>
     <string name="settings_auto_delete_never">Aldrig</string>
     <string name="settings_auto_delete_warning">Radera gamla meddelanden automatiskt?</string>
-    <string name="settings_auto_delete_warning_message">Om du fortsätter raderas %1$d meddelanden direkt</string>
+    <plurals name="settings_auto_delete_warning_message">
+        <item quantity="other">Om du fortsätter raderas %1$d meddelanden direkt</item>
+    </plurals>
     <plurals name="settings_auto_delete_summary">
         <item quantity="one">Efter 1 dag</item>
         <item quantity="other">Efter %d dagar</item>

@@ -424,7 +424,9 @@
     <string name="settings_auto_delete_dialog_hint">จำนวนวัน</string>
     <string name="settings_auto_delete_never">ไม่ต้อง</string>
     <string name="settings_auto_delete_warning">ลบข้อความเก่าโดยอัตโนมัติไหม</string>
-    <string name="settings_auto_delete_warning_message">หากดำเนินการต่อ ระบบจะลบ %1$d ข้อความทันที</string>
+    <plurals name="settings_auto_delete_warning_message">
+        <item quantity="other">หากดำเนินการต่อ ระบบจะลบ %1$d ข้อความทันที</item>
+    </plurals>
     <plurals name="settings_auto_delete_summary">
         <item quantity="other">After %d days</item>
     </plurals>

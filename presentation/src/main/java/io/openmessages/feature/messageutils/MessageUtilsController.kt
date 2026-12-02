@@ -123,7 +123,7 @@ class MessageUtilsController : BaseController<MessageUtilsControllerBinding, Mes
         suspendCancellableCoroutine { cont ->
             AlertDialog.Builder(activity!!)
                 .setTitle(R.string.settings_auto_delete_warning)
-                .setMessage(context.resources.getString(R.string.settings_auto_delete_warning_message, messages))
+                .setMessage(context.resources.getQuantityString(R.plurals.settings_auto_delete_warning_message, messages, messages))
                 .setOnCancelListener { cont.resume(false) }
                 .setNegativeButton(R.string.button_cancel) { _, _ -> cont.resume(false) }
                 .setPositiveButton(R.string.button_yes) { _, _ -> cont.resume(true) }

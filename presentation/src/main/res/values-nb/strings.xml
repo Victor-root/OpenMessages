@@ -345,7 +345,9 @@
     <string name="settings_auto_delete_dialog_hint">Antall dager</string>
     <string name="settings_auto_delete_never">Aldri</string>
     <string name="settings_auto_delete_warning">Slett gamle meldinger automatisk?</string>
-    <string name="settings_auto_delete_warning_message">Om du fortsetter blir %1$d meldinger slettet umiddelbart</string>
+    <plurals name="settings_auto_delete_warning_message">
+        <item quantity="other">Om du fortsetter blir %1$d meldinger slettet umiddelbart</item>
+    </plurals>
     <plurals name="settings_auto_delete_summary">
         <item quantity="one">Etter 1 dag</item>
         <item quantity="other">Etter %d dager</item>

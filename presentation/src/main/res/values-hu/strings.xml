@@ -345,7 +345,9 @@
     <string name="settings_auto_delete_dialog_hint">Napok száma</string>
     <string name="settings_auto_delete_never">Soha</string>
     <string name="settings_auto_delete_warning">Régi üzenetek automatikus törlése?</string>
-    <string name="settings_auto_delete_warning_message">Ha folytatja, %1$d üzenet törlődik</string>
+    <plurals name="settings_auto_delete_warning_message">
+        <item quantity="other">Ha folytatja, %1$d üzenet törlődik</item>
+    </plurals>
     <plurals name="settings_auto_delete_summary">
         <item quantity="one">1 nap múlva</item>
         <item quantity="other">%d nap múlva</item>

@@ -356,7 +356,9 @@
     <string name="settings_auto_delete_dialog_hint">Numero di giorni</string>
     <string name="settings_auto_delete_never">Mai</string>
     <string name="settings_auto_delete_warning">Eliminare i vecchi messaggi automaticamente?</string>
-    <string name="settings_auto_delete_warning_message">Scegliendo di procedere, %1$d messaggi verranno eliminati ora</string>
+    <plurals name="settings_auto_delete_warning_message">
+        <item quantity="other">Scegliendo di procedere, %1$d messaggi verranno eliminati ora</item>
+    </plurals>
     <plurals name="settings_auto_delete_summary">
         <item quantity="one">Dopo 1 giorno</item>
         <item quantity="other">Dopo %d giorni</item>

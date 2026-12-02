@@ -355,7 +355,9 @@
     <string name="settings_auto_delete_dialog_hint">Количество дней</string>
     <string name="settings_auto_delete_never">Никогда</string>
     <string name="settings_auto_delete_warning">Удалить старые сообщения автоматически?</string>
-    <string name="settings_auto_delete_warning_message">Если продолжить, будет удалено сообщений: %1$d</string>
+    <plurals name="settings_auto_delete_warning_message">
+        <item quantity="other">Если продолжить, будет удалено сообщений: %1$d</item>
+    </plurals>
     <plurals name="settings_auto_delete_summary">
         <item quantity="one">Через %d день</item>
         <item quantity="few">Через %d дня</item>

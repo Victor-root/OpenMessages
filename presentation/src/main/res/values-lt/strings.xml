@@ -448,7 +448,9 @@
     <string name="settings_auto_delete_dialog_hint">Dienų skaičius</string>
     <string name="settings_auto_delete_never">Niekada</string>
     <string name="settings_auto_delete_warning">Automatiškai trinti senas žinutes?</string>
-    <string name="settings_auto_delete_warning_message">Jei tęsite, dabar bus ištrinta žinučių: %1$d</string>
+    <plurals name="settings_auto_delete_warning_message">
+        <item quantity="other">Jei tęsite, dabar bus ištrinta žinučių: %1$d</item>
+    </plurals>
     <plurals name="settings_auto_delete_summary">
         <item quantity="one">Po %d dienos</item>
         <item quantity="few">Po %d dienų</item>

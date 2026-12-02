@@ -424,7 +424,9 @@
     <string name="settings_auto_delete_dialog_hint">일 수</string>
     <string name="settings_auto_delete_never">사용 안 함</string>
     <string name="settings_auto_delete_warning">자동으로 오래된 메시지를 제거하시겠습니까?</string>
-    <string name="settings_auto_delete_warning_message">이대로 진행하면, %1$d 개의 메시지가 지금 삭제됩니다</string>
+    <plurals name="settings_auto_delete_warning_message">
+        <item quantity="other">이대로 진행하면, %1$d 개의 메시지가 지금 삭제됩니다</item>
+    </plurals>
     <plurals name="settings_auto_delete_summary">
         <item quantity="other">%d 일 후</item>
     </plurals>

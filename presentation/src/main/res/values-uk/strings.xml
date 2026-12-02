@@ -355,7 +355,9 @@
     <string name="settings_auto_delete_dialog_hint">Кількість днів</string>
     <string name="settings_auto_delete_never">Ніколи</string>
     <string name="settings_auto_delete_warning">Автоматично видаляти старі повідомлення?</string>
-    <string name="settings_auto_delete_warning_message">Якщо ви продовжите, %1$d повідомлень буде видалено</string>
+    <plurals name="settings_auto_delete_warning_message">
+        <item quantity="other">Якщо ви продовжите, %1$d повідомлень буде видалено</item>
+    </plurals>
     <plurals name="settings_auto_delete_summary">
         <item quantity="one">Після %d дня</item>
         <item quantity="few">Після %d днів</item>

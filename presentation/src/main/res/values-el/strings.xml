@@ -432,7 +432,9 @@
     <string name="settings_auto_delete_dialog_hint">Αριθμός ημερών</string>
     <string name="settings_auto_delete_never">Ποτέ</string>
     <string name="settings_auto_delete_warning">Αυτόματη διαγραφή παλιών μηνυμάτων;</string>
-    <string name="settings_auto_delete_warning_message">Αν συνεχίσετε, θα διαγραφούν τώρα %1$d μηνύματα</string>
+    <plurals name="settings_auto_delete_warning_message">
+        <item quantity="other">Αν συνεχίσετε, θα διαγραφούν τώρα %1$d μηνύματα</item>
+    </plurals>
     <plurals name="settings_auto_delete_summary">
         <item quantity="one">Μετά από 1 ημέρα</item>
         <item quantity="other">Μετά από %d ημέρες</item>

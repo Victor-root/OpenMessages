@@ -440,7 +440,9 @@
     <string name="settings_auto_delete_dialog_hint">Număr de zile</string>
     <string name="settings_auto_delete_never">Niciodată</string>
     <string name="settings_auto_delete_warning">Ștergi automat mesajele vechi?</string>
-    <string name="settings_auto_delete_warning_message">Dacă continui, %1$d mesaje vor fi șterse acum</string>
+    <plurals name="settings_auto_delete_warning_message">
+        <item quantity="other">Dacă continui, %1$d mesaje vor fi șterse acum</item>
+    </plurals>
     <plurals name="settings_auto_delete_summary">
         <item quantity="one">După 1 zi</item>
         <item quantity="few">După %d zile</item>

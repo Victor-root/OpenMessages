@@ -432,7 +432,9 @@
     <string name="settings_auto_delete_dialog_hint">Päivien määrä</string>
     <string name="settings_auto_delete_never">Ei koskaan</string>
     <string name="settings_auto_delete_warning">Poistetaanko vanhat viestit automaattisesti?</string>
-    <string name="settings_auto_delete_warning_message">Jos jatkat, %1$d viestiä poistetaan nyt</string>
+    <plurals name="settings_auto_delete_warning_message">
+        <item quantity="other">Jos jatkat, %1$d viestiä poistetaan nyt</item>
+    </plurals>
     <plurals name="settings_auto_delete_summary">
         <item quantity="one">1 päivän kuluttua</item>
         <item quantity="other">%d päivän kuluttua</item>

@@ -345,7 +345,9 @@
     <string name="settings_auto_delete_dialog_hint">Anzahl der Tage</string>
     <string name="settings_auto_delete_never">Niemals</string>
     <string name="settings_auto_delete_warning">Alte Nachrichten automatisch löschen?</string>
-    <string name="settings_auto_delete_warning_message">Wenn du fortfährst, werden jetzt %1$d Nachrichten gelöscht</string>
+    <plurals name="settings_auto_delete_warning_message">
+        <item quantity="other">Wenn du fortfährst, werden jetzt %1$d Nachrichten gelöscht</item>
+    </plurals>
     <plurals name="settings_auto_delete_summary">
         <item quantity="one">Nach 1 Tag</item>
         <item quantity="other">Nach %d Tagen</item>
