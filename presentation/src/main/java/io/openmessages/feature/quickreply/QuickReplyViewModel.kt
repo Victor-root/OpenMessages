@@ -237,7 +237,11 @@ class QuickReplyViewModel @Inject constructor(
                     ))
                     view.setDraft("")
                 })
+                .observeOn(Schedulers.io())
                 .doOnNext {
+                    // Emptied here: the popup closes once the conversation is read, before the text
+                    // box's own save of its emptied text comes round, which left the reply as a draft
+                    conversationRepo.saveDraft(threadId, "")
                     markRead.execute(listOf(threadId)) { newState { copy(hasError = true) } }
                 }
                 .autoDispose(view.scope())
