@@ -58,6 +58,13 @@ class HSVPickerView @JvmOverloads constructor(
         var swatchX = 0f
         var swatchY = 0f
 
+        // A tap picks the colour under the finger as a drag does
+        fun moveSwatch(event: MotionEvent) {
+            binding.swatch.x = (event.rawX + swatchX + min).within(min, max)
+            binding.swatch.y = (event.rawY + swatchY + min).within(min, max)
+            updateSelectedColor()
+        }
+
         binding.saturation.setOnTouchListener { _, event ->
             setupBounds()
             when (event.action) {
@@ -65,15 +72,10 @@ class HSVPickerView @JvmOverloads constructor(
                     swatchX = event.x - event.rawX
                     swatchY = event.y - event.rawY
                     parent.requestDisallowInterceptTouchEvent(true)
+                    moveSwatch(event)
                 }
 
-                MotionEvent.ACTION_MOVE -> {
-                    // Calculate the new x/y position
-                    binding.swatch.x = (event.rawX + swatchX + min).within(min, max)
-                    binding.swatch.y = (event.rawY + swatchY + min).within(min, max)
-
-                    updateSelectedColor()
-                }
+                MotionEvent.ACTION_MOVE -> moveSwatch(event)
 
                 MotionEvent.ACTION_UP -> {
                     parent.requestDisallowInterceptTouchEvent(false)
@@ -86,22 +88,22 @@ class HSVPickerView @JvmOverloads constructor(
 
         var hueThumbX = 0f
 
+        fun moveHueThumb(event: MotionEvent) {
+            binding.hueThumb.x = (event.rawX + hueThumbX + min).within(min, max)
+            hue = (binding.hueThumb.x - min) / (max - min) * 360
+            updateSelectedColor()
+        }
+
         binding.hueGroup.setOnTouchListener { _, event ->
             setupBounds()
             when (event.action) {
                 MotionEvent.ACTION_DOWN -> {
                     hueThumbX = event.x - event.rawX
                     parent.requestDisallowInterceptTouchEvent(true)
+                    moveHueThumb(event)
                 }
 
-                MotionEvent.ACTION_MOVE -> {
-                    val x = (event.rawX + hueThumbX + min).within(min, max)
-
-                    binding.hueThumb.x = x
-                    hue = (binding.hueThumb.x - min) / (max - min) * 360
-
-                    updateSelectedColor()
-                }
+                MotionEvent.ACTION_MOVE -> moveHueThumb(event)
 
                 MotionEvent.ACTION_UP -> {
                     parent.requestDisallowInterceptTouchEvent(false)
