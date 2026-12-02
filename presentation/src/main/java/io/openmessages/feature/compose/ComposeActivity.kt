@@ -247,6 +247,8 @@ class ComposeActivity : ThemedActivity(), ComposeView {
     /** Fed by the input-bar mic and the bottom sheet's "audio" item. */
     override val recordAnAudioMessage: Observable<Unit> by lazy {
         Observable.merge(binding.recordAudioMsg.clicks(), recordAudioFromSheet)
+            // The recorder takes the keyboard's place at the bottom of the screen
+            .doOnNext { binding.message.hideKeyboard() }
     }
     private val recordAudioFromSheet: Subject<Unit> = PublishSubject.create()
     override val recordAudioAbort by lazy { binding.audioMsgAbort.clicks() }
