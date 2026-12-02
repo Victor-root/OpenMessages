@@ -48,6 +48,7 @@ A redesign and a rebuild. The whole app has a new look, sending and opening conv
 - **Search finds a name typed with its accents**, and a contact from the start of their number as dialled at home ("06 12…").
 - **A link no app on the phone can open** says so instead of closing the app.
 - **The conversation list stays at its top** when its first conversation is read with unread conversations shown first.
+- **Conversations holding a draft** are listed with the latest written first, instead of in the order of their draft's text.
 - **A tap on the custom colour square** picks that colour, without having to drag.
 - **A reply sent from the quick reply popup** no longer stays behind as a draft, on Android 9 and older.
 - **A video opened from a conversation** shows its picture again, not just a black screen over its sound.
