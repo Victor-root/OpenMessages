@@ -55,20 +55,27 @@ class MessageContentFilterRepositoryImpl @Inject constructor(
         val isContact = contactsRepo.isContact(address)
 
         return dao.getAll().any { filter ->
+            val options = if (filter.caseSensitive) emptySet() else setOf(RegexOption.IGNORE_CASE)
             if (isContact && !filter.includeContacts) {
                 false
             } else if (filter.isRegex) {
-                val options = if (filter.caseSensitive) emptySet() else setOf(RegexOption.IGNORE_CASE)
                 // A pattern that does not compile can never match, and must not stop a message from arriving
                 runCatching { Regex(filter.value, options).containsMatchIn(messageBody) }.getOrDefault(false)
-            } else if (filter.caseSensitive) {
-                val regexp = "[\\s\\S]*\\b" + Regex.escape(filter.value) + "\\b[\\s\\S]*"
-                Regex(regexp).matches(messageBody)
             } else {
-                val regexp = "[\\s\\S]*\\b" + Regex.escape(filter.value.lowercase()) + "\\b[\\s\\S]*"
-                Regex(regexp).matches(messageBody.lowercase())
+                wholeWords(filter.value, options).containsMatchIn(messageBody)
             }
         }
+    }
+
+    /**
+     * Finds [value] as whole words, not inside a longer one. An end that is not a letter or a digit,
+     * as in "$$$" or "+33", needs no word boundary beside it, which it could never have.
+     */
+    private fun wholeWords(value: String, options: Set<RegexOption>): Regex {
+        fun isWordChar(c: Char) = c.isLetterOrDigit() || c == '_'
+        val start = if (value.firstOrNull()?.let(::isWordChar) == true) "(?<!\\w)" else ""
+        val end = if (value.lastOrNull()?.let(::isWordChar) == true) "(?!\\w)" else ""
+        return Regex(start + Regex.escape(value) + end, options)
     }
 
     override fun removeFilter(id: Long) {
