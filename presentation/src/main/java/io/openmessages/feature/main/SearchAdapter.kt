@@ -67,13 +67,16 @@ class SearchAdapter @Inject constructor(
 
         holder.itemView.background = rowGroups.background(holder.itemView.context, position)
 
-        val query = result.query
+        // Found with and without accents alike. The match is placed on the name as it is written,
+        // which a few letters (a ligature, ½) lengthen once stripped: those names stay unmarked.
+        val query = result.query.removeAccents()
         val title = SpannableString(displayNames.of(result.conversation))
-        var index = title.removeAccents().indexOf(query, ignoreCase = true)
+        val plainTitle = title.removeAccents()
+        var index = if (query.isEmpty() || plainTitle.length != title.length) -1 else plainTitle.indexOf(query, ignoreCase = true)
 
         while (index >= 0) {
             title.setSpan(BackgroundColorSpan(highlightColor), index, index + query.length, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE)
-            index = title.indexOf(query, index + query.length, true)
+            index = plainTitle.indexOf(query, index + query.length, true)
         }
         holder.binding.title.text = title
 

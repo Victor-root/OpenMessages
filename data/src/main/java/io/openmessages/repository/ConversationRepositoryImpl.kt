@@ -28,6 +28,7 @@ import io.openmessages.database.ConversationWithRelations
 import io.openmessages.database.RecipientWithContact
 import io.openmessages.extensions.Optional
 import io.openmessages.extensions.map
+import io.openmessages.extensions.removeAccents
 import io.openmessages.filter.ConversationFilter
 import io.openmessages.mapper.CursorToConversation
 import io.openmessages.mapper.CursorToRecipient
@@ -107,8 +108,9 @@ class ConversationRepositoryImpl @Inject constructor(
             }
             .sortedByDescending { result -> result.messages }
 
+        val nameQuery = searchQuery.removeAccents()
         return conversations
-            .filter { conversation -> conversationFilter.filter(conversation, searchQuery) }
+            .filter { conversation -> conversationFilter.filter(conversation, nameQuery) }
             .map { conversation -> SearchResult(searchQuery, conversation, 0) } + messagesByConversation
     }
 
