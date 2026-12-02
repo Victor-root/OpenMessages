@@ -31,9 +31,12 @@ fun RecyclerView.Adapter<*>.autoScrollToStart(recyclerView: RecyclerView) {
                     notifyItemChanged(positionStart - 1)
                 }
 
+                // A list showing its end keeps showing it, whether what came lands last or ahead of
+                // what stays last, such as a message arriving before those still scheduled. Not laid
+                // out yet, it is opening, and opens at its end.
                 val lastPosition = layoutManager.findLastVisibleItemPosition()
-                if (positionStart >= getItemCount() - 1 && lastPosition == positionStart - 1) {
-                    recyclerView.scrollToPosition(positionStart)
+                if (lastPosition == RecyclerView.NO_POSITION || lastPosition == getItemCount() - itemCount - 1) {
+                    recyclerView.scrollToPosition(getItemCount() - 1)
                 }
             } else {
                 // Only what lands at the top is brought into view: scrolling to anything else that

@@ -24,9 +24,7 @@ import android.view.ViewGroup
 import io.openmessages.R
 import io.openmessages.common.base.BindingViewHolder
 import io.openmessages.common.base.BaseAdapter
-import io.openmessages.common.util.Colors
 import io.openmessages.common.util.DateFormatter
-import io.openmessages.common.util.extensions.setBackgroundTint
 import io.openmessages.databinding.ScheduledMessageBubbleBinding
 import io.openmessages.model.ScheduledMessage
 import io.reactivex.rxjava3.subjects.PublishSubject
@@ -43,7 +41,6 @@ import javax.inject.Inject
  */
 class ScheduledMessagesAdapter @Inject constructor(
     private val context: Context,
-    private val colors: Colors,
     private val dateFormatter: DateFormatter
 ) : BaseAdapter<ScheduledMessage, BindingViewHolder<ScheduledMessageBubbleBinding>>() {
 
@@ -66,10 +63,6 @@ class ScheduledMessagesAdapter @Inject constructor(
     override fun onBindViewHolder(holder: BindingViewHolder<ScheduledMessageBubbleBinding>, position: Int) {
         val message = getItemOrNull(position) ?: return
 
-        // Outgoing colours: a scheduled message is always one of the user's own.
-        val theme = colors.theme()
-        holder.binding.body.setTextColor(theme.textPrimary)
-        holder.binding.body.setBackgroundTint(theme.theme)
         // A scheduled message can be attachments only, and an empty bubble would read as a bug.
         holder.binding.body.text = message.body.takeIf { it.isNotBlank() }
                 ?: context.resources.getQuantityString(

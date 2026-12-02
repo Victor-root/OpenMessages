@@ -350,7 +350,6 @@ class ComposeActivity : ThemedActivity(), ComposeView {
             binding.chips.itemAnimator = null
             binding.chips.layoutManager = FlexboxLayoutManager(this)
 
-            messageAdapter.autoScrollToStart(binding.messageList)
             messageAdapter.emptyView = binding.messagesEmpty
 
             binding.messageList.setHasFixedSize(true)
@@ -367,6 +366,7 @@ class ComposeActivity : ThemedActivity(), ComposeView {
             // send time. Scheduled messages are always in the future, so appending them keeps them
             // last without anything having to reorder when a message is sent in the meantime.
             binding.messageList.adapter = ConcatAdapter(messageAdapter, scheduledMessagesAdapter)
+                .apply { autoScrollToStart(binding.messageList) }
 
             binding.messageAttachments.adapter = composeAttachmentAdapter
 
@@ -734,10 +734,11 @@ class ComposeActivity : ThemedActivity(), ComposeView {
         state.messages?.let { (conversation, messages) ->
             messageAdapter.conversation = conversation
             messageAdapter.data = messages
-            if (pendingScrollId != -1L) scrollToMessage(pendingScrollId)
         }
         messageAdapter.highlight = state.searchSelectionId
         state.scheduledMessages?.let { scheduledMessagesAdapter.data = it }
+        // Once both lists are in, or the scheduled ones would take the list back to its end
+        if (state.messages != null && pendingScrollId != -1L) scrollToMessage(pendingScrollId)
 
         binding.scheduledGroup.isVisible = state.scheduled != 0L
         binding.scheduledTime.text = dateFormatter.getScheduledTimestamp(state.scheduled)
