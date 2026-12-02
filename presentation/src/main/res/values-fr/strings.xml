@@ -27,14 +27,14 @@
     <string name="title_notification_prefs">Notifications</string>
     <string name="title_theme">Thème</string>
     <string name="theme_default">Par défaut</string>
-    <string name="theme_wallpaper">Fond d\'écran</string>
+    <string name="theme_wallpaper">Fond d’écran</string>
     <string name="theme_other_colors">Couleurs</string>
     <string name="theme_tab_presets">Palette</string>
     <string name="theme_tab_custom">Personnalisé</string>
-    <string name="theme_apply_to_icon">Appliquer la couleur à l\'icône de l\'app (l\'app se fermera)</string>
+    <string name="theme_apply_to_icon">Appliquer la couleur à l’icône de l’app (l’app se fermera)</string>
     <string name="theme_tab_icon">Icône</string>
     <string name="theme_icon_follow_theme">Suivre la couleur du thème</string>
-    <string name="theme_icon_summary">Choisissez la couleur de l\'icône de l\'app, indépendamment du thème. La modifier fermera l\'app.</string>
+    <string name="theme_icon_summary">Choisissez la couleur de l’icône de l’app, indépendamment du thème. La modifier fermera l’app.</string>
     <string name="theme_icon_change_title">Changer l’icône de l’application ?</string>
     <string name="theme_icon_change_message">La couleur de l’icône de l’application va changer. Android ne sait changer l’icône que si l’application est fermée : Open Messages va donc se fermer dès que vous confirmez.</string>
     <string name="title_conversations">Rechercher dans les conversations…</string>
@@ -47,7 +47,7 @@
     <string name="menu_mms_part_save">Enregistrer dans la galerie</string>
     <string name="menu_mms_part_share">Partager</string>
     <string name="menu_mms_part_forward">Transférer</string>
-    <string name="menu_mms_part_open">Ouvrir en dehors de l\'appli</string>
+    <string name="menu_mms_part_open">Ouvrir en dehors de l’appli</string>
     <string name="main_drawer_open_cd">Ouvrir le panneau de navigation</string>
     <string name="main_search_close_cd">Fermer la recherche</string>
     <string name="main_search_clear_cd">Effacer la recherche</string>
@@ -100,7 +100,7 @@
     <string name="contacts_group_recent">Récents</string>
     <string name="contacts_group_starred">Favoris</string>
     <string name="contacts_group_groups">Groupes</string>
-    <string name="conversations_group_today">Aujourd\'hui</string>
+    <string name="conversations_group_today">Aujourd’hui</string>
     <string name="conversations_group_yesterday">Hier</string>
     <string name="drawer_archived">Archivées</string>
     <plurals name="drawer_unread_count">
@@ -162,7 +162,7 @@
     <string name="compose_send_group_summary">Les destinataires et les réponses seront visibles par tout le monde</string>
     <string name="compose_messages_empty">C’est le début de votre conversation. Dites quelque chose de sympa !</string>
     <string name="compose_vcard_label">Fiche du contact</string>
-    <string name="compose_scheduled_for">Heure d\'envoi prévue :</string>
+    <string name="compose_scheduled_for">Heure d’envoi prévue :</string>
     <string name="compose_scheduled_future">Le moment choisi doit être dans le futur !</string>
     <string name="compose_scheduled_toast">Ajouté aux messages programmés</string>
     <string name="compose_hint">Écrire un message…</string>
@@ -197,7 +197,7 @@
     <string name="compose_audio_message_cd">Enregistrer un message audio</string>
     <string name="compose_camera_cd">Prendre une photo</string>
     <string name="compose_schedule_cd">Programmer un message</string>
-    <string name="compose_schedule_title">Programmer l\'envoi</string>
+    <string name="compose_schedule_title">Programmer l’envoi</string>
     <string name="compose_schedule_in_hour">Dans 1 heure</string>
     <string name="compose_schedule_tonight">Ce soir</string>
     <string name="compose_schedule_tomorrow_morning">Demain matin</string>
@@ -222,9 +222,9 @@
     <!-- Example: SIM 1 (Verizon) selected-->
     <string name="compose_sim_changed_toast">SIM %1$d (%2$s) sélectionnée</string>
     <plurals name="compose_video_too_long">
-        <item quantity="one">Cette vidéo est trop longue pour un MMS. Elle peut durer jusqu\'à %d seconde.</item>
-        <item quantity="many">Cette vidéo est trop longue pour un MMS. Elle peut durer jusqu\'à %d secondes.</item>
-        <item quantity="other">Cette vidéo est trop longue pour un MMS. Elle peut durer jusqu\'à %d secondes.</item>
+        <item quantity="one">Cette vidéo est trop longue pour un MMS. Elle peut durer jusqu’à %d seconde.</item>
+        <item quantity="many">Cette vidéo est trop longue pour un MMS. Elle peut durer jusqu’à %d secondes.</item>
+        <item quantity="other">Cette vidéo est trop longue pour un MMS. Elle peut durer jusqu’à %d secondes.</item>
     </plurals>
     <string name="compose_sim_cd">%s sélectionné, changer la carte SIM</string>
     <string name="compose_send_cd">Envoyer un message</string>
@@ -288,7 +288,7 @@
     <string name="backup_manage_empty">Aucune sauvegarde trouvée à cet emplacement</string>
     <string name="backup_manage_rename">Renommer</string>
     <string name="backup_manage_delete">Supprimer</string>
-    <string name="backup_manage_delete_confirm">Supprimer « %s » ? C\'est irréversible.</string>
+    <string name="backup_manage_delete_confirm">Supprimer « %s » ? C’est irréversible.</string>
     <string name="backup_manage_error">Impossible de modifier cette sauvegarde</string>
     <string name="backup_manage_type_folder">Dossier</string>
     <string name="backup_manage_type_zip">Archive .zip</string>
@@ -323,7 +323,7 @@
     <string name="backup_category_conversations">Archivés et épinglés</string>
     <string name="backup_category_scheduled">Messages programmés</string>
     <string name="backup_exact_alarm_title">Autoriser les alarmes exactes</string>
-    <string name="backup_exact_alarm_message">Pour envoyer vos messages programmés à l\'heure exacte, Open Messages a besoin de l\'autorisation de définir des alarmes exactes. Sans elle, ils pourraient partir avec un peu de retard.</string>
+    <string name="backup_exact_alarm_message">Pour envoyer vos messages programmés à l’heure exacte, Open Messages a besoin de l’autorisation de définir des alarmes exactes. Sans elle, ils pourraient partir avec un peu de retard.</string>
     <string name="backup_exact_alarm_grant">Autoriser</string>
     <string name="backup_exact_alarm_skip">Restaurer quand même</string>
     <string name="backup_progress_parsing">Analyse de la sauvegarde…</string>
@@ -362,8 +362,8 @@
     <string name="settings_text_size_title">Taille de la police</string>
     <string name="settings_system_font_title">Utiliser la police du système</string>
     <string name="settings_show_avatar_title">Afficher la photo du contact</string>
-    <string name="settings_show_avatar_summary">Affiche la photo de l\'expéditeur dans les conversations. Désactivez pour élargir les bulles de message.</string>
-    <string name="settings_hide_country_code_title">Masquer l\'indicatif pays</string>
+    <string name="settings_show_avatar_summary">Affiche la photo de l’expéditeur dans les conversations. Désactivez pour élargir les bulles de message.</string>
+    <string name="settings_hide_country_code_title">Masquer l’indicatif pays</string>
     <string name="settings_hide_country_code_summary">Affiche les numéros de téléphone au format local, ex. \"06 ...\" au lieu de \"+33 6 ...\"</string>
     <string name="settings_edge_to_edge_title">Bord à bord</string>
     <string name="settings_edge_to_edge_summary">Afficher le contenu derrière les barres de statut et de navigation</string>
@@ -412,11 +412,11 @@
     </string-array>
     <string name="settings_delivery_title">Accusés de réception</string>
     <string name="settings_delivery_summary">Demander un accusé de réception pour chaque SMS envoyé</string>
-    <string name="settings_send_sound_title">Son à l\'envoi</string>
+    <string name="settings_send_sound_title">Son à l’envoi</string>
     <string name="settings_send_sound_summary">Jouer une courte tonalité quand vous envoyez un message</string>
     <string name="settings_send_sound_volume_title">Volume</string>
-    <string name="settings_header_quick_action_title">Action rapide de l\'en-tête</string>
-    <string name="settings_header_quick_action_summary">Ajouter un bouton de raccourci à l\'en-tête de la conversation</string>
+    <string name="settings_header_quick_action_title">Action rapide de l’en-tête</string>
+    <string name="settings_header_quick_action_summary">Ajouter un bouton de raccourci à l’en-tête de la conversation</string>
     <string name="settings_unread_at_top_title">Non lus en haut</string>
     <string name="settings_unread_at_top_summary">Afficher les conversations non lues en haut de la liste</string>
     <string name="settings_signature_title">Signature</string>
@@ -464,7 +464,7 @@
     <string name="blocking_category_external_apps">Applications externes</string>
     <string name="blocked_numbers_summary">Les numéros que vous bloquez vous-même</string>
     <string name="blocking_source_phishing_title">Anti-hameçonnage</string>
-    <string name="blocking_source_phishing_summary">Bloque les messages renvoyant vers des sites d’hameçonnage connus. L\'activer télécharge la liste via Internet ; le filtrage est ensuite hors-ligne.</string>
+    <string name="blocking_source_phishing_summary">Bloque les messages renvoyant vers des sites d’hameçonnage connus. L’activer télécharge la liste via Internet ; le filtrage est ensuite hors-ligne.</string>
     <string name="blocking_source_flag_block_title">Bloquer le spam potentiel</string>
     <string name="blocking_source_flag_block_summary">Envoie les messages étiquetés « spam potentiel » directement dans la liste des bloqués au lieu de seulement les signaler dans la boîte de réception</string>
     <string name="blocking_source_status_updating">Mise à jour…</string>
@@ -546,7 +546,7 @@
     <string name="button_set">Choisir</string>
     <string name="button_later">Plus tard</string>
     <string name="icon_restart_title">Redémarrage requis</string>
-    <string name="icon_restart_message">L\'icône de l\'application nécessite un redémarrage pour terminer sa mise à jour.</string>
+    <string name="icon_restart_message">L’icône de l’application nécessite un redémarrage pour terminer sa mise à jour.</string>
     <string name="icon_restart_now">Redémarrer</string>
     <string name="button_undo">Annuler</string>
     <string name="button_clear">Nettoyer</string>
@@ -674,15 +674,15 @@
     <string name="snippet_contact_card">Carte de contact</string>
     <string name="snippet_reaction">%1$s à « %2$s »</string>
     <string name="compose_scheduled_view">Messages programmés pour cette conversation</string>
-    <string name="compose_exact_alarm_scheduled">Pour envoyer ce message à l\'heure choisie, Open Messages a besoin de l\'autorisation de définir des alarmes exactes. Une fois l\'autorisation accordée, appuyez de nouveau sur Envoyer.</string>
-    <string name="compose_exact_alarm_delay">Pour retenir vos messages pendant le délai d\'envoi choisi, Open Messages a besoin de l\'autorisation de définir des alarmes exactes. Une fois l\'autorisation accordée, appuyez de nouveau sur Envoyer.</string>
+    <string name="compose_exact_alarm_scheduled">Pour envoyer ce message à l’heure choisie, Open Messages a besoin de l’autorisation de définir des alarmes exactes. Une fois l’autorisation accordée, appuyez de nouveau sur Envoyer.</string>
+    <string name="compose_exact_alarm_delay">Pour retenir vos messages pendant le délai d’envoi choisi, Open Messages a besoin de l’autorisation de définir des alarmes exactes. Une fois l’autorisation accordée, appuyez de nouveau sur Envoyer.</string>
     <string name="compose_scheduled_bubble">Envoi prévu à %s</string>
     <plurals name="compose_scheduled_bubble_attachments">
         <item quantity="one">%d pièce jointe</item>
         <item quantity="many">%d pièces jointes</item>
         <item quantity="other">%d pièces jointes</item>
     </plurals>
-    <string name="scheduled_send_cd">Programmer l\'envoi de ce message</string>
+    <string name="scheduled_send_cd">Programmer l’envoi de ce message</string>
     <string name="message_content_filters_title">Filtres de contenu des messages</string>
     <string name="message_content_filters_empty">Les filtres de contenu des messages apparaîtront ici</string>
     <string name="message_content_filters_add_cd">Créer un nouveau filtre</string>
@@ -708,7 +708,7 @@
     <string name="main_sync_emojis">Analyse des réactions emoji…</string>
     <string name="message_management_title">Gestion des messages</string>
     <string name="templates_title">Modèles</string>
-    <string name="templates_empty">Aucun message enregistré.\nTouchez + pour enregistrer un message fréquent, puis touchez-le pour choisir à qui l\'envoyer.</string>
+    <string name="templates_empty">Aucun message enregistré.\nTouchez + pour enregistrer un message fréquent, puis touchez-le pour choisir à qui l’envoyer.</string>
     <string name="template_hint">Saisissez votre message…</string>
     <string name="template_title_hint">Titre (optionnel)</string>
     <string name="templates_add_cd">Nouveau modèle</string>
@@ -723,5 +723,5 @@
     <string name="deduplicating_messages_finished">Déduplication des messages terminée !</string>
     <string name="deduplicating_messages_no_messages">Aucun message dupliqué trouvé.</string>
     <string name="deduplicating_messages_failed">La déduplication des messages a échoué, veuillez réessayer</string>
-    <string name="auto_deduplicate_messages_summary">La déduplication sera réalisée pendant la synchronisation. Notez que cela supprimera automatiquement des messages, et bien que les chances de détection d\'un duplicata erroné sont faibles, une erreur n\'est pas impossible.\nFaites preuve de prudence.</string>
+    <string name="auto_deduplicate_messages_summary">La déduplication sera réalisée pendant la synchronisation. Notez que cela supprimera automatiquement des messages, et bien que les chances de détection d’un duplicata erroné sont faibles, une erreur n’est pas impossible.\nFaites preuve de prudence.</string>
 </resources>
