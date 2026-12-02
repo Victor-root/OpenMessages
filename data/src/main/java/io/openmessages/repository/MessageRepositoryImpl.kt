@@ -73,6 +73,7 @@ import io.reactivex.rxjava3.core.Observable
 import io.reactivex.rxjava3.subjects.BehaviorSubject
 import io.reactivex.rxjava3.subjects.Subject
 import timber.log.Timber
+import java.security.MessageDigest
 import java.util.concurrent.TimeUnit
 import javax.inject.Inject
 import javax.inject.Singleton
@@ -1104,7 +1105,8 @@ open class MessageRepositoryImpl @Inject constructor(
         }
 
     private fun findDuplicateMessages(): List<MessageDao.MessageSignature> {
-        val seenSignatures = HashSet<String>()
+        // The messages kept for each signature, as a signature can be shared by different MMS
+        val seenSignatures = HashMap<String, MutableList<MessageDao.MessageSignature>>()
         val duplicates = ArrayList<MessageDao.MessageSignature>()
 
         val allMessages = dao.getSignatures()
@@ -1120,13 +1122,42 @@ open class MessageRepositoryImpl @Inject constructor(
                         MessageRepository.DeduplicationProgress.Running(max, progress, false)
                     )
                 }
-                val signature = messageHash(message)
-                if (!seenSignatures.add(signature)) {
+                val alike = seenSignatures.getOrPut(messageHash(message)) { mutableListOf() }
+                if (alike.any { kept -> sameContent(kept, message) }) {
                     duplicates.add(message)
+                } else {
+                    alike.add(message)
                 }
             }
         }
         return duplicates
+    }
+
+    /**
+     * Whether two messages of the same signature hold the same thing. An SMS's signature has its
+     * text. An MMS's has no part of what it carries, so two pictures sent by one person in the same
+     * second share it, and only their parts tell them apart.
+     */
+    private fun sameContent(a: MessageDao.MessageSignature, b: MessageDao.MessageSignature): Boolean {
+        if (a.type != Message.TYPE_MMS) return true
+        val content = mmsContent(a.id) ?: return false
+        return content == mmsContent(b.id)
+    }
+
+    /** What an MMS carries, its parts' text and a digest of their data, or null if unreadable */
+    private fun mmsContent(messageId: Long): List<String>? = tryOrNull {
+        getMessage(messageId)?.parts?.sortedBy { part -> part.seq }?.map { part ->
+            part.text ?: context.contentResolver.openInputStream(part.getUri())?.use { input ->
+                val digest = MessageDigest.getInstance("SHA-256")
+                val buffer = ByteArray(DEFAULT_BUFFER_SIZE)
+                while (true) {
+                    val read = input.read(buffer)
+                    if (read < 0) break
+                    digest.update(buffer, 0, read)
+                }
+                part.type + ":" + digest.digest().joinToString("") { byte -> "%02x".format(byte) }
+            } ?: return@tryOrNull null
+        }
     }
 
     private fun messageHash(message: MessageDao.MessageSignature): String {
