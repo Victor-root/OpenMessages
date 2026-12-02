@@ -177,7 +177,7 @@
                 android:layout_height="wrap_content"
                 android:layout_margin="24dp"
                 android:text="@string/backup_disclaimer"
-                android:textColor="?android:attr/textColorTertiary"
+                android:textColor="?android:attr/textColorSecondary"
                 app:textSize="secondary" />
 
         </LinearLayout>
