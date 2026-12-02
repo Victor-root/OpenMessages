@@ -170,10 +170,7 @@ class NotificationManagerImpl @Inject constructor(
             seenIntent,
                 PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE)
 
-        // We can't store a null preference, so map it to a null Uri if the pref string is empty
-        val ringtone = prefs.ringtone(threadId).get()
-                .takeIf { it.isNotEmpty() }
-                ?.let(Uri::parse)
+        val ringtone = ringtone(threadId)
                 ?.also { uri ->
                     // https://commonsware.com/blog/2016/09/07/notifications-sounds-android-7p0-aggravation.html
                     context.grantUriPermission("com.android.systemui", uri, Intent.FLAG_GRANT_READ_URI_PERMISSION)
@@ -485,12 +482,15 @@ class NotificationManagerImpl @Inject constructor(
                 .setSmallIcon(R.drawable.ic_notification_failed)
                 .setAutoCancel(true)
                 .setContentIntent(contentPI)
-                .setSound(Uri.parse(prefs.ringtone(threadId).get()))
+                .setSound(ringtone(threadId))
                 .setLights(Color.WHITE, 500, 2000)
                 .setVibrate(if (prefs.vibration(threadId).get()) VIBRATE_PATTERN else longArrayOf(0))
 
         notificationManager.notify(threadId.toInt() + 100000, notification.build())
     }
+
+    /** A conversation's sound, or none if "None" was picked: as no preference can be null, it is stored empty */
+    private fun ringtone(threadId: Long): Uri? = prefs.ringtone(threadId).get().takeIf { it.isNotEmpty() }?.let(Uri::parse)
 
     private fun getReplyAction(threadId: Long): NotificationCompat.Action {
         val replyIntent = Intent(context, RemoteMessagingReceiver::class.java).putExtra("threadId", threadId)
@@ -557,7 +557,7 @@ class NotificationManagerImpl @Inject constructor(
                         enableVibration(true)
                         vibrationPattern = VIBRATE_PATTERN
                         lockscreenVisibility = Notification.VISIBILITY_PUBLIC
-                        setSound(prefs.ringtone().get().let(Uri::parse), AudioAttributes.Builder()
+                        setSound(ringtone(0), AudioAttributes.Builder()
                                 .setUsage(AudioAttributes.USAGE_NOTIFICATION)
                                 .setContentType(AudioAttributes.CONTENT_TYPE_SPEECH)
                                 .build())
