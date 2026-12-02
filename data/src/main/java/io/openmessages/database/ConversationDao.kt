@@ -42,8 +42,12 @@ private const val LISTED = """
     AND (lastMessage.id IS NOT NULL OR conversation.draft != '')
 """
 
-/** The order of the inbox: pinned first, then drafts, then the most recent */
-private const val LISTED_ORDER = "conversation.pinned DESC, conversation.draft DESC, lastMessage.date DESC"
+/**
+ * The order of the inbox: pinned first, then drafts, the latest written first rather than by their
+ * text, then the most recent
+ */
+private const val LISTED_ORDER = "conversation.pinned DESC, conversation.draft != '' DESC, " +
+        "CASE WHEN conversation.draft != '' THEN conversation.draftDate END DESC, lastMessage.date DESC"
 
 /** The conversations that have recipients and a last message, blocked or archived or not */
 private const val WITH_MESSAGE = """
