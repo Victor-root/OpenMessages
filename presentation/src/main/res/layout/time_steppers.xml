@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  ~ Copyright (C) 2026 OpenMessages contributors
+  ~
+  ~ This file is part of Open Messages.
+  ~
+  ~ Open Messages is free software: you can redistribute it and/or modify
+  ~ it under the terms of the GNU General Public License as published by
+  ~ the Free Software Foundation, either version 3 of the License, or
+  ~ (at your option) any later version.
+  ~
+  ~ Open Messages is distributed in the hope that it will be useful,
+  ~ but WITHOUT ANY WARRANTY; without even the implied warranty of
+  ~ MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+  ~ GNU General Public License for more details.
+  ~
+  ~ You should have received a copy of the GNU General Public License
+  ~ along with Open Messages.  If not, see <http://www.gnu.org/licenses/>.
+  -->
+<!-- A time of day, its hours and minutes stepped with arrows, AM or PM beside them on a 12-hour phone -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:gravity="center"
+    android:orientation="horizontal">
+
+    <include
+        android:id="@+id/hour"
+        layout="@layout/schedule_time_stepper" />
+
+    <io.openmessages.common.widget.AppTextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="4dp"
+        android:layout_marginEnd="4dp"
+        android:text=":"
+        android:textColor="?android:attr/textColorPrimary"
+        android:textSize="32sp" />
+
+    <include
+        android:id="@+id/minute"
+        layout="@layout/schedule_time_stepper" />
+
+    <io.openmessages.common.widget.AppTextView
+        android:id="@+id/amPm"
+        android:layout_width="wrap_content"
+        android:layout_height="40dp"
+        android:layout_marginStart="12dp"
+        android:background="@drawable/rounded_rectangle_22dp"
+        android:foreground="@drawable/rounded_ripple_20dp"
+        android:gravity="center"
+        android:paddingStart="16dp"
+        android:paddingEnd="16dp"
+        android:textStyle="bold"
+        android:visibility="gone"
+        app:textSize="primary" />
+
+</LinearLayout>

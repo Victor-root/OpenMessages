@@ -19,13 +19,11 @@
 package io.openmessages.feature.settings
 
 import android.animation.ObjectAnimator
-import android.app.TimePickerDialog
 import android.content.Context
 import android.content.res.ColorStateList
 import android.media.AudioManager
 import android.media.MediaPlayer
 import android.os.Build
-import android.text.format.DateFormat
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
@@ -50,6 +48,7 @@ import io.openmessages.common.util.sendSoundAudioAttributes
 import io.openmessages.common.util.sendSoundRes
 import io.openmessages.common.widget.PreferenceView
 import io.openmessages.common.widget.TextInputDialog
+import io.openmessages.common.widget.TimeDialog
 import io.openmessages.databinding.SendSoundVolumeBinding
 import io.openmessages.databinding.SettingsControllerBinding
 import io.openmessages.feature.settings.about.AboutController
@@ -277,15 +276,15 @@ class SettingsController : BaseController<SettingsControllerBinding, SettingsVie
     override fun showNightModeDialog() = nightModeDialog.show(activity!!)
 
     override fun showStartTimePicker(hour: Int, minute: Int) {
-        TimePickerDialog(activity, { _, newHour, newMinute ->
+        TimeDialog(activity!!, colors, R.string.settings_night_start_title, hour, minute) { newHour, newMinute ->
             startTimeSelectedSubject.onNext(Pair(newHour, newMinute))
-        }, hour, minute, DateFormat.is24HourFormat(activity)).show()
+        }.show()
     }
 
     override fun showEndTimePicker(hour: Int, minute: Int) {
-        TimePickerDialog(activity, { _, newHour, newMinute ->
+        TimeDialog(activity!!, colors, R.string.settings_night_end_title, hour, minute) { newHour, newMinute ->
             endTimeSelectedSubject.onNext(Pair(newHour, newMinute))
-        }, hour, minute, DateFormat.is24HourFormat(activity)).show()
+        }.show()
     }
 
     override fun showTextSizePicker() = textSizeDialog.show(activity!!)

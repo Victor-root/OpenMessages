@@ -103,45 +103,12 @@
             android:layout_height="wrap_content"
             android:layout_marginTop="4dp" />
 
-        <LinearLayout
+        <include
+            android:id="@+id/time"
+            layout="@layout/time_steppers"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="12dp"
-            android:gravity="center"
-            android:orientation="horizontal">
-
-            <include
-                android:id="@+id/hour"
-                layout="@layout/schedule_time_stepper" />
-
-            <io.openmessages.common.widget.AppTextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginStart="4dp"
-                android:layout_marginEnd="4dp"
-                android:text=":"
-                android:textColor="?android:attr/textColorPrimary"
-                android:textSize="32sp" />
-
-            <include
-                android:id="@+id/minute"
-                layout="@layout/schedule_time_stepper" />
-
-            <io.openmessages.common.widget.AppTextView
-                android:id="@+id/amPm"
-                android:layout_width="wrap_content"
-                android:layout_height="40dp"
-                android:layout_marginStart="12dp"
-                android:background="@drawable/rounded_rectangle_22dp"
-                android:foreground="@drawable/rounded_ripple_20dp"
-                android:gravity="center"
-                android:paddingStart="16dp"
-                android:paddingEnd="16dp"
-                android:textStyle="bold"
-                android:visibility="gone"
-                app:textSize="primary" />
-
-        </LinearLayout>
+            android:layout_marginTop="12dp" />
 
         <include
             android:id="@+id/actions"

@@ -27,13 +27,12 @@ import androidx.appcompat.app.AlertDialog
 import androidx.core.view.isVisible
 import io.openmessages.R
 import io.openmessages.common.util.Colors
-import io.openmessages.common.util.extensions.setBackgroundTint
 import io.openmessages.common.util.extensions.setTint
 import io.openmessages.common.util.extensions.styleDialogActions
-import io.openmessages.common.util.extensions.withAlpha
+import io.openmessages.common.widget.TimeSteppers
+import io.openmessages.common.widget.TimeSteppers.Companion.MINUTE_STEP
 import io.openmessages.databinding.ScheduleDialogBinding
 import io.openmessages.databinding.ScheduleOptionItemBinding
-import io.openmessages.databinding.ScheduleTimeStepperBinding
 import java.text.SimpleDateFormat
 import java.util.Calendar
 import java.util.Locale
@@ -50,13 +49,11 @@ class ScheduleDialog(
 ) : AlertDialog(context) {
 
     private val layout = ScheduleDialogBinding.inflate(LayoutInflater.from(context))
-    private val is24Hour = DateFormat.is24HourFormat(context)
     private val timeFormat = DateFormat.getTimeFormat(context)
     private val monthFormat = SimpleDateFormat(DateFormat.getBestDateTimePattern(Locale.getDefault(), "LLLLyyyy"), Locale.getDefault())
 
     /** The time set on the calendar's page, its date aside */
-    private var hour = 0
-    private var minute = 0
+    private val steppers = TimeSteppers(layout.time) { updatePicker() }
 
     init {
         setView(layout.root)
@@ -81,8 +78,7 @@ class ScheduleDialog(
         val pageTime = (inAnHour.clone() as Calendar).apply {
             add(Calendar.MINUTE, (MINUTE_STEP - get(Calendar.MINUTE) % MINUTE_STEP) % MINUTE_STEP)
         }
-        hour = pageTime.get(Calendar.HOUR_OF_DAY)
-        minute = pageTime.get(Calendar.MINUTE)
+        steppers.set(pageTime.get(Calendar.HOUR_OF_DAY), pageTime.get(Calendar.MINUTE))
         layout.calendar.picked.timeInMillis = pageTime.timeInMillis
         layout.calendar.picked.set(Calendar.HOUR_OF_DAY, 0)
         layout.calendar.picked.set(Calendar.MINUTE, 0)
@@ -92,9 +88,6 @@ class ScheduleDialog(
         layout.calendar.onDayPicked = { updatePicker() }
         layout.previousMonth.setOnClickListener { layout.calendar.moveMonth(-1); updatePicker() }
         layout.nextMonth.setOnClickListener { layout.calendar.moveMonth(1); updatePicker() }
-        bindStepper(layout.hour) { steps -> hour = Math.floorMod(hour + steps, 24) }
-        bindStepper(layout.minute) { steps -> minute = Math.floorMod(minute + steps * MINUTE_STEP, 60) }
-        layout.amPm.setOnClickListener { hour = (hour + 12) % 24; updatePicker() }
 
         layout.actions.delete.isVisible = false
         layout.actions.save.setText(R.string.compose_schedule_confirm)
@@ -105,7 +98,6 @@ class ScheduleDialog(
     override fun onStart() {
         super.onStart()
         val readable = colors.readableOnBackground(context, accent)
-        val boxes = accent.withAlpha(BOX_ALPHA)
 
         layout.options.let { options ->
             (0 until options.childCount).forEach { index ->
@@ -116,13 +108,7 @@ class ScheduleDialog(
         layout.calendar.setAccent(accent, colors.contentColorOnTheme(accent))
         layout.previousMonth.setTint(readable)
         layout.nextMonth.setTint(readable)
-        listOf(layout.hour, layout.minute).forEach { stepper ->
-            stepper.up.setTint(readable)
-            stepper.down.setTint(readable)
-            stepper.value.setBackgroundTint(boxes)
-        }
-        layout.amPm.setBackgroundTint(boxes)
-        layout.amPm.setTextColor(readable)
+        steppers.style(colors, accent)
         colors.styleDialogActions(context, accent, layout.actions)
         updatePicker()
     }
@@ -143,22 +129,11 @@ class ScheduleDialog(
         }
     }
 
-    private fun bindStepper(stepper: ScheduleTimeStepperBinding, step: (Int) -> Unit) {
-        stepper.up.setOnClickListener { step(1); updatePicker() }
-        stepper.down.setOnClickListener { step(-1); updatePicker() }
-    }
-
     private fun updatePicker() {
         layout.month.text = monthFormat.format(layout.calendar.month.time)
             .replaceFirstChar { it.titlecase(Locale.getDefault()) }
         layout.previousMonth.isEnabled = layout.calendar.canGoBack()
         layout.previousMonth.alpha = if (layout.calendar.canGoBack()) 1f else DISABLED_ALPHA
-
-        val shownHour = if (is24Hour) hour else (hour + 11) % 12 + 1
-        layout.hour.value.text = String.format(Locale.getDefault(), if (is24Hour) "%02d" else "%d", shownHour)
-        layout.minute.value.text = String.format(Locale.getDefault(), "%02d", minute)
-        layout.amPm.isVisible = !is24Hour
-        layout.amPm.text = DateFormat.format("a", pickerTime())
 
         // Only a time still to come can be scheduled
         val future = pickerTime() > System.currentTimeMillis()
@@ -167,8 +142,8 @@ class ScheduleDialog(
     }
 
     private fun pickerTime(): Long = (layout.calendar.picked.clone() as Calendar).apply {
-        set(Calendar.HOUR_OF_DAY, hour)
-        set(Calendar.MINUTE, minute)
+        set(Calendar.HOUR_OF_DAY, steppers.hour)
+        set(Calendar.MINUTE, steppers.minute)
         set(Calendar.SECOND, 0)
         set(Calendar.MILLISECOND, 0)
     }.timeInMillis
@@ -179,11 +154,9 @@ class ScheduleDialog(
     }
 
     companion object {
-        private const val MINUTE_STEP = 5
         private const val MORNING_HOUR = 8
         private const val AFTERNOON_HOUR = 14
         private const val EVENING_HOUR = 20
-        private const val BOX_ALPHA = 0x24
         private const val DISABLED_ALPHA = 0.38f
 
         /** [days] from today, on the hour [hour] */
