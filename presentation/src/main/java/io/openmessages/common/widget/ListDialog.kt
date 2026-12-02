@@ -91,6 +91,16 @@ class ListDialog(private val context: Activity) : AlertDialog(context) {
             }
         }
 
+    /** The colour of the buttons, as those of the app's other dialogs */
+    var accent: Int? = null
+        set(value) {
+            field = value
+            value?.let { color ->
+                view.positiveButton.setTextColor(color)
+                view.negativeButton.setTextColor(color)
+            }
+        }
+
     var cancelListener: (() -> Unit)? = null
         set(value) {
             field = value

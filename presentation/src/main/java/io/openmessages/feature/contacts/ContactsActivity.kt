@@ -101,6 +101,7 @@ class ContactsActivity : ThemedActivity(), ContactsContract {
             negativeButton = R.string.compose_number_picker_once
             negativeButtonListener = { phoneNumberActionIntent.onNext(PhoneNumberAction.JUST_ONCE) }
             cancelListener = { phoneNumberActionIntent.onNext(PhoneNumberAction.CANCEL) }
+            accent = colors.theme().theme
         }
     }
 
