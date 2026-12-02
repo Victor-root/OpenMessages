@@ -62,7 +62,12 @@ class ScheduleDialog(
         setView(layout.root)
 
         val now = Calendar.getInstance()
-        val inAnHour = (now.clone() as Calendar).apply { add(Calendar.HOUR_OF_DAY, 1) }
+        // On the minute, as every other time picked here
+        val inAnHour = (now.clone() as Calendar).apply {
+            add(Calendar.HOUR_OF_DAY, 1)
+            set(Calendar.SECOND, 0)
+            set(Calendar.MILLISECOND, 0)
+        }
         addOption(R.drawable.ic_av_timer_black_24dp, R.string.compose_schedule_in_hour, inAnHour)
         if (now.get(Calendar.HOUR_OF_DAY) < EVENING_HOUR - 1) {
             addOption(R.drawable.ic_schedule_black_24dp, R.string.compose_schedule_tonight, at(0, EVENING_HOUR))
@@ -71,11 +76,14 @@ class ScheduleDialog(
         addOption(R.drawable.ic_event_black_24dp, R.string.compose_schedule_tomorrow_afternoon, at(1, AFTERNOON_HOUR))
         addOption(R.drawable.ic_calendar_event, R.string.compose_schedule_custom, null)
 
-        // The calendar's page opens on the next five minutes past an hour from now
-        inAnHour.add(Calendar.MINUTE, (MINUTE_STEP - inAnHour.get(Calendar.MINUTE) % MINUTE_STEP) % MINUTE_STEP)
-        hour = inAnHour.get(Calendar.HOUR_OF_DAY)
-        minute = inAnHour.get(Calendar.MINUTE)
-        layout.calendar.picked.timeInMillis = inAnHour.timeInMillis
+        // The calendar's page opens on the next five minutes past an hour from now. A copy, as the
+        // "in 1 hour" option keeps the time it shows.
+        val pageTime = (inAnHour.clone() as Calendar).apply {
+            add(Calendar.MINUTE, (MINUTE_STEP - get(Calendar.MINUTE) % MINUTE_STEP) % MINUTE_STEP)
+        }
+        hour = pageTime.get(Calendar.HOUR_OF_DAY)
+        minute = pageTime.get(Calendar.MINUTE)
+        layout.calendar.picked.timeInMillis = pageTime.timeInMillis
         layout.calendar.picked.set(Calendar.HOUR_OF_DAY, 0)
         layout.calendar.picked.set(Calendar.MINUTE, 0)
         layout.calendar.month.timeInMillis = layout.calendar.picked.timeInMillis
