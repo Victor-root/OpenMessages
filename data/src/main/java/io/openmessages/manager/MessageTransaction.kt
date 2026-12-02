@@ -126,7 +126,7 @@ object MessageTransaction {
     fun outgoingText(body: String?, signature: String, stripUnicode: Boolean): String? {
         var text = body
         if (signature.isNotEmpty())
-            text += "\n$signature"
+            text = if (text.isNullOrEmpty()) signature else "$text\n$signature"
 
         if (stripUnicode)
             text = StripAccents.stripAccents(text)

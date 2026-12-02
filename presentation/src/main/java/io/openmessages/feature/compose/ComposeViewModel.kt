@@ -41,6 +41,7 @@ import io.openmessages.contentproviders.MmsPartProvider
 import io.openmessages.interactor.MarkUnarchived
 import io.openmessages.manager.BluetoothMicManager
 import io.openmessages.manager.MediaRecorderManager
+import io.openmessages.manager.MessageTransaction
 import io.openmessages.manager.MediaRecorderManager.AUDIO_FILE_PREFIX
 import io.openmessages.manager.MediaRecorderManager.AUDIO_FILE_SUFFIX
 import io.openmessages.R
@@ -173,6 +174,7 @@ class ComposeViewModel @Inject constructor(
 
     private var shouldShowContacts = threadId == 0L && addresses.isEmpty()
     private var showScheduledToast = false
+    private var sharedTextThreadId: Long? = null
 
     private var bluetoothMicManager: BluetoothMicManager? = null
 
@@ -705,7 +707,7 @@ class ComposeViewModel @Inject constructor(
                     val text = message.getText().let { if (message.isMe()) it.removeSignature() else it }
                     navigator.showCompose(
                         text,
-                        message.parts.filter { !it.isSmil() }.mapNotNull { it.getUri() }
+                        message.parts.filter { !(it.isSmil() || it.isText()) }.mapNotNull { it.getUri() }
                     )
                 }
                 Unit
@@ -890,7 +892,13 @@ class ComposeViewModel @Inject constructor(
             .mapNotNull { messages -> messages.firstOrNull() }
             // copy text from copy of message being cancelled, without the signature it was saved with,
             // or sending it again would add the signature a second time
-            .doOnNext { message -> view.setDraft(message.getText(false).removeSignature()) }
+            .withLatestFrom(view.textChangedIntent) { message, typed ->
+                // what was typed since the message was sent stays, after the cancelled text
+                view.setDraft(listOf(message.getText(false).removeSignature(), typed.toString())
+                    .filter { it.isNotBlank() }
+                    .joinToString("\n"))
+                message
+            }
             .observeOn(Schedulers.io())
             .map { message ->
                 // get attachments from copy of message and save locally to be attached to current
@@ -924,7 +932,7 @@ class ComposeViewModel @Inject constructor(
                         }
                     }
                     .let {
-                        listOfAttachments -> newState { copy(attachments = listOfAttachments) }
+                        listOfAttachments -> newState { copy(attachments = listOfAttachments + attachments) }
                     }
 
                 message.id
@@ -1117,20 +1125,18 @@ class ComposeViewModel @Inject constructor(
                 }
 
         conversation
-                .map { conversation -> conversation.draft }
+                .map { conversation -> conversation.id to conversation.draft }
                 .distinctUntilChanged()
                 .autoDispose(view.scope())
-                .subscribe { draft ->
-
-                    // If text was shared into the conversation, it should take priority over the
-                    // existing draft
-                    //
-                    // TODO: Show dialog warning user about overwriting draft
-                    if (sharedText.isNotBlank()) {
+                .subscribe { (threadId, draft) ->
+                    // Text shared into a conversation takes the place of its draft when it is first
+                    // shown. Its edits are saved as the draft from then on, and must not be undone.
+                    if (sharedText.isNotBlank() && threadId != sharedTextThreadId) {
                         view.setDraft(sharedText)
                     } else {
                         view.setDraft(draft)
                     }
+                    sharedTextThreadId = threadId
                 }
 
         // set canSend state depending on if there is text input or an attachment
@@ -1152,7 +1158,9 @@ class ComposeViewModel @Inject constructor(
         // Show the remaining character counter when necessary
         view.textChangedIntent
                 .observeOn(Schedulers.computation())
-                .mapNotNull { draft -> tryOrNull { SmsMessage.calculateLength(draft, prefs.unicode.get()) } }
+                // counted as it will be sent, signature included
+                .map { draft -> MessageTransaction.outgoingText(draft.toString(), prefs.signature.get(), prefs.unicode.get()).orEmpty() }
+                .mapNotNull { text -> tryOrNull { SmsMessage.calculateLength(text, prefs.unicode.get()) } }
                 .map { array ->
                     val messages = array[0]
                     val remaining = array[2]
@@ -1541,7 +1549,11 @@ class ComposeViewModel @Inject constructor(
 
     private fun String.removeSignature(): String {
         val signature = prefs.signature.get()
-        return if (signature.isEmpty()) this else removeSuffix("\n$signature")
+        return when {
+            signature.isEmpty() -> this
+            this == signature -> ""
+            else -> removeSuffix("\n$signature")
+        }
     }
 
     override fun onCleared() {
