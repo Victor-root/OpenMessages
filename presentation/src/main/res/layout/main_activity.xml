@@ -264,7 +264,7 @@
             android:layout_marginBottom="80dp"
             android:layout_marginEnd="24dp"
             android:background="@drawable/circle"
-            android:contentDescription="@null"
+            android:contentDescription="@string/main_scroll_to_top_cd"
             android:elevation="8dp"
             android:padding="8dp"
             android:src="@drawable/ic_keyboard_arrow_up_black_24dp"

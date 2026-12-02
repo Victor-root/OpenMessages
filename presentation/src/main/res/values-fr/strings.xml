@@ -52,6 +52,7 @@
     <string name="main_search_close_cd">Fermer la recherche</string>
     <string name="main_search_clear_cd">Effacer la recherche</string>
     <string name="main_sim_cd">Carte SIM %d</string>
+    <string name="main_scroll_to_top_cd">Revenir en haut de la liste</string>
     <plurals name="main_title_selected">
         <item quantity="one">%d sélectionnée</item>
         <item quantity="many">%d sélectionnées</item>

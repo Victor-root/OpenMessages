@@ -60,6 +60,7 @@
     <string name="main_search_close_cd">Close search</string>
     <string name="main_search_clear_cd">Clear search</string>
     <string name="main_sim_cd">SIM %d</string>
+    <string name="main_scroll_to_top_cd">Back to the top of the list</string>
     <plurals name="main_title_selected">
         <item quantity="one">%d selected</item>
         <item quantity="other">%d selected</item>
