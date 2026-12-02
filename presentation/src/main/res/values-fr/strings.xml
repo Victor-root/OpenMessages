@@ -82,7 +82,7 @@
     <string name="archived_empty_text">Vos conversations archivées apparaîtront ici</string>
     <string name="main_fab_cd">Débuter une nouvelle conversation</string>
     <string name="main_default_sms_title">Réapprenez à aimer les textos</string>
-    <string name="main_default_sms_message">Faire de Open Messages votre appli SMS par défaut</string>
+    <string name="main_default_sms_message">Faire d’Open Messages votre appli SMS par défaut</string>
     <string name="main_default_sms_change">Changer</string>
     <string name="main_permission_required">Autorisation requise</string>
     <string name="main_permission_sms">Open Messages a besoin de l’autorisation d’envoyer et de consulter les messages SMS</string>
@@ -435,7 +435,7 @@
     <string name="settings_diable_screenshots_summary">Empêche l’OS et les autres applications de prendre des captures d’écran de l’application.</string>
     <string name="settings_sync_title">Synchroniser les messages</string>
     <string name="settings_sync_summary">Resynchroniser les messages avec la base de données Android native</string>
-    <string name="settings_about_title">À propos de Open Messages</string>
+    <string name="settings_about_title">À propos d’Open Messages</string>
     <string name="settings_version">Version %s</string>
     <string name="settings_logging_enabled">Journal de débogage activé</string>
     <string name="settings_logging_disabled">Journal de débogage désactivé</string>
