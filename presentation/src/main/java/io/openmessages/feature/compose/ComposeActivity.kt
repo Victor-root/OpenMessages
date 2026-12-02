@@ -421,6 +421,11 @@ class ComposeActivity : ThemedActivity(), ComposeView {
                     binding.scheduledSend.setBackgroundTint(it.theme); binding.scheduledSend.setTint(it.textPrimary)
                     binding.recordAudioMsg.setBackgroundTint(it.theme); binding.recordAudioMsg.setTint(it.textPrimary)
 
+                    // The text cursor too, rather than the app's colour it was given at inflation
+                    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
+                        binding.message.textCursorDrawable?.mutate()?.setTint(colors.readableOnBackground(this, it.theme))
+                    }
+
                     // speech to text floating button
                     binding.speechToTextIconBorder.setBackgroundTint(it.theme)
                     binding.speechToTextIcon.setBackgroundTint(it.textPrimary)
