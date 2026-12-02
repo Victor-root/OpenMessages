@@ -107,7 +107,8 @@ class SyncRepositoryImpl @Inject constructor(
                     .filter { conversation ->
                         conversation.archived || conversation.blocked || conversation.pinned ||
                                 conversation.name.isNotEmpty() || conversation.blockingClient != null ||
-                                !conversation.blockReason.isNullOrEmpty() || conversation.draft.isNotEmpty()
+                                !conversation.blockReason.isNullOrEmpty() || conversation.draft.isNotEmpty() ||
+                                conversation.flagged || !conversation.sendAsGroup
                     }
                     .associateBy { conversation -> conversation.id }
                     .toMutableMap()
@@ -215,6 +216,8 @@ class SyncRepositoryImpl @Inject constructor(
                                     name = persistedConversation.name
                                     blockingClient = persistedConversation.blockingClient
                                     blockReason = persistedConversation.blockReason
+                                    flagged = persistedConversation.flagged
+                                    flagReason = persistedConversation.flagReason
                                     sendAsGroup = persistedConversation.sendAsGroup
                                     draft = persistedConversation.draft
                                     draftDate = persistedConversation.draftDate
