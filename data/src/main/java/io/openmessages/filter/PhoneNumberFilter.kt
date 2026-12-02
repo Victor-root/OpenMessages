@@ -27,8 +27,13 @@ class PhoneNumberFilter @Inject constructor(
 
     override fun filter(item: String, query: CharSequence): Boolean {
         val allCharactersDialable = query.all { phoneNumberUtils.isReallyDialable(it) }
-        return allCharactersDialable && (phoneNumberUtils.compare(item, query.toString()) ||
-                phoneNumberUtils.normalizeNumber(item).contains(phoneNumberUtils.normalizeNumber(query.toString())))
+        if (!allCharactersDialable) return false
+
+        val normalizedQuery = phoneNumberUtils.normalizeNumber(query.toString())
+        return phoneNumberUtils.compare(item, query.toString()) ||
+                phoneNumberUtils.normalizeNumber(item).contains(normalizedQuery) ||
+                // The start of a number as it is dialled at home, "06 12" for +33 6 12 34 56 78
+                phoneNumberUtils.normalizeNumber(phoneNumberUtils.formatNumberNational(item)).contains(normalizedQuery)
     }
 
 }
