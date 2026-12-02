@@ -45,6 +45,7 @@ import io.openmessages.common.util.extensions.toPerson
 import io.openmessages.extensions.isImage
 import io.openmessages.feature.compose.ComposeActivity
 import io.openmessages.feature.quickreply.QuickReplyActivity
+import io.openmessages.manager.ActiveConversationManager
 import io.openmessages.manager.PermissionManager
 import io.openmessages.manager.ShortcutManager
 import io.openmessages.mapper.CursorToPartImpl
@@ -79,7 +80,8 @@ class NotificationManagerImpl @Inject constructor(
     private val permissions: PermissionManager,
     private val phoneNumberUtils: PhoneNumberUtils,
     private val contactRepo: ContactRepository,
-    private val shortcutManager: ShortcutManager
+    private val shortcutManager: ShortcutManager,
+    private val activeConversationManager: ActiveConversationManager
 ) : io.openmessages.manager.NotificationManager {
 
     companion object {
@@ -428,6 +430,11 @@ class NotificationManagerImpl @Inject constructor(
         val message = messageRepo.getMessage(messageId)
 
         if (message == null || !message.isFailedMessage()) {
+            return
+        }
+
+        // The conversation on screen already shows it failed, next to its button to send it again
+        if (activeConversationManager.getActiveConversation() == message.threadId) {
             return
         }
 
