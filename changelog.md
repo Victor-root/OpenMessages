@@ -51,6 +51,7 @@ A redesign and a rebuild. The whole app has a new look, sending and opening conv
 - **A tap on the custom colour square** picks that colour, without having to drag.
 - **A reply sent from the quick reply popup** no longer stays behind as a draft, on Android 9 and older.
 - **A video opened from a conversation** shows its picture again, not just a black screen over its sound.
+- **A light theme colour such as yellow** is darkened where it serves as text, so dialog buttons and links stay readable.
 - **The screen keeps clear of side system bars and camera cut-outs**, and the keyboard no longer takes the whole screen held sideways.
 - **Missing accessibility descriptions** added on several buttons.
 
