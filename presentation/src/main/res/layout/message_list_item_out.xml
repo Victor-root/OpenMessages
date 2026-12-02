@@ -226,18 +226,21 @@
 
             </RelativeLayout>
 
+            <!-- The status takes what room is left, so a long one in a large font wraps beside the
+                 retry button rather than pushing it out -->
             <LinearLayout
-                android:layout_width="wrap_content"
+                android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_gravity="end"
                 android:orientation="horizontal">
 
                 <io.openmessages.common.widget.AppTextView
                     android:id="@+id/status"
-                    android:layout_width="wrap_content"
+                    android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_gravity="center_vertical"
                     android:layout_marginEnd="12dp"
+                    android:layout_weight="1"
+                    android:gravity="end"
                     android:textColor="?android:attr/textColorSecondary"
                     app:textSize="tertiary"
                     tools:text="Sending..." />
@@ -246,6 +249,7 @@
                     android:id="@+id/resendIcon"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
+                    android:layout_gravity="center_vertical"
                     android:background="@drawable/circle"
                     android:backgroundTint="?attr/cardColor"
                     android:baselineAlignBottom="false"
