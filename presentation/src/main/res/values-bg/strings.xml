@@ -226,7 +226,6 @@
     <string name="compose_message_cancel">Отказ</string>
     <string name="compose_message_sim">Номер на SIM-картата</string>
     <string name="compose_message_item">Елемент на съобщението</string>
-    <string name="compose_message_attachment">Прикачен файл</string>
     <string name="compose_toast_drag_stt">Преместване на бутона за преобразуване на реч в текст на място по желание</string>
     <string name="message_status_sending">Изпращане…</string>
     <string name="message_status_delivered">Доставено %s</string>

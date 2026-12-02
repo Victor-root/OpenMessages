@@ -247,7 +247,6 @@
     <string name="compose_message_send_now">Pošalji sada</string>
     <string name="compose_message_sim">Broj SIM-a</string>
     <string name="compose_message_item">Stavka poruke</string>
-    <string name="compose_message_attachment">Privitak</string>
     <string name="compose_toast_drag_stt">Premjestite gumb za diktiranje kamo god želite</string>
     <string name="message_status_sending">Slanje…</string>
     <string name="message_status_delivered">Isporučeno %s</string>

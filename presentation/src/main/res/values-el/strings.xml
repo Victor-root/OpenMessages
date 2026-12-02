@@ -240,7 +240,6 @@
     <string name="compose_message_send_now">Αποστολή τώρα</string>
     <string name="compose_message_sim">Αριθμός SIM</string>
     <string name="compose_message_item">Στοιχείο μηνύματος</string>
-    <string name="compose_message_attachment">Συνημμένο</string>
     <string name="compose_toast_drag_stt">Μετακινήστε το κουμπί υπαγόρευσης όπου θέλετε</string>
     <string name="message_status_sending">Αποστολή…</string>
     <string name="message_status_delivered">Παραδόθηκε: %s</string>

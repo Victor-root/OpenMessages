@@ -230,7 +230,6 @@
     <string name="compose_message_send_now">今すぐ送信</string>
     <string name="compose_message_sim">SIM 番号</string>
     <string name="compose_message_item">メッセージ項目</string>
-    <string name="compose_message_attachment">添付ファイル</string>
     <string name="compose_toast_drag_stt">音声入力ボタンは好きな場所に移動できます</string>
     <string name="message_status_sending">送信中…</string>
     <string name="message_status_delivered">%s を配信しました</string>

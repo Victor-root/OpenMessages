@@ -218,7 +218,6 @@
     <string name="compose_message_send_now">Skicka nu</string>
     <string name="compose_message_sim">SIM-nummer</string>
     <string name="compose_message_item">Meddelandeobjekt</string>
-    <string name="compose_message_attachment">Bilaga</string>
     <string name="compose_toast_drag_stt">Flytta knappen för tal till text vart du vill</string>
     <string name="message_status_sending">Skickar…</string>
     <string name="message_status_delivered">Levererade %s</string>

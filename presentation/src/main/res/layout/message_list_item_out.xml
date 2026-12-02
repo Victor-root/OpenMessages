@@ -239,7 +239,6 @@
                     android:layout_height="wrap_content"
                     android:layout_gravity="center_vertical"
                     android:layout_marginEnd="12dp"
-                    android:contentDescription="@string/compose_message_attachment"
                     android:textColor="?android:attr/textColorSecondary"
                     app:textSize="tertiary"
                     tools:text="Sending..." />

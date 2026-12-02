@@ -551,7 +551,6 @@
     <string name="compose_message_cancel">Avbryt</string>
     <string name="compose_message_send_now">Send nå</string>
     <string name="compose_message_sim">SIM-nummer</string>
-    <string name="compose_message_attachment">Vedlegg</string>
     <string name="attachment_missing">Mangler</string>
     <string name="scheduled_send_cd">Planlegg denne meldingen</string>
     <string name="settings_notification_previews_summary">Vis navn og melding</string>

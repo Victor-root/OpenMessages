@@ -240,7 +240,6 @@
     <string name="compose_message_send_now">இப்போது அனுப்பு</string>
     <string name="compose_message_sim">SIM எண்</string>
     <string name="compose_message_item">செய்தி உருப்படி</string>
-    <string name="compose_message_attachment">இணைப்பு</string>
     <string name="compose_toast_drag_stt">பேச்சிலிருந்து உரை பொத்தானை விரும்பிய இடத்திற்கு நகர்த்து</string>
     <string name="message_status_sending">அனுப்புகிறது…</string>
     <string name="message_status_delivered">%s வழங்கப்பட்டது</string>

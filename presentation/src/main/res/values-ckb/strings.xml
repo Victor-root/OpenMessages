@@ -222,7 +222,6 @@
     <string name="compose_message_send_now">ئێستا بینێرە</string>
     <string name="compose_message_sim">ژمارەی SIM</string>
     <string name="compose_message_item">بڕگەی نامە</string>
-    <string name="compose_message_attachment">هاوپێچ</string>
     <string name="compose_toast_drag_stt">دوگمەی گۆڕینی قسە بۆ دەق بۆ هەر شوێنێک دەتەوێت بجوڵێنە</string>
     <string name="message_status_sending">دەنێردرێت…</string>
     <string name="message_status_delivered">گەیشت %s</string>

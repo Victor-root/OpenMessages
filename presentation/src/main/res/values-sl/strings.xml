@@ -254,7 +254,6 @@
     <string name="compose_message_send_now">Pošlji zdaj</string>
     <string name="compose_message_sim">Številka kartice SIM</string>
     <string name="compose_message_item">Element sporočila</string>
-    <string name="compose_message_attachment">Priponka</string>
     <string name="compose_toast_drag_stt">Gumb za narekovanje premaknite, kamor želite</string>
     <string name="message_status_sending">Pošiljanje…</string>
     <string name="message_status_delivered">Dostavljeno %s</string>

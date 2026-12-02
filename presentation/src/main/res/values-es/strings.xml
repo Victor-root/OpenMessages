@@ -575,7 +575,6 @@
     <string name="compose_message_send_now">Enviar ahora</string>
     <string name="compose_message_sim">Número de SIM</string>
     <string name="compose_message_item">Elemento de mensaje</string>
-    <string name="compose_message_attachment">Adjunto</string>
     <string name="compose_toast_drag_stt">Mueve el botón de voz a texto a cualquier lugar que desees</string>
     <string name="message_body_too_long_to_display">⚠ El mensaje es largo. Copia o guarda para ver el texto completo.</string>
     <string name="conversation_menu">Opciones de la conversación</string>

@@ -240,7 +240,6 @@
     <string name="compose_message_send_now">এখনই পাঠাও</string>
     <string name="compose_message_sim">SIM নম্বর</string>
     <string name="compose_message_item">বার্তার আইটেম</string>
-    <string name="compose_message_attachment">সংযুক্তি</string>
     <string name="compose_toast_drag_stt">কথা থেকে লেখার বোতামটি যেখানে খুশি সরাও</string>
     <string name="message_status_sending">পাঠানো হচ্ছে…</string>
     <string name="message_status_delivered">প্রেরিত হয়েছে: %s</string>

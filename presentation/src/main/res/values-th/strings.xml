@@ -233,7 +233,6 @@
     <string name="compose_message_send_now">ส่งเลย</string>
     <string name="compose_message_sim">หมายเลข SIM</string>
     <string name="compose_message_item">รายการข้อความ</string>
-    <string name="compose_message_attachment">ไฟล์แนบ</string>
     <string name="compose_toast_drag_stt">ย้ายปุ่มแปลงเสียงเป็นข้อความไปไว้ตรงไหนก็ได้</string>
     <string name="message_status_sending">กำลังส่ง...</string>
     <string name="message_status_delivered">%s ถูกส่งแล้ว</string>

@@ -630,7 +630,6 @@
     <string name="compose_message_send_now">أرسل الآن</string>
     <string name="compose_message_sim">رقم الشريحة</string>
     <string name="compose_message_item">بند الرسالة</string>
-    <string name="compose_message_attachment">الملحق</string>
     <string name="compose_toast_drag_stt">انقل زر تحويل الكلام إلى نص إلى أي مكان تريده</string>
     <string name="message_body_too_long_to_display">⚠ الرسالة طويلة. انسخها أو احفظها لعرض النص الكامل</string>
     <string name="conversation_menu">خيارات المحادثة</string>

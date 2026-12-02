@@ -240,7 +240,6 @@
     <string name="compose_message_send_now">Lähetä nyt</string>
     <string name="compose_message_sim">SIM-numero</string>
     <string name="compose_message_item">Viestikohde</string>
-    <string name="compose_message_attachment">Liite</string>
     <string name="compose_toast_drag_stt">Siirrä puheentunnistuspainike haluamaasi paikkaan</string>
     <string name="message_status_sending">Lähetetään…</string>
     <string name="message_status_delivered">Toimitettu: %s</string>

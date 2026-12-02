@@ -565,7 +565,6 @@
     <string name="compose_message_cancel">İptal et</string>
     <string name="compose_message_send_now">Şimdi gönder</string>
     <string name="compose_message_sim">SIM numarası</string>
-    <string name="compose_message_attachment">Ek</string>
     <string name="compose_toast_drag_stt">Sesle yazma butonunu istediğiniz yere taşıyın</string>
     <string name="message_body_too_long_to_display">⚠ İleti çok uzun. Metnin tümü için Kopyala ya da Kaydet</string>
     <string name="conversation_menu">Konuşma seçenekleri</string>

@@ -233,7 +233,6 @@
     <string name="compose_message_send_now">立即傳送</string>
     <string name="compose_message_sim">SIM 卡號碼</string>
     <string name="compose_message_item">訊息項目</string>
-    <string name="compose_message_attachment">附件</string>
     <string name="compose_toast_drag_stt">您可以將語音輸入按鈕移到任何位置</string>
     <string name="message_status_sending">正在發送…</string>
     <string name="message_status_delivered">已傳遞 %s</string>

@@ -222,7 +222,6 @@
     <string name="compose_message_send_now">ഇപ്പോൾ അയയ്ക്കുക</string>
     <string name="compose_message_sim">SIM നമ്പർ</string>
     <string name="compose_message_item">സന്ദേശ ഇനം</string>
-    <string name="compose_message_attachment">അറ്റാച്ച്‌മെന്റ്</string>
     <string name="compose_toast_drag_stt">സംസാരം-ടെക്സ്റ്റ് ബട്ടൺ നിങ്ങൾക്കിഷ്ടമുള്ളിടത്തേക്ക് നീക്കുക</string>
     <string name="message_status_sending">അയയ്ക്കുന്നു…</string>
     <string name="message_status_delivered">%s-ന് ഡെലിവർ ചെയ്തു</string>

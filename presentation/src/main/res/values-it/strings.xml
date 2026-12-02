@@ -540,7 +540,6 @@
     </string-array>
     <string name="menu_mms_part_share">Condividi</string>
     <string name="compose_message_cancel">Annulla</string>
-    <string name="compose_message_attachment">Allegato</string>
     <string name="message_content_filters_dialog_regex_switch">Espressione regolare</string>
     <string name="messageLinkHandling_dialog_negative">No</string>
     <string name="all_conversations_widget_title">Tutte le conversazioni</string>

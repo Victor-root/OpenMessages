@@ -572,7 +572,6 @@
     <string name="conversation_menu_media">دیدن همه رسانه‌ها</string>
     <string name="media_title">رسانه</string>
     <string name="media_empty">نگاره‌ها و ویدیوهای هم‌رسانی‌شده در این گفتگو اینجا نمایش داده می‌شوند</string>
-    <string name="compose_message_attachment">پیوست</string>
     <string name="scheduled_send_cd">برنامه‌ریزی این پیام</string>
     <string name="attachment_missing">ناپیدا</string>
     <string name="settings_system_show_stt_title">نمایش بندیمه گفتار به نوشتار</string>
