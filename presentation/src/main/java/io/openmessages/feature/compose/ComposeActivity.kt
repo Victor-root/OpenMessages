@@ -112,6 +112,7 @@ import io.openmessages.databinding.ComposeActivityBinding
 import io.openmessages.databinding.ComposeAttachSheetBinding
 import io.openmessages.util.DisplayNames
 import io.openmessages.util.Preferences
+import io.openmessages.util.tryOrNull
 import io.reactivex.rxjava3.android.schedulers.AndroidSchedulers
 import io.reactivex.rxjava3.core.Observable
 import io.reactivex.rxjava3.disposables.Disposable
@@ -296,7 +297,12 @@ class ComposeActivity : ThemedActivity(), ComposeView {
         }
     }
 
-    private val camera = launcher { cameraDestination?.let(attachAnyFileSelectedIntent::onNext) }
+    private val camera = registerForActivityResult(StartActivityForResult()) { result ->
+        val destination = cameraDestination ?: return@registerForActivityResult
+        if (result.resultCode == Activity.RESULT_OK) attachAnyFileSelectedIntent.onNext(destination)
+        // The entry made for a photo never taken would stay in the phone's gallery, empty
+        else tryOrNull { contentResolver.delete(destination, null, null) }
+    }
 
     private val gallery = launcher { data ->
         data?.clipData?.itemCount
