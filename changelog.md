@@ -47,6 +47,7 @@ A redesign and a rebuild. The whole app has a new look, sending and opening conv
 - **A tap on a conversation in the home screen widget** opens it again on Android 16.
 - **Search finds a name typed with its accents**, and a contact from the start of their number as dialled at home ("06 12…").
 - **A link no app on the phone can open** says so instead of closing the app.
+- **Links in a blocked conversation**, a phishing one among them, can no longer be opened from it.
 - **The conversation list stays at its top** when its first conversation is read with unread conversations shown first.
 - **Conversations holding a draft** are listed with the latest written first, instead of in the order of their draft's text.
 - **A tap on the custom colour square** picks that colour, without having to drag.
