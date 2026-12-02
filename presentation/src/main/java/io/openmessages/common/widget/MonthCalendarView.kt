@@ -21,13 +21,20 @@ package io.openmessages.common.widget
 import android.content.Context
 import android.graphics.Canvas
 import android.graphics.Paint
+import android.graphics.Rect
 import android.graphics.Typeface
+import android.os.Bundle
 import android.util.AttributeSet
 import android.util.TypedValue
 import android.view.MotionEvent
 import android.view.View
+import android.view.accessibility.AccessibilityEvent
+import androidx.core.view.ViewCompat
+import androidx.core.view.accessibility.AccessibilityNodeInfoCompat
+import androidx.customview.widget.ExploreByTouchHelper
 import io.openmessages.common.util.extensions.dpToPx
 import io.openmessages.common.util.extensions.resolveThemeColor
+import java.text.DateFormat
 import java.text.SimpleDateFormat
 import java.util.Calendar
 import java.util.Locale
@@ -86,6 +93,9 @@ class MonthCalendarView @JvmOverloads constructor(
         (0 until 7).map { format.format(day.time).also { day.add(Calendar.DAY_OF_YEAR, 1) } }
     }
 
+    /** Each day as TalkBack finds it, since they are drawn rather than views */
+    private val dayNodes = Days().also { ViewCompat.setAccessibilityDelegate(this, it) }
+
     /** The face of the days and weekdays, the app's text one as given by a text beside them */
     fun setTypeface(typeface: Typeface?) {
         regular = Typeface.create(typeface, Typeface.NORMAL)
@@ -108,6 +118,7 @@ class MonthCalendarView @JvmOverloads constructor(
         if (moved.before(firstMonth)) return
         month.timeInMillis = moved.timeInMillis
         invalidate()
+        dayNodes.invalidateRoot()
     }
 
     /** Whether there is a month to go back to */
@@ -131,7 +142,7 @@ class MonthCalendarView @JvmOverloads constructor(
         }
 
         val day = (month.clone() as Calendar)
-        val lead = (day.get(Calendar.DAY_OF_WEEK) - firstDayOfWeek + 7) % 7
+        val lead = lead()
         val days = day.getActualMaximum(Calendar.DAY_OF_MONTH)
         val radius = cell * 0.42f
 
@@ -168,25 +179,71 @@ class MonthCalendarView @JvmOverloads constructor(
         if (event.action == MotionEvent.ACTION_DOWN) return true
         if (event.action != MotionEvent.ACTION_UP) return super.onTouchEvent(event)
 
-        val row = ((event.y - headerHeight) / cell).toInt()
-        val column = (event.x / (width / 7f)).toInt().coerceIn(0, 6)
-        if (event.y < headerHeight || row !in 0 until WEEKS) return true
-
-        val lead = (month.get(Calendar.DAY_OF_WEEK) - firstDayOfWeek + 7) % 7
-        val date = row * 7 + column - lead + 1
-        if (date !in 1..month.getActualMaximum(Calendar.DAY_OF_MONTH)) return true
-
-        val day = (month.clone() as Calendar).apply { set(Calendar.DAY_OF_MONTH, date) }
-        if (day.before(firstDay)) return true
-
-        picked.timeInMillis = day.timeInMillis
-        invalidate()
-        performClick()
-        onDayPicked?.invoke(day)
+        dateAt(event.x, event.y)?.let { date -> if (pick(date)) performClick() }
         return true
     }
 
     override fun performClick(): Boolean = super.performClick()
+
+    override fun dispatchHoverEvent(event: MotionEvent): Boolean =
+        dayNodes.dispatchHoverEvent(event) || super.dispatchHoverEvent(event)
+
+    /** Where the days of the month start in the grid */
+    private fun lead() = (month.get(Calendar.DAY_OF_WEEK) - firstDayOfWeek + 7) % 7
+
+    /** The date of the month shown under [x], [y], if a day is there */
+    private fun dateAt(x: Float, y: Float): Int? {
+        if (y < headerHeight) return null
+        val row = ((y - headerHeight) / cell).toInt()
+        val column = (x / (width / 7f)).toInt().coerceIn(0, 6)
+        return (row * 7 + column - lead() + 1)
+            .takeIf { row in 0 until WEEKS && it in 1..month.getActualMaximum(Calendar.DAY_OF_MONTH) }
+    }
+
+    private fun dayOf(date: Int) = (month.clone() as Calendar).apply { set(Calendar.DAY_OF_MONTH, date) }
+
+    /** Picks [date] of the month shown, unless it is already past */
+    private fun pick(date: Int): Boolean {
+        val day = dayOf(date)
+        if (day.before(firstDay)) return false
+
+        picked.timeInMillis = day.timeInMillis
+        invalidate()
+        dayNodes.invalidateRoot()
+        dayNodes.sendEventForVirtualView(date, AccessibilityEvent.TYPE_VIEW_CLICKED)
+        onDayPicked?.invoke(day)
+        return true
+    }
+
+    /** The days of the month shown, each a virtual view named by its full date */
+    private inner class Days : ExploreByTouchHelper(this) {
+        private val dateFormat = DateFormat.getDateInstance(DateFormat.FULL)
+        private val bounds = Rect()
+
+        override fun getVirtualViewAt(x: Float, y: Float): Int = dateAt(x, y) ?: INVALID_ID
+
+        override fun getVisibleVirtualViews(virtualViewIds: MutableList<Int>) {
+            virtualViewIds += 1..month.getActualMaximum(Calendar.DAY_OF_MONTH)
+        }
+
+        override fun onPopulateNodeForVirtualView(virtualViewId: Int, node: AccessibilityNodeInfoCompat) {
+            val day = dayOf(virtualViewId)
+            val index = lead() + virtualViewId - 1
+            val columnWidth = width / 7f
+            bounds.set((columnWidth * (index % 7)).toInt(), headerHeight + cell * (index / 7),
+                (columnWidth * (index % 7 + 1)).toInt(), headerHeight + cell * (index / 7 + 1))
+
+            node.contentDescription = dateFormat.format(day.time)
+            @Suppress("DEPRECATION") // ExploreByTouchHelper still requires the bounds in the parent
+            node.setBoundsInParent(bounds)
+            node.isSelected = sameDay(day, picked)
+            node.isEnabled = !day.before(firstDay)
+            if (node.isEnabled) node.addAction(AccessibilityNodeInfoCompat.ACTION_CLICK)
+        }
+
+        override fun onPerformActionForVirtualView(virtualViewId: Int, action: Int, arguments: Bundle?): Boolean =
+            action == AccessibilityNodeInfoCompat.ACTION_CLICK && pick(virtualViewId)
+    }
 
     private fun sameDay(a: Calendar, b: Calendar) =
         a.get(Calendar.YEAR) == b.get(Calendar.YEAR) && a.get(Calendar.DAY_OF_YEAR) == b.get(Calendar.DAY_OF_YEAR)
