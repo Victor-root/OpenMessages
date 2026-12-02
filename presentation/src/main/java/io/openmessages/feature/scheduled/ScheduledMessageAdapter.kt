@@ -97,7 +97,7 @@ class ScheduledMessageAdapter @Inject constructor(
             Recipient(address = address, contactLookupKey = contact?.lookupKey).apply { this.contact = contact }
         }
 
-        holder.binding.recipients.text = message.recipients.joinToString(",") { address ->
+        holder.binding.recipients.text = message.recipients.joinToString(", ") { address ->
             contactCache[address]?.name?.takeIf { it.isNotBlank() } ?: displayNames.number(address)
         }
 
