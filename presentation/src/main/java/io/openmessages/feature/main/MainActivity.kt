@@ -970,4 +970,14 @@ class MainActivity : ThemedActivity(), MainView {
         private const val LIST_GUTTER_DP = 12
     }
 
+    override fun onSaveInstanceState(outState: Bundle) {
+        conversationsAdapter.saveSelection(outState)
+        super.onSaveInstanceState(outState)
+    }
+
+    override fun onRestoreInstanceState(savedInstanceState: Bundle) {
+        super.onRestoreInstanceState(savedInstanceState)
+        conversationsAdapter.restoreSelection(savedInstanceState)
+    }
+
 }

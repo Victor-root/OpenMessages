@@ -18,6 +18,7 @@
  */
 package io.openmessages.common.base
 
+import android.os.Bundle
 import android.view.View
 import androidx.recyclerview.widget.DiffUtil
 import androidx.recyclerview.widget.RecyclerView
@@ -100,6 +101,23 @@ abstract class BaseAdapter<T, VHT : RecyclerView.ViewHolder> : RecyclerView.Adap
         notifyDataSetChanged()
     }
 
+    /** Keeps the selection in [outState], for [restoreSelection] once the screen is rebuilt */
+    fun saveSelection(outState: Bundle) {
+        outState.putLongArray(SELECTION_KEY, selection.toLongArray())
+    }
+
+    /**
+     * Selects again what [saveSelection] kept, such as after the phone is turned. The screen asks
+     * the new adapter what is selected, and a selection left only in its title would act on nothing.
+     */
+    fun restoreSelection(savedInstanceState: Bundle) {
+        val ids = savedInstanceState.getLongArray(SELECTION_KEY)?.takeIf { it.isNotEmpty() } ?: return
+        selection.clear()
+        selection += ids.toList()
+        selectionChanges.onNext(selection)
+        notifyDataSetChanged()
+    }
+
     fun toggleSelectAll() {
         val needToSelectAll = (selection.size != itemCount)
 
@@ -161,6 +179,10 @@ abstract class BaseAdapter<T, VHT : RecyclerView.ViewHolder> : RecyclerView.Adap
 
     protected open fun areContentsTheSame(old: T, new: T): Boolean {
         return old == new
+    }
+
+    private companion object {
+        const val SELECTION_KEY = "adapter_selection"
     }
 
 }

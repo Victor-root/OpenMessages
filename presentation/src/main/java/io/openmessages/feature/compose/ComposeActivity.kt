@@ -1183,12 +1183,14 @@ class ComposeActivity : ThemedActivity(), ComposeView {
 
     override fun onSaveInstanceState(outState: Bundle) {
         outState.putParcelable(ComposeView.CAMERA_DESTINATION_KEY, cameraDestination)
+        messageAdapter.saveSelection(outState)
         super.onSaveInstanceState(outState)
     }
 
     override fun onRestoreInstanceState(savedInstanceState: Bundle) {
         cameraDestination = BundleCompat.getParcelable(savedInstanceState, ComposeView.CAMERA_DESTINATION_KEY, Uri::class.java)
         super.onRestoreInstanceState(savedInstanceState)
+        messageAdapter.restoreSelection(savedInstanceState)
     }
 
     override fun focusMessage() {

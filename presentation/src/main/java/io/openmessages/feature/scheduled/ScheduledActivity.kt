@@ -168,4 +168,14 @@ class ScheduledActivity : ThemedActivity(), ScheduledView {
         finish()
     }
 
+    override fun onSaveInstanceState(outState: Bundle) {
+        scheduledMessageAdapter.saveSelection(outState)
+        super.onSaveInstanceState(outState)
+    }
+
+    override fun onRestoreInstanceState(savedInstanceState: Bundle) {
+        super.onRestoreInstanceState(savedInstanceState)
+        scheduledMessageAdapter.restoreSelection(savedInstanceState)
+    }
+
 }
