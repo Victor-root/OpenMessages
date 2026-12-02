@@ -80,6 +80,8 @@ class PhoneNumberUtils @Inject constructor(context: Context) {
         val parsed = number.takeIf { it.none(Char::isLetter) }
                 ?.let(::parse)
                 ?.takeIf { it.countryCode == phoneNumberUtil.getCountryCodeForRegion(countryCode) }
+                // a number that is not one of the country's would come out as bare digits
+                ?.takeIf(phoneNumberUtil::isValidNumber)
                 ?: return formatNumber(number)
         return phoneNumberUtil.format(parsed, PhoneNumberUtil.PhoneNumberFormat.NATIONAL)
     }
