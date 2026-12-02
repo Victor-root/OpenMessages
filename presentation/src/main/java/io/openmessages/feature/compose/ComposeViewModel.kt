@@ -516,7 +516,8 @@ class ComposeViewModel @Inject constructor(
 
         // Header quick-action button: perform whichever action is configured in Settings. Archive
         // and delete leave nothing to look at, so they close the screen (delete does so via the
-        // existing watch on the conversation above, once the underlying row is actually gone).
+        // existing watch on the conversation above, once the underlying row is actually gone), as
+        // does mark unread, which looked at would be read again at once.
         view.optionsItemIntent
             .filter { it == R.id.headerQuickAction }
             .withLatestFrom(conversation, BiFunction { _, conversation -> conversation.id })
@@ -525,7 +526,10 @@ class ComposeViewModel @Inject constructor(
                 when (prefs.headerQuickAction.get()) {
                     Preferences.HEADER_ACTION_ARCHIVE ->
                         markArchived.execute(listOf(threadId)) { newState { copy(hasError = true) } }
-                    Preferences.HEADER_ACTION_UNREAD -> markUnread.execute(listOf(threadId))
+                    Preferences.HEADER_ACTION_UNREAD -> {
+                        markUnread.execute(listOf(threadId))
+                        newState { copy(hasError = true) }
+                    }
                     Preferences.HEADER_ACTION_BLOCK -> view.showBlockingDialog(listOf(threadId), true)
                     Preferences.HEADER_ACTION_DELETE ->
                         newState { copy(dialog = ComposeDialog.DeleteConversation(threadId)) }
