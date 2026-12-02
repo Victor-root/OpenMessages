@@ -71,14 +71,16 @@ class RestoreBackupService : Service() {
 
     override fun onBind(intent: Intent?): IBinder? = null
 
-    override fun onStartCommand(intent: Intent, flags: Int, startId: Int): Int {
+    override fun onStartCommand(intent: Intent?, flags: Int, startId: Int): Int {
         super.onStartCommand(intent, flags, startId)
-        when (intent.action) {
+        when (intent?.action) {
             "${baseContext.packageName}.${ACTION_START}" -> start(intent)
             "${baseContext.packageName}.${ACTION_STOP}" -> stop()
         }
 
-        return START_STICKY
+        // A restore cut short by the app being killed can't take up where it stopped, so the
+        // service is not brought back without one
+        return START_NOT_STICKY
     }
 
     @SuppressLint("CheckResult")

@@ -865,6 +865,8 @@ class BackupRepositoryImpl @Inject constructor(
         // If a backup or restore is already running, or nothing was selected, don't do anything
         if (isBackupOrRestoreRunning() || categories.isEmpty()) return
 
+        // A stop asked of an earlier restore past its messages would otherwise end this one at once
+        stopFlag = false
         restoreProgress.onNext(BackupRepository.Progress.Parsing())
 
         val tree = documentTree(folder)
@@ -904,7 +906,8 @@ class BackupRepositoryImpl @Inject constructor(
                     true // a thrown failure still shouldn't abort the later categories
                 }
                 if (!completed) {
-                    // The user cancelled mid-restore
+                    // The user cancelled mid-restore: what was put back so far is still shown
+                    syncRestoredMessages()
                     restoreProgress.onNext(BackupRepository.Progress.Idle())
                     return
                 }
@@ -1169,14 +1172,20 @@ class BackupRepositoryImpl @Inject constructor(
             Timber.i("Skipped %d/%d messages already on the device", skippedCount, total)
         }
 
-        // Sync the messages, then wait for it to finish. syncMessages() does its database work on a
-        // background thread, so without this wait the conversation-overlay restore that follows would
-        // race an empty database (and the restore would report "finished" while the import is still going).
+        syncRestoredMessages()
+        return true
+    }
+
+    /**
+     * Syncs the messages put back into the system provider, then waits for it to finish. syncMessages()
+     * does its database work on a background thread, so without this wait the conversation-overlay
+     * restore that follows would race an empty database (and the restore would report "finished"
+     * while the import is still going).
+     */
+    private fun syncRestoredMessages() {
         restoreProgress.onNext(BackupRepository.Progress.Syncing())
         syncRepo.syncMessages()
         awaitSyncCompletion()
-
-        return true
     }
 
     /**
