@@ -46,11 +46,12 @@ fun RecyclerView.Adapter<*>.autoScrollToStart(recyclerView: RecyclerView) {
             }
         }
 
-        // A conversation sorted up to the top, by a new message or as unread with unread first,
-        // stays in view rather than going above a list kept at its top
+        // A list kept at its top stays there when its first conversation changes: one sorted up
+        // to the top, by a new message or as unread with unread first, stays in view rather than
+        // going above it, and one sorted down, read with unread first, is not followed down
         override fun onItemRangeMoved(fromPosition: Int, toPosition: Int, itemCount: Int) {
             val layoutManager = recyclerView.layoutManager as? LinearLayoutManager ?: return
-            if (!layoutManager.stackFromEnd && toPosition == 0 &&
+            if (!layoutManager.stackFromEnd && (toPosition == 0 || fromPosition == 0) &&
                     layoutManager.findFirstVisibleItemPosition() == 0) {
                 recyclerView.scrollToPosition(0)
             }
