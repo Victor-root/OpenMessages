@@ -258,7 +258,9 @@ class MessagesAdapter @Inject constructor(
         val previous = if (position == 0) null else getItemOrNull(position - 1)
         val next = if (position == itemCount - 1) null else getItemOrNull(position + 1)
 
-        val theme = when (message.isOutgoingMessage()) {
+        // Mine wear the conversation's colour, sent or not: a failed MMS, out of the outbox, took
+        // the app's colour from the phone's own number it carries as its address
+        val theme = when (message.isMe()) {
             true -> this.theme
             false -> colors.theme(contactCache[message.address])
         }
