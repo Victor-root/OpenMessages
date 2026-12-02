@@ -38,6 +38,7 @@ import io.openmessages.interactor.SpeakThreads
 import io.openmessages.interactor.SyncContacts
 import io.openmessages.manager.PermissionManager
 import io.openmessages.migration.AppMigration
+import io.openmessages.service.AutoDeleteService
 import io.openmessages.util.NightModeManager
 import io.openmessages.util.Preferences
 import io.openmessages.worker.AutoBackupWorker
@@ -107,8 +108,15 @@ class OpenMessagesApplication : Application(), HasAndroidInjector {
         // register, or re-register, housekeeping work manager
         HousekeepingWorker.register(applicationContext)
 
-        // register, or re-register, the automatic backup according to the saved frequency
-        AutoBackupWorker.register(applicationContext, prefs.backupFrequency.get())
+        // The automatic backup and deletion follow their settings, whether picked on their screen or
+        // brought back by restoring a backup's settings
+        prefs.backupFrequency.asObservable()
+            .subscribe { frequency -> AutoBackupWorker.register(applicationContext, frequency) }
+        prefs.autoDelete.asObservable()
+            .subscribe { days ->
+                if (days > 0) AutoDeleteService.scheduleJob(applicationContext)
+                else AutoDeleteService.cancelJob(applicationContext)
+            }
 
         // A contact edited while the app was away shows as soon as the app is back, whatever
         // screen it comes back to, rather than once Android reports the change, which can come

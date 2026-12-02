@@ -1,6 +1,5 @@
 package io.openmessages.feature.messageutils
 
-import android.content.Context
 import autodispose2.androidx.lifecycle.scope
 import autodispose2.autoDispose
 import io.openmessages.R
@@ -8,7 +7,6 @@ import io.openmessages.common.base.BasePresenter
 import io.openmessages.interactor.DeduplicateMessages
 import io.openmessages.interactor.DeleteOldMessages
 import io.openmessages.repository.MessageRepository
-import io.openmessages.service.AutoDeleteService
 import io.openmessages.util.Preferences
 import io.reactivex.rxjava3.android.schedulers.AndroidSchedulers
 import io.reactivex.rxjava3.kotlin.plusAssign
@@ -19,7 +17,6 @@ import java.util.concurrent.TimeUnit
 import javax.inject.Inject
 
 class MessageUtilsPresenter @Inject constructor(
-    private val context: Context,
     private val deduplicateMessages: DeduplicateMessages,
     private val prefs: Preferences,
     private val deleteOldMessages: DeleteOldMessages,
@@ -89,17 +86,10 @@ class MessageUtilsPresenter @Inject constructor(
 
                 runBlocking { view.showAutoDeleteWarningDialog(counts.values.sum()) }
             }
-            .doOnNext { maxAge ->
-                when (maxAge == 0) {
-                    true -> AutoDeleteService.cancelJob(context)
-                    false -> {
-                        AutoDeleteService.scheduleJob(context)
-                        deleteOldMessages.execute(Unit)
-                    }
-                }
-            }
+            // Set first: the deletion reads the age it deletes from
             .doOnNext(prefs.autoDelete::set)
+            .filter { maxAge -> maxAge > 0 }
             .autoDispose(view.scope())
-            .subscribe()
+            .subscribe { deleteOldMessages.execute(Unit) }
     }
 }

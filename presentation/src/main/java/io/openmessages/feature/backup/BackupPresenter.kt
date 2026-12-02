@@ -34,7 +34,6 @@ import io.openmessages.model.BackupFolder
 import io.openmessages.model.BackupItem
 import io.openmessages.repository.BackupRepository
 import io.openmessages.util.Preferences
-import io.openmessages.worker.AutoBackupWorker
 import io.reactivex.rxjava3.android.schedulers.AndroidSchedulers
 import io.reactivex.rxjava3.kotlin.plusAssign
 import io.reactivex.rxjava3.schedulers.Schedulers
@@ -98,10 +97,7 @@ class BackupPresenter @Inject constructor(
 
         view.autoBackupFrequencySelected()
                 .autoDispose(view.scope())
-                .subscribe { frequency ->
-                    prefs.backupFrequency.set(frequency)
-                    AutoBackupWorker.register(context, frequency)
-                }
+                .subscribe(prefs.backupFrequency::set)
 
         // Toggle whether backups are written as a single .zip archive
         view.zipClicks()

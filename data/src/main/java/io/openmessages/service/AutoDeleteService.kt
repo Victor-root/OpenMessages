@@ -22,6 +22,8 @@ class AutoDeleteService : JobService() {
 
         @SuppressLint("MissingPermission") // Added in [presentation]'s AndroidManifest.xml
         fun scheduleJob(context: Context) {
+            // Scheduling it again would start its day over, and at each launch put it off for good
+            if (context.jobScheduler.allPendingJobs.any { job -> job.id == JOB_ID }) return
             Timber.i("Scheduling job")
             val serviceComponent = ComponentName(context, AutoDeleteService::class.java)
             val periodicJob = JobInfo.Builder(JOB_ID, serviceComponent)
