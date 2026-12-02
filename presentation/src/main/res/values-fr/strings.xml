@@ -611,12 +611,12 @@
     </integer-array>
     <string-array name="mms_sizes">
         <item>Automatique</item>
-        <item>100KB</item>
-        <item>200KB</item>
-        <item>300KB</item>
-        <item>600KB</item>
-        <item>1000KB</item>
-        <item>2000KB</item>
+        <item>100 Ko</item>
+        <item>200 Ko</item>
+        <item>300 Ko</item>
+        <item>600 Ko</item>
+        <item>1000 Ko</item>
+        <item>2000 Ko</item>
         <item>Pas de compression</item>
     </string-array>
     <integer-array name="mms_sizes_ids">
