@@ -243,7 +243,6 @@
     <string name="compose_message_cancel">Kanselahin</string>
     <string name="compose_message_send_now">Ipadala na</string>
     <string name="compose_message_sim">Numero ng SIM</string>
-    <string name="compose_message_item">Item ng mensahe</string>
     <string name="compose_toast_drag_stt">Ilipat ang speech-to-text button kahit saan mo gusto</string>
     <string name="message_status_sending">Ipinapadala…</string>
     <string name="message_status_delivered">Naihatid %s</string>

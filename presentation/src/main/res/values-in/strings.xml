@@ -236,7 +236,6 @@
     <string name="compose_message_cancel">Batal</string>
     <string name="compose_message_send_now">Kirim sekarang</string>
     <string name="compose_message_sim">Nomor SIM</string>
-    <string name="compose_message_item">Item pesan</string>
     <string name="compose_toast_drag_stt">Pindahkan tombol ucapan ke teks ke mana saja</string>
     <string name="message_status_sending">Mengirim…</string>
     <string name="message_status_delivered">%s terkirim</string>

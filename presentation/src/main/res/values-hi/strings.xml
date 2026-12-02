@@ -587,7 +587,6 @@
     <string name="compose_message_cancel">रद्द करें</string>
     <string name="compose_message_send_now">अभी भेजें</string>
     <string name="compose_message_sim">SIM नंबर</string>
-    <string name="compose_message_item">संदेश आइटम</string>
     <string name="compose_toast_drag_stt">स्पीच-टू-टेक्स्ट बटन को अपनी पसंद के अनुसार कहीं भी ले जाएँ</string>
     <string name="message_body_too_long_to_display">⚠ संदेश लंबा है। पूरा टेक्स्ट देखने के लिए कॉपी करें या सेव करें</string>
     <string name="conversation_menu">बातचीत के विकल्प</string>

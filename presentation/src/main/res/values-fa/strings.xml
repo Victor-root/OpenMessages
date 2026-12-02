@@ -627,7 +627,6 @@
     <string name="notification_code_copied">کد رونگاشته شد</string>
     <string name="settings_disable_screenshots_title">ناکارا کردن نماگرفت‌ها</string>
     <string name="settings_diable_screenshots_summary">سامانه‌عامل اود دیگر برنامه‌ها را از نماگرفتن از برنامه بازدارید.</string>
-    <string name="compose_message_item">تاگ پیام</string>
     <string name="message_content_filters_title">پالایه‌های اوبَریشن پیام</string>
     <string name="message_content_filters_empty">پالایه‌های اوبَریشن پیام شما اینجا نمایان می‌شوند</string>
     <string name="message_content_filters_add_cd">ساختن پالایه‌ای نو</string>

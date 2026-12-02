@@ -250,7 +250,6 @@
     <string name="compose_message_cancel">Anulează</string>
     <string name="compose_message_send_now">Trimite acum</string>
     <string name="compose_message_sim">Număr SIM</string>
-    <string name="compose_message_item">Elementul mesajului</string>
     <string name="compose_toast_drag_stt">Mută butonul vorbire-în-text oriunde îți place</string>
     <string name="message_status_sending">Se trimite…</string>
     <string name="message_status_delivered">Livrat %s</string>

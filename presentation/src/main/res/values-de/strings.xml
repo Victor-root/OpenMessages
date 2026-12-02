@@ -575,7 +575,6 @@
     <string name="compose_message_cancel">Abbrechen</string>
     <string name="compose_message_send_now">Jetzt senden</string>
     <string name="compose_message_sim">SIM-Nummer</string>
-    <string name="compose_message_item">Nachrichtenelement</string>
     <string name="compose_toast_drag_stt">Verschiebe den \"Sprache zu Text\"-Knopf an eine beliebige Stelle</string>
     <string name="message_body_too_long_to_display">⚠ Die Nachricht ist lang. Kopieren oder Speichern für den vollständigen Text</string>
     <string name="conversation_menu">Optionen der Unterhaltung</string>

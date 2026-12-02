@@ -566,7 +566,6 @@
     <string name="compose_message_cancel">取消</string>
     <string name="compose_message_send_now">立即發送</string>
     <string name="compose_message_sim">SIM 卡號碼</string>
-    <string name="compose_message_item">訊息項目</string>
     <string name="compose_toast_drag_stt">將語音轉文字按鈕移動到任何位置</string>
     <string name="message_body_too_long_to_display">⚠ 訊息過長。請複製或儲存以查看完整內容</string>
     <string name="conversation_menu">對話選項</string>

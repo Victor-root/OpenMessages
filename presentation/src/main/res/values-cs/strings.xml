@@ -599,7 +599,6 @@
     <string name="compose_message_cancel">Zrušit</string>
     <string name="compose_message_send_now">Odeslat nyní</string>
     <string name="compose_message_sim">Číslo SIM karty</string>
-    <string name="compose_message_item">Položka zprávy</string>
     <string name="compose_toast_drag_stt">Přesuňte tlačítko pro převod řeči na text kamkoli chcete</string>
     <string name="all_conversations_widget_title">Všechny konverzace</string>
     <string name="button_clear">Vymazat</string>

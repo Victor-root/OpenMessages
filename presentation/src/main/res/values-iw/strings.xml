@@ -256,7 +256,6 @@
     <string name="compose_message_cancel">ביטול</string>
     <string name="compose_message_send_now">שלח עכשיו</string>
     <string name="compose_message_sim">מספר SIM</string>
-    <string name="compose_message_item">פריט הודעה</string>
     <string name="compose_toast_drag_stt">הזז את לחצן ההכתבה לכל מקום שתרצה</string>
     <string name="message_status_sending">שולח…</string>
     <string name="message_status_delivered">%s נמסרה</string>

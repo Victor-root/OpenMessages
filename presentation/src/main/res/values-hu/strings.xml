@@ -575,7 +575,6 @@
     <string name="compose_message_cancel">Megszakítás</string>
     <string name="compose_message_send_now">Küldés most</string>
     <string name="compose_message_sim">SIM-szám</string>
-    <string name="compose_message_item">Üzenetelem</string>
     <string name="compose_toast_drag_stt">Helyezze a beszédfelismerés gombot tetszőleges helyre</string>
     <string name="message_body_too_long_to_display">⚠ Az üzenet hosszú. Másolja vagy mentse el a teljes szöveget</string>
     <string name="conversation_menu">Beszélgetés beállításai</string>

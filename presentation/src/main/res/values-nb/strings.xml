@@ -652,7 +652,6 @@
     <string name="messages_text_share_file_error">Ups! Noe gikk galt under delingen</string>
     <string name="compose_send_group_summary_off">Meldinger vil bli sendt separat til alle mottakere</string>
     <string name="compose_schedule_cancel_cd">Avbryt planlegging av melding</string>
-    <string name="compose_message_item">Meldingselement</string>
     <string name="message_content_filters_dialog_title">Fjern matchende meldinger</string>
     <string name="speak_unseen_messages">Snakk usette meldinger</string>
     <string name="compose_attach_file_cd">Legg til fil</string>

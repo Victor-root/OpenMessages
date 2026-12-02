@@ -573,7 +573,6 @@
     <string name="compose_message_cancel">Hủy</string>
     <string name="compose_message_send_now">Gửi bây giờ</string>
     <string name="compose_message_sim">Số SIM</string>
-    <string name="compose_message_item">Mục tin nhắn</string>
     <string name="compose_toast_drag_stt">Di chuyển nút chuyển giọng nói thành văn bản đến bất kỳ vị trí nào bạn muốn</string>
     <string name="message_body_too_long_to_display">⚠ Tin nhắn quá dài. Sao chép hoặc lưu lại để xem toàn bộ nội dung</string>
     <string name="conversation_menu">Tùy chọn cuộc trò chuyện</string>

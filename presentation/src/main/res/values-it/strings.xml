@@ -614,7 +614,6 @@
     <string name="compose_audio_msg_attach">Allega</string>
     <string name="compose_record_audio_msg_play_pause_cd">Riproduci o metti in pausa il messaggio vocale</string>
     <string name="settings_notification_previews_summary">Mostra nome e messaggio</string>
-    <string name="compose_message_item">Elemento del messaggio</string>
     <string name="speak_unseen_messages">Pronuncia i messaggi non visualizzati</string>
     <string name="settings_diable_screenshots_summary">Impedisci al tuo sistema operativo e ad altre app di acquisire screenshot dell’app.</string>
     <string name="message_content_filters_title">Filtri dei contenuti dei messaggi</string>

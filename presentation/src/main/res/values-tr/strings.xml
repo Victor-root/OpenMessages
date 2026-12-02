@@ -581,7 +581,6 @@
     <string name="compose_flagged_title">Şüpheli istenmeyen ileti</string>
     <string name="compose_flagged_approve">Onayla</string>
     <string name="compose_flagged_block">Engelle</string>
-    <string name="compose_message_item">İleti öğesi</string>
     <string name="clipboard_too_large_to_copy">Veri boyutu pano sınırını aşıyor</string>
     <string name="clipboard_unable_to_copy_to">Panoya kopyalanamıyor</string>
     <string name="scheduled_send_cd">Bu iletiyi planla</string>

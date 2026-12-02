@@ -257,7 +257,6 @@
     <string name="compose_message_cancel">Sguir dheth</string>
     <string name="compose_message_send_now">Cuir an-dràsta</string>
     <string name="compose_message_sim">Àireamh SIM</string>
-    <string name="compose_message_item">Nì teachdaireachd</string>
     <string name="compose_toast_drag_stt">Gluais am putan cainnt gu teacsa far an togair thu</string>
     <string name="message_status_sending">Ga cur…</string>
     <string name="message_status_delivered">Air a lìbhrigeadh %s</string>

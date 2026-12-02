@@ -33,8 +33,7 @@
 
         <androidx.constraintlayout.widget.ConstraintLayout
             android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:contentDescription="@string/compose_message_item">
+            android:layout_height="wrap_content">
 
             <io.openmessages.common.widget.AppTextView
                 android:id="@+id/timestamp"

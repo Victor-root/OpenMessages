@@ -257,7 +257,6 @@
     <string name="compose_message_cancel">Atšaukti</string>
     <string name="compose_message_send_now">Siųsti dabar</string>
     <string name="compose_message_sim">SIM numeris</string>
-    <string name="compose_message_item">Žinutės elementas</string>
     <string name="compose_toast_drag_stt">Perkelkite diktavimo mygtuką, kur tik norite</string>
     <string name="message_status_sending">Siunčiama…</string>
     <string name="message_status_delivered">Nusiųsta %s</string>

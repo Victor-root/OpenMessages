@@ -243,7 +243,6 @@
     <string name="compose_message_cancel">منسوخ کریں</string>
     <string name="compose_message_send_now">ابھی بھیجیں</string>
     <string name="compose_message_sim">SIM نمبر</string>
-    <string name="compose_message_item">پیغام کا آئٹم</string>
     <string name="compose_toast_drag_stt">بول کر لکھنے کا بٹن جہاں چاہیں منتقل کریں</string>
     <string name="message_status_sending">بھیجا جا رہا ہے…</string>
     <string name="message_status_delivered">پہنچ گیا %s</string>

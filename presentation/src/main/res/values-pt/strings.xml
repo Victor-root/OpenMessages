@@ -585,7 +585,6 @@
     <string name="compose_message_cancel">Cancelar</string>
     <string name="compose_message_send_now">Enviar agora</string>
     <string name="compose_message_sim">Número SIM</string>
-    <string name="compose_message_item">Item da mensagem</string>
     <string name="compose_toast_drag_stt">Mover botão \"Áudio para texto\" livremente</string>
     <string name="message_body_too_long_to_display">⚠ Mensagem demasiado grande. Copie ou guarde para texto completo.</string>
     <string name="conversation_menu">Opções da conversa</string>

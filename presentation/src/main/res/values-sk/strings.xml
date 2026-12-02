@@ -257,7 +257,6 @@
     <string name="compose_message_cancel">Zrušiť</string>
     <string name="compose_message_send_now">Odoslať teraz</string>
     <string name="compose_message_sim">Číslo SIM</string>
-    <string name="compose_message_item">Položka správy</string>
     <string name="compose_toast_drag_stt">Tlačidlo prevodu reči na text môžete presunúť kamkoľvek</string>
     <string name="message_status_sending">Odosiela sa…</string>
     <string name="message_status_delivered">Doručené %s</string>

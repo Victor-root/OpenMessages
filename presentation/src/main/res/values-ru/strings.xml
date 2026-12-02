@@ -596,7 +596,6 @@
     <string name="compose_message_cancel">Отменить</string>
     <string name="compose_message_send_now">Отправить сейчас</string>
     <string name="compose_message_sim">Номер SIM-карты</string>
-    <string name="compose_message_item">Элемент сообщения</string>
     <string name="compose_toast_drag_stt">Переместите кнопку преобразования речи в текст в любое желаемое место</string>
     <string name="message_body_too_long_to_display">⚠ Сообщение длинное. Скопируйте или сохраните для полного текста</string>
     <string name="conversation_menu">Параметры беседы</string>

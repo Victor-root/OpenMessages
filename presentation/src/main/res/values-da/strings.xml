@@ -243,7 +243,6 @@
     <string name="compose_message_cancel">Annullér</string>
     <string name="compose_message_send_now">Send nu</string>
     <string name="compose_message_sim">SIM-nummer</string>
-    <string name="compose_message_item">Beskedelement</string>
     <string name="compose_toast_drag_stt">Flyt knappen til tale-til-tekst, hvorhen du vil</string>
     <string name="message_status_sending">Afsender…</string>
     <string name="message_status_delivered">Leveret %s</string>

@@ -269,7 +269,6 @@
     <string name="compose_message_cancel">Cancel</string>
     <string name="compose_message_send_now">Send now</string>
     <string name="compose_message_sim">SIM number</string>
-    <string name="compose_message_item">Message item</string>
 
     <string name="compose_toast_drag_stt">Move the speech-to-text button anywhere you like</string>
     <string name="compose_stt_cd">Dictate a message</string>

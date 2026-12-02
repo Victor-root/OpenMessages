@@ -600,7 +600,6 @@
     <string name="compose_message_cancel">Annuleer</string>
     <string name="compose_message_send_now">Versturen</string>
     <string name="compose_message_sim">SIM nummer</string>
-    <string name="compose_message_item">Bericht</string>
     <string name="compose_toast_drag_stt">Verplaats de spraak-naar-tekst knop naar door u gelieve plaats</string>
     <string name="message_body_too_long_to_display">⚠ Bericht is te lang. Kopieer of Bewaar voor de volledige tekst</string>
     <string name="conversation_menu">Gespreksopties</string>

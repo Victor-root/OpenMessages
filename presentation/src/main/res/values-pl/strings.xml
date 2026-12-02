@@ -229,7 +229,6 @@
     <string name="compose_message_cancel">Anuluj</string>
     <string name="compose_message_send_now">Wyślij teraz</string>
     <string name="compose_message_sim">Numer karty SIM</string>
-    <string name="compose_message_item">Element wiadomości</string>
     <string name="compose_toast_drag_stt">Przesuń przycisk zamiany mowy na tekst w dowolne miejsce</string>
     <string name="message_status_sending">Wysyłanie…</string>
     <string name="message_status_delivered">Dostarczono %s</string>

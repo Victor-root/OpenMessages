@@ -250,7 +250,6 @@
     <string name="compose_message_cancel">Откажи</string>
     <string name="compose_message_send_now">Пошаљи одмах</string>
     <string name="compose_message_sim">Број SIM картице</string>
-    <string name="compose_message_item">Ставка поруке</string>
     <string name="compose_toast_drag_stt">Помери дугме за диктирање где год желиш</string>
     <string name="message_status_sending">Шаљем…</string>
     <string name="message_status_delivered">Испоручено %s</string>

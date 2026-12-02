@@ -611,7 +611,6 @@
     <string name="compose_message_cancel">Скасувати</string>
     <string name="compose_message_send_now">Надіслати зараз</string>
     <string name="compose_message_sim">Номер SIM</string>
-    <string name="compose_message_item">Частина повідомлення</string>
     <string name="compose_toast_drag_stt">Перемістити кнопку перетворення мови в текст куди завгодно</string>
     <string name="message_body_too_long_to_display">⚠ Повідомлення довге. Скопіювати або Зберегти для повного тексту</string>
     <string name="conversation_menu">Параметри бесіди</string>
