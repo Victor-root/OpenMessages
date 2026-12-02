@@ -825,9 +825,13 @@ class ComposeViewModel @Inject constructor(
                 .mapNotNull { (id, since) -> messageRepo.getMessage(id)?.date?.takeIf { date -> date < since } }
                 .subscribe(shownSince::onNext)
 
-        // Scroll to search position
+        // Scroll to search position. The last result is still held once the search is cleared, so
+        // a screen rebuilt then (turned sideways) must not mark it and jump back to it
         searchSelection
                 .filter { id -> id != -1L }
+                .withLatestFrom(state) { id, state -> id to state.query }
+                .filter { (_, query) -> query.isNotEmpty() }
+                .map { (id, _) -> id }
                 .doOnNext { id -> newState { copy(searchSelectionId = id) } }
                 .autoDispose(view.scope())
                 .subscribe(view::scrollToMessage)
