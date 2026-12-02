@@ -581,17 +581,23 @@ class ComposeActivity : ThemedActivity(), ComposeView {
 
     override fun onStart() {
         super.onStart()
-        activityVisibleIntent.onNext(true)
 
         // if first time stt icon is shown (since setting reset), pop up an instruction toast
         if (prefs.showStt.get() &&
             (prefs.showSttOffsetX.get() == Float.MIN_VALUE) &&
-            (prefs.showSttOffsetX.get() == Float.MIN_VALUE)) {
+            (prefs.showSttOffsetY.get() == Float.MIN_VALUE)) {
             makeToast(R.string.compose_toast_drag_stt, Toast.LENGTH_LONG)
             // reset to new flag value that indicates 'not first time through, but not customised'
             prefs.showSttOffsetX.set(Float.MAX_VALUE)
             prefs.showSttOffsetY.set(Float.MAX_VALUE)
         }
+    }
+
+    // Paired with onPause, which a dialog or the share sheet over the conversation brings without a
+    // stop: from onStart, the conversation stayed inactive once back, and its new messages unread.
+    override fun onResume() {
+        super.onResume()
+        activityVisibleIntent.onNext(true)
     }
 
     override fun onPause() {
