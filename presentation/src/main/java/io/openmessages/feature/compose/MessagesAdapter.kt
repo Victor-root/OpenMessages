@@ -465,8 +465,19 @@ class MessagesAdapter @Inject constructor(
 
         val spanString = SpannableStringBuilder(displayText)
 
-        when (prefs.messageLinkHandling.get()) {
-            Preferences.MESSAGE_LINK_HANDLING_BLOCK -> body.autoLinkMask = 0
+        // A blocked conversation, a phishing link among the reasons, keeps its links from being opened
+        val linkHandling = when (conversation?.blocked) {
+            true -> Preferences.MESSAGE_LINK_HANDLING_BLOCK
+            else -> prefs.messageLinkHandling.get()
+        }
+        // Set at each bind, as a recycled bubble keeps what the one it showed before was given
+        body.autoLinkMask = when (linkHandling) {
+            Preferences.MESSAGE_LINK_HANDLING_BLOCK -> 0
+            else -> Linkify.EMAIL_ADDRESSES or Linkify.PHONE_NUMBERS or Linkify.WEB_URLS
+        }
+
+        when (linkHandling) {
+            Preferences.MESSAGE_LINK_HANDLING_BLOCK -> Unit
             Preferences.MESSAGE_LINK_HANDLING_ASK -> {
                 //  manually handle link clicks if user has set to ask before opening links
                 body.apply {
