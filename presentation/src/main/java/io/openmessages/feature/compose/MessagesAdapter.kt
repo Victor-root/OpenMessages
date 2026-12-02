@@ -381,11 +381,13 @@ class MessagesAdapter @Inject constructor(
             body.apply {
                 setTextColor(theme.textPrimary)
                 setBackgroundTint(theme.theme)
-                highlightColor = R.attr.bubbleColor.withAlpha(0x5d)
+                // The colour behind the attribute, not the attribute's own number
+                val bubbleColor = context.resolveThemeColor(R.attr.bubbleColor)
+                highlightColor = bubbleColor.withAlpha(0x5d)
                 if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
-                    textSelectHandle?.setTint(R.attr.bubbleColor.withAlpha(0x7d))
-                    textSelectHandleLeft?.setTint(R.attr.bubbleColor.withAlpha(0x7d))
-                    textSelectHandleRight?.setTint(R.attr.bubbleColor.withAlpha(0x7d))
+                    textSelectHandle?.setTint(bubbleColor.withAlpha(0x7d))
+                    textSelectHandleLeft?.setTint(bubbleColor.withAlpha(0x7d))
+                    textSelectHandleRight?.setTint(bubbleColor.withAlpha(0x7d))
                 }
             }
         }
