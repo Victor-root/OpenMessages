@@ -37,13 +37,21 @@
         android:paddingRight="16dp"
         android:paddingBottom="12dp">
 
+        <!-- The app's avatar: a rounded tile in the contact's colour, the initials or the photo on it -->
         <FrameLayout
             android:id="@+id/avatar"
             android:layout_width="48dp"
             android:layout_height="48dp"
             android:layout_marginEnd="16dp"
-            android:clickable="false"
-            tools:background="@color/tools_theme">
+            android:clickable="false">
+
+            <ImageView
+                android:id="@+id/tile"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:clickable="false"
+                android:src="@drawable/rounded_rect_12dp"
+                tools:tint="@color/tools_theme" />
 
             <TextView
                 android:id="@+id/initial"
@@ -52,8 +60,8 @@
                 android:clickable="false"
                 android:gravity="center"
                 android:textAllCaps="true"
-                android:textSize="20sp"
-                tools:text="A"
+                android:textSize="18sp"
+                tools:text="AM"
                 tools:textColor="@color/textPrimaryDark" />
 
             <ImageView
@@ -71,13 +79,6 @@
                 android:layout_height="match_parent"
                 android:clickable="false"
                 tools:src="@tools:sample/avatars" />
-
-            <ImageView
-                android:id="@+id/avatarMask"
-                android:layout_width="match_parent"
-                android:layout_height="match_parent"
-                android:clickable="false"
-                android:src="@drawable/circle_mask" />
 
         </FrameLayout>
 

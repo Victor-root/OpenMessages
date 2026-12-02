@@ -101,21 +101,9 @@ class AvatarView @JvmOverloads constructor(
         layout.initial.setTextColor(theme.textPrimary)
         layout.icon.setTint(theme.textPrimary)
 
-        val initials = fullName
-                ?.substringBefore(',')
-                ?.split(" ").orEmpty()
-                .filter { name -> name.isNotEmpty() }
-                .map { name -> name[0] }
-                .filter { initial -> initial.isLetterOrDigit() }
-                .map { initial -> initial.toString() }
-
-        if (initials.isNotEmpty()) {
-            layout.initial.text = if (initials.size > 1) initials.first() + initials.last() else initials.first()
-            layout.icon.visibility = GONE
-        } else {
-            layout.initial.text = null
-            layout.icon.visibility = VISIBLE
-        }
+        val initials = initialsOf(fullName)
+        layout.initial.text = initials
+        layout.icon.visibility = if (initials != null) GONE else VISIBLE
 
         layout.photo.setImageDrawable(null)
         photoUri?.let { photoUri ->
@@ -123,5 +111,25 @@ class AvatarView @JvmOverloads constructor(
                     .load(photoUri)
                     .into(layout.photo)
         }
+    }
+}
+
+/**
+ * The initials an avatar shows for [fullName]: its first and last words' first letters, or null to
+ * show the person icon instead
+ */
+fun initialsOf(fullName: String?): String? {
+    val initials = fullName
+            ?.substringBefore(',')
+            ?.split(" ").orEmpty()
+            .filter { name -> name.isNotEmpty() }
+            .map { name -> name[0] }
+            .filter { initial -> initial.isLetterOrDigit() }
+            .map { initial -> initial.toString() }
+
+    return when {
+        initials.isEmpty() -> null
+        initials.size > 1 -> initials.first() + initials.last()
+        else -> initials.first()
     }
 }

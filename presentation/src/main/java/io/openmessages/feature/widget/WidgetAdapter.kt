@@ -29,14 +29,16 @@ import androidx.core.text.bold
 import androidx.core.text.buildSpannedString
 import androidx.core.text.italic
 import com.bumptech.glide.Glide
+import com.bumptech.glide.load.resource.bitmap.CenterCrop
+import com.bumptech.glide.load.resource.bitmap.RoundedCorners
 import io.openmessages.R
 import io.openmessages.common.util.Colors
 import io.openmessages.common.util.DateFormatter
 import io.openmessages.common.util.extensions.dpToPx
 import io.openmessages.common.util.extensions.getColorCompat
 import io.openmessages.common.util.extensions.localiseSnippet
+import io.openmessages.common.widget.initialsOf
 import io.openmessages.injection.appComponent
-import io.openmessages.model.Contact
 import io.openmessages.model.Conversation
 import io.openmessages.receiver.StartActivityFromWidgetReceiver
 import io.openmessages.repository.ConversationRepository
@@ -65,14 +67,6 @@ class WidgetAdapter(intent: Intent) : RemoteViewsService.RemoteViewsFactory {
     private val appWidgetManager by lazy { AppWidgetManager.getInstance(context) }
 
     private val night get() = prefs.night.get()
-    private val black get() = prefs.black.get()
-    private val theme get() = colors.theme()
-    private val background
-        get() = context.getColorCompat(when {
-            night && black -> R.color.black
-            night && !black -> R.color.backgroundDark
-            else -> R.color.white
-        })
     private val textPrimary
         get() = context.getColorCompat(if (night) R.color.textPrimaryDark else R.color.textPrimary)
     private val textSecondary
@@ -113,32 +107,27 @@ class WidgetAdapter(intent: Intent) : RemoteViewsService.RemoteViewsFactory {
 
         val remoteViews = RemoteViews(context.packageName, R.layout.widget_list_item)
 
-        // Avatar
+        // Avatar, as the app draws it: the first recipient's colour, initials or photo on a rounded tile
+        val recipient = conversation.recipients.firstOrNull()
+        val avatarTheme = colors.theme(recipient)
         remoteViews.setViewVisibility(R.id.avatar, if (smallWidget) View.GONE else View.VISIBLE)
-        remoteViews.setInt(R.id.avatar, "setBackgroundColor", theme.theme)
-        remoteViews.setTextColor(R.id.initial, theme.textPrimary)
-        remoteViews.setInt(R.id.icon, "setColorFilter", theme.textPrimary)
-        remoteViews.setInt(R.id.avatarMask, "setColorFilter", background)
+        remoteViews.setInt(R.id.tile, "setColorFilter", avatarTheme.theme)
+        remoteViews.setTextColor(R.id.initial, avatarTheme.textPrimary)
+        remoteViews.setInt(R.id.icon, "setColorFilter", avatarTheme.textPrimary)
 
-        val contact = conversation.recipients.map { recipient ->
-            recipient.contact ?: Contact.forAddress(recipient.address)
-        }.firstOrNull()
-
-        // Use the icon if there's no name, otherwise show an initial
-        if (contact?.name.orEmpty().isNotEmpty()) {
-            remoteViews.setTextViewText(R.id.initial, contact?.name?.substring(0, 1))
-            remoteViews.setViewVisibility(R.id.icon, View.GONE)
-        } else {
-            remoteViews.setTextViewText(R.id.initial, null)
-            remoteViews.setViewVisibility(R.id.icon, View.VISIBLE)
-        }
+        val initials = initialsOf(recipient?.contact?.name)
+        remoteViews.setTextViewText(R.id.initial, initials)
+        remoteViews.setViewVisibility(R.id.icon, if (initials != null) View.GONE else View.VISIBLE)
 
         remoteViews.setImageViewBitmap(R.id.photo, null)
-        val futureGet = Glide.with(context)
-                .asBitmap()
-                .load(contact?.photoUri)
-                .submit(48.dpToPx(context), 48.dpToPx(context))
-        tryOrNull(false) { remoteViews.setImageViewBitmap(R.id.photo, futureGet.get()) }
+        recipient?.contact?.photoUri?.let { photoUri ->
+            val futureGet = Glide.with(context)
+                    .asBitmap()
+                    .load(photoUri)
+                    .transform(CenterCrop(), RoundedCorners(12.dpToPx(context)))
+                    .submit(48.dpToPx(context), 48.dpToPx(context))
+            tryOrNull(false) { remoteViews.setImageViewBitmap(R.id.photo, futureGet.get()) }
+        }
 
         // Name
         remoteViews.setTextColor(R.id.name, textPrimary)
