@@ -23,6 +23,7 @@
     android:id="@+id/frame"
     android:layout_width="280dp"
     android:layout_height="140dp"
+    android:contentDescription="@string/compose_audio_msg_title"
     android:layout_marginTop="2dp"
     android:clipChildren="false">
 
@@ -65,6 +66,7 @@
             android:layout_height="36dp"
             android:layout_marginStart="12dp"
             android:background="@drawable/circle"
+            android:contentDescription="@string/compose_record_audio_msg_play_pause_cd"
             android:elevation="4dp"
             android:padding="6dp"
             app:layout_constraintBottom_toBottomOf="parent"

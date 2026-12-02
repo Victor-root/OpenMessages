@@ -49,6 +49,7 @@ class ImageBinder @Inject constructor(colors: Colors, private val context: Conte
     ) {
         val binding = MmsImagePreviewListItemBinding.bind(holder.itemView)
         binding.video.setVisible(part.isVideo())
+        holder.itemView.contentDescription = context.getString(if (part.isVideo()) R.string.snippet_video else R.string.snippet_picture)
         holder.itemView.setOnClickListener { clicks.onNext(part.id) }
 
         binding.thumbnail.bubbleStyle = when {
