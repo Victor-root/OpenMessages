@@ -50,6 +50,28 @@ class Colors @Inject constructor(
          * user picks is painted as a single flat color instead.
          */
         const val DEFAULT_THEME = 0xFF6A2CD0.toInt()
+
+        /** How far a colour must stand out from a light background to read as text */
+        private const val MIN_CONTRAST_ON_LIGHT = 3.0
+
+        /**
+         * [color] as text or an icon on the screen's background in [themed]'s mode: lightened on a
+         * dark background, where a deep colour would hardly show, and on a light one darkened only
+         * as far as a light colour, yellow or lime, needs to read
+         */
+        fun readableOnBackground(themed: Context, color: Int): Int {
+            val night = themed.resources.configuration.uiMode and Configuration.UI_MODE_NIGHT_MASK ==
+                    Configuration.UI_MODE_NIGHT_YES
+            if (night) return ColorUtils.blendARGB(color, Color.WHITE, 0.45f)
+
+            var readable = color
+            var black = 0f
+            while (ColorUtils.calculateContrast(readable, Color.WHITE) < MIN_CONTRAST_ON_LIGHT && black < 1f) {
+                black += 0.1f
+                readable = ColorUtils.blendARGB(color, Color.BLACK, black)
+            }
+            return readable
+        }
     }
 
     /**
@@ -130,15 +152,8 @@ class Colors @Inject constructor(
         return Theme(color, this)
     }
 
-    /**
-     * [color] as text or an icon on the screen's background in [themed]'s mode: as it is on a light
-     * background, lightened on a dark one, where a deep colour would hardly show
-     */
-    fun readableOnBackground(themed: Context, color: Int): Int {
-        val night = themed.resources.configuration.uiMode and Configuration.UI_MODE_NIGHT_MASK ==
-                Configuration.UI_MODE_NIGHT_YES
-        return if (night) ColorUtils.blendARGB(color, Color.WHITE, 0.45f) else color
-    }
+    /** See [Companion.readableOnBackground] */
+    fun readableOnBackground(themed: Context, color: Int): Int = Companion.readableOnBackground(themed, color)
 
     /**
      * The colour Android gives [subscription]'s SIM, as an icon reads on the screen's background in

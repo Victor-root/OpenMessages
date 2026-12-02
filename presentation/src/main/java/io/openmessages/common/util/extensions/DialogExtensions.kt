@@ -41,14 +41,16 @@ import io.reactivex.rxjava3.subjects.Subject
 
 /**
  * Tints the dialog's buttons (positive/negative/neutral) with [color] so dialogs follow the user's
- * chosen theme color instead of the static brand accent. Works whether called before or after the
- * dialog is shown — the buttons only exist once shown, so we colour them on show otherwise.
+ * chosen theme color instead of the static brand accent, as it reads on the dialog. Works whether
+ * called before or after the dialog is shown — the buttons only exist once shown, so we colour them
+ * on show otherwise.
  */
 fun AlertDialog.themeButtons(@ColorInt color: Int): AlertDialog {
+    val readable = Colors.readableOnBackground(context, color)
     val apply = {
-        getButton(AlertDialog.BUTTON_POSITIVE)?.setTextColor(color)
-        getButton(AlertDialog.BUTTON_NEGATIVE)?.setTextColor(color)
-        getButton(AlertDialog.BUTTON_NEUTRAL)?.setTextColor(color)
+        getButton(AlertDialog.BUTTON_POSITIVE)?.setTextColor(readable)
+        getButton(AlertDialog.BUTTON_NEGATIVE)?.setTextColor(readable)
+        getButton(AlertDialog.BUTTON_NEUTRAL)?.setTextColor(readable)
     }
     if (isShowing) apply() else setOnShowListener { apply() }
     return this
