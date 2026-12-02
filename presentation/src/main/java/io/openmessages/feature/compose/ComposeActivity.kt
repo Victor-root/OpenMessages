@@ -441,6 +441,7 @@ class ComposeActivity : ThemedActivity(), ComposeView {
                     }
 
                     messageAdapter.theme = it
+                    chipsAdapter.textColor = colors.contentColorOnTheme(it.theme)
                 }
                 .autoDispose(scope())
                 .subscribe()

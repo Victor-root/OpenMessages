@@ -21,9 +21,8 @@
     Recipient chip shown in the compose header while editing recipients. It is intentionally styled to
     match an existing conversation's title (plain text on the colored toolbar, no bubble box and no
     avatar) so a new conversation's header looks identical to an existing one. The chip stays tappable:
-    tapping it opens the detailed chip to remove the recipient. Because it lives inside the Toolbar's
-    ThemeOverlay.AppCompat.Dark.ActionBar, ?android:attr/textColorPrimary resolves to white here, which
-    is what we want on the colored header.
+    tapping it opens the detailed chip to remove the recipient. Its colour is set from the toolbar's,
+    dark on a light conversation colour as the title of an existing conversation.
 -->
 <RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"

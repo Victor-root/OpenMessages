@@ -39,6 +39,14 @@ class ChipsAdapter @Inject constructor(
     var view: RecyclerView? = null
     val chipDeleted: PublishSubject<Recipient> = PublishSubject.create()
 
+    /** The colour of the names, that of the toolbar's title on the conversation's colour */
+    var textColor: Int? = null
+        set(value) {
+            if (field == value) return
+            field = value
+            notifyDataSetChanged()
+        }
+
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): BindingViewHolder<ContactChipBinding> {
         val binding = ContactChipBinding.inflate(LayoutInflater.from(parent.context), parent, false)
         return BindingViewHolder(binding).apply {
@@ -55,6 +63,7 @@ class ChipsAdapter @Inject constructor(
         // No avatar here: the chip mirrors an existing conversation's plain-text title (see
         // contact_chip.xml). The avatar still appears in the detailed chip popup when tapped.
         holder.binding.name.text = displayNames.of(recipient)
+        textColor?.let(holder.binding.name::setTextColor)
     }
 
     /**
