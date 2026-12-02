@@ -646,6 +646,7 @@
     <string name="messageLinkHandling_dialog_body">Certains liens pourraient être non sécurisés ou vous rediriger frauduleusement. Vérifiez le lien ci-dessous avant de continuer :\n\n%1$s\n\nVoulez-vous continuer ?</string>
     <string name="messageLinkHandling_dialog_positive">Oui, ouvrir le lien</string>
     <string name="messageLinkHandling_dialog_negative">Non</string>
+    <string name="messageLinkHandling_no_app">Aucune application de ce téléphone ne peut ouvrir ce lien</string>
     <string name="error_stt_toast">Désolé, il y a eu une erreur au chargement du fournisseur de saisie vocale.</string>
     <string name="stt_toast_extra_prompt">Exprimez votre message</string>
     <string name="messages_text_share_file_error">Oups ! Quelque chose s’est mal déroulé pendant le partage</string>

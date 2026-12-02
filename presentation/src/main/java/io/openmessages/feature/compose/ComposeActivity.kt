@@ -1108,7 +1108,12 @@ class ComposeActivity : ThemedActivity(), ComposeView {
             .setTitle(R.string.messageLinkHandling_dialog_title)
             .setMessage(getString(R.string.messageLinkHandling_dialog_body, spec.uri.toString()))
             .setPositiveButton(R.string.messageLinkHandling_dialog_positive) { _, _ ->
-                startActivity(Intent(Intent.ACTION_VIEW).setData(spec.uri))
+                // A number on a tablet without a dialer, or an address without a mail app
+                try {
+                    startActivity(Intent(Intent.ACTION_VIEW).setData(spec.uri))
+                } catch (e: ActivityNotFoundException) {
+                    Toast.makeText(this, R.string.messageLinkHandling_no_app, Toast.LENGTH_SHORT).show()
+                }
             }
             .setNegativeButton(R.string.messageLinkHandling_dialog_negative, null)
             .create()
