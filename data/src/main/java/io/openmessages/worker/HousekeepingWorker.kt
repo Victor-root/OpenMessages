@@ -91,8 +91,9 @@ class HousekeepingWorker(appContext: Context, workerParams: WorkerParameters)
             // get dirs that match prefix 'scheduled-'
             .listFiles { entry -> entry.isDirectory && entry.name.startsWith(Constants.SCHEDULED_MESSAGE_FILE_PREFIX) }
             // filter out any dirs that have an associated scheduled message in db
+            // (and leave alone any whose name is not one of ours, rather than fail on it)
             ?.filterNot {
-                scheduledMessageIds.contains(it.name.substringAfter('-').toLong())
+                it.name.substringAfter('-').toLongOrNull()?.let(scheduledMessageIds::contains) ?: true
             }
             // recursively delete orphan dir
             ?.forEach { it.deleteRecursively() }
@@ -119,7 +120,7 @@ class HousekeepingWorker(appContext: Context, workerParams: WorkerParameters)
         // find dirs in cache dir
         applicationContext.cacheDir.listFiles { entry ->
             entry.isDirectory &&
-                    entry.name.startsWith(Constants.DELAY_CANCELLED_CACHED_ATTACHMENTS_FILE_PREFIX)
+                    entry.name.startsWith(Constants.DELAY_CANCELLED_CACHED_ATTACHMENTS_FILE_PREFIX) &&
                     (entry.lastModified() < removeOlderThan)
         }?.forEach { it.deleteRecursively() }  // recursively delete dir
 
