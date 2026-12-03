@@ -858,6 +858,9 @@ class MainActivity : ThemedActivity(), MainView {
         } else 0
         if (showInboxIcons) {
             binding.toolbarUnreadCount.text = "$unreadCount"
+            // Read out as the count it is, rather than as a bare number
+            binding.toolbarUnreadBadge.contentDescription =
+                resources.getQuantityString(R.plurals.drawer_unread_count, unreadCount, unreadCount)
         }
         binding.toolbarUnreadBadge.setVisible(showInboxIcons && unreadCount > 0)
         // Hide scroll-to-top when search is active

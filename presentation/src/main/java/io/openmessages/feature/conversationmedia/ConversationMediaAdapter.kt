@@ -5,6 +5,7 @@ import android.view.LayoutInflater
 import android.view.ViewGroup
 import androidx.core.view.isVisible
 import com.bumptech.glide.Glide
+import io.openmessages.R
 import io.openmessages.common.base.BaseAdapter
 import io.openmessages.common.base.BaseViewHolder
 import io.openmessages.databinding.ConversationMediaListItemBinding
@@ -39,6 +40,7 @@ class ConversationMediaAdapter @Inject constructor(
                 .into(binding.thumbnail)
 
         binding.video.isVisible = part.isVideo()
+        holder.itemView.contentDescription = context.getString(if (part.isVideo()) R.string.snippet_video else R.string.snippet_picture)
     }
 
     override fun areItemsTheSame(old: MmsPart, new: MmsPart) = old.id == new.id
