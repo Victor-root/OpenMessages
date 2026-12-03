@@ -52,7 +52,8 @@ class SmsReceivedReceiver : BroadcastReceiver() {
                     messageRepo.insertReceivedSms(
                         intent.extras?.getInt("subscription", -1) ?: -1,
                         messages[0].displayOriginatingAddress,
-                        messages.mapNotNull { it.displayMessageBody }.reduce { body, new -> body + new },
+                        // an SMS with no text at all is still kept, empty
+                        messages.mapNotNull { it.displayMessageBody }.joinToString(""),
                         messages[0].timestampMillis
                     ).id
                 }
