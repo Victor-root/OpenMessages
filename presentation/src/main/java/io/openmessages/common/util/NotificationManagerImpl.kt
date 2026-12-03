@@ -601,6 +601,11 @@ class NotificationManagerImpl @Inject constructor(
     /**
      * Formats a notification channel id for a given thread id, whether the channel exists or not
      */
+    override fun deleteNotificationChannel(threadId: Long) {
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.O || threadId == 0L) return
+        notificationManager.deleteNotificationChannel(buildNotificationChannelId(threadId))
+    }
+
     override fun buildNotificationChannelId(threadId: Long): String {
         return when (threadId) {
             0L -> DEFAULT_CHANNEL_ID

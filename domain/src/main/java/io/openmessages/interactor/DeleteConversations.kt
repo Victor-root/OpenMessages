@@ -33,6 +33,8 @@ class DeleteConversations @Inject constructor(
         return Flowable.just(params.toLongArray())
                 .doOnNext { threadIds -> conversationRepo.deleteConversations(*threadIds) }
                 .doOnNext { threadIds -> threadIds.forEach(notificationManager::update) }
+                // or its notification settings would stay listed in the system's, under its name
+                .doOnNext { threadIds -> threadIds.forEach(notificationManager::deleteNotificationChannel) }
                 .flatMap { updateBadge.buildObservable(Unit) } // Update the badge
     }
 

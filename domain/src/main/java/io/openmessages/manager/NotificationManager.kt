@@ -33,6 +33,9 @@ interface NotificationManager {
 
     fun buildNotificationChannelId(threadId: Long): String
 
+    /** Removes the notification channel of [threadId], a conversation that no longer exists */
+    fun deleteNotificationChannel(threadId: Long)
+
     fun getNotificationForBackup(): NotificationCompat.Builder
 
     fun cancel(i: Int)
