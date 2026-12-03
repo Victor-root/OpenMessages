@@ -51,6 +51,9 @@ sealed class ComposeDialog {
 
     object Schedule : ComposeDialog()
 
+    /** A video turned away for being longer than the [maxSeconds] an MMS can carry */
+    data class VideoTooLong(val maxSeconds: Int) : ComposeDialog()
+
     /** Why sending needs exact alarms, for a message being [scheduled] or held for the send delay */
     data class ExactAlarms(val scheduled: Boolean) : ComposeDialog()
 }

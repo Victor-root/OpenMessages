@@ -1152,6 +1152,12 @@ class ComposeActivity : ThemedActivity(), ComposeView {
             .setMessage(spec.lines.joinToString("\n"))
             .create()
 
+        // A dialog rather than a toast, which Android cuts to two lines, before the length allowed
+        is ComposeDialog.VideoTooLong -> AlertDialog.Builder(this)
+            .setMessage(resources.getQuantityString(R.plurals.compose_video_too_long, spec.maxSeconds, spec.maxSeconds))
+            .setPositiveButton(android.R.string.ok, null)
+            .create()
+
         is ComposeDialog.ExactAlarms -> AlertDialog.Builder(this)
             .setTitle(R.string.backup_exact_alarm_title)
             .setMessage(if (spec.scheduled) R.string.compose_exact_alarm_scheduled else R.string.compose_exact_alarm_delay)

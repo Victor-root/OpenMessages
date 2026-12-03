@@ -1574,9 +1574,7 @@ class ComposeViewModel @Inject constructor(
         val maxDuration = messageRepo.getMaxVideoDuration(subId)
         if ((attachment.getDuration(context) ?: 0) <= maxDuration) return true
 
-        val seconds = (maxDuration / 1000).toInt()
-        val message = context.resources.getQuantityString(R.plurals.compose_video_too_long, seconds, seconds)
-        AndroidSchedulers.mainThread().scheduleDirect { context.makeToast(message, Toast.LENGTH_LONG) }
+        newState { copy(dialog = ComposeDialog.VideoTooLong((maxDuration / 1000).toInt())) }
         return false
     }
 
