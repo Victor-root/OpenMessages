@@ -56,6 +56,15 @@ A redesign and a rebuild. The whole app has a new look, sending and opening conv
 - **A light theme colour such as yellow** is darkened where it serves as text, so dialog buttons and links stay readable.
 - **The screen keeps clear of side system bars and camera cut-outs**, and the keyboard no longer takes the whole screen held sideways.
 - **Missing accessibility descriptions** added on several buttons.
+- **Selected messages and conversations stay selected** when the phone is turned, and the toolbar's actions act on them again.
+- **Removing duplicates no longer deletes distinct pictures** received from one person in the same second.
+- **A scheduled picture message sent to each recipient separately** keeps its picture for all of them, not only the first.
+- **A blocked or filtered MMS is acknowledged to the carrier**, so it is not pushed again, and an MMS whose download failed can be downloaded again without restarting the app.
+- **A long SMS one of whose parts failed** stays marked as failed, and an SMS received without text is kept instead of lost.
+- **The automatic clean-up** no longer empties the app's whole cache every two hours.
+- **Automatic deletion and backups** keep running after their settings are restored from a backup.
+- **A conversation reads its new messages again** after the share sheet or a permission dialog was opened over it, instead of notifying them.
+- **Shared text, a cancelled delayed message and a forwarded MMS** no longer lose or repeat what was typed.
 
 ### 🗑️ Removed
 - **The quick reply popup** on Android 10 and later, where the system no longer lets it show reliably.
