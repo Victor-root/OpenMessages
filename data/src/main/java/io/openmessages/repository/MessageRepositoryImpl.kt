@@ -913,6 +913,10 @@ open class MessageRepositoryImpl @Inject constructor(
 
         val message = getMessage(messageId) ?: return
 
+        // A long SMS reports each of its parts: one that failed leaves the message failed, whatever
+        // the parts after it say. Every new attempt marks it sending again first.
+        if (message.isSms() && message.boxId == Sms.MESSAGE_TYPE_FAILED) return
+
         if (message.isSms()) {
             // update the message in the database
             dao.setBoxId(message.id, Sms.MESSAGE_TYPE_SENT)
