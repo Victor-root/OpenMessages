@@ -120,13 +120,8 @@ class ReceiveMmsWorker(appContext: Context, workerParams: WorkerParameters)
         val downloadFile = File(filePath)
         try {
             // read file into a bytearray
-            val mmsData = FileInputStream(downloadFile).use { inputStream ->
-                val fileLength = downloadFile.length().toInt()
-                ByteArray(fileLength).let { bytes ->
-                    inputStream.read(bytes, 0, fileLength)
-                    bytes
-                }
-            }
+            // read whole: a single read may stop short of a large file
+            val mmsData = FileInputStream(downloadFile).use { inputStream -> inputStream.readBytes() }
 
             Timber.v("response buffered length: ${mmsData.size}")
 
@@ -148,10 +143,13 @@ class ReceiveMmsWorker(appContext: Context, workerParams: WorkerParameters)
                     locationUrl
                 )
 
-                DownloadManager.finishDownload(locationUrl)
-
                 // if message was persisted ok
                 if (messageUri != null) {
+                    // Received, whatever is decided about it below: a message blocked or filtered
+                    // out here and left unacknowledged would be pushed again by the carrier
+                    sendAcknowledgeInd(applicationContext, subscriptionId, notificationInd)
+                    sendNotifyRespInd(applicationContext, subscriptionId, notificationInd)
+
                     // Sync the message
                     val message = syncRepo.syncMessage(messageUri)
                         ?: return Result.failure(inputData)
@@ -273,12 +271,6 @@ class ReceiveMmsWorker(appContext: Context, workerParams: WorkerParameters)
                         Timber.v("update badge and widget")
                         updateBadge.execute(Unit)
                     }
-
-                    // send ack to mmsc
-                    sendAcknowledgeInd(applicationContext, subscriptionId, notificationInd)
-
-                    // send notify ind to mmsc
-                    sendNotifyRespInd(applicationContext, subscriptionId, notificationInd)
                 }
             }
             else Timber.e("empty mms data")
@@ -290,6 +282,8 @@ class ReceiveMmsWorker(appContext: Context, workerParams: WorkerParameters)
             Timber.e("mms receive worker exception: ${e.message}")
         } finally {
             downloadFile.delete()
+            // Done with, received or not: a download left marked as running could never be tried again
+            DownloadManager.finishDownload(locationUrl)
         }
 
         Timber.v("finished")
