@@ -215,6 +215,7 @@
     <string name="compose_schedule_cd">Zakaži poruku</string>
     <string name="compose_schedule_title">Zakaži poruku</string>
     <string name="compose_schedule_in_hour">Za 1 sat</string>
+    <string name="compose_schedule_this_morning">Jutros</string>
     <string name="compose_schedule_tonight">Večeras</string>
     <string name="compose_schedule_tomorrow_morning">Sutra ujutro</string>
     <string name="compose_schedule_tomorrow_afternoon">Sutra poslijepodne</string>

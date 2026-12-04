@@ -166,6 +166,7 @@
     <string name="compose_schedule_cd">Pianifica messaggio</string>
     <string name="compose_schedule_title">Pianifica messaggio</string>
     <string name="compose_schedule_in_hour">Tra 1 ora</string>
+    <string name="compose_schedule_this_morning">Stamattina</string>
     <string name="compose_schedule_tonight">Stasera</string>
     <string name="compose_schedule_tomorrow_morning">Domani mattina</string>
     <string name="compose_schedule_tomorrow_afternoon">Domani pomeriggio</string>

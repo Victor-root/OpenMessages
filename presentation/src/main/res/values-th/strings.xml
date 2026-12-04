@@ -203,6 +203,7 @@
     <string name="compose_schedule_cd">กำหนดเวลาของข้อความ</string>
     <string name="compose_schedule_title">กำหนดเวลาข้อความ</string>
     <string name="compose_schedule_in_hour">ในอีก 1 ชั่วโมง</string>
+    <string name="compose_schedule_this_morning">เช้านี้</string>
     <string name="compose_schedule_tonight">เย็นนี้</string>
     <string name="compose_schedule_tomorrow_morning">พรุ่งนี้เช้า</string>
     <string name="compose_schedule_tomorrow_afternoon">พรุ่งนี้บ่าย</string>

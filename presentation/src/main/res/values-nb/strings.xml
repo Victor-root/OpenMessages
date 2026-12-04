@@ -155,6 +155,7 @@
     <string name="compose_schedule_cd">Planlegg melding</string>
     <string name="compose_schedule_title">Planlegg melding</string>
     <string name="compose_schedule_in_hour">Om 1 time</string>
+    <string name="compose_schedule_this_morning">I dag tidlig</string>
     <string name="compose_schedule_tonight">I kveld</string>
     <string name="compose_schedule_tomorrow_morning">I morgen tidlig</string>
     <string name="compose_schedule_tomorrow_afternoon">I morgen ettermiddag</string>

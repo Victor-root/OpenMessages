@@ -209,6 +209,7 @@
     <string name="compose_schedule_cd">செய்தி திட்டமிடு</string>
     <string name="compose_schedule_title">செய்தியைத் திட்டமிடு</string>
     <string name="compose_schedule_in_hour">1 மணி நேரத்தில்</string>
+    <string name="compose_schedule_this_morning">இன்று காலை</string>
     <string name="compose_schedule_tonight">இன்று மாலை</string>
     <string name="compose_schedule_tomorrow_morning">நாளை காலை</string>
     <string name="compose_schedule_tomorrow_afternoon">நாளை மதியம்</string>

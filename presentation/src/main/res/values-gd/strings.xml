@@ -221,6 +221,7 @@
     <string name="compose_schedule_cd">Cuir teachdaireachd air an sgeideal</string>
     <string name="compose_schedule_title">Cuir teachdaireachd air an sgeideal</string>
     <string name="compose_schedule_in_hour">An ceann uair a thìde</string>
+    <string name="compose_schedule_this_morning">Madainn an-diugh</string>
     <string name="compose_schedule_tonight">Feasgar an-diugh</string>
     <string name="compose_schedule_tomorrow_morning">Madainn a-màireach</string>
     <string name="compose_schedule_tomorrow_afternoon">Feasgar a-màireach</string>

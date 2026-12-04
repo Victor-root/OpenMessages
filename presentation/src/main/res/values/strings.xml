@@ -234,6 +234,7 @@
     <string name="compose_schedule_cd">Schedule message</string>
     <string name="compose_schedule_title">Schedule message</string>
     <string name="compose_schedule_in_hour">In 1 hour</string>
+    <string name="compose_schedule_this_morning">This morning</string>
     <string name="compose_schedule_tonight">This evening</string>
     <string name="compose_schedule_tomorrow_morning">Tomorrow morning</string>
     <string name="compose_schedule_tomorrow_afternoon">Tomorrow afternoon</string>

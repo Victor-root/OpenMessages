@@ -161,6 +161,7 @@
     <string name="compose_schedule_cd">Запланировать сообщение</string>
     <string name="compose_schedule_title">Запланировать сообщение</string>
     <string name="compose_schedule_in_hour">Через 1 час</string>
+    <string name="compose_schedule_this_morning">Сегодня утром</string>
     <string name="compose_schedule_tonight">Сегодня вечером</string>
     <string name="compose_schedule_tomorrow_morning">Завтра утром</string>
     <string name="compose_schedule_tomorrow_afternoon">Завтра днём</string>

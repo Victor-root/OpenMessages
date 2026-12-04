@@ -197,6 +197,7 @@
     <string name="compose_schedule_cd">Планиране на съобщение</string>
     <string name="compose_schedule_title">Планиране на съобщение</string>
     <string name="compose_schedule_in_hour">След 1 час</string>
+    <string name="compose_schedule_this_morning">Тази сутрин</string>
     <string name="compose_schedule_tonight">Довечера</string>
     <string name="compose_schedule_tomorrow_morning">Утре сутрин</string>
     <string name="compose_schedule_tomorrow_afternoon">Утре следобед</string>

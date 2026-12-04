@@ -209,6 +209,7 @@
     <string name="compose_schedule_cd">सन्देशको तालिका बनाउनुहोस्</string>
     <string name="compose_schedule_title">सन्देशको समय तोक्नुहोस्</string>
     <string name="compose_schedule_in_hour">१ घण्टामा</string>
+    <string name="compose_schedule_this_morning">आज बिहान</string>
     <string name="compose_schedule_tonight">आज बेलुका</string>
     <string name="compose_schedule_tomorrow_morning">भोलि बिहान</string>
     <string name="compose_schedule_tomorrow_afternoon">भोलि दिउँसो</string>

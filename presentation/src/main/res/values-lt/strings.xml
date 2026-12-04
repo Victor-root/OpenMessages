@@ -221,6 +221,7 @@
     <string name="compose_schedule_cd">Planuoti žinutę</string>
     <string name="compose_schedule_title">Suplanuoti žinutę</string>
     <string name="compose_schedule_in_hour">Po 1 valandos</string>
+    <string name="compose_schedule_this_morning">Šįryt</string>
     <string name="compose_schedule_tonight">Šįvakar</string>
     <string name="compose_schedule_tomorrow_morning">Rytoj ryte</string>
     <string name="compose_schedule_tomorrow_afternoon">Rytoj po pietų</string>

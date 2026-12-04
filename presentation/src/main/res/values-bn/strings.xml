@@ -209,6 +209,7 @@
     <string name="compose_schedule_cd">বার্তা পাঠানোর সময়সূচি নির্ধারণ করো</string>
     <string name="compose_schedule_title">বার্তার সময় ঠিক করো</string>
     <string name="compose_schedule_in_hour">১ ঘণ্টা পরে</string>
+    <string name="compose_schedule_this_morning">আজ সকালে</string>
     <string name="compose_schedule_tonight">আজ সন্ধ্যায়</string>
     <string name="compose_schedule_tomorrow_morning">আগামীকাল সকালে</string>
     <string name="compose_schedule_tomorrow_afternoon">আগামীকাল বিকেলে</string>

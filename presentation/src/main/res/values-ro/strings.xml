@@ -215,6 +215,7 @@
     <string name="compose_schedule_cd">Programează mesajul</string>
     <string name="compose_schedule_title">Programează mesajul</string>
     <string name="compose_schedule_in_hour">Peste o oră</string>
+    <string name="compose_schedule_this_morning">În dimineața asta</string>
     <string name="compose_schedule_tonight">Diseară</string>
     <string name="compose_schedule_tomorrow_morning">Mâine dimineață</string>
     <string name="compose_schedule_tomorrow_afternoon">Mâine după-amiază</string>

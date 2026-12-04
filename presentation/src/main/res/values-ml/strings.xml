@@ -192,6 +192,7 @@
     <string name="compose_schedule_cd">സന്ദേശം ഷെഡ്യൂൾ ചെയ്യുക</string>
     <string name="compose_schedule_title">സന്ദേശം ഷെഡ്യൂൾ ചെയ്യുക</string>
     <string name="compose_schedule_in_hour">1 മണിക്കൂറിനുള്ളിൽ</string>
+    <string name="compose_schedule_this_morning">ഇന്ന് രാവിലെ</string>
     <string name="compose_schedule_tonight">ഇന്ന് വൈകുന്നേരം</string>
     <string name="compose_schedule_tomorrow_morning">നാളെ രാവിലെ</string>
     <string name="compose_schedule_tomorrow_afternoon">നാളെ ഉച്ചകഴിഞ്ഞ്</string>

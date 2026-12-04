@@ -193,6 +193,7 @@
     <string name="compose_schedule_cd">Zaplanuj wiadomość</string>
     <string name="compose_schedule_title">Zaplanuj wiadomość</string>
     <string name="compose_schedule_in_hour">Za 1 godzinę</string>
+    <string name="compose_schedule_this_morning">Dziś rano</string>
     <string name="compose_schedule_tonight">Dziś wieczorem</string>
     <string name="compose_schedule_tomorrow_morning">Jutro rano</string>
     <string name="compose_schedule_tomorrow_afternoon">Jutro po południu</string>

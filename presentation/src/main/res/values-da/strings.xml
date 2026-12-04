@@ -209,6 +209,7 @@
     <string name="compose_schedule_cd">Planlæg besked</string>
     <string name="compose_schedule_title">Planlæg besked</string>
     <string name="compose_schedule_in_hour">Om 1 time</string>
+    <string name="compose_schedule_this_morning">I formiddag</string>
     <string name="compose_schedule_tonight">I aften</string>
     <string name="compose_schedule_tomorrow_morning">I morgen formiddag</string>
     <string name="compose_schedule_tomorrow_afternoon">I morgen eftermiddag</string>

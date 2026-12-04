@@ -155,6 +155,7 @@
     <string name="compose_schedule_cd">संदेश अनुसूचित करें</string>
     <string name="compose_schedule_title">संदेश शेड्यूल करें</string>
     <string name="compose_schedule_in_hour">1 घंटे में</string>
+    <string name="compose_schedule_this_morning">आज सुबह</string>
     <string name="compose_schedule_tonight">आज शाम</string>
     <string name="compose_schedule_tomorrow_morning">कल सुबह</string>
     <string name="compose_schedule_tomorrow_afternoon">कल दोपहर</string>

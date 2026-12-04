@@ -156,6 +156,7 @@
     <string name="compose_schedule_cd">Programar mensaje</string>
     <string name="compose_schedule_title">Programar mensaje</string>
     <string name="compose_schedule_in_hour">Dentro de 1 hora</string>
+    <string name="compose_schedule_this_morning">Esta mañana</string>
     <string name="compose_schedule_tonight">Esta noche</string>
     <string name="compose_schedule_tomorrow_morning">Mañana por la mañana</string>
     <string name="compose_schedule_tomorrow_afternoon">Mañana por la tarde</string>

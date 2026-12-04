@@ -200,6 +200,7 @@
     <string name="compose_schedule_cd">メッセージの送信を予約</string>
     <string name="compose_schedule_title">メッセージを予約</string>
     <string name="compose_schedule_in_hour">1 時間後</string>
+    <string name="compose_schedule_this_morning">今朝</string>
     <string name="compose_schedule_tonight">今晩</string>
     <string name="compose_schedule_tomorrow_morning">明日の朝</string>
     <string name="compose_schedule_tomorrow_afternoon">明日の午後</string>

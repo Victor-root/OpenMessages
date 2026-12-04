@@ -221,6 +221,7 @@
     <string name="compose_schedule_cd">Načrtuj sporočilo</string>
     <string name="compose_schedule_title">Načrtuj sporočilo</string>
     <string name="compose_schedule_in_hour">Čez 1 uro</string>
+    <string name="compose_schedule_this_morning">Davi</string>
     <string name="compose_schedule_tonight">Nocoj</string>
     <string name="compose_schedule_tomorrow_morning">Jutri zjutraj</string>
     <string name="compose_schedule_tomorrow_afternoon">Jutri popoldne</string>

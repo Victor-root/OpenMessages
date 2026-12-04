@@ -209,6 +209,7 @@
     <string name="compose_schedule_cd">Ajoita viesti</string>
     <string name="compose_schedule_title">Ajoita viesti</string>
     <string name="compose_schedule_in_hour">Tunnin päästä</string>
+    <string name="compose_schedule_this_morning">Tänä aamuna</string>
     <string name="compose_schedule_tonight">Tänä iltana</string>
     <string name="compose_schedule_tomorrow_morning">Huomenna aamulla</string>
     <string name="compose_schedule_tomorrow_afternoon">Huomenna iltapäivällä</string>

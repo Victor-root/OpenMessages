@@ -220,6 +220,7 @@
     <string name="compose_schedule_cd">תזמון הודעה</string>
     <string name="compose_schedule_title">תזמון הודעה</string>
     <string name="compose_schedule_in_hour">בעוד שעה</string>
+    <string name="compose_schedule_this_morning">הבוקר</string>
     <string name="compose_schedule_tonight">הערב</string>
     <string name="compose_schedule_tomorrow_morning">מחר בבוקר</string>
     <string name="compose_schedule_tomorrow_afternoon">מחר אחר הצהריים</string>

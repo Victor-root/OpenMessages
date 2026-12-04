@@ -155,6 +155,7 @@
     <string name="compose_schedule_cd">Nachricht planen</string>
     <string name="compose_schedule_title">Nachricht planen</string>
     <string name="compose_schedule_in_hour">In 1 Stunde</string>
+    <string name="compose_schedule_this_morning">Heute früh</string>
     <string name="compose_schedule_tonight">Heute Abend</string>
     <string name="compose_schedule_tomorrow_morning">Morgen früh</string>
     <string name="compose_schedule_tomorrow_afternoon">Morgen Nachmittag</string>

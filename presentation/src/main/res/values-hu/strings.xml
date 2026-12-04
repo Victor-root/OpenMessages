@@ -155,6 +155,7 @@
     <string name="compose_schedule_cd">Ütemezett küldés</string>
     <string name="compose_schedule_title">Üzenet ütemezése</string>
     <string name="compose_schedule_in_hour">1 óra múlva</string>
+    <string name="compose_schedule_this_morning">Ma reggel</string>
     <string name="compose_schedule_tonight">Ma este</string>
     <string name="compose_schedule_tomorrow_morning">Holnap reggel</string>
     <string name="compose_schedule_tomorrow_afternoon">Holnap délután</string>

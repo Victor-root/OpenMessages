@@ -155,6 +155,7 @@
     <string name="compose_schedule_cd">İleti zamanla</string>
     <string name="compose_schedule_title">İleti zamanla</string>
     <string name="compose_schedule_in_hour">1 saat içinde</string>
+    <string name="compose_schedule_this_morning">Bu sabah</string>
     <string name="compose_schedule_tonight">Bu akşam</string>
     <string name="compose_schedule_tomorrow_morning">Yarın sabah</string>
     <string name="compose_schedule_tomorrow_afternoon">Yarın öğleden sonra</string>

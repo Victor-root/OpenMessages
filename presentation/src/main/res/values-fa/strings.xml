@@ -163,6 +163,7 @@
     <string name="compose_schedule_cd">زمان‌بندی پیام</string>
     <string name="compose_schedule_title">زمان‌بندی پیام</string>
     <string name="compose_schedule_in_hour">۱ ساعت دیگر</string>
+    <string name="compose_schedule_this_morning">امروز صبح</string>
     <string name="compose_schedule_tonight">امشب</string>
     <string name="compose_schedule_tomorrow_morning">فردا بامداد</string>
     <string name="compose_schedule_tomorrow_afternoon">فردا پسین</string>

@@ -176,6 +176,7 @@
     <string name="compose_schedule_cd">定时消息</string>
     <string name="compose_schedule_title">预约消息</string>
     <string name="compose_schedule_in_hour">1 小时后</string>
+    <string name="compose_schedule_this_morning">今天上午</string>
     <string name="compose_schedule_tonight">今晚</string>
     <string name="compose_schedule_tomorrow_morning">明天上午</string>
     <string name="compose_schedule_tomorrow_afternoon">明天下午</string>

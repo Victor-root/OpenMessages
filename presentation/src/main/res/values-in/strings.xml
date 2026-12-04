@@ -203,6 +203,7 @@
     <string name="compose_schedule_cd">Jadwalkan pesan</string>
     <string name="compose_schedule_title">Jadwalkan pesan</string>
     <string name="compose_schedule_in_hour">Dalam 1 jam</string>
+    <string name="compose_schedule_this_morning">Pagi ini</string>
     <string name="compose_schedule_tonight">Malam ini</string>
     <string name="compose_schedule_tomorrow_morning">Besok pagi</string>
     <string name="compose_schedule_tomorrow_afternoon">Besok siang</string>

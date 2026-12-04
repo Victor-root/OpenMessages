@@ -66,6 +66,10 @@ class ScheduleDialog(
             set(Calendar.MILLISECOND, 0)
         }
         addOption(R.drawable.ic_av_timer_black_24dp, R.string.compose_schedule_in_hour, inAnHour)
+        // In the night, the coming morning is today's, and tomorrow's is a whole day later
+        if (now.get(Calendar.HOUR_OF_DAY) < MORNING_HOUR - 1) {
+            addOption(R.drawable.ic_schedule_black_24dp, R.string.compose_schedule_this_morning, at(0, MORNING_HOUR))
+        }
         if (now.get(Calendar.HOUR_OF_DAY) < EVENING_HOUR - 1) {
             addOption(R.drawable.ic_schedule_black_24dp, R.string.compose_schedule_tonight, at(0, EVENING_HOUR))
         }

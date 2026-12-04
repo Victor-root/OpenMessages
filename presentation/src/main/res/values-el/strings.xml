@@ -209,6 +209,7 @@
     <string name="compose_schedule_cd">Προγραμματισμός μηνύματος</string>
     <string name="compose_schedule_title">Προγραμματισμός μηνύματος</string>
     <string name="compose_schedule_in_hour">Σε 1 ώρα</string>
+    <string name="compose_schedule_this_morning">Σήμερα το πρωί</string>
     <string name="compose_schedule_tonight">Απόψε</string>
     <string name="compose_schedule_tomorrow_morning">Αύριο το πρωί</string>
     <string name="compose_schedule_tomorrow_afternoon">Αύριο το απόγευμα</string>

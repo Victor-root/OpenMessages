@@ -221,6 +221,7 @@
     <string name="compose_schedule_cd">Naplánovať správu</string>
     <string name="compose_schedule_title">Naplánovať správu</string>
     <string name="compose_schedule_in_hour">O 1 hodinu</string>
+    <string name="compose_schedule_this_morning">Dnes ráno</string>
     <string name="compose_schedule_tonight">Dnes večer</string>
     <string name="compose_schedule_tomorrow_morning">Zajtra ráno</string>
     <string name="compose_schedule_tomorrow_afternoon">Zajtra popoludní</string>

@@ -167,6 +167,7 @@
     <string name="compose_schedule_cd">جدوِل الرسالة</string>
     <string name="compose_schedule_title">جدولة الرسالة</string>
     <string name="compose_schedule_in_hour">بعد ساعة</string>
+    <string name="compose_schedule_this_morning">هذا الصباح</string>
     <string name="compose_schedule_tonight">هذا المساء</string>
     <string name="compose_schedule_tomorrow_morning">صباح الغد</string>
     <string name="compose_schedule_tomorrow_afternoon">ظهر الغد</string>

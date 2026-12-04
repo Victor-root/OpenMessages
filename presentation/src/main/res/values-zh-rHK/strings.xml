@@ -203,6 +203,7 @@
     <string name="compose_schedule_cd">排程訊息</string>
     <string name="compose_schedule_title">排程訊息</string>
     <string name="compose_schedule_in_hour">1 小時後</string>
+    <string name="compose_schedule_this_morning">今天早上</string>
     <string name="compose_schedule_tonight">今晚</string>
     <string name="compose_schedule_tomorrow_morning">明天早上</string>
     <string name="compose_schedule_tomorrow_afternoon">明天下午</string>

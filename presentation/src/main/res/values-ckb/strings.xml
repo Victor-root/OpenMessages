@@ -192,6 +192,7 @@
     <string name="compose_schedule_cd">خشتەکردنی نامە</string>
     <string name="compose_schedule_title">خشتەکردنی نامە</string>
     <string name="compose_schedule_in_hour">لە ماوەی ١ کاتژمێردا</string>
+    <string name="compose_schedule_this_morning">ئەم بەیانییە</string>
     <string name="compose_schedule_tonight">ئەم ئێوارەیە</string>
     <string name="compose_schedule_tomorrow_morning">بەیانیی سبەی</string>
     <string name="compose_schedule_tomorrow_afternoon">پاشنیوەڕۆی سبەی</string>

@@ -167,6 +167,7 @@
     <string name="compose_schedule_cd">Bericht plannen</string>
     <string name="compose_schedule_title">Bericht plannen</string>
     <string name="compose_schedule_in_hour">Over 1 uur</string>
+    <string name="compose_schedule_this_morning">Vanochtend</string>
     <string name="compose_schedule_tonight">Vanavond</string>
     <string name="compose_schedule_tomorrow_morning">Morgenochtend</string>
     <string name="compose_schedule_tomorrow_afternoon">Morgenmiddag</string>

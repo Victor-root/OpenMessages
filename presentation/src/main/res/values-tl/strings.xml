@@ -209,6 +209,7 @@
     <string name="compose_schedule_cd">I-iskedyul ang mensahe</string>
     <string name="compose_schedule_title">I-iskedyul ang mensahe</string>
     <string name="compose_schedule_in_hour">Makalipas ang 1 oras</string>
+    <string name="compose_schedule_this_morning">Ngayong umaga</string>
     <string name="compose_schedule_tonight">Mamayang gabi</string>
     <string name="compose_schedule_tomorrow_morning">Bukas ng umaga</string>
     <string name="compose_schedule_tomorrow_afternoon">Bukas ng hapon</string>

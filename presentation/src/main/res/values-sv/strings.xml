@@ -187,6 +187,7 @@
     <string name="compose_schedule_cd">Schemalägg meddelande</string>
     <string name="compose_schedule_title">Schemalägg meddelande</string>
     <string name="compose_schedule_in_hour">Om 1 timme</string>
+    <string name="compose_schedule_this_morning">I förmiddag</string>
     <string name="compose_schedule_tonight">I kväll</string>
     <string name="compose_schedule_tomorrow_morning">I morgon förmiddag</string>
     <string name="compose_schedule_tomorrow_afternoon">I morgon eftermiddag</string>

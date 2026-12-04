@@ -152,6 +152,7 @@
     <string name="compose_schedule_cd">Hẹn giờ tin nhắn</string>
     <string name="compose_schedule_title">Hẹn giờ tin nhắn</string>
     <string name="compose_schedule_in_hour">Sau 1 giờ</string>
+    <string name="compose_schedule_this_morning">Sáng nay</string>
     <string name="compose_schedule_tonight">Tối nay</string>
     <string name="compose_schedule_tomorrow_morning">Sáng mai</string>
     <string name="compose_schedule_tomorrow_afternoon">Chiều mai</string>
