@@ -16,7 +16,7 @@
 
 package com.klinker.android.send_message;
 
-import android.telephony.SmsMessage;
+import java.text.Normalizer;
 
 public class StripAccents {
 
@@ -34,15 +34,36 @@ public class StripAccents {
             "\u03A9IYIYABEZHIKMNOPTYXAEHIO\u03A9IY\u00DC\u00FC\u00D6\u00F6acelnszzACELNSZZAAAEEIIOOUU" +
             "aaeiouucescrzdtnaieoyuESCRZDTNAEIOYUUrlloRLLOIIee";
 
+    /**
+     * Removes the accents of a message, as the setting says: always, not only when they would
+     * make it take more than one SMS. Greek letters become their GSM look-alikes, and a Latin
+     * letter loses whatever marks it carries, é as much as ü or ç.
+     */
     public static String stripAccents(String s) {
-        int[] messageData = SmsMessage.calculateLength(s, false);
+        if (s == null) return null;
 
-        if (messageData[0] != 1) {
-            for (int i = 0; i < characters.length(); i++) {
-                s = s.replaceAll(characters.substring(i, i + 1), gsm.substring(i, i + 1));
-            }
+        for (int i = 0; i < characters.length(); i++) {
+            s = s.replace(characters.charAt(i), gsm.charAt(i));
         }
 
-        return s;
+        StringBuilder stripped = new StringBuilder(s.length());
+        for (int i = 0; i < s.length(); i++) {
+            char c = s.charAt(i);
+            String decomposed = Normalizer.normalize(String.valueOf(c), Normalizer.Form.NFD);
+            stripped.append(isAccentedLatin(decomposed) ? decomposed.charAt(0) : c);
+        }
+        return stripped.toString();
+    }
+
+    /** Whether {@code decomposed} is a basic Latin letter followed only by combining accents */
+    private static boolean isAccentedLatin(String decomposed) {
+        if (decomposed.length() < 2) return false;
+        char base = decomposed.charAt(0);
+        if (!((base >= 'a' && base <= 'z') || (base >= 'A' && base <= 'Z'))) return false;
+        for (int i = 1; i < decomposed.length(); i++) {
+            char mark = decomposed.charAt(i);
+            if (mark < '\u0300' || mark > '\u036F') return false;
+        }
+        return true;
     }
 }
