@@ -7,7 +7,7 @@ A redesign and a rebuild. The whole app has a new look, sending and opening conv
 ### ➕ Added
 - **Conversation menu in a floating card:** the ⋮ button opens the conversation's options right under it (contact, media, rename, notifications, mark unread, archive, block, delete) instead of a separate details page.
 - **"See all media" page** gathering the photos and videos of a conversation in a grid.
-- **New scheduling dialog:** times at hand (in 1 hour, this evening, tomorrow morning or afternoon) or any day on a calendar, in the conversation's colour, instead of the system date and time pickers.
+- **New scheduling dialog:** times at hand (in 1 hour, this morning when it is still night, this evening, tomorrow morning or afternoon) or any day on a calendar, in the conversation's colour, instead of the system date and time pickers.
 - **Time and sending state inside each bubble**, as Signal shows them, with day headings only when the day changes.
 - **Contact's company** shown after the name in the conversation list and under the name in a conversation.
 - **SIM marker** in the conversation list on phones with two SIMs, and SIM icons in the colour Android gives each SIM.
@@ -62,6 +62,7 @@ A redesign and a rebuild. The whole app has a new look, sending and opening conv
 - **A blocked or filtered MMS is acknowledged to the carrier**, so it is not pushed again, and an MMS whose download failed can be downloaded again without restarting the app.
 - **A long SMS one of whose parts failed** stays marked as failed, and an SMS received without text is kept instead of lost.
 - **The automatic clean-up** no longer empties the app's whole cache every two hours.
+- **"Strip accents" removes them from every message**, as it says, instead of only from those they would make longer than one SMS.
 - **Automatic deletion and backups** keep running after their settings are restored from a backup.
 - **A conversation reads its new messages again** after the share sheet or a permission dialog was opened over it, instead of notifying them.
 - **Shared text, a cancelled delayed message and a forwarded MMS** no longer lose or repeat what was typed.
