@@ -62,6 +62,7 @@ A redesign and a rebuild. The whole app has a new look, sending and opening conv
 - **A blocked or filtered MMS is acknowledged to the carrier**, so it is not pushed again, and an MMS whose download failed can be downloaded again without restarting the app.
 - **A long SMS one of whose parts failed** stays marked as failed, and an SMS received without text is kept instead of lost.
 - **The automatic clean-up** no longer empties the app's whole cache every two hours.
+- **The app's icon brings back the conversation that was open**, instead of closing it and showing the list.
 - **"Strip accents" removes them from every message**, as it says, instead of only from those they would make longer than one SMS.
 - **Automatic deletion and backups** keep running after their settings are restored from a backup.
 - **A conversation reads its new messages again** after the share sheet or a permission dialog was opened over it, instead of notifying them.
