@@ -163,7 +163,9 @@ class WidgetProvider : AppWidgetProvider() {
         val mainActivityPendingIntent = PendingIntent.getActivity(
             context,
             99,
-            Intent(context, MainActivity::class.java),
+            // Back to the list already open, closing what is over it, rather than a second one
+            Intent(context, MainActivity::class.java)
+                .addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP or Intent.FLAG_ACTIVITY_SINGLE_TOP),
             PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
         )
 
