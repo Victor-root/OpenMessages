@@ -319,40 +319,47 @@ class SyncRepositoryImpl @Inject constructor(
         // If we don't have a valid id, return null
         val contentId = tryOrNull(false) { ContentUris.parseId(uri) } ?: return null
 
-        // Check if the message already exists, so we can reuse the id
-        val existingId = messageDao.findId(type, contentId, messageId)
-
-        // The uri might be something like content://mms/inbox/id
-        // The box might change though, so we should just use the mms/id uri
+        // The stable uri might be something like content://mms/inbox/id: the box might change
+        // though, so the mms/id uri is the one used
         val stableUri = when (type) {
             Message.TYPE_MMS -> ContentUris.withAppendedId(Telephony.Mms.CONTENT_URI, contentId)
             else -> ContentUris.withAppendedId(Telephony.Sms.CONTENT_URI, contentId)
         }
 
-        return contentResolver.query(stableUri, null, null, null, null)?.use { cursor ->
+        // Looked up and written in one transaction, which waits for a full sync running just now to
+        // finish. Looked up before, the id found could be that of a row the sync is about to delete,
+        // and by the time it is written the sync has given the same id to another message, which
+        // would then be overwritten, or a message it has just read from the provider would be
+        // stored a second time under another id.
+        return db.runInTransaction<Message?> {
+            // Check if the message already exists, so we can reuse the id
+            val existingId = messageDao.findId(type, contentId, messageId)
 
-            // If there are no rows, return null. Otherwise, we've moved to the first row
-            if (!cursor.moveToFirst()) return null
+            contentResolver.query(stableUri, null, null, null, null)?.use { cursor ->
 
-            val columnsMap = CursorToMessage.MessageColumns(cursor)
-            cursorToMessage.map(Pair(cursor, columnsMap)).apply {
-                existingId?.let { existing ->
-                    id = existing
-                    parentId = messageDao.getParentId(existing)
-                }
+                // If there are no rows, return null. Otherwise, we've moved to the first row
+                if (!cursor.moveToFirst()) return@use null
 
-                if (isMms()) {
-                    parts = cursorToPart.getPartsCursor(contentId)?.use { it.map(cursorToPart::map) }.orEmpty()
-                }
+                val columnsMap = CursorToMessage.MessageColumns(cursor)
+                cursorToMessage.map(Pair(cursor, columnsMap)).apply {
+                    existingId?.let { existing ->
+                        id = existing
+                        parentId = messageDao.getParentId(existing)
+                    }
 
-                conversationRepo.getOrCreateConversation(threadId)
-                messageDao.upsert(this)
+                    if (isMms()) {
+                        parts = cursorToPart.getPartsCursor(contentId)?.use { it.map(cursorToPart::map) }.orEmpty()
+                    }
 
-                val text = getText(false)
-                val parsedReaction = reactions.parseEmojiReaction(text)
-                if (parsedReaction != null) {
-                    val targetMessage = reactions.findTargetMessage(threadId, parsedReaction.originalMessage)
-                    reactions.saveEmojiReaction(this, parsedReaction, targetMessage)
+                    conversationRepo.getOrCreateConversation(threadId)
+                    messageDao.upsert(this)
+
+                    val text = getText(false)
+                    val parsedReaction = reactions.parseEmojiReaction(text)
+                    if (parsedReaction != null) {
+                        val targetMessage = reactions.findTargetMessage(threadId, parsedReaction.originalMessage)
+                        reactions.saveEmojiReaction(this, parsedReaction, targetMessage)
+                    }
                 }
             }
         }

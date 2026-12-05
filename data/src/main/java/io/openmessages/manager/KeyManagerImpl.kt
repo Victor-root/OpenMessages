@@ -31,6 +31,7 @@ class KeyManagerImpl @Inject constructor(private val db: AppDatabase) : KeyManag
     /**
      * Should be called when a new sync is being started
      */
+    @Synchronized
     override fun reset() {
         initialized = true
         maxValue = 0L
@@ -39,6 +40,7 @@ class KeyManagerImpl @Inject constructor(private val db: AppDatabase) : KeyManag
     /**
      * Returns a valid ID that can be used to store a new message
      */
+    @Synchronized
     override fun newId(): Long {
         if (!initialized) {
             maxValue = db.messageDao().getMaxId() ?: 0L
