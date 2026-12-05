@@ -22,9 +22,12 @@ import android.app.Activity
 import android.content.BroadcastReceiver
 import android.content.Context
 import android.content.Intent
+import android.telephony.SmsMessage
 import dagger.android.AndroidInjection
+import io.openmessages.data.BuildConfig
 import io.openmessages.interactor.MarkDelivered
 import io.openmessages.interactor.MarkDeliveryFailed
+import io.openmessages.util.tryOrNull
 import timber.log.Timber
 import javax.inject.Inject
 
@@ -46,6 +49,17 @@ class MessageDeliveredReceiver : BroadcastReceiver() {
                 val pendingResult = goAsync()
 
                 Timber.v("resultcode: ${pendingResult.resultCode}")
+
+                // What the carrier's report itself says, to compare with the result code above:
+                // 0 delivered, 32 to 63 still being tried, 64 and over given up on
+                if (BuildConfig.DEBUG) {
+                    val status = tryOrNull(false) {
+                        intent.getByteArrayExtra("pdu")?.let { pdu ->
+                            SmsMessage.createFromPdu(pdu, intent.getStringExtra("format")).status
+                        }
+                    }
+                    Timber.v("delivery report of message $messageId: status $status")
+                }
 
                 when (pendingResult.resultCode) {
                     // TODO notify about delivery
