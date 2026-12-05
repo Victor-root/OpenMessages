@@ -1,82 +1,47 @@
 # 📋 Changelog
 
-## 🚀 v2.0.0 (not yet released)
+## 🚀 v2.0.0 (Unreleased)
 
-A redesign and a rebuild. The whole app has a new look, sending and opening conversations are much faster, and under the hood the app moved to today's Android: new database, new build tools, Android 16 as its target, and no Google build plugins left.
+A major update: this is a rewrite of the app's foundations more than a redesign. Until now it still rested on old code, patched over the years, which held back every improvement. Version 2 replaces it: a new database, today's build tools, Android 16 as its target, and no Google build plugins left. On top of that comes a new look throughout, and sending and opening conversations are much faster.
 
 ### ➕ Added
-- **Conversation menu in a floating card:** the ⋮ button opens the conversation's options right under it (contact, media, rename, notifications, mark unread, archive, block, delete) instead of a separate details page.
-- **"See all media" page** gathering the photos and videos of a conversation in a grid.
-- **New scheduling dialog:** times at hand (in 1 hour, this morning when it is still night, this evening, tomorrow morning or afternoon) or any day on a calendar, in the conversation's colour, instead of the system date and time pickers.
-- **Time and sending state inside each bubble**, as Signal shows them, with day headings only when the day changes.
-- **Contact's company** shown after the name in the conversation list and under the name in a conversation.
-- **SIM marker** in the conversation list on phones with two SIMs, and SIM icons in the colour Android gives each SIM.
-- **Unread count badge** on each conversation of the list.
-- **Optional swipe to open the side menu** from the left edge of the conversation list.
+- **Conversation menu in a floating card** under the ⋮ button, in place of the details page, with a "See all media" page.
+- **New scheduling dialog:** times at hand (in 1 hour, this morning, this evening, tomorrow morning or afternoon) or any day on a calendar, and scheduled messages shown in their conversation.
+- **Time and sending state inside each bubble**, with day headings only when the day changes.
 - **Contacts grouped by initial**, with a letter rail to jump through them.
-- **Voice recorder as a bottom sheet** with a new record button.
-- **Attach any file** through the system file picker.
-- **Videos shrunk to fit an MMS**, with a warning when one is too long to be sent.
-- **Translations completed** in every language the app ships, from Arabic to Vietnamese, including Malayalam and Kurdish which had none.
+- **Voice recorder as a bottom sheet**, any file attachable, and videos shrunk to fit an MMS.
+- **Translations completed** in every language the app ships.
 
 ### 🔄 Changed
-- **A new look throughout:** flat toolbars, rounded blocks for settings and lists, a drawer redrawn, a deeper colour palette, Material 3 dialogs and switches.
-- **Conversation list laid out like Google Messages:** flat rows from edge to edge, bigger rounded avatars, the time above the unread count.
-- **Each conversation wears its own colour** on every screen opened from it: settings icons, switches, dialog buttons, scheduling, notifications.
-- **Back button as a slim chevron**, narrow in a conversation so its name keeps the room.
-- **New messages rise into the conversation** from the composer, and the send and record buttons swap with a smooth animation.
-- **Selected messages tinted in the conversation's colour** across the whole row, where the old grey barely showed.
-- **Side menu over the status and navigation bars**, with or without edge-to-edge.
-- **Bottom sheets run on into the navigation bar** in their own colour instead of over a grey band.
+- **A new look throughout:** flat toolbars, rounded blocks, a redrawn side menu, a deeper colour palette and Material 3 dialogs. Each conversation wears its own colour on every screen opened from it.
+- **Conversation list laid out like Google Messages,** with an unread count on each conversation and the contact's company next to their name.
+- **"Strip accents" now removes them from every SMS sent,** as its description says, instead of only from those they would make longer.
 
 ### ⚡ Faster
-- **A sent SMS appears the moment you tap send**, before the system has even finished writing it.
-- **Long conversations open at once:** only the newest messages are loaded, older ones as you scroll up.
-- **The conversation list no longer stalls** on every change when there are hundreds of conversations.
-- **Typing a long message no longer lags** at each new line.
-- **A contact added or renamed shows at once** when you come back to the app, instead of several seconds later, and contacts are only read again when one of them changed.
+- **A sent SMS appears the moment you tap send,** and long conversations open at once, older messages loading as you scroll.
+- **The conversation list and typing no longer stall** with hundreds of conversations or a long message.
 
 ### 🐛 Fixed
-- **Deduplication no longer deletes** distinct outgoing MMS or unsent texts.
-- **Forwarding keeps the pictures** and no longer adds the signature twice.
-- **Restoring a backup no longer duplicates** content filters or scheduled messages.
-- **Drafts survive a message sync.**
-- **Choosing a conversation's colour** no longer shows the app icon tab, and conversations not yet holding a message no longer share one colour.
-- **"1 message"** instead of "1 messages" in search results and when old messages are about to be deleted.
-- **Replying from a notification** now dismisses it.
-- **A tap on a conversation in the home screen widget** opens it again on Android 16.
-- **Search finds a name typed with its accents**, and a contact from the start of their number as dialled at home ("06 12…").
-- **A link no app on the phone can open** says so instead of closing the app.
-- **Links in a blocked conversation**, a phishing one among them, can no longer be opened from it.
-- **The conversation list stays at its top** when its first conversation is read with unread conversations shown first.
-- **Conversations holding a draft** are listed with the latest written first, instead of in the order of their draft's text.
-- **A tap on the custom colour square** picks that colour, without having to drag.
-- **A reply sent from the quick reply popup** no longer stays behind as a draft, on Android 9 and older.
-- **A video opened from a conversation** shows its picture again, not just a black screen over its sound.
-- **A light theme colour such as yellow** is darkened where it serves as text, so dialog buttons and links stay readable.
-- **The screen keeps clear of side system bars and camera cut-outs**, and the keyboard no longer takes the whole screen held sideways.
-- **Missing accessibility descriptions** added on several buttons.
-- **Selected messages and conversations stay selected** when the phone is turned, and the toolbar's actions act on them again.
-- **Removing duplicates no longer deletes distinct pictures** received from one person in the same second.
-- **A scheduled picture message sent to each recipient separately** keeps its picture for all of them, not only the first.
-- **A blocked or filtered MMS is acknowledged to the carrier**, so it is not pushed again, and an MMS whose download failed can be downloaded again without restarting the app.
-- **A long SMS one of whose parts failed** stays marked as failed, and an SMS received without text is kept instead of lost.
-- **The automatic clean-up** no longer empties the app's whole cache every two hours.
-- **The app's icon brings back the conversation that was open**, instead of closing it and showing the list.
-- **"Strip accents" removes them from every message**, as it says, instead of only from those they would make longer than one SMS.
-- **Automatic deletion and backups** keep running after their settings are restored from a backup.
-- **A conversation reads its new messages again** after the share sheet or a permission dialog was opened over it, instead of notifying them.
-- **Shared text, a cancelled delayed message and a forwarded MMS** no longer lose or repeat what was typed.
+- **Messages arriving during a synchronisation** were stored twice, the oldest went missing, and the app could stop responding while it waited.
+- **Removing duplicates deleted different pictures** received from one person at the same moment.
+- **A blocked or filtered MMS was pushed again by the carrier,** and one whose download had failed could not be downloaded again.
+- **A long SMS one of whose parts failed** showed as sent, and an SMS received without text was lost.
+- **The automatic clean-up emptied the app's cache,** and automatic deletion and backups stopped after settings were restored.
+- **Restoring a backup** no longer duplicates filters or scheduled messages, and a stopped restore no longer blocks the next one.
+- **A scheduled picture message sent to several people separately** reached only the first with its picture.
+- **Selections were lost when the phone was turned,** and the app's icon closed the conversation that was open.
+- **A conversation left open under the share sheet** notified its new messages instead of reading them.
+- **Forwarding** keeps the pictures, and a shared text, a cancelled delayed message and a draft no longer lose what was typed.
+- **Replying from a notification** dismisses it, and a tap on a conversation in the home screen widget opens it again on Android 16.
+- **Videos in a conversation** show their picture again, and a light theme colour such as yellow stays readable.
 
 ### 🗑️ Removed
 - **The quick reply popup** on Android 10 and later, where the system no longer lets it show reliably.
-- **The leftovers of the Plus upgrade**, billing and referral code from the original app.
+- **The leftovers of the Plus upgrade,** billing and referral code from the original app.
 
 ### 🔧 Under the hood
-- **The app's data moved from Realm to Room.** Existing data is carried over on the first launch of v2.
-- **Targets Android 16 (API 36)**, built with Gradle 9, AGP 9, Kotlin 2.4 and RxJava 3.
-- **No more Firebase or Google Services build plugins**, and the Lato font ships inside the app instead of being downloaded.
-- **Libraries updated** to their newest versions, and the MMS code trimmed to what the app actually runs.
+- **The app's data moved from Realm to Room,** carried over on the first launch of v2.
+- **Targets Android 16 (API 36),** built with Gradle 9, AGP 9, Kotlin 2.4 and RxJava 3, with no Firebase or Google Services plugins and the Lato font shipped inside the app.
 
 ## 🚀 v1.0.1 (2026-08-19)
 
