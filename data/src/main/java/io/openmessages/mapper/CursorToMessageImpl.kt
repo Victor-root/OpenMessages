@@ -149,7 +149,11 @@ class CursorToMessageImpl @Inject constructor(
         }
 
         return when (permissionManager.hasReadSms()) {
-            true -> SqliteWrapper.query(context, uri, projection, sortOrder = "normalized_date desc")
+            // Oldest first: a message arriving while this is read lands after the rows already read.
+            // Newest first, it would land before them and push every row one place on, so that the
+            // next batch begins with the last row of the previous one, and the oldest message is
+            // never reached.
+            true -> SqliteWrapper.query(context, uri, projection, sortOrder = "normalized_date asc")
             false -> null
         }
     }
