@@ -49,7 +49,6 @@ import io.openmessages.extensions.isVideo
 import io.openmessages.extensions.map
 import io.openmessages.extensions.resourceExists
 import io.openmessages.manager.ActiveConversationManager
-import io.openmessages.manager.KeyManager
 import io.openmessages.mapper.CursorToMessage
 import io.openmessages.mapper.CursorToPart
 import io.openmessages.model.Attachment
@@ -85,11 +84,9 @@ open class MessageRepositoryImpl @Inject constructor(
     private val context: Context,
     private val conversationRepo: ConversationRepository,
     private val db: AppDatabase,
-    private val messageIds: KeyManager,
     private val phoneNumberUtils: PhoneNumberUtils,
     private val prefs: Preferences,
     private val syncRepository: SyncRepository,
-    private val reactions: EmojiReactionRepository,
     private val cursorToMessage: CursorToMessage,
     private val cursorToPart: CursorToPart,
 ) : MessageRepository {
@@ -820,25 +817,16 @@ open class MessageRepositoryImpl @Inject constructor(
             PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
         )
 
-    override fun insertReceivedSms(subId: Int, address: String, body: String, sentTime: Long)
-    : Message {
+    override fun insertReceivedSms(subId: Int, address: String, body: String, sentTime: Long): Long {
         val threadId = TelephonyCompat.getOrCreateThreadId(context, address)
 
-        // One reception time, written to both stores. Left out of the values below, the provider
-        // stamps its own System.currentTimeMillis() at insert, while the database copy read another one
-        // a few milliseconds later: the same message then carried two different dates until the next
-        // full sync rebuilt the database from the provider. Anything comparing the two, the
-        // restore's already-present check for one, could never match them up.
-        val receivedTime = System.currentTimeMillis()
-
-        // Read already when it lands in the conversation on screen, in both stores
+        // Read already when it lands in the conversation on screen
         val read = activeConversationManager.getActiveConversation() == threadId
 
         // insert the message to the native content provider
         val values = contentValuesOf(
             Sms.ADDRESS to address,
             Sms.BODY to body,
-            Sms.DATE to receivedTime,
             Sms.DATE_SENT to sentTime,
             Sms.THREAD_ID to threadId,
             Sms.READ to if (read) 1 else 0,
@@ -848,38 +836,9 @@ open class MessageRepositoryImpl @Inject constructor(
         if (prefs.canUseSubId.get())
             values.put(Sms.SUBSCRIPTION_ID, subId)
 
-        val providerContentId = context.contentResolver.insert(Sms.Inbox.CONTENT_URI, values)
+        return context.contentResolver.insert(Sms.Inbox.CONTENT_URI, values)
             ?.let { insertedUri -> ContentUris.parseId(insertedUri) }
             ?: 0
-
-        // insert the message to the database
-        val message = Message().apply {
-            id = messageIds.newId()
-
-            this.address = address
-            this.body = body
-            this.dateSent = sentTime
-            this.threadId = threadId
-            this.subId = subId
-
-            date = receivedTime
-
-            contentId = providerContentId
-            boxId = Sms.MESSAGE_TYPE_INBOX
-            type = TYPE_SMS
-            this.read = read
-            seen = read
-        }
-
-        dao.upsert(message)
-
-        val parsedReaction = reactions.parseEmojiReaction(body)
-        if (parsedReaction != null) {
-            val targetMessage = reactions.findTargetMessage(message.threadId, parsedReaction.originalMessage)
-            reactions.saveEmojiReaction(message, parsedReaction, targetMessage)
-        }
-
-        return message
     }
 
     override fun markAsSendingNow(messageId: Long) = dao.setDate(messageId, System.currentTimeMillis())

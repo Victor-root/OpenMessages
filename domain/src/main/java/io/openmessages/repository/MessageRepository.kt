@@ -133,7 +133,12 @@ interface MessageRepository {
 
     fun cancelDelayedSmsAlarm(messageId: Long)
 
-    fun insertReceivedSms(subId: Int, address: String, body: String, sentTime: Long): Message
+    /**
+     * Stores a received SMS in the system's messages, which is all that cannot wait: the app's own
+     * database is brought up to date from it afterwards, see ReceiveSmsWorker. Returns its id there,
+     * or 0 if the system refused it.
+     */
+    fun insertReceivedSms(subId: Int, address: String, body: String, sentTime: Long): Long
 
     fun deleteMessages(messageIds: Collection<Long>)
 

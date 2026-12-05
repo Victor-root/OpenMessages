@@ -79,6 +79,7 @@ class InjectionWorkerFactory @Inject constructor(
                 instance.blockingClient = blockingClient
                 instance.prefs = prefs
                 instance.messageRepo = messageRepo
+                instance.syncRepo = syncRepo
                 instance.shortcutManager = shortcutManager
                 instance.notificationManager = notificationManager
                 instance.updateBadge =  updateBadge

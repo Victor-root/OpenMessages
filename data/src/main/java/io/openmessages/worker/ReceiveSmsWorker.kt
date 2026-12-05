@@ -18,7 +18,9 @@
  */
 package io.openmessages.worker
 
+import android.content.ContentUris
 import android.content.Context
+import android.provider.Telephony
 import androidx.work.ForegroundInfo
 import androidx.work.Worker
 import androidx.work.WorkerParameters
@@ -32,6 +34,7 @@ import io.openmessages.repository.ContactRepository
 import io.openmessages.repository.ConversationRepository
 import io.openmessages.repository.MessageContentFilterRepository
 import io.openmessages.repository.MessageRepository
+import io.openmessages.repository.SyncRepository
 import io.openmessages.util.Preferences
 import timber.log.Timber
 import javax.inject.Inject
@@ -39,13 +42,15 @@ import javax.inject.Inject
 class ReceiveSmsWorker(appContext: Context, workerParams: WorkerParameters)
     : Worker(appContext, workerParams) {
     companion object {
-        const val INPUT_DATA_KEY_MESSAGE_ID = "messageId"
+        /** The id of the received SMS in the system's messages */
+        const val INPUT_DATA_KEY_CONTENT_ID = "contentId"
     }
 
     @Inject lateinit var conversationRepo: ConversationRepository
     @Inject lateinit var blockingClient: BlockingClient
     @Inject lateinit var prefs: Preferences
     @Inject lateinit var messageRepo: MessageRepository
+    @Inject lateinit var syncRepo: SyncRepository
     @Inject lateinit var notificationManager: NotificationManager
     @Inject lateinit var updateBadge: UpdateBadge
     @Inject lateinit var shortcutManager: ShortcutManager
@@ -57,13 +62,16 @@ class ReceiveSmsWorker(appContext: Context, workerParams: WorkerParameters)
     override fun doWork(): Result {
         Timber.v("started")
 
-        val messageId = inputData.getLong(INPUT_DATA_KEY_MESSAGE_ID, -1)
-        if (messageId < 0) {
-            Timber.v("failed. message id was {messageId}")
+        val contentId = inputData.getLong(INPUT_DATA_KEY_CONTENT_ID, -1)
+        if (contentId <= 0) {
+            Timber.v("failed. content id was $contentId")
             return Result.failure(inputData)
         }
 
-        val message = messageRepo.getMessage(messageId) ?: return Result.failure(inputData)
+        // Written to the app's database here rather than when the message arrived, as that waits
+        // for a sync running just now, which is fine for a worker
+        val message = syncRepo.syncMessage(ContentUris.withAppendedId(Telephony.Sms.CONTENT_URI, contentId))
+            ?: return Result.failure(inputData)
 
         val baseAction = blockingClient.shouldBlock(message.address).blockingGet()
 

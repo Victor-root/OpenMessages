@@ -29,7 +29,7 @@ import androidx.work.workDataOf
 import dagger.android.AndroidInjection
 import io.openmessages.repository.MessageRepository
 import io.openmessages.worker.ReceiveSmsWorker
-import io.openmessages.worker.ReceiveSmsWorker.Companion.INPUT_DATA_KEY_MESSAGE_ID
+import io.openmessages.worker.ReceiveSmsWorker.Companion.INPUT_DATA_KEY_CONTENT_ID
 import io.reactivex.rxjava3.core.Single
 import io.reactivex.rxjava3.schedulers.Schedulers
 import timber.log.Timber
@@ -43,7 +43,9 @@ class SmsReceivedReceiver : BroadcastReceiver() {
 
         Sms.Intents.getMessagesFromIntent(intent)?.let { messages ->
             val pendingResult = goAsync()
-            // reduce list of messages to single message and save in db
+            // What cannot wait is putting the message in the system's: the rest, the app's own
+            // database, is the worker's, which a sync running just now can make wait for as long as
+            // it needs, where a receiver is cut off after ten seconds
             Single.just(messages)
                 .observeOn(Schedulers.io())
                 .map {
@@ -55,15 +57,19 @@ class SmsReceivedReceiver : BroadcastReceiver() {
                         // an SMS with no text at all is still kept, empty
                         messages.mapNotNull { it.displayMessageBody }.joinToString(""),
                         messages[0].timestampMillis
-                    ).id
-                }
-                .subscribe({ messageId ->
-                    WorkManager.getInstance(context).enqueue(
-                        OneTimeWorkRequestBuilder<ReceiveSmsWorker>()
-                            .setInputData(workDataOf(INPUT_DATA_KEY_MESSAGE_ID to messageId))
-                            .setExpedited(OutOfQuotaPolicy.RUN_AS_NON_EXPEDITED_WORK_REQUEST)
-                            .build()
                     )
+                }
+                .subscribe({ contentId ->
+                    if (contentId == 0L) {
+                        Timber.e("the system refused the sms")
+                    } else {
+                        WorkManager.getInstance(context).enqueue(
+                            OneTimeWorkRequestBuilder<ReceiveSmsWorker>()
+                                .setInputData(workDataOf(INPUT_DATA_KEY_CONTENT_ID to contentId))
+                                .setExpedited(OutOfQuotaPolicy.RUN_AS_NON_EXPEDITED_WORK_REQUEST)
+                                .build()
+                        )
+                    }
                     pendingResult.finish()
                 }, { error ->
                     Timber.e(error, "error receiving new sms")
