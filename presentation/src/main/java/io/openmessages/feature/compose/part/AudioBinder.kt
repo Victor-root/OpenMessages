@@ -22,10 +22,10 @@ import android.content.Context
 import android.content.res.ColorStateList
 import android.media.AudioAttributes
 import android.media.MediaMetadataRetriever
+import android.media.MediaMetadataRetriever.METADATA_KEY_DURATION
 import android.media.MediaMetadataRetriever.METADATA_KEY_TITLE
 import android.view.View
 import android.widget.SeekBar
-import com.bumptech.glide.Glide
 import io.openmessages.common.AppMediaPlayer
 import io.openmessages.R
 import io.openmessages.common.Navigator
@@ -71,33 +71,48 @@ class AudioBinder @Inject constructor(colors: Colors, private val context: Conte
                     viewHolder?.let { holder ->
                         val binding = MmsAudioPreviewListItemBinding.bind(holder.itemView)
                         binding.seekBar.progress = AppMediaPlayer.currentPosition
+                        binding.time.text = formatTime(AppMediaPlayer.currentPosition)
                     }
                 }
                 .subscribe()
         }
     }
 
-    private fun uiToPlaying(binding: MmsAudioPreviewListItemBinding) {
+    /** m:ss, as the player of the dialer shows it */
+    private fun formatTime(millis: Int): String {
+        val seconds = (millis / 1000).coerceAtLeast(0)
+        return "%d:%02d".format(seconds / 60, seconds % 60)
+    }
+
+    /** The bar and the time follow the player, for the sound playing or paused */
+    private fun showProgress(binding: MmsAudioPreviewListItemBinding) {
         binding.seekBar.max = AppMediaPlayer.duration
         binding.seekBar.isEnabled = true
         binding.seekBar.progress = AppMediaPlayer.currentPosition
+        binding.time.text = formatTime(AppMediaPlayer.currentPosition)
+    }
+
+    private fun uiToPlaying(binding: MmsAudioPreviewListItemBinding) {
+        showProgress(binding)
         binding.playPause.setImageResource(R.drawable.ic_pause_white_32dp)
         binding.playPause.tag = AppMediaPlayer.PlayingState.Playing
-        binding.metadataTitle.isSelected = true     // start marquee
     }
 
     private fun uiToPaused(binding: MmsAudioPreviewListItemBinding) {
+        showProgress(binding)
         binding.playPause.setImageResource(R.drawable.ic_play_arrow_white_32dp)
         binding.playPause.tag = AppMediaPlayer.PlayingState.Paused
     }
 
+    /** Stopped, the time is the length of the sound, which the time view carries from its binding */
     private fun uiToStopped(binding: MmsAudioPreviewListItemBinding) {
+        val duration = binding.time.tag as? Int ?: 0
         binding.seekBar.progress = 0
-        binding.seekBar.max = 0
+        binding.seekBar.max = duration
         binding.seekBar.isEnabled = false
+        binding.time.text = formatTime(duration)
         binding.playPause.setImageResource(R.drawable.ic_play_arrow_white_32dp)
         binding.playPause.tag = AppMediaPlayer.PlayingState.Stopped
-        binding.metadataTitle.isSelected = false   // stop marquee
     }
 
     override fun bindPart(
@@ -205,13 +220,37 @@ class AudioBinder @Inject constructor(colors: Colors, private val context: Conte
             else
                 holder.itemView.context.resolveThemeColor(android.R.attr.textColorPrimary)
 
-        // sound wave
-        binding.soundWave.setTint(primaryColor)
+        // the sound's title if it has one, and its length, which is shown until it plays
+        var duration = 0
+        MediaMetadataRetriever().apply {
+            try {
+                if (part.getUri().resourceExists(context))
+                    setDataSource(context, part.getUri())
+
+                duration = extractMetadata(METADATA_KEY_DURATION)?.toIntOrNull() ?: 0
+
+                binding.metadataTitle.apply {
+                    text = extractMetadata(METADATA_KEY_TITLE)
+
+                    if (text.isNullOrEmpty())
+                        visibility = View.GONE
+                    else {
+                        visibility = View.VISIBLE
+                        setTextColor(primaryColor)
+                    }
+                }
+            } catch (e: Exception) { /* nothing */ }
+            finally {
+                release()
+            }
+        }
+        binding.time.tag = duration
 
         // seek bar
         binding.seekBar.apply {
-            setTint(secondaryColor)
-            thumbTintList = ColorStateList.valueOf(secondaryColor)
+            progressTintList = ColorStateList.valueOf(primaryColor)
+            progressBackgroundTintList = ColorStateList.valueOf(primaryColor.withAlpha(0x55))
+            thumbTintList = ColorStateList.valueOf(primaryColor)
 
             setOnSeekBarChangeListener(object : SeekBar.OnSeekBarChangeListener {
                 override fun onProgressChanged(p0: SeekBar?, progress: Int, fromUser: Boolean) {
@@ -223,6 +262,8 @@ class AudioBinder @Inject constructor(colors: Colors, private val context: Conte
                 override fun onStopTrackingTouch(p0: SeekBar?) { /* nothing */ }
             })
         }
+
+        binding.time.setTextColor(primaryColor)
 
         // playPause button
         binding.playPause.apply {
@@ -239,61 +280,21 @@ class AudioBinder @Inject constructor(colors: Colors, private val context: Conte
             setBackgroundTint(primaryColor)
         }
 
-        MediaMetadataRetriever().apply {
-            try {
-                if (part.getUri().resourceExists(context))
-                    setDataSource(context, part.getUri())
+        // the bubble the controls sit in
+        binding.thumbnail.apply {
+            bubbleStyle = when {
+                !canGroupWithPrevious && canGroupWithNext ->
+                    if (message.isMe()) BubbleImageView.Style.OUT_FIRST else BubbleImageView.Style.IN_FIRST
 
-                // metadata title
-                binding.metadataTitle.apply {
-                    text = extractMetadata(METADATA_KEY_TITLE)
+                canGroupWithPrevious && canGroupWithNext ->
+                    if (message.isMe()) BubbleImageView.Style.OUT_MIDDLE else BubbleImageView.Style.IN_MIDDLE
 
-                    if (text.isEmpty())
-                        visibility = View.GONE
-                    else {
-                        visibility = View.VISIBLE
-                        setTextColor(primaryColor)
-                        setBackgroundTint(secondaryColor.withAlpha(0xcc))    // hex value is alpha
-                    }
-                }
+                canGroupWithPrevious && !canGroupWithNext ->
+                    if (message.isMe()) BubbleImageView.Style.OUT_LAST else BubbleImageView.Style.IN_LAST
 
-                // bubble / embedded image
-                binding.thumbnail.apply {
-                    bubbleStyle = when {
-                        !canGroupWithPrevious && canGroupWithNext ->
-                            if (message.isMe()) BubbleImageView.Style.OUT_FIRST else BubbleImageView.Style.IN_FIRST
-
-                        canGroupWithPrevious && canGroupWithNext ->
-                            if (message.isMe()) BubbleImageView.Style.OUT_MIDDLE else BubbleImageView.Style.IN_MIDDLE
-
-                        canGroupWithPrevious && !canGroupWithNext ->
-                            if (message.isMe()) BubbleImageView.Style.OUT_LAST else BubbleImageView.Style.IN_LAST
-
-                        else -> BubbleImageView.Style.ONLY
-                    }
-
-                    val embeddedPicture = embeddedPicture
-                    if (embeddedPicture == null) {
-                        binding.frame.layoutParams.height = (binding.frame.layoutParams.width / 2)
-                        setTint(secondaryColor)
-                        setImageResource(R.drawable.rectangle)
-                    } else {
-                        binding.frame.layoutParams.height = binding.frame.layoutParams.width
-                        setTint(null)
-                        Glide.with(context)
-                            .asBitmap()
-                            .load(embeddedPicture)
-                            .override(
-                                binding.frame.layoutParams.width,
-                                binding.frame.layoutParams.height
-                            )
-                            .into(this)
-                    }
-                }
-            } catch (e: Exception) { /* nothing */ }
-            finally {
-                release()
+                else -> BubbleImageView.Style.ONLY
             }
+            setTint(secondaryColor)
         }
     }
 }

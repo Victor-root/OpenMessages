@@ -17,86 +17,87 @@
   ~ You should have received a copy of the GNU General Public License
   ~ along with Open Messages.  If not, see <http://www.gnu.org/licenses/>.
   -->
-<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<!-- A voice message or sound file in a conversation: one slim row inside its bubble, a play button,
+     the progress bar and the time, with the file's title above the bar when it has one. -->
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:id="@+id/frame"
-    android:layout_width="280dp"
-    android:layout_height="140dp"
-    android:contentDescription="@string/compose_audio_msg_title"
+    android:layout_width="260dp"
+    android:layout_height="wrap_content"
     android:layout_marginTop="2dp"
-    android:clipChildren="false">
+    android:contentDescription="@string/compose_audio_msg_title"
+    android:minHeight="56dp">
 
     <io.openmessages.common.widget.BubbleImageView
         android:id="@+id/thumbnail"
-        android:layout_width="match_parent"
-        android:layout_height="match_parent"
-        android:adjustViewBounds="false"
-        android:minHeight="140dp"
-        android:scaleType="centerCrop"
-        android:src="@drawable/rectangle" />
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:scaleType="fitXY"
+        android:src="@drawable/rectangle"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
 
     <ImageView
-        android:id="@+id/soundWave"
-        android:layout_width="match_parent"
+        android:id="@+id/playPause"
+        android:layout_width="40dp"
+        android:layout_height="40dp"
+        android:layout_marginStart="8dp"
+        android:background="@drawable/circle"
+        android:contentDescription="@string/compose_record_audio_msg_play_pause_cd"
+        android:padding="6dp"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        app:srcCompat="@drawable/ic_play_arrow_white_32dp"
+        app:tint="@color/tools_theme" />
+
+    <io.openmessages.common.widget.AppTextView
+        android:id="@+id/metadataTitle"
+        style="@style/TextPrimary"
+        android:layout_width="0dp"
         android:layout_height="wrap_content"
-        android:adjustViewBounds="true"
-        app:srcCompat="@drawable/audio_preview_foreground" />
+        android:layout_marginStart="8dp"
+        android:layout_marginTop="8dp"
+        android:ellipsize="end"
+        android:singleLine="true"
+        android:textColor="@color/black"
+        android:visibility="gone"
+        app:layout_constraintEnd_toStartOf="@id/time"
+        app:layout_constraintStart_toEndOf="@id/playPause"
+        app:layout_constraintTop_toTopOf="parent"
+        app:textSize="tertiary"
+        tools:text="@tools:sample/lorem/random[0]"
+        tools:visibility="visible" />
 
     <SeekBar
         android:id="@+id/seekBar"
         style="@style/Widget.AppCompat.SeekBar"
-        android:layout_width="match_parent"
+        android:layout_width="0dp"
         android:layout_height="wrap_content"
-        android:layout_marginTop="28dp"
+        android:layout_marginTop="2dp"
         android:max="10"
-        android:progress="5"
-        android:progressTint="@color/tools_theme"
-        android:thumbTint="@color/tools_theme" />
+        android:progress="0"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toStartOf="@id/time"
+        app:layout_constraintStart_toEndOf="@id/playPause"
+        app:layout_constraintTop_toBottomOf="@id/metadataTitle"
+        app:layout_constraintVertical_bias="0.5"
+        app:layout_goneMarginTop="0dp" />
 
-    <androidx.constraintlayout.widget.ConstraintLayout
-        android:layout_width="match_parent"
+    <io.openmessages.common.widget.AppTextView
+        android:id="@+id/time"
+        style="@style/TextPrimary"
+        android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:layout_gravity="bottom"
-        android:layout_marginBottom="12dp">
+        android:layout_marginEnd="14dp"
+        android:textColor="@color/black"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        app:textSize="tertiary"
+        tools:text="0:07" />
 
-        <ImageView
-            android:id="@+id/playPause"
-            android:layout_width="36dp"
-            android:layout_height="36dp"
-            android:layout_marginStart="12dp"
-            android:background="@drawable/circle"
-            android:contentDescription="@string/compose_record_audio_msg_play_pause_cd"
-            android:elevation="4dp"
-            android:padding="6dp"
-            app:layout_constraintBottom_toBottomOf="parent"
-            app:layout_constraintStart_toStartOf="parent"
-            app:srcCompat="@drawable/ic_play_arrow_white_32dp"
-            app:tint="@color/tools_theme" />
-
-        <io.openmessages.common.widget.AppTextView
-            android:id="@+id/metadataTitle"
-            style="@style/TextPrimary"
-            android:layout_width="0dp"
-            android:layout_height="wrap_content"
-            android:layout_gravity="center_vertical"
-            android:layout_marginStart="12dp"
-            android:layout_marginEnd="12dp"
-            android:background="@drawable/rounded_rectangle_22dp"
-            android:backgroundTint="@color/tools_theme"
-            android:ellipsize="marquee"
-            android:fadingEdge="horizontal"
-            android:focusable="true"
-            android:focusableInTouchMode="true"
-            android:padding="4dp"
-            android:scrollHorizontally="true"
-            android:singleLine="true"
-            android:text="@tools:sample/lorem/random[0]"
-            android:textColor="@color/black"
-            app:layout_constraintBottom_toBottomOf="parent"
-            app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintStart_toEndOf="@id/playPause" />
-
-    </androidx.constraintlayout.widget.ConstraintLayout>
-
-</FrameLayout>
+</androidx.constraintlayout.widget.ConstraintLayout>

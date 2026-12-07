@@ -14,6 +14,7 @@ A major update: this is a rewrite of the app's foundations more than a redesign.
 
 ### 🔄 Changed
 - **A new look throughout:** flat toolbars, rounded blocks, a redrawn side menu, a deeper colour palette and Material 3 dialogs. Each conversation wears its own colour on every screen opened from it.
+- **Voice messages and sounds as a slim player** in their bubble, with a play button, a progress bar and the time, instead of a large card.
 - **Conversation list laid out like Google Messages,** with an unread count on each conversation and the contact's company next to their name.
 - **"Strip accents" now removes them from every SMS sent,** as its description says, instead of only from those they would make longer.
 
