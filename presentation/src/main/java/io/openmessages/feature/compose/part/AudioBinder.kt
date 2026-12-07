@@ -19,7 +19,6 @@
 package io.openmessages.feature.compose.part
 
 import android.content.Context
-import android.content.res.ColorStateList
 import android.media.AudioAttributes
 import android.media.MediaMetadataRetriever
 import android.media.MediaMetadataRetriever.METADATA_KEY_DURATION
@@ -34,7 +33,6 @@ import io.openmessages.common.util.Colors
 import io.openmessages.common.util.extensions.resolveThemeColor
 import io.openmessages.common.util.extensions.setBackgroundTint
 import io.openmessages.common.util.extensions.setTint
-import io.openmessages.common.util.extensions.withAlpha
 import io.openmessages.common.widget.BubbleImageView
 import io.openmessages.databinding.MmsAudioPreviewListItemBinding
 import io.openmessages.extensions.isAudio
@@ -248,9 +246,7 @@ class AudioBinder @Inject constructor(colors: Colors, private val context: Conte
 
         // seek bar
         binding.seekBar.apply {
-            progressTintList = ColorStateList.valueOf(primaryColor)
-            progressBackgroundTintList = ColorStateList.valueOf(primaryColor.withAlpha(0x55))
-            thumbTintList = ColorStateList.valueOf(primaryColor)
+            setColors(primaryColor)
 
             setOnSeekBarChangeListener(object : SeekBar.OnSeekBarChangeListener {
                 override fun onProgressChanged(p0: SeekBar?, progress: Int, fromUser: Boolean) {

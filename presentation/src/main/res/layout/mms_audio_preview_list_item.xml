@@ -72,20 +72,20 @@
         tools:text="@tools:sample/lorem/random[0]"
         tools:visibility="visible" />
 
-    <SeekBar
+    <io.openmessages.common.widget.PlayerSeekBar
         android:id="@+id/seekBar"
-        style="@style/Widget.AppCompat.SeekBar"
         android:layout_width="0dp"
-        android:layout_height="wrap_content"
+        android:layout_height="32dp"
         android:layout_marginTop="2dp"
         android:max="10"
+        android:paddingStart="6dp"
+        android:paddingEnd="6dp"
         android:progress="0"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toStartOf="@id/time"
         app:layout_constraintStart_toEndOf="@id/playPause"
         app:layout_constraintTop_toBottomOf="@id/metadataTitle"
-        app:layout_constraintVertical_bias="0.5"
-        app:layout_goneMarginTop="0dp" />
+        app:layout_constraintVertical_bias="0.5" />
 
     <io.openmessages.common.widget.AppTextView
         android:id="@+id/time"
