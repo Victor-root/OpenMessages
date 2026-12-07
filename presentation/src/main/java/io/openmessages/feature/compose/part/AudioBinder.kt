@@ -31,7 +31,6 @@ import io.openmessages.common.Navigator
 import io.openmessages.common.base.BaseViewHolder
 import io.openmessages.common.util.Colors
 import io.openmessages.common.util.extensions.resolveThemeColor
-import io.openmessages.common.util.extensions.setBackgroundTint
 import io.openmessages.common.util.extensions.setTint
 import io.openmessages.common.widget.BubbleImageView
 import io.openmessages.databinding.MmsAudioPreviewListItemBinding
@@ -92,13 +91,13 @@ class AudioBinder @Inject constructor(colors: Colors, private val context: Conte
 
     private fun uiToPlaying(binding: MmsAudioPreviewListItemBinding) {
         showProgress(binding)
-        binding.playPause.setImageResource(R.drawable.ic_pause_white_32dp)
+        binding.playPause.setImageResource(R.drawable.ic_pause_rounded_24dp)
         binding.playPause.tag = AppMediaPlayer.PlayingState.Playing
     }
 
     private fun uiToPaused(binding: MmsAudioPreviewListItemBinding) {
         showProgress(binding)
-        binding.playPause.setImageResource(R.drawable.ic_play_arrow_white_32dp)
+        binding.playPause.setImageResource(R.drawable.ic_play_arrow_rounded_24dp)
         binding.playPause.tag = AppMediaPlayer.PlayingState.Paused
     }
 
@@ -109,7 +108,7 @@ class AudioBinder @Inject constructor(colors: Colors, private val context: Conte
         binding.seekBar.max = duration
         binding.seekBar.isEnabled = false
         binding.time.text = formatTime(duration)
-        binding.playPause.setImageResource(R.drawable.ic_play_arrow_white_32dp)
+        binding.playPause.setImageResource(R.drawable.ic_play_arrow_rounded_24dp)
         binding.playPause.tag = AppMediaPlayer.PlayingState.Stopped
     }
 
@@ -272,8 +271,7 @@ class AudioBinder @Inject constructor(colors: Colors, private val context: Conte
             else
                 uiToStopped(binding)
 
-            setTint(secondaryColor)
-            setBackgroundTint(primaryColor)
+            setTint(primaryColor)
         }
 
         // the bubble the controls sit in

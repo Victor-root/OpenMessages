@@ -44,14 +44,13 @@
         android:id="@+id/playPause"
         android:layout_width="40dp"
         android:layout_height="40dp"
-        android:layout_marginStart="8dp"
-        android:background="@drawable/circle"
+        android:layout_marginStart="6dp"
+        android:background="?attr/selectableItemBackgroundBorderless"
         android:contentDescription="@string/compose_record_audio_msg_play_pause_cd"
-        android:padding="6dp"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent"
-        app:srcCompat="@drawable/ic_play_arrow_white_32dp"
+        app:srcCompat="@drawable/ic_play_arrow_rounded_24dp"
         app:tint="@color/tools_theme" />
 
     <io.openmessages.common.widget.AppTextView
