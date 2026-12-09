@@ -383,8 +383,9 @@
     <string name="settings_notification_silent_title">연락처가 아니면 무음</string>
     <string name="settings_notification_silent_summary">연락처에 없는 사람이 보낸 메시지의 알림을 무음으로 합니다</string>
     <string name="settings_copy_code_title">알림에서 코드 복사</string>
-    <string name="settings_copy_code_summary">일회용 코드 및 인증 코드 알림에 코드 복사 버튼을 추가합니다</string>
-    <string name="notification_copy_code">코드 복사</string>
+    <string name="settings_copy_code_summary">일회용 코드 및 인증 코드 알림에 복사 버튼을 추가합니다</string>
+    <string name="notification_copy_code">복사</string>
+    <string name="notification_action_read">읽음</string>
     <string name="notification_code_copied">코드가 복사되었습니다</string>
     <string name="settings_vibration_title">진동</string>
     <string name="settings_ringtone_title">소리</string>

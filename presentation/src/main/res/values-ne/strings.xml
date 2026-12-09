@@ -392,7 +392,8 @@
     <string name="settings_notification_silent_summary">तपाईंको सम्पर्कमा नभएका पठाउनेका सन्देशका सूचनाहरू मौन राख्छ</string>
     <string name="settings_copy_code_title">सूचनाबाट कोड प्रतिलिपि</string>
     <string name="settings_copy_code_summary">एक पटके र प्रमाणीकरण कोडका सूचनामा कोड प्रतिलिपि गर्ने बटन थप्छ</string>
-    <string name="notification_copy_code">कोड प्रतिलिपि गर्नुहोस्</string>
+    <string name="notification_copy_code">प्रतिलिपि</string>
+    <string name="notification_action_read">पढियो</string>
     <string name="notification_code_copied">कोड प्रतिलिपि भयो</string>
     <string name="settings_vibration_title">कम्पन</string>
     <string name="settings_ringtone_title">आवाज</string>

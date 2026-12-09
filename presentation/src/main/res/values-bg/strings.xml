@@ -380,8 +380,9 @@
     <string name="gallery_error">Грешка при зареждане на медия</string>
     <string name="settings_notification_silent_summary">Заглушаване на известията за съобщенията с получатели, които не са ваши контакти</string>
     <string name="settings_copy_code_title">Копиране на кодове от известията</string>
-    <string name="settings_copy_code_summary">Добавя бутон „Копиране на кода“ към известия с еднократни кодове и кодове за потвърждение</string>
-    <string name="notification_copy_code">Копиране на кода</string>
+    <string name="settings_copy_code_summary">Добавя бутон „Копирай“ към известия с еднократни кодове и кодове за потвърждение</string>
+    <string name="notification_copy_code">Копирай</string>
+    <string name="notification_action_read">Прочетено</string>
     <string name="notification_code_copied">Кодът е копиран</string>
     <string name="settings_vibration_title">Вибриране</string>
     <string name="settings_ringtone_title">Звуци</string>

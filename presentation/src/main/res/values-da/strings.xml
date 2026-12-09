@@ -391,8 +391,9 @@
     <string name="settings_notification_silent_title">Lydløs, hvis ikke en kontakt</string>
     <string name="settings_notification_silent_summary">Gør notifikationer lydløse for beskeder fra afsendere, der ikke er i dine kontakter</string>
     <string name="settings_copy_code_title">Kopiér koder fra notifikationer</string>
-    <string name="settings_copy_code_summary">Tilføjer knappen Kopiér kode til notifikationer med engangs- og bekræftelseskoder</string>
-    <string name="notification_copy_code">Kopiér kode</string>
+    <string name="settings_copy_code_summary">Tilføjer knappen Kopiér til notifikationer med engangs- og bekræftelseskoder</string>
+    <string name="notification_copy_code">Kopiér</string>
+    <string name="notification_action_read">Læst</string>
     <string name="notification_code_copied">Kode kopieret</string>
     <string name="settings_vibration_title">Vibration</string>
     <string name="settings_ringtone_title">Lyd</string>

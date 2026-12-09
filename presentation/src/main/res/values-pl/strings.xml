@@ -371,8 +371,9 @@
     <string name="settings_notification_silent_title">Wycisz, jeśli nadawca jest spoza kontaktów</string>
     <string name="settings_notification_silent_summary">Wycisza powiadomienia o wiadomościach dla numerów niezapisanych w kontaktach</string>
     <string name="settings_copy_code_title">Kopiuj kody z powiadomień</string>
-    <string name="settings_copy_code_summary">Dodaje przycisk Kopiuj kod do powiadomień z kodami jednorazowymi i weryfikacyjnymi</string>
-    <string name="notification_copy_code">Kopiuj kod</string>
+    <string name="settings_copy_code_summary">Dodaje przycisk Kopiuj do powiadomień z kodami jednorazowymi i weryfikacyjnymi</string>
+    <string name="notification_copy_code">Kopiuj</string>
+    <string name="notification_action_read">Przeczytane</string>
     <string name="notification_code_copied">Skopiowano kod</string>
     <string name="settings_vibration_title">Wibracje</string>
     <string name="settings_ringtone_title">Dźwięki</string>

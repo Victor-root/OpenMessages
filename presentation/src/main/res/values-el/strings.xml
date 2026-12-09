@@ -391,8 +391,9 @@
     <string name="settings_notification_silent_title">Σίγαση αν δεν είναι επαφή</string>
     <string name="settings_notification_silent_summary">Σιγεί τις ειδοποιήσεις για μηνύματα από αποστολείς που δεν είναι στις επαφές σας</string>
     <string name="settings_copy_code_title">Αντιγραφή κωδικών από ειδοποιήσεις</string>
-    <string name="settings_copy_code_summary">Προσθέτει κουμπί Αντιγραφή κωδικού στις ειδοποιήσεις με κωδικούς μίας χρήσης και επαλήθευσης</string>
-    <string name="notification_copy_code">Αντιγραφή κωδικού</string>
+    <string name="settings_copy_code_summary">Προσθέτει κουμπί Αντιγραφή στις ειδοποιήσεις με κωδικούς μίας χρήσης και επαλήθευσης</string>
+    <string name="notification_copy_code">Αντιγραφή</string>
+    <string name="notification_action_read">Αναγνώστηκε</string>
     <string name="notification_code_copied">Ο κωδικός αντιγράφηκε</string>
     <string name="settings_vibration_title">Δόνηση</string>
     <string name="settings_ringtone_title">Ήχος</string>

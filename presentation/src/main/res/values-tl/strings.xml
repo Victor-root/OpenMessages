@@ -391,8 +391,9 @@
     <string name="settings_notification_silent_title">Tahimik kung hindi contact</string>
     <string name="settings_notification_silent_summary">Pinapatahimik ang mga notification ng mensahe mula sa mga wala sa iyong contacts</string>
     <string name="settings_copy_code_title">Kopyahin ang mga code mula sa notification</string>
-    <string name="settings_copy_code_summary">Nagdadagdag ng button na Kopyahin ang code sa mga notification para sa one-time at verification code</string>
-    <string name="notification_copy_code">Kopyahin ang code</string>
+    <string name="settings_copy_code_summary">Nagdadagdag ng button na Kopyahin sa mga notification para sa one-time at verification code</string>
+    <string name="notification_copy_code">Kopyahin</string>
+    <string name="notification_action_read">Nabasa</string>
     <string name="notification_code_copied">Nakopya ang code</string>
     <string name="settings_vibration_title">Pag-vibrate</string>
     <string name="settings_ringtone_title">Tunog</string>

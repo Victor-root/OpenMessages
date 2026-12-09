@@ -638,8 +638,9 @@
     <string name="error_stt_toast">Desculpe mas ocorreu um erro ao carregar o serviço \"Áudio para texto\".</string>
     <string name="settings_notification_silent_summary">Não notificar se os remetentes das mensagens não forem um dos seus contactos</string>
     <string name="settings_copy_code_title">Copiar códigos das notificações</string>
-    <string name="settings_copy_code_summary">Adiciona um botão Copiar código às notificações com códigos únicos e de verificação</string>
-    <string name="notification_copy_code">Copiar código</string>
+    <string name="settings_copy_code_summary">Adiciona um botão Copiar às notificações com códigos únicos e de verificação</string>
+    <string name="notification_copy_code">Copiar</string>
+    <string name="notification_action_read">Lida</string>
     <string name="notification_code_copied">Código copiado</string>
     <string name="notification_foreground_worker_title">Mensagem recebida</string>
     <string name="speak_unseen_messages">Ouvir mensagens não lidas</string>

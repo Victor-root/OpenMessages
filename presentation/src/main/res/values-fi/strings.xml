@@ -391,8 +391,9 @@
     <string name="settings_notification_silent_title">Äänetön, jos ei yhteystieto</string>
     <string name="settings_notification_silent_summary">Mykistää ilmoitukset viesteistä, joiden lähettäjä ei ole yhteystiedoissasi</string>
     <string name="settings_copy_code_title">Kopioi koodit ilmoituksista</string>
-    <string name="settings_copy_code_summary">Lisää Kopioi koodi -painikkeen kertakäyttö- ja vahvistuskoodeja sisältäviin ilmoituksiin</string>
-    <string name="notification_copy_code">Kopioi koodi</string>
+    <string name="settings_copy_code_summary">Lisää Kopioi -painikkeen kertakäyttö- ja vahvistuskoodeja sisältäviin ilmoituksiin</string>
+    <string name="notification_copy_code">Kopioi</string>
+    <string name="notification_action_read">Luettu</string>
     <string name="notification_code_copied">Koodi kopioitu</string>
     <string name="settings_vibration_title">Värinä</string>
     <string name="settings_ringtone_title">Ääni</string>

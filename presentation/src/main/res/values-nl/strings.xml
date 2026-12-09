@@ -620,8 +620,9 @@
     <string name="settings_notification_silent_title">Stil wanneer geen contact</string>
     <string name="settings_notification_silent_summary">Stille notificaties voor berichten zonder ontvanger in uw contacten lijst</string>
     <string name="settings_copy_code_title">Codes kopiëren uit notificaties</string>
-    <string name="settings_copy_code_summary">Voegt een knop Code kopiëren toe aan notificaties met eenmalige codes en verificatiecodes</string>
-    <string name="notification_copy_code">Code kopiëren</string>
+    <string name="settings_copy_code_summary">Voegt een knop Kopiëren toe aan notificaties met eenmalige codes en verificatiecodes</string>
+    <string name="notification_copy_code">Kopiëren</string>
+    <string name="notification_action_read">Gelezen</string>
     <string name="notification_code_copied">Code gekopieerd</string>
     <string name="settings_unread_at_top_title">Ongelezen bovenaan</string>
     <string name="settings_unread_at_top_summary">Toon ongelezen conversaties bovenaan</string>

@@ -383,8 +383,9 @@
     <string name="settings_notification_silent_title">Senyap jika bukan kontak</string>
     <string name="settings_notification_silent_summary">Senyapkan notifikasi untuk pesan dari pengirim yang tidak ada di kontak Anda</string>
     <string name="settings_copy_code_title">Salin kode dari notifikasi</string>
-    <string name="settings_copy_code_summary">Menambahkan tombol Salin kode ke notifikasi untuk kode verifikasi dan kode sekali pakai</string>
-    <string name="notification_copy_code">Salin kode</string>
+    <string name="settings_copy_code_summary">Menambahkan tombol Salin ke notifikasi untuk kode verifikasi dan kode sekali pakai</string>
+    <string name="notification_copy_code">Salin</string>
+    <string name="notification_action_read">Dibaca</string>
     <string name="notification_code_copied">Kode disalin</string>
     <string name="settings_vibration_title">Getar</string>
     <string name="settings_ringtone_title">Suara</string>

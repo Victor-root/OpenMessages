@@ -595,8 +595,9 @@
     <string name="settings_notification_silent_title">Kişilerde yoksa sessiz</string>
     <string name="settings_notification_silent_summary">Kişilerinizde alıcısı olmayan iletiler için bildirimleri sessize alır</string>
     <string name="settings_copy_code_title">Bildirimlerdeki kodları kopyala</string>
-    <string name="settings_copy_code_summary">Tek kullanımlık ve doğrulama kodu içeren bildirimlere Kodu kopyala düğmesi ekler</string>
-    <string name="notification_copy_code">Kodu kopyala</string>
+    <string name="settings_copy_code_summary">Tek kullanımlık ve doğrulama kodu içeren bildirimlere Kopyala düğmesi ekler</string>
+    <string name="notification_copy_code">Kopyala</string>
+    <string name="notification_action_read">Okundu</string>
     <string name="notification_code_copied">Kod kopyalandı</string>
     <string name="settings_unread_at_top_title">Okunmamış en üstte</string>
     <string name="settings_unread_at_top_summary">Okunmamış sohbetleri en üstte göster</string>

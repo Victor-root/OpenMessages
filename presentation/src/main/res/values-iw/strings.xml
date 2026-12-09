@@ -406,8 +406,9 @@
     <string name="settings_notification_silent_title">שקט אם לא איש קשר</string>
     <string name="settings_notification_silent_summary">משתיק התראות על הודעות משולחים שאינם באנשי הקשר שלך</string>
     <string name="settings_copy_code_title">העתקת קודים מהתראות</string>
-    <string name="settings_copy_code_summary">מוסיף לחצן העתק קוד להתראות של קודים חד־פעמיים וקודי אימות</string>
-    <string name="notification_copy_code">העתק קוד</string>
+    <string name="settings_copy_code_summary">מוסיף לחצן העתק להתראות של קודים חד־פעמיים וקודי אימות</string>
+    <string name="notification_copy_code">העתק</string>
+    <string name="notification_action_read">נקרא</string>
     <string name="notification_code_copied">הקוד הועתק</string>
     <string name="settings_vibration_title">רטט</string>
     <string name="settings_ringtone_title">צליל</string>

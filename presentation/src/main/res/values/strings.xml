@@ -432,6 +432,7 @@
     <string name="settings_copy_code_title">Copy codes from notifications</string>
     <string name="settings_copy_code_summary">Adds a Copy code button to notifications for one-time and verification codes</string>
     <string name="notification_copy_code">Copy code</string>
+    <string name="notification_action_read">Mark read</string>
     <string name="notification_code_copied">Code copied</string>
     <string name="settings_vibration_title">Vibration</string>
     <string name="settings_ringtone_title">Sound</string>

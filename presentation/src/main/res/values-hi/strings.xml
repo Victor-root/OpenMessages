@@ -607,8 +607,9 @@
     <string name="settings_notification_silent_title">यदि संपर्क में नहीं है तो साइलेंट रखें</string>
     <string name="settings_notification_silent_summary">आपके संपर्कों में न होने वाले प्राप्तकर्ताओं के संदेशों की सूचनाएँ साइलेंट कर देता है</string>
     <string name="settings_copy_code_title">सूचनाओं से कोड कॉपी करें</string>
-    <string name="settings_copy_code_summary">वन-टाइम और सत्यापन कोड वाली सूचनाओं में कोड कॉपी करें बटन जोड़ता है</string>
-    <string name="notification_copy_code">कोड कॉपी करें</string>
+    <string name="settings_copy_code_summary">वन-टाइम और सत्यापन कोड वाली सूचनाओं में कॉपी करें बटन जोड़ता है</string>
+    <string name="notification_copy_code">कॉपी करें</string>
+    <string name="notification_action_read">पढ़ा गया</string>
     <string name="notification_code_copied">कोड कॉपी हो गया</string>
     <string name="settings_unread_at_top_title">अपठित सबसे ऊपर</string>
     <string name="settings_unread_at_top_summary">अपठित वार्तालाप सबसे ऊपर दिखाएँ</string>

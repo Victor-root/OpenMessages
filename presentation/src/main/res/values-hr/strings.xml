@@ -399,8 +399,9 @@
     <string name="settings_notification_silent_title">Bez zvuka ako nije kontakt</string>
     <string name="settings_notification_silent_summary">Utišava obavijesti za poruke čiji pošiljatelji nisu u vašim kontaktima</string>
     <string name="settings_copy_code_title">Kopiraj kodove iz obavijesti</string>
-    <string name="settings_copy_code_summary">Dodaje gumb Kopiraj kod u obavijesti s jednokratnim i verifikacijskim kodovima</string>
-    <string name="notification_copy_code">Kopiraj kod</string>
+    <string name="settings_copy_code_summary">Dodaje gumb Kopiraj u obavijesti s jednokratnim i verifikacijskim kodovima</string>
+    <string name="notification_copy_code">Kopiraj</string>
+    <string name="notification_action_read">Pročitano</string>
     <string name="notification_code_copied">Kod kopiran</string>
     <string name="settings_vibration_title">Vibracija</string>
     <string name="settings_ringtone_title">Zvuk</string>

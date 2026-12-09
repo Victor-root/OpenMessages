@@ -383,8 +383,9 @@
     <string name="settings_notification_silent_title">非聯絡人時靜音</string>
     <string name="settings_notification_silent_summary">來自非聯絡人的訊息將以靜音方式通知</string>
     <string name="settings_copy_code_title">從通知複製驗證碼</string>
-    <string name="settings_copy_code_summary">在一次性密碼和驗證碼的通知中加入「複製驗證碼」按鈕</string>
-    <string name="notification_copy_code">複製驗證碼</string>
+    <string name="settings_copy_code_summary">在一次性密碼和驗證碼的通知中加入「複製」按鈕</string>
+    <string name="notification_copy_code">複製</string>
+    <string name="notification_action_read">已讀</string>
     <string name="notification_code_copied">已複製驗證碼</string>
     <string name="settings_vibration_title">震動</string>
     <string name="settings_ringtone_title">音效</string>

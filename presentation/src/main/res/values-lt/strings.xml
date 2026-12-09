@@ -407,8 +407,9 @@
     <string name="settings_notification_silent_title">Tyliai, jei ne kontaktas</string>
     <string name="settings_notification_silent_summary">Nutildo pranešimus apie žinutes, kurių siuntėjų nėra jūsų kontaktuose</string>
     <string name="settings_copy_code_title">Kopijuoti kodus iš pranešimų</string>
-    <string name="settings_copy_code_summary">Prie pranešimų su vienkartiniais ir patvirtinimo kodais prideda mygtuką Kopijuoti kodą</string>
-    <string name="notification_copy_code">Kopijuoti kodą</string>
+    <string name="settings_copy_code_summary">Prie pranešimų su vienkartiniais ir patvirtinimo kodais prideda mygtuką Kopijuoti</string>
+    <string name="notification_copy_code">Kopijuoti</string>
+    <string name="notification_action_read">Skaityta</string>
     <string name="notification_code_copied">Kodas nukopijuotas</string>
     <string name="settings_vibration_title">Vibracija</string>
     <string name="settings_ringtone_title">Garas</string>

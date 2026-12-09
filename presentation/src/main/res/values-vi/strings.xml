@@ -630,8 +630,9 @@
     <string name="settings_notification_silent_title">Im lặng nếu không phải người trong danh bạ</string>
     <string name="settings_notification_silent_summary">Tắt thông báo cho các tin nhắn không có người nhận trong danh bạ của bạn</string>
     <string name="settings_copy_code_title">Sao chép mã từ thông báo</string>
-    <string name="settings_copy_code_summary">Thêm nút Sao chép mã vào thông báo chứa mã xác minh và mã dùng một lần</string>
-    <string name="notification_copy_code">Sao chép mã</string>
+    <string name="settings_copy_code_summary">Thêm nút Sao chép vào thông báo chứa mã xác minh và mã dùng một lần</string>
+    <string name="notification_copy_code">Sao chép</string>
+    <string name="notification_action_read">Đã đọc</string>
     <string name="notification_code_copied">Đã sao chép mã</string>
     <string name="settings_unread_at_top_title">Chưa đọc ở trên cùng</string>
     <string name="settings_unread_at_top_summary">Hiển thị các cuộc trò chuyện chưa đọc ở trên cùng</string>

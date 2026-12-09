@@ -596,7 +596,8 @@
     <string name="settings_notification_silent_summary">Stummschalten von Benachrichtigungen für Nachrichten ohne Empfänger in deinen Kontakten</string>
     <string name="settings_copy_code_title">Codes aus Benachrichtigungen kopieren</string>
     <string name="settings_copy_code_summary">Fügt Benachrichtigungen mit Einmal- und Bestätigungscodes eine Schaltfläche zum Kopieren hinzu</string>
-    <string name="notification_copy_code">Code kopieren</string>
+    <string name="notification_copy_code">Kopieren</string>
+    <string name="notification_action_read">Gelesen</string>
     <string name="notification_code_copied">Code kopiert</string>
     <string name="settings_unread_at_top_title">Ungelesene oben</string>
     <string name="settings_unread_at_top_summary">Ungelesene Unterhaltungen oben anzeigen</string>

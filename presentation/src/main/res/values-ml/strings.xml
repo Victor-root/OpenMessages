@@ -372,8 +372,9 @@
     <string name="settings_notification_silent_title">കോൺടാക്റ്റ് അല്ലെങ്കിൽ നിശബ്ദം</string>
     <string name="settings_notification_silent_summary">നിങ്ങളുടെ കോൺടാക്റ്റുകളിൽ ഇല്ലാത്തവരിൽ നിന്നുള്ള സന്ദേശങ്ങളുടെ അറിയിപ്പുകൾ നിശബ്ദമാക്കുന്നു</string>
     <string name="settings_copy_code_title">അറിയിപ്പുകളിൽ നിന്ന് കോഡുകൾ പകർത്തുക</string>
-    <string name="settings_copy_code_summary">ഒറ്റത്തവണ, സ്ഥിരീകരണ കോഡുകൾക്കായി അറിയിപ്പുകളിൽ ഒരു കോഡ് പകർത്തുക ബട്ടൺ ചേർക്കുന്നു</string>
-    <string name="notification_copy_code">കോഡ് പകർത്തുക</string>
+    <string name="settings_copy_code_summary">ഒറ്റത്തവണ, സ്ഥിരീകരണ കോഡുകൾക്കായി അറിയിപ്പുകളിൽ ഒരു പകർത്തുക ബട്ടൺ ചേർക്കുന്നു</string>
+    <string name="notification_copy_code">പകർത്തുക</string>
+    <string name="notification_action_read">വായിച്ചു</string>
     <string name="notification_code_copied">കോഡ് പകർത്തി</string>
     <string name="settings_vibration_title">വൈബ്രേഷൻ</string>
     <string name="settings_ringtone_title">ശബ്ദം</string>

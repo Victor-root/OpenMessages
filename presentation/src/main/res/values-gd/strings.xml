@@ -408,7 +408,8 @@
     <string name="settings_notification_silent_summary">Cuiridh seo brathan nan teachdaireachdan nach eil o neach san luchd-conaltraidh agad nan tost</string>
     <string name="settings_copy_code_title">Dèan lethbhreac de chòdan o bhrathan</string>
     <string name="settings_copy_code_summary">Cuiridh seo putan airson lethbhreac a dhèanamh dhen chòd ri brathan le còdan aon-turais is dearbhaidh</string>
-    <string name="notification_copy_code">Dèan lethbhreac dhen chòd</string>
+    <string name="notification_copy_code">Dèan lethbhreac</string>
+    <string name="notification_action_read">Air a leughadh</string>
     <string name="notification_code_copied">Chaidh lethbhreac dhen chòd a dhèanamh</string>
     <string name="settings_vibration_title">Crith</string>
     <string name="settings_ringtone_title">Fuaim</string>

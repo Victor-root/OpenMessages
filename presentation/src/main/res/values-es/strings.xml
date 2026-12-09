@@ -600,8 +600,9 @@
     <string name="settings_notification_silent_title">Silenciar si no es contacto</string>
     <string name="settings_notification_silent_summary">Silencia las notificaciones de destinatarios que no están en tus contactos</string>
     <string name="settings_copy_code_title">Copiar códigos de las notificaciones</string>
-    <string name="settings_copy_code_summary">Añade un botón Copiar código a las notificaciones con códigos de un solo uso y de verificación</string>
-    <string name="notification_copy_code">Copiar código</string>
+    <string name="settings_copy_code_summary">Añade un botón Copiar a las notificaciones con códigos de un solo uso y de verificación</string>
+    <string name="notification_copy_code">Copiar</string>
+    <string name="notification_action_read">Leído</string>
     <string name="notification_code_copied">Código copiado</string>
     <string name="settings_unread_at_top_title">No leídos en la parte superior</string>
     <string name="settings_unread_at_top_summary">Mostrar conversaciones no leídas en la parte superior</string>

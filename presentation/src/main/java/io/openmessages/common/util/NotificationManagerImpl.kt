@@ -288,23 +288,22 @@ class NotificationManagerImpl @Inject constructor(
         // Offer to copy a one-time / verification code straight from the notification when one is
         // detected in the newest unread message and the option is on. Added first so it's the most
         // prominent action (auth codes are usually acted on immediately).
-        if (prefs.copyCodeFromNotification.get()) {
+        val code = if (!prefs.copyCodeFromNotification.get()) null else
             messages.sortedByDescending { it.date }
-                    .mapNotNull { OtpCodeExtractor.extract(it.body) }
-                    .firstOrNull()
-                    ?.let { code ->
-                        val intent = Intent(context, CopyCodeReceiver::class.java)
-                                .putExtra(CopyCodeReceiver.EXTRA_CODE, code)
-                        val pi = PendingIntent.getBroadcast(
-                                context,
-                                "copyCode$threadId".hashCode(),
-                                intent,
-                                PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE)
-                        notification.addAction(NotificationCompat.Action.Builder(
-                                R.drawable.ic_content_copy_black_24dp,
-                                context.getString(R.string.notification_copy_code),
-                                pi).build())
-                    }
+                .mapNotNull { OtpCodeExtractor.extract(it.body) }
+                .firstOrNull()
+        if (code != null) {
+            val intent = Intent(context, CopyCodeReceiver::class.java)
+                .putExtra(CopyCodeReceiver.EXTRA_CODE, code)
+            val pi = PendingIntent.getBroadcast(
+                context,
+                "copyCode$threadId".hashCode(),
+                intent,
+                PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE)
+            notification.addAction(NotificationCompat.Action.Builder(
+                R.drawable.ic_content_copy_black_24dp,
+                context.getString(R.string.notification_copy_code),
+                pi).build())
         }
 
         // Add the action buttons
@@ -312,6 +311,8 @@ class NotificationManagerImpl @Inject constructor(
         listOf(prefs.notifAction1, prefs.notifAction2, prefs.notifAction3)
                 .map { preference -> preference.get() }
                 .distinct()
+                // A code comes from a sender nobody answers, and Reply would only crowd its buttons
+                .filterNot { action -> code != null && action == Preferences.NOTIFICATION_ACTION_REPLY }
                 .mapNotNull { action ->
                     when (action) {
                         Preferences.NOTIFICATION_ACTION_ARCHIVE -> {
@@ -355,7 +356,9 @@ class NotificationManagerImpl @Inject constructor(
                                 MessageMarkReceiver.MarkType.Read.getRequestCode(threadId),
                                 intent,
                                     PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE)
-                            NotificationCompat.Action.Builder(R.drawable.ic_check_white_24dp, actionLabels[action], pi)
+                            // Shorter than in the settings, as three buttons share a notification's width
+                            NotificationCompat.Action.Builder(R.drawable.ic_check_white_24dp,
+                                    context.getString(R.string.notification_action_read), pi)
                                     .setSemanticAction(NotificationCompat.Action.SEMANTIC_ACTION_MARK_AS_READ).build()
                         }
 

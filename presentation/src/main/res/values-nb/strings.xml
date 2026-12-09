@@ -607,8 +607,9 @@
     <string name="settings_notification_silent_title">Still om ikke en kontakt</string>
     <string name="settings_notification_silent_summary">Deaktiverer varsler for meldinger som ikke har mottakere i din kontaktliste</string>
     <string name="settings_copy_code_title">Kopier koder fra varsler</string>
-    <string name="settings_copy_code_summary">Legger til en Kopier kode-knapp i varsler med engangs- og bekreftelseskoder</string>
-    <string name="notification_copy_code">Kopier kode</string>
+    <string name="settings_copy_code_summary">Legger til en Kopier-knapp i varsler med engangs- og bekreftelseskoder</string>
+    <string name="notification_copy_code">Kopier</string>
+    <string name="notification_action_read">Lest</string>
     <string name="notification_code_copied">Koden er kopiert</string>
     <string name="settings_unread_at_top_title">Uleste øverst</string>
     <string name="settings_unread_at_top_summary">Vis uleste samtaler øverst</string>

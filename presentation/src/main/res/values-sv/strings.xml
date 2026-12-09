@@ -369,8 +369,9 @@
     <string name="settings_notification_silent_title">Tyst om inte en kontakt</string>
     <string name="settings_notification_silent_summary">Tystar aviseringar för meddelanden från avsändare som inte finns bland dina kontakter</string>
     <string name="settings_copy_code_title">Kopiera koder från aviseringar</string>
-    <string name="settings_copy_code_summary">Lägger till knappen Kopiera kod i aviseringar med engångs- och verifieringskoder</string>
-    <string name="notification_copy_code">Kopiera kod</string>
+    <string name="settings_copy_code_summary">Lägger till knappen Kopiera i aviseringar med engångs- och verifieringskoder</string>
+    <string name="notification_copy_code">Kopiera</string>
+    <string name="notification_action_read">Läst</string>
     <string name="notification_code_copied">Koden kopierad</string>
     <string name="settings_vibration_title">Vibration</string>
     <string name="settings_ringtone_title">Ljud</string>

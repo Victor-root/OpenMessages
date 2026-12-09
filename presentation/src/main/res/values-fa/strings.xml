@@ -625,8 +625,9 @@
     <string name="settings_notification_previews_summary">نمایش نام اود پیام</string>
     <string name="settings_notification_silent_summary">آگاهنده‌ها را برای پیام‌هایی که از همدرنگان شما نیستند، بی‌صدا می‌کند</string>
     <string name="settings_copy_code_title">رونگاشتن کدها از آگاهنده‌ها</string>
-    <string name="settings_copy_code_summary">دکمه رونگاشت کد را به آگاهنده‌های کدهای یک‌بارمصرف و راستی‌آزمایی می‌افزاید</string>
-    <string name="notification_copy_code">رونگاشت کد</string>
+    <string name="settings_copy_code_summary">دکمه رونگاشت را به آگاهنده‌های کدهای یک‌بارمصرف و راستی‌آزمایی می‌افزاید</string>
+    <string name="notification_copy_code">رونگاشت</string>
+    <string name="notification_action_read">خوانده شد</string>
     <string name="notification_code_copied">کد رونگاشته شد</string>
     <string name="settings_disable_screenshots_title">ناکارا کردن نماگرفت‌ها</string>
     <string name="settings_diable_screenshots_summary">سامانه‌عامل اود دیگر برنامه‌ها را از نماگرفتن از برنامه بازدارید.</string>

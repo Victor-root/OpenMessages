@@ -383,8 +383,9 @@
     <string name="settings_notification_silent_title">ปิดเสียงหากไม่ใช่ผู้ติดต่อ</string>
     <string name="settings_notification_silent_summary">ปิดเสียงการแจ้งเตือนของข้อความจากผู้ที่ไม่อยู่ในรายชื่อติดต่อ</string>
     <string name="settings_copy_code_title">คัดลอกรหัสจากการแจ้งเตือน</string>
-    <string name="settings_copy_code_summary">เพิ่มปุ่มคัดลอกรหัสในการแจ้งเตือนสำหรับรหัสยืนยันและรหัสใช้ครั้งเดียว</string>
-    <string name="notification_copy_code">คัดลอกรหัส</string>
+    <string name="settings_copy_code_summary">เพิ่มปุ่มคัดลอกในการแจ้งเตือนสำหรับรหัสยืนยันและรหัสใช้ครั้งเดียว</string>
+    <string name="notification_copy_code">คัดลอก</string>
+    <string name="notification_action_read">อ่านแล้ว</string>
     <string name="notification_code_copied">คัดลอกรหัสแล้ว</string>
     <string name="settings_vibration_title">การสั่น</string>
     <string name="settings_ringtone_title">เสียง</string>

@@ -655,8 +655,9 @@
     <string name="settings_notification_silent_title">صامت إن لم يكن جهة اتصال</string>
     <string name="settings_notification_silent_summary">يقوم هذا الخيار بكتم الإشعارات الخاصة بالرسائل التي لا يوجد مستلمون لها في جهات اتصالك</string>
     <string name="settings_copy_code_title">نسخ الرموز من الإشعارات</string>
-    <string name="settings_copy_code_summary">يضيف زر نسخ الرمز إلى إشعارات رموز الاستخدام الواحد ورموز التحقق</string>
-    <string name="notification_copy_code">نسخ الرمز</string>
+    <string name="settings_copy_code_summary">يضيف زر نسخ إلى إشعارات رموز الاستخدام الواحد ورموز التحقق</string>
+    <string name="notification_copy_code">نسخ</string>
+    <string name="notification_action_read">مقروء</string>
     <string name="notification_code_copied">تم نسخ الرمز</string>
     <string name="settings_unread_at_top_title">غير مقروء في الأعلى</string>
     <string name="settings_unread_at_top_summary">عرض المحادثات غير المقروءة في الأعلى</string>

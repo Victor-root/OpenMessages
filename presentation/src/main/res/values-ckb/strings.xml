@@ -372,8 +372,9 @@
     <string name="settings_notification_silent_title">بێدەنگ ئەگەر پەیوەندی نەبێت</string>
     <string name="settings_notification_silent_summary">ئاگادارکردنەوەی ئەو نامانە بێدەنگ دەکات کە نێرەرەکەیان لە پەیوەندییەکانتدا نییە</string>
     <string name="settings_copy_code_title">لەبەرگرتنەوەی کۆد لە ئاگادارکردنەوەکان</string>
-    <string name="settings_copy_code_summary">دوگمەی لەبەرگرتنەوەی کۆد بۆ ئاگادارکردنەوەکانی کۆدی یەکجاری و پشتڕاستکردنەوە زیاد دەکات</string>
-    <string name="notification_copy_code">لەبەرگرتنەوەی کۆد</string>
+    <string name="settings_copy_code_summary">دوگمەی لەبەرگرتنەوە بۆ ئاگادارکردنەوەکانی کۆدی یەکجاری و پشتڕاستکردنەوە زیاد دەکات</string>
+    <string name="notification_copy_code">لەبەرگرتنەوە</string>
+    <string name="notification_action_read">خوێندراوە</string>
     <string name="notification_code_copied">کۆد لەبەرگیرایەوە</string>
     <string name="settings_vibration_title">لەرینەوە</string>
     <string name="settings_ringtone_title">دەنگ</string>

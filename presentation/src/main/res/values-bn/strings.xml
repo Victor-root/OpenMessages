@@ -392,7 +392,8 @@
     <string name="settings_notification_silent_summary">যাদের নম্বর তোমার কন্টাক্টে নেই তাদের বার্তার নোটিফিকেশন নীরব রাখে</string>
     <string name="settings_copy_code_title">নোটিফিকেশন থেকে কোড কপি</string>
     <string name="settings_copy_code_summary">এককালীন ও যাচাইকরণ কোডের নোটিফিকেশনে একটি কোড কপি বোতাম যোগ করে</string>
-    <string name="notification_copy_code">কোড কপি করো</string>
+    <string name="notification_copy_code">কপি করো</string>
+    <string name="notification_action_read">পড়া হয়েছে</string>
     <string name="notification_code_copied">কোড কপি হয়েছে</string>
     <string name="settings_vibration_title">কম্পন</string>
     <string name="settings_ringtone_title">শব্দ</string>

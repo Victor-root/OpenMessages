@@ -643,8 +643,9 @@
     <string name="settings_notification_silent_title">Tichý, pokud není v kontaktech</string>
     <string name="settings_notification_silent_summary">Ztlumí oznámení o zprávách, pokud není příjemce v kontaktech</string>
     <string name="settings_copy_code_title">Kopírovat kódy z oznámení</string>
-    <string name="settings_copy_code_summary">Přidá do oznámení s jednorázovými a ověřovacími kódy tlačítko Kopírovat kód</string>
-    <string name="notification_copy_code">Kopírovat kód</string>
+    <string name="settings_copy_code_summary">Přidá do oznámení s jednorázovými a ověřovacími kódy tlačítko Kopírovat</string>
+    <string name="notification_copy_code">Kopírovat</string>
+    <string name="notification_action_read">Přečteno</string>
     <string name="notification_code_copied">Kód zkopírován</string>
     <string name="settings_unread_at_top_title">Nepřečtené nahoře</string>
     <string name="settings_unread_at_top_summary">Zobrazit nepřečtené konverzace nahoře</string>

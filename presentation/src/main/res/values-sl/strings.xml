@@ -407,8 +407,9 @@
     <string name="settings_notification_silent_title">Tiho, če ni stik</string>
     <string name="settings_notification_silent_summary">Utiša obvestila za sporočila pošiljateljev, ki niso med vašimi stiki</string>
     <string name="settings_copy_code_title">Kopiraj kode iz obvestil</string>
-    <string name="settings_copy_code_summary">Obvestilom z enkratnimi in potrditvenimi kodami doda gumb Kopiraj kodo</string>
-    <string name="notification_copy_code">Kopiraj kodo</string>
+    <string name="settings_copy_code_summary">Obvestilom z enkratnimi in potrditvenimi kodami doda gumb Kopiraj</string>
+    <string name="notification_copy_code">Kopiraj</string>
+    <string name="notification_action_read">Prebrano</string>
     <string name="notification_code_copied">Koda kopirana</string>
     <string name="settings_vibration_title">Vibriranje</string>
     <string name="settings_ringtone_title">Zvok</string>

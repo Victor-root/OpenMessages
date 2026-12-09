@@ -356,8 +356,9 @@
     <string name="settings_notification_silent_title">非联系人时静音</string>
     <string name="settings_notification_silent_summary">来自通讯录以外的消息将静音通知</string>
     <string name="settings_copy_code_title">从通知中复制验证码</string>
-    <string name="settings_copy_code_summary">在一次性密码和验证码通知中添加“复制验证码”按钮</string>
-    <string name="notification_copy_code">复制验证码</string>
+    <string name="settings_copy_code_summary">在一次性密码和验证码通知中添加“复制”按钮</string>
+    <string name="notification_copy_code">复制</string>
+    <string name="notification_action_read">已读</string>
     <string name="notification_code_copied">已复制验证码</string>
     <string name="settings_vibration_title">振动</string>
     <string name="settings_ringtone_title">铃声</string>

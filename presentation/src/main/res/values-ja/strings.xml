@@ -380,8 +380,9 @@
     <string name="settings_notification_silent_title">連絡先以外はサイレント</string>
     <string name="settings_notification_silent_summary">連絡先に登録されていない相手からのメッセージの通知を鳴らしません</string>
     <string name="settings_copy_code_title">通知からコードをコピー</string>
-    <string name="settings_copy_code_summary">ワンタイムコードや確認コードの通知に「コードをコピー」ボタンを追加します</string>
-    <string name="notification_copy_code">コードをコピー</string>
+    <string name="settings_copy_code_summary">ワンタイムコードや確認コードの通知に「コピー」ボタンを追加します</string>
+    <string name="notification_copy_code">コピー</string>
+    <string name="notification_action_read">既読</string>
     <string name="notification_code_copied">コードをコピーしました</string>
     <string name="settings_vibration_title">バイブレーション</string>
     <string name="settings_ringtone_title">音</string>

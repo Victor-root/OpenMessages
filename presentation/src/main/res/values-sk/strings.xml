@@ -407,8 +407,9 @@
     <string name="settings_notification_silent_title">Tiché, ak nejde o kontakt</string>
     <string name="settings_notification_silent_summary">Stlmí upozornenia na správy od odosielateľov, ktorí nie sú vo vašich kontaktoch</string>
     <string name="settings_copy_code_title">Kopírovať kódy z upozornení</string>
-    <string name="settings_copy_code_summary">Pridá do upozornení s jednorazovými a overovacími kódmi tlačidlo Kopírovať kód</string>
-    <string name="notification_copy_code">Kopírovať kód</string>
+    <string name="settings_copy_code_summary">Pridá do upozornení s jednorazovými a overovacími kódmi tlačidlo Kopírovať</string>
+    <string name="notification_copy_code">Kopírovať</string>
+    <string name="notification_action_read">Prečítané</string>
     <string name="notification_code_copied">Kód bol skopírovaný</string>
     <string name="settings_vibration_title">Vybrácie</string>
     <string name="settings_ringtone_title">Zvuk</string>

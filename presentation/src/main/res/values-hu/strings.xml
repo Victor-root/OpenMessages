@@ -595,8 +595,9 @@
     <string name="settings_notification_silent_title">Néma, ha nincs a névjegyek között</string>
     <string name="settings_notification_silent_summary">Némítja az értesítéseket az olyan üzenetekhez, amelyek címzettje nincs a névjegyei között</string>
     <string name="settings_copy_code_title">Kódok másolása az értesítésekből</string>
-    <string name="settings_copy_code_summary">Kód másolása gombot ad az egyszer használatos és ellenőrző kódokat tartalmazó értesítésekhez</string>
-    <string name="notification_copy_code">Kód másolása</string>
+    <string name="settings_copy_code_summary">Másolás gombot ad az egyszer használatos és ellenőrző kódokat tartalmazó értesítésekhez</string>
+    <string name="notification_copy_code">Másolás</string>
+    <string name="notification_action_read">Olvasott</string>
     <string name="notification_code_copied">Kód másolva</string>
     <string name="settings_unread_at_top_title">Olvasatlanok felül</string>
     <string name="settings_unread_at_top_summary">Olvasatlan beszélgetések megjelenítése felül</string>

@@ -399,8 +399,9 @@
     <string name="settings_notification_silent_title">Silențios dacă nu este contact</string>
     <string name="settings_notification_silent_summary">Notificări silențioase pentru mesajele fără destinatari în contactele tale</string>
     <string name="settings_copy_code_title">Copiază codurile din notificări</string>
-    <string name="settings_copy_code_summary">Adaugă un buton Copiază codul la notificările cu coduri unice și de verificare</string>
-    <string name="notification_copy_code">Copiază codul</string>
+    <string name="settings_copy_code_summary">Adaugă un buton Copiază la notificările cu coduri unice și de verificare</string>
+    <string name="notification_copy_code">Copiază</string>
+    <string name="notification_action_read">Citit</string>
     <string name="notification_code_copied">Cod copiat</string>
     <string name="settings_vibration_title">Vibrații</string>
     <string name="settings_ringtone_title">Sunet</string>

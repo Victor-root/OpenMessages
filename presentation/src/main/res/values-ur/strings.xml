@@ -391,8 +391,9 @@
     <string name="settings_notification_silent_title">رابطہ نہ ہو تو خاموش</string>
     <string name="settings_notification_silent_summary">ان پیغامات کی اطلاعات خاموش کرتا ہے جن کے بھیجنے والے آپ کے رابطوں میں نہیں</string>
     <string name="settings_copy_code_title">اطلاعات سے کوڈ کاپی کریں</string>
-    <string name="settings_copy_code_summary">یک وقتی اور تصدیقی کوڈز کی اطلاعات میں کوڈ کاپی کریں کا بٹن شامل کرتا ہے</string>
-    <string name="notification_copy_code">کوڈ کاپی کریں</string>
+    <string name="settings_copy_code_summary">یک وقتی اور تصدیقی کوڈز کی اطلاعات میں کاپی کریں کا بٹن شامل کرتا ہے</string>
+    <string name="notification_copy_code">کاپی کریں</string>
+    <string name="notification_action_read">پڑھ لیا</string>
     <string name="notification_code_copied">کوڈ کاپی ہو گیا</string>
     <string name="settings_vibration_title">وائبریشن</string>
     <string name="settings_ringtone_title">آواز</string>

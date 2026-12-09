@@ -631,8 +631,9 @@
     <string name="settings_notification_silent_title">Тиша, якщо не контакт</string>
     <string name="settings_notification_silent_summary">Заглушення сповіщень для повідомлень без одержувачів у ваших контактах</string>
     <string name="settings_copy_code_title">Копіювання кодів зі сповіщень</string>
-    <string name="settings_copy_code_summary">Додає кнопку «Скопіювати код» у сповіщення з одноразовими кодами та кодами підтвердження</string>
-    <string name="notification_copy_code">Скопіювати код</string>
+    <string name="settings_copy_code_summary">Додає кнопку «Копіювати» у сповіщення з одноразовими кодами та кодами підтвердження</string>
+    <string name="notification_copy_code">Копіювати</string>
+    <string name="notification_action_read">Прочитано</string>
     <string name="notification_code_copied">Код скопійовано</string>
     <string name="settings_unread_at_top_title">Непрочитані зверху</string>
     <string name="settings_unread_at_top_summary">Показувати непрочитані розмови вгорі</string>
