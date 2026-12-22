@@ -36,7 +36,8 @@ A major update: this is a rewrite of the app's foundations more than a redesign.
 - **Links that start a message** lost part of their text, and searching a number missed it when typed without its spaces.
 - **A conversation left open under the share sheet** notified its new messages instead of reading them.
 - **Forwarding** keeps the pictures, and a shared text, a cancelled delayed message and a draft no longer lose what was typed.
-- **Replying from a notification** dismisses it, and a tap on a conversation in the home screen widget opens it again on Android 16.
+- **Replying from a notification** dismisses it, and the home screen widget opens the conversation tapped on Android 16 and is readable in the dark.
+- **The automatic night theme** could come hours late, or not at all after a restart.
 - **Videos in a conversation** show their picture again, and a light theme colour such as yellow stays readable.
 - **Various fixes.**
 
