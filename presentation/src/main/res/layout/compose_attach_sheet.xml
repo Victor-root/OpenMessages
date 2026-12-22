@@ -61,9 +61,11 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="6dp"
+                android:ellipsize="end"
+                android:maxLines="1"
                 android:text="@string/compose_attach_gallery"
                 android:textColor="?android:attr/textColorSecondary"
-                app:textSize="tertiary" />
+                app:textSize="caption" />
         </LinearLayout>
 
         <LinearLayout
@@ -85,9 +87,11 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="6dp"
+                android:ellipsize="end"
+                android:maxLines="1"
                 android:text="@string/compose_attach_camera"
                 android:textColor="?android:attr/textColorSecondary"
-                app:textSize="tertiary" />
+                app:textSize="caption" />
         </LinearLayout>
 
         <LinearLayout
@@ -109,9 +113,11 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="6dp"
+                android:ellipsize="end"
+                android:maxLines="1"
                 android:text="@string/compose_attach_file"
                 android:textColor="?android:attr/textColorSecondary"
-                app:textSize="tertiary" />
+                app:textSize="caption" />
         </LinearLayout>
 
         <LinearLayout
@@ -133,9 +139,11 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="6dp"
+                android:ellipsize="end"
+                android:maxLines="1"
                 android:text="@string/compose_attach_audio"
                 android:textColor="?android:attr/textColorSecondary"
-                app:textSize="tertiary" />
+                app:textSize="caption" />
         </LinearLayout>
     </LinearLayout>
 
@@ -163,9 +171,11 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="6dp"
+                android:ellipsize="end"
+                android:maxLines="1"
                 android:text="@string/compose_attach_contact"
                 android:textColor="?android:attr/textColorSecondary"
-                app:textSize="tertiary" />
+                app:textSize="caption" />
         </LinearLayout>
 
         <LinearLayout
@@ -187,9 +197,11 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="6dp"
+                android:ellipsize="end"
+                android:maxLines="1"
                 android:text="@string/compose_attach_schedule"
                 android:textColor="?android:attr/textColorSecondary"
-                app:textSize="tertiary" />
+                app:textSize="caption" />
         </LinearLayout>
 
         <LinearLayout
@@ -211,9 +223,11 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="6dp"
+                android:ellipsize="end"
+                android:maxLines="1"
                 android:text="@string/compose_attach_templates"
                 android:textColor="?android:attr/textColorSecondary"
-                app:textSize="tertiary" />
+                app:textSize="caption" />
         </LinearLayout>
 
         <Space

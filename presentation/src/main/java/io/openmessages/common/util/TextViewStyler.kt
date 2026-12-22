@@ -56,6 +56,7 @@ class TextViewStyler @Inject constructor(
         const val SIZE_DIALOG = 4
         const val SIZE_EMOJI = 5
         const val SIZE_TOOLBAR_SUBTITLE = 6
+        const val SIZE_CAPTION = 7
 
         fun applyEditModeAttributes(textView: TextView, attrs: AttributeSet?) {
             textView.run {
@@ -93,6 +94,7 @@ class TextViewStyler @Inject constructor(
                     SIZE_DIALOG -> 18f
                     SIZE_EMOJI -> 32f
                     SIZE_TOOLBAR_SUBTITLE -> 14f
+                    SIZE_CAPTION -> 12f
                     else -> textSize / paint.density
                 }
             }
@@ -196,6 +198,14 @@ class TextViewStyler @Inject constructor(
                 Preferences.TEXT_SIZE_SMALL -> 12f
                 Preferences.TEXT_SIZE_NORMAL -> 14f
                 Preferences.TEXT_SIZE_LARGE -> 15f
+                else -> 16f
+            }
+
+            // Under an icon in a row of them, no wider than its share of the screen
+            SIZE_CAPTION -> textView.textSize = when (textSizePref) {
+                Preferences.TEXT_SIZE_SMALL -> 10f
+                Preferences.TEXT_SIZE_NORMAL -> 12f
+                Preferences.TEXT_SIZE_LARGE -> 14f
                 else -> 16f
             }
 

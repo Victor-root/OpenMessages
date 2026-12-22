@@ -39,6 +39,7 @@
         <enum name="dialog" value="4" />
         <enum name="emoji" value="5" />
         <enum name="toolbarSubtitle" value="6" />
+        <enum name="caption" value="7" />
     </attr>
 
     <declare-styleable name="GroupAvatarView">
