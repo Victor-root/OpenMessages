@@ -29,6 +29,7 @@ import io.openmessages.common.base.BindingViewHolder
 import io.openmessages.common.util.RowGroups
 import io.openmessages.common.util.extensions.forwardTouches
 import io.openmessages.extensions.associateByNotNull
+import io.openmessages.extensions.removeAccents
 import io.openmessages.model.Contact
 import io.openmessages.model.ContactGroup
 import io.openmessages.model.Conversation
@@ -41,6 +42,7 @@ import io.reactivex.rxjava3.disposables.CompositeDisposable
 import io.reactivex.rxjava3.kotlin.plusAssign
 import io.reactivex.rxjava3.subjects.PublishSubject
 import io.reactivex.rxjava3.subjects.Subject
+import java.text.Collator
 import javax.inject.Inject
 
 class ComposeItemAdapter @Inject constructor(
@@ -60,6 +62,7 @@ class ComposeItemAdapter @Inject constructor(
 
     private val numbersViewPool = RecyclerView.RecycledViewPool()
     private val disposables = CompositeDisposable()
+    private val letterCollator = Collator.getInstance().apply { strength = Collator.PRIMARY }
 
     var recipients: Map<String, Recipient> = mapOf()
         set(value) {
@@ -125,9 +128,14 @@ class ComposeItemAdapter @Inject constructor(
         notifyItemRangeChanged(0, itemCount, RowGroups.PAYLOAD)
     }
 
-    /** The letter [contact] is listed under: its name's first letter, or # */
-    private fun initialOf(contact: Contact): String =
-        contact.name.firstOrNull()?.takeIf(Char::isLetter)?.uppercase() ?: "#"
+    /**
+     * The letter [contact] is listed under: its name's first letter, or #. Its accent is left out
+     * where the phone's language sorts it with the plain letter, as É in French but not Å in Swedish.
+     */
+    private fun initialOf(contact: Contact): String {
+        val letter = contact.name.firstOrNull()?.takeIf(Char::isLetter)?.uppercase() ?: return "#"
+        return letter.removeAccents().takeIf { plain -> letterCollator.compare(plain, letter) == 0 } ?: letter
+    }
 
     /** The position each initial's group starts at, in list order */
     fun initials(): Map<String, Int> = buildMap {

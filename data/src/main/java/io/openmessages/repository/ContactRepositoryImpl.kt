@@ -31,6 +31,7 @@ import io.openmessages.model.Contact
 import io.openmessages.model.ContactGroup
 import io.openmessages.util.Preferences
 import io.reactivex.rxjava3.core.Observable
+import java.text.Collator
 import javax.inject.Inject
 import javax.inject.Singleton
 
@@ -70,27 +71,23 @@ class ContactRepositoryImpl @Inject constructor(
                 .map { contacts -> contacts.map(ContactWithNumbers::toModel) }
                 .map { contacts ->
                     if (mobileOnly) {
+                        // A work mobile is a mobile too
                         contacts
-                                .filter { contact -> contact.numbers.any { number -> number.type.contains(mobileLabel) } }
                                 .onEach { contact ->
-                                    contact.numbers = contact.numbers.filter { number -> number.type == mobileLabel }
+                                    contact.numbers = contact.numbers
+                                            .filter { number -> number.type.contains(mobileLabel, ignoreCase = true) }
                                 }
+                                .filter { contact -> contact.numbers.isNotEmpty() }
                     } else {
                         contacts
                     }
                 }
                 .map { contacts ->
-                    contacts.sortedWith { c1, c2 ->
-                        val initial = c1.name.firstOrNull()
-                        val other = c2.name.firstOrNull()
-                        if (initial?.isLetter() == true && other?.isLetter() != true) {
-                            -1
-                        } else if (initial?.isLetter() != true && other?.isLetter() == true) {
-                            1
-                        } else {
-                            c1.name.compareTo(c2.name, ignoreCase = true)
-                        }
-                    }
+                    contacts.sortedWith(
+                        // Names that start with a letter first, in the order the phone's language gives them
+                        compareBy<Contact> { contact -> contact.name.firstOrNull()?.isLetter() != true }
+                                .thenBy(Collator.getInstance()) { contact -> contact.name }
+                    )
                 }
     }
 
