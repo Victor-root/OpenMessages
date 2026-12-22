@@ -1199,42 +1199,37 @@ class ComposeViewModel @Inject constructor(
                 if (start == true) {
                     view.recordAudioPlayerVisible.onNext(false)  // hide audio player
 
-                    // check have permissions to record audio
-                    if (permissionManager.hasRecordAudio().also {
-                        if (!it) view.requestRecordAudioPermission()
-                    }) {
-                        // create bluetooth mic device manager
-                        bluetoothMicManager?.close()
-                        bluetoothMicManager = BluetoothMicManager(
-                            context,
-                            object : BluetoothMicManager.Callbacks {
-                                override fun onNoDeviceFound() {
-                                    // no bluetooth sco device found, use built-in mic
-                                    this.onConnected(null)
-                                }
-                                override fun onDeviceFound(device: AudioDeviceInfo?) {
-                                    // show bluetooth placeholder until bluetooth connected
-                                    view.recordAudioMsgRecordVisible.onNext(false)
-                                }
-                                override fun onConnecting(device: AudioDeviceInfo?) { /* nothing */ }
-                                override fun onConnected(device: AudioDeviceInfo?) {
-                                    // show record button and chronometer, hide bluetooth placeholder
-                                    view.recordAudioMsgRecordVisible.onNext(true)
-                                    view.recordAudioChronometer.onNext(true)  // start chronometer
-                                    MediaRecorderManager.startRecording(context, device)
-                                }
-                                override fun onDisconnected(device: AudioDeviceInfo?) {
-                                    // if bluetooth disconnects, stop recording
-                                    if (device != null) {
-                                        view.recordAudioRecord.onNext(
-                                            MicInputCloudView.ViewState.PAUSED_STATE
-                                        )
-                                    }
+                    // create bluetooth mic device manager
+                    bluetoothMicManager?.close()
+                    bluetoothMicManager = BluetoothMicManager(
+                        context,
+                        object : BluetoothMicManager.Callbacks {
+                            override fun onNoDeviceFound() {
+                                // no bluetooth sco device found, use built-in mic
+                                this.onConnected(null)
+                            }
+                            override fun onDeviceFound(device: AudioDeviceInfo?) {
+                                // show bluetooth placeholder until bluetooth connected
+                                view.recordAudioMsgRecordVisible.onNext(false)
+                            }
+                            override fun onConnecting(device: AudioDeviceInfo?) { /* nothing */ }
+                            override fun onConnected(device: AudioDeviceInfo?) {
+                                // show record button and chronometer, hide bluetooth placeholder
+                                view.recordAudioMsgRecordVisible.onNext(true)
+                                MediaRecorderManager.startRecording(context, device)
+                                view.recordAudioChronometer.onNext(true)  // start chronometer
+                            }
+                            override fun onDisconnected(device: AudioDeviceInfo?) {
+                                // if bluetooth disconnects, stop recording
+                                if (device != null) {
+                                    view.recordAudioRecord.onNext(
+                                        MicInputCloudView.ViewState.PAUSED_STATE
+                                    )
                                 }
                             }
-                        )
-                        bluetoothMicManager?.startBluetoothDevice()
-                    }
+                        }
+                    )
+                    bluetoothMicManager?.startBluetoothDevice()
                 } else {
                     // stop recording
                     bluetoothMicManager?.close()
@@ -1245,10 +1240,27 @@ class ComposeViewModel @Inject constructor(
 
         // record an audio message menu item or main mic icon
         view.recordAnAudioMessage
+            // Asked before the recorder opens, which comes back here once granted
+            .filter {
+                permissionManager.hasRecordAudio()
+                    .also { granted -> if (!granted) view.requestRecordAudioPermission() }
+            }
             .autoDispose(view.scope())
             .subscribe {
                 view.recordAudioStartStopRecording.onNext(true)  // start recording
                 newState { copy( attaching = false, audioMsgRecording = true) }
+            }
+
+        // A rotation brings a new screen to an open recorder, which it shows as it stands
+        view.activityVisibleIntent
+            .filter { visible -> visible }
+            .take(1)
+            .withLatestFrom(state) { _, state -> state.audioMsgRecording }
+            .filter { open -> open }
+            .autoDispose(view.scope())
+            .subscribe {
+                view.recordAudioChronometer.onNext(MediaRecorderManager.isRecording)
+                view.recordAudioPlayerVisible.onNext(!MediaRecorderManager.isRecording)
             }
 
         // abort recording audio message button

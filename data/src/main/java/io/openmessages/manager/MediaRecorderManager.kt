@@ -23,6 +23,7 @@ import android.media.AudioDeviceInfo
 import android.media.MediaRecorder
 import android.net.Uri
 import android.os.Build
+import android.os.SystemClock
 import androidx.core.net.toFile
 import io.openmessages.util.FileUtils
 import java.util.UUID
@@ -47,10 +48,20 @@ object MediaRecorderManager {
 
     private var recorder: MediaRecorder? = null
 
+    val isRecording get() = recordingState == RecordingState.Recording
+
+    /** How long the recording is, in milliseconds, whether it goes on or is over */
+    val duration get() = if (isRecording) SystemClock.elapsedRealtime() - startedAt else lastDuration
+
+    private var startedAt = 0L
+    private var lastDuration = 0L
+
     fun stopRecording(): Uri {
         return try {
-            if (recordingState == RecordingState.Recording)
+            if (isRecording) {
+                lastDuration = duration
                 recorder?.stop()
+            }
 
             recorder?.reset()
             recordingState = RecordingState.Initial
@@ -96,6 +107,7 @@ object MediaRecorderManager {
             recordingState = RecordingState.Prepared
 
             recorder.start()
+            startedAt = SystemClock.elapsedRealtime()
             recordingState = RecordingState.Recording
 
             uri

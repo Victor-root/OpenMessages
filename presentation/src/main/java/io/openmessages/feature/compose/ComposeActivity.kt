@@ -51,6 +51,7 @@ import android.widget.PopupWindow
 import android.widget.SeekBar
 import android.widget.Toast
 import androidx.activity.addCallback
+import androidx.activity.result.contract.ActivityResultContracts.RequestPermission
 import androidx.activity.result.contract.ActivityResultContracts.StartActivityForResult
 import androidx.appcompat.app.AlertDialog
 import androidx.constraintlayout.widget.ConstraintSet
@@ -105,6 +106,7 @@ import io.openmessages.feature.compose.editing.ChipsAdapter
 import io.openmessages.feature.contacts.ContactsActivity
 import io.openmessages.feature.settings.ThemePickerDialog
 import io.openmessages.feature.templates.TemplatesActivity
+import io.openmessages.manager.MediaRecorderManager
 import io.openmessages.model.Attachment
 import io.openmessages.model.Conversation
 import io.openmessages.model.Recipient
@@ -304,6 +306,10 @@ class ComposeActivity : ThemedActivity(), ComposeView {
         else tryOrNull { contentResolver.delete(destination, null, null) }
     }
 
+    private val recordAudioPermission = registerForActivityResult(RequestPermission()) { granted ->
+        if (granted) recordAudioFromSheet.onNext(Unit)
+    }
+
     private val gallery = launcher { data ->
         data?.clipData?.itemCount
             ?.let { count -> 0 until count }
@@ -496,16 +502,13 @@ class ComposeActivity : ThemedActivity(), ComposeView {
             }
 
             recordAudioChronometer
-                .subscribeOn(AndroidSchedulers.mainThread())
+                .observeOn(AndroidSchedulers.mainThread())
                 .distinctUntilChanged()
                 .autoDispose(scope())
                 .subscribe {
-                    if (it) {
-                        binding.audioMsgDuration.base = SystemClock.elapsedRealtime()
-                        binding.audioMsgDuration.start()
-                    } else {
-                        binding.audioMsgDuration.stop()
-                    }
+                    binding.audioMsgDuration.base =
+                        SystemClock.elapsedRealtime() - MediaRecorderManager.duration
+                    if (it) binding.audioMsgDuration.start() else binding.audioMsgDuration.stop()
                 }
 
             // audio record playback play/pause button
@@ -516,7 +519,7 @@ class ComposeActivity : ThemedActivity(), ComposeView {
             }
 
             recordAudioMsgRecordVisible
-                .subscribeOn(AndroidSchedulers.mainThread())
+                .observeOn(AndroidSchedulers.mainThread())
                 .distinctUntilChanged()
                 .autoDispose(scope())
                 .subscribe {
@@ -527,16 +530,20 @@ class ComposeActivity : ThemedActivity(), ComposeView {
                 }
 
             recordAudioPlayerVisible
-                .subscribeOn(AndroidSchedulers.mainThread())
+                .observeOn(AndroidSchedulers.mainThread())
                 .distinctUntilChanged()
                 .autoDispose(scope())
                 .subscribe {
                     binding.audioMsgPlayerBackground.isVisible = it
+                    binding.audioMsgRecord.setState(
+                        if (it) MicInputCloudView.ViewState.PAUSED_STATE
+                        else MicInputCloudView.ViewState.PLAY_STATE
+                    )
                     recordAudioPlayerConfigUI.onNext(AppMediaPlayer.PlayingState.Stopped)
                 }
 
             recordAudioPlayerConfigUI
-                .subscribeOn(AndroidSchedulers.mainThread())
+                .observeOn(AndroidSchedulers.mainThread())
                 .distinctUntilChanged()
                 .autoDispose(scope())
                 .subscribe {
@@ -907,7 +914,7 @@ class ComposeActivity : ThemedActivity(), ComposeView {
     }
 
     override fun requestRecordAudioPermission() {
-        ActivityCompat.requestPermissions(this, arrayOf(Manifest.permission.RECORD_AUDIO), 0)
+        recordAudioPermission.launch(Manifest.permission.RECORD_AUDIO)
     }
 
     override fun requestSmsPermission() {
