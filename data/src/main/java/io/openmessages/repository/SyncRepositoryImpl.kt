@@ -355,7 +355,6 @@ class SyncRepositoryImpl @Inject constructor(
                         parts = cursorToPart.getPartsCursor(contentId)?.use { it.map(cursorToPart::map) }.orEmpty()
                     }
 
-                    conversationRepo.getOrCreateConversation(threadId)
                     messageDao.upsert(this)
 
                     val text = getText(false)

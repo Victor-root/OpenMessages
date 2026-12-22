@@ -36,8 +36,9 @@ class SyncMessage @Inject constructor(
     override fun buildObservable(params: Params): Flowable<*> {
         return Flowable.just(params)
             .mapNotNull { syncManager.syncMessage(it.uri, it.messageId) }
-            .doOnNext {
-                message -> conversationRepo.updateConversations(listOf(message.threadId))
+            .doOnNext { message ->
+                conversationRepo.getOrCreateConversation(message.threadId)
+                conversationRepo.updateConversations(listOf(message.threadId))
             }
             .flatMap { updateBadge.buildObservable(Unit) } // Update the badge
     }

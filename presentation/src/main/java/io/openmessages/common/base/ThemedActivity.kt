@@ -93,7 +93,10 @@ abstract class ThemedActivity : BaseActivity() {
         0L -> Observable.just(Optional<Conversation>(null))
 
         else -> conversationRepo.observeConversation(threadId)
-                .distinctUntilChanged { old, new -> old.value?.recipients == new.value?.recipients }
+                // One that goes away keeps its colour for as long as the screen shows it
+                .distinctUntilChanged { old, new ->
+                    new.value == null || old.value?.recipients == new.value?.recipients
+                }
                 .observeOn(AndroidSchedulers.mainThread())
     }
             .switchMap { (conversation) ->

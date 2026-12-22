@@ -55,6 +55,7 @@ import io.openmessages.common.util.sendSoundRes
 import io.openmessages.common.widget.MicInputCloudView
 import io.openmessages.common.widget.ContextMenuRecyclerView
 import io.openmessages.compat.SubscriptionManagerCompat
+import io.openmessages.extensions.Optional
 import io.openmessages.extensions.isImage
 import io.openmessages.extensions.isSmil
 import io.openmessages.extensions.isText
@@ -175,6 +176,7 @@ class ComposeViewModel @Inject constructor(
     private var shouldShowContacts = threadId == 0L && addresses.isEmpty()
     private var showScheduledToast = false
     private var sharedTextThreadId: Long? = null
+    @Volatile private var renumberedThreadId: Long? = null
 
     private var bluetoothMicManager: BluetoothMicManager? = null
 
@@ -225,7 +227,7 @@ class ComposeViewModel @Inject constructor(
             .subscribe { kept -> newState { copy(attachments = kept + attachments) } }
 
         val initialConversation = threadId.takeIf { it != 0L }
-            ?.let(conversationRepo::observeConversation)
+            ?.let(::followConversation)
             ?: Observable.empty()
 
         val selectedConversation = selectedChips
@@ -248,7 +250,7 @@ class ComposeViewModel @Inject constructor(
                 // from it, and the search by address is loose enough to answer with a different
                 // conversation or with none. Hence a message that flickered and then left the
                 // screen empty until it was reopened from the list.
-                conversationRepo.observeConversation(threadId)
+                followConversation(threadId)
                     .doOnNext { newState { copy(loading = false) } }
             }
             .doOnError { e ->
@@ -391,6 +393,28 @@ class ComposeViewModel @Inject constructor(
         // actions
         if (mode == "scheduling")
             newState { copy(scheduling = true) }
+    }
+
+    /**
+     * The conversation as it changes, or none once it is deleted. One emptied of its messages can
+     * go on under another id, see ConversationRepository.getConversationToSendIn: it is then
+     * followed there, along with what is being written and sent in it.
+     */
+    private fun followConversation(threadId: Long): Observable<Optional<Conversation>> {
+        var emptied: Conversation? = null
+        return conversationRepo.observeConversation(threadId)
+            .takeUntil { (conversation) -> conversation == null }
+            .concatMap { current ->
+                val renumbered = emptied
+                    ?.takeIf { current.value == null }
+                    ?.let { previous -> conversationRepo.getConversation(previous.recipients.map { it.address }) }
+                emptied = current.value?.takeIf { conversation -> conversation.lastMessage == null }
+
+                if (renumbered == null) return@concatMap Observable.just(current)
+                renumberedThreadId = renumbered.id
+                pendingMessages.value?.forEach { message -> message.threadId = renumbered.id }
+                followConversation(renumbered.id)
+            }
     }
 
     /** A short confirmation tone right as a message is handed off to send, if enabled in Settings. */
@@ -1089,7 +1113,10 @@ class ComposeViewModel @Inject constructor(
                 .subscribe { (threadId, draft) ->
                     // Text shared into a conversation takes the place of its draft when it is first
                     // shown. Its edits are saved as the draft from then on, and must not be undone.
-                    if (sharedText.isNotBlank() && threadId != sharedTextThreadId) {
+                    if (threadId == renumberedThreadId) {
+                        // Still the same conversation, being written in
+                        renumberedThreadId = null
+                    } else if (sharedText.isNotBlank() && threadId != sharedTextThreadId) {
                         view.setDraft(sharedText)
                     } else {
                         view.setDraft(draft)

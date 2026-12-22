@@ -147,6 +147,10 @@ abstract class ConversationDao {
     @Query("SELECT * FROM conversation")
     abstract fun getAll(): List<ConversationWithRelations>
 
+    @Transaction
+    @Query("SELECT * FROM conversation WHERE NOT EXISTS (SELECT 1 FROM message WHERE threadId = conversation.id)")
+    abstract fun getEmpty(): List<ConversationWithRelations>
+
     /** The ids of the conversations whose last message has not been seen, newest first */
     @Query("""
         SELECT conversation.id FROM conversation

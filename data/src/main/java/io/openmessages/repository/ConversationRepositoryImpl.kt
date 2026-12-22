@@ -169,11 +169,12 @@ class ConversationRepositoryImpl @Inject constructor(
     override fun getConversation(addresses: Collection<String>): Conversation? =
         dao.getAll()
             .map(ConversationWithRelations::toModel)
-            .filter { conversation -> conversation.recipients.size == addresses.size }
-            .find { conversation ->
-                conversation.recipients.map { it.address }.all { recipientAddress ->
-                    addresses.any { phoneNumberUtils.compare(it, recipientAddress) }
-                }
+            .filter { conversation -> conversation.isWith(addresses) }
+            .maxByOrNull { conversation -> conversation.lastMessage?.date ?: 0 }
+
+    private fun Conversation.isWith(addresses: Collection<String>) = recipients.size == addresses.size &&
+            recipients.all { recipient ->
+                addresses.any { address -> phoneNumberUtils.compare(address, recipient.address) }
             }
 
     override fun createConversation(addresses: Collection<String>, sendAsGroup: Boolean) =
@@ -194,6 +195,18 @@ class ConversationRepositoryImpl @Inject constructor(
         // behaves that way every call would hand back a new thread and leave a trail of empty
         // conversations behind it.
         getConversation(addresses) ?: createConversation(addresses, sendAsGroup)
+
+    override fun getConversationToSendIn(threadId: Long): Conversation? {
+        val conversation = getOrCreateConversation(threadId) ?: return null
+        if (conversation.lastMessage != null) return conversation
+
+        val addresses = conversation.recipients.map { recipient -> recipient.address }
+        val providerThreadId = TelephonyCompat.getOrCreateThreadId(context, addresses.toSet())
+        if (providerThreadId == 0L || providerThreadId == threadId) return conversation
+
+        return createConversationFromCp(providerThreadId, conversation.sendAsGroup)
+            ?: createEmptyConversation(providerThreadId, addresses, conversation.sendAsGroup)
+    }
 
     override fun saveDraft(threadId: Long, draft: String) =
         dao.setDraft(threadId, draft, System.currentTimeMillis())
@@ -299,7 +312,7 @@ class ConversationRepositoryImpl @Inject constructor(
                             "last message ${conversation.lastMessage?.id ?: "none"}, " +
                             "archived ${conversation.archived}")
 
-                    dao.upsert(conversation)
+                    insertNew(conversation)
                 }
         }
 
@@ -340,8 +353,31 @@ class ConversationRepositoryImpl @Inject constructor(
         if (BuildConfig.DEBUG) Timber.v("conversation $threadId was not in the provider, built from the addresses " +
                 "given: ${matchedRecipients.size} recipient(s)")
 
-        dao.upsert(conversation)
+        insertNew(conversation)
         return conversation
+    }
+
+    /**
+     * Android forgets a thread once emptied of its messages, and numbers the next one with the same
+     * people anew. A conversation emptied here then goes on under that number, as left empty beside
+     * the new one it would be the one opened to write to them, or the one still on screen.
+     */
+    private fun insertNew(conversation: Conversation) = db.runInTransaction {
+        val addresses = conversation.recipients.map { recipient -> recipient.address }
+        val emptied = dao.getEmpty()
+            .map(ConversationWithRelations::toModel)
+            .filter { empty -> empty.id != conversation.id && empty.isWith(addresses) }
+
+        emptied.maxByOrNull { empty -> empty.draftDate }?.let { previous ->
+            conversation.name = previous.name
+            conversation.pinned = previous.pinned
+            conversation.draft = previous.draft
+            conversation.draftDate = previous.draftDate
+            conversation.sendAsGroup = previous.sendAsGroup
+        }
+
+        dao.upsert(conversation)
+        dao.delete(emptied.map { empty -> empty.id }, messageDao)
     }
 
 }

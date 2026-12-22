@@ -89,6 +89,12 @@ interface ConversationRepository {
         addresses: Collection<String>, sendAsGroup: Boolean = true
     ): Conversation?
 
+    /**
+     * The conversation a message written in [threadId] is sent in: that one, or the one it goes on
+     * as if Android has forgotten its thread since it was emptied
+     */
+    fun getConversationToSendIn(threadId: Long): Conversation?
+
     fun saveDraft(threadId: Long, draft: String)
 
     fun updateConversations(threadIds: Collection<Long>)

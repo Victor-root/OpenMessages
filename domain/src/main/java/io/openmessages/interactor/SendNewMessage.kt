@@ -57,7 +57,7 @@ class SendNewMessage @Inject constructor(
             // answer when there is no thread to go on.
             when {
                 (params.threadId > 0) ->
-                    conversationRepo.getOrCreateConversation(params.threadId)
+                    conversationRepo.getConversationToSendIn(params.threadId)
 
                 params.addresses.isNotEmpty() ->
                     conversationRepo.getOrCreateConversation(params.addresses)
