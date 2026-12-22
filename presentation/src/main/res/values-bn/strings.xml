@@ -470,11 +470,11 @@
     <string name="blocking_drop_summary">অবরোধকৃত প্রেরকদের বার্তা লুকানোর জায়গায় ফেলে দাও</string>
     <string name="blocking_conversations">অবরুদ্ধ কথাবার্তা</string>
     <string name="blocking_category_integrated">অন্তর্নির্মিত অবরোধ</string>
-    <string name="blocking_integrated_description">Open Messages তোমার ডিভাইসেই স্প্যাম আটকায়। নিচের ঐচ্ছিক উৎসগুলো চালু করলে ইন্টারনেট থেকে তাদের তালিকা ডাউনলোড করে, তারপর অফলাইনে কাজ করে।</string>
+    <string name="blocking_integrated_description">Open Messages আপনার ডিভাইসেই স্প্যাম আটকায়। নিচের ঐচ্ছিক উৎসগুলো চালু করলে ইন্টারনেট থেকে তাদের তালিকা ডাউনলোড করে ও হালনাগাদ রাখে; ছাঁকনি অফলাইনেই চলে।</string>
     <string name="blocking_category_external_apps">বাইরের অ্যাপ</string>
     <string name="blocked_numbers_summary">যে নম্বরগুলো তুমি নিজে অবরুদ্ধ করেছ</string>
     <string name="blocking_source_phishing_title">অ্যান্টি-ফিশিং</string>
-    <string name="blocking_source_phishing_summary">পরিচিত ফিশিং সাইটের লিংকযুক্ত বার্তা আটকায়। চালু করলে ইন্টারনেট থেকে তালিকা ডাউনলোড হয়; এরপর ছাঁকনি অফলাইনে চলে।</string>
+    <string name="blocking_source_phishing_summary">পরিচিত ফিশিং সাইটের লিংকযুক্ত বার্তা আটকায়। চালু করলে ইন্টারনেট থেকে তালিকা ডাউনলোড হয়, তারপর প্রতি সপ্তাহে Wi-Fi দিয়ে; ছাঁকনি অফলাইনেই চলে।</string>
     <string name="blocking_source_status_updating">হালনাগাদ হচ্ছে…</string>
     <string name="blocking_source_status_updated">হালনাগাদ · %1$dটি এন্ট্রি</string>
     <string name="blocking_source_status_failed">ডাউনলোড ব্যর্থ, উৎসটি বন্ধ থাকবে। সংযোগ দেখে আবার চেষ্টা করো।</string>

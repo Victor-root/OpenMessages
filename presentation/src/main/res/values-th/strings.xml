@@ -460,11 +460,11 @@
     <string name="blocking_drop_summary">ทิ้งข้อความขาเข้าจากผู้ส่งที่ถูกบล็อกแทนการซ่อนไว้</string>
     <string name="blocking_conversations">การสนทนาที่บล็อก</string>
     <string name="blocking_category_integrated">การบล็อกในตัว</string>
-    <string name="blocking_integrated_description">Open Messages บล็อกสแปมบนอุปกรณ์ของคุณ แหล่งข้อมูลเสริมด้านล่างจะดาวน์โหลดรายการทางอินเทอร์เน็ตเมื่อคุณเปิดใช้ จากนั้นทำงานแบบออฟไลน์</string>
+    <string name="blocking_integrated_description">Open Messages บล็อกสแปมบนอุปกรณ์ของคุณ เมื่อเปิดใช้ แหล่งข้อมูลเสริมด้านล่างจะดาวน์โหลดรายการทางอินเทอร์เน็ตและอัปเดตให้เป็นปัจจุบัน ส่วนการกรองยังคงทำงานแบบออฟไลน์</string>
     <string name="blocking_category_external_apps">แอปภายนอก</string>
     <string name="blocked_numbers_summary">หมายเลขที่คุณบล็อกเอง</string>
     <string name="blocking_source_phishing_title">ป้องกันฟิชชิง</string>
-    <string name="blocking_source_phishing_summary">บล็อกข้อความที่มีลิงก์ไปยังเว็บไซต์ฟิชชิงที่รู้จัก การเปิดใช้จะดาวน์โหลดรายการทางอินเทอร์เน็ต หลังจากนั้นการกรองจะทำงานแบบออฟไลน์</string>
+    <string name="blocking_source_phishing_summary">บล็อกข้อความที่มีลิงก์ไปยังเว็บไซต์ฟิชชิงที่รู้จัก รายการจะดาวน์โหลดทางอินเทอร์เน็ตเมื่อเปิดใช้ จากนั้นทุกสัปดาห์ผ่าน Wi-Fi ส่วนการกรองยังคงทำงานแบบออฟไลน์</string>
     <string name="blocking_source_status_updating">กำลังอัปเดต…</string>
     <string name="blocking_source_status_updated">เป็นปัจจุบัน · %1$d รายการ</string>
     <string name="blocking_source_status_failed">ดาวน์โหลดไม่สำเร็จ แหล่งข้อมูลจะยังปิดอยู่ โปรดตรวจสอบการเชื่อมต่อแล้วลองอีกครั้ง</string>

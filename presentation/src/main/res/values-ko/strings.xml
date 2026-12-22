@@ -460,11 +460,11 @@
     <string name="blocking_drop_summary">차단된 사람으로부터 오는 메시지를 가리는 대신 삭제합니다</string>
     <string name="blocking_conversations">차단된 대화</string>
     <string name="blocking_category_integrated">기본 차단</string>
-    <string name="blocking_integrated_description">Open Messages는 기기에서 스팸을 차단합니다. 아래의 선택 소스는 켤 때 인터넷에서 목록을 다운로드한 뒤 오프라인으로 작동합니다.</string>
+    <string name="blocking_integrated_description">Open Messages는 기기에서 스팸을 차단합니다. 아래의 선택 소스는 켜면 인터넷에서 목록을 다운로드하고 최신 상태로 유지합니다. 필터링은 계속 오프라인으로 이루어집니다.</string>
     <string name="blocking_category_external_apps">외부 앱</string>
     <string name="blocked_numbers_summary">직접 차단한 번호</string>
     <string name="blocking_source_phishing_title">피싱 방지</string>
-    <string name="blocking_source_phishing_summary">알려진 피싱 사이트로 연결되는 메시지를 차단합니다. 켜면 인터넷에서 목록을 다운로드하며, 이후 필터링은 오프라인으로 이루어집니다.</string>
+    <string name="blocking_source_phishing_summary">알려진 피싱 사이트로 연결되는 메시지를 차단합니다. 목록은 켤 때 인터넷에서, 이후에는 매주 Wi-Fi로 다운로드됩니다. 필터링은 계속 오프라인으로 이루어집니다.</string>
     <string name="blocking_source_status_updating">업데이트 중…</string>
     <string name="blocking_source_status_updated">최신 상태 · 항목 %1$d개</string>
     <string name="blocking_source_status_failed">다운로드에 실패하여 이 소스는 꺼진 상태로 유지됩니다. 연결을 확인하고 다시 시도하세요.</string>

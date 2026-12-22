@@ -384,11 +384,11 @@
     <string name="blocking_drop_summary">Engellenen gönderenlerden gelen iletileri gizlemek yerine iptal edin</string>
     <string name="blocking_conversations">Engellenen konuşmalar</string>
     <string name="blocking_category_integrated">Yerleşik engelleme</string>
-    <string name="blocking_integrated_description">Open Messages istenmeyen iletileri cihazınızda engeller. Aşağıdaki isteğe bağlı kaynaklar açıldıklarında listelerini internetten indirir, ardından çevrimdışı çalışır.</string>
+    <string name="blocking_integrated_description">Open Messages istenmeyen iletileri cihazınızda engeller. Aşağıdaki isteğe bağlı kaynaklar açıldıklarında listelerini internetten indirir ve güncel tutar; filtreleme çevrimdışı yapılmaya devam eder.</string>
     <string name="blocking_category_external_apps">Harici uygulamalar</string>
     <string name="blocked_numbers_summary">Kendi engellediğiniz numaralar</string>
     <string name="blocking_source_phishing_title">Kimlik avı koruması</string>
-    <string name="blocking_source_phishing_summary">Bilinen kimlik avı sitelerine bağlantı içeren iletileri engeller. Açıldığında liste internetten indirilir; filtreleme sonrasında çevrimdışı yapılır.</string>
+    <string name="blocking_source_phishing_summary">Bilinen kimlik avı sitelerine bağlantı içeren iletileri engeller. Liste açıldığında internetten, ardından her hafta Wi-Fi üzerinden indirilir; filtreleme çevrimdışı yapılmaya devam eder.</string>
     <string name="blocking_source_status_updating">Güncelleniyor…</string>
     <string name="blocking_source_status_updated">Güncel · %1$d kayıt</string>
     <string name="blocking_source_status_failed">İndirme başarısız, kaynak kapalı kalıyor. Bağlantınızı kontrol edip tekrar deneyin.</string>

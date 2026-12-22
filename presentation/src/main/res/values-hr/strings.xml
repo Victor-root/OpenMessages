@@ -480,11 +480,11 @@
     <string name="blocking_drop_summary">Odbacite dolazne poruke od blokiranih pošiljatelja umjesto da ih samo sakrivate</string>
     <string name="blocking_conversations">Blokirani razgovori</string>
     <string name="blocking_category_integrated">Ugrađeno blokiranje</string>
-    <string name="blocking_integrated_description">Open Messages blokira spam na vašem uređaju. Dodatni izvori u nastavku preuzimaju svoj popis s interneta kad ih uključite, a zatim rade izvanmrežno.</string>
+    <string name="blocking_integrated_description">Open Messages blokira spam na vašem uređaju. Kad se uključe, dodatni izvori u nastavku preuzimaju svoj popis s interneta i održavaju ga ažurnim; filtriranje ostaje izvanmrežno.</string>
     <string name="blocking_category_external_apps">Vanjske aplikacije</string>
     <string name="blocked_numbers_summary">Brojevi koje sami blokirate</string>
     <string name="blocking_source_phishing_title">Zaštita od krađe identiteta</string>
-    <string name="blocking_source_phishing_summary">Blokira poruke s poveznicama na poznate stranice za krađu identiteta. Uključivanjem se popis preuzima s interneta, a filtriranje je zatim izvanmrežno.</string>
+    <string name="blocking_source_phishing_summary">Blokira poruke s poveznicama na poznate stranice za krađu identiteta. Popis se preuzima s interneta pri uključivanju, a zatim svaki tjedan putem Wi-Fi mreže; filtriranje ostaje izvanmrežno.</string>
     <string name="blocking_source_status_updating">Ažuriranje…</string>
     <string name="blocking_source_status_updated">Ažurno · %1$d unosa</string>
     <string name="blocking_source_status_failed">Preuzimanje nije uspjelo, izvor ostaje isključen. Provjerite vezu i pokušajte ponovno.</string>

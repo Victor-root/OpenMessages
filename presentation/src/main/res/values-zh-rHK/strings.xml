@@ -460,11 +460,11 @@
     <string name="blocking_drop_summary">直接刪除封鎖的簡訊，而非只有隱藏簡訊</string>
     <string name="blocking_conversations">封鎖的對話</string>
     <string name="blocking_category_integrated">內建封鎖</string>
-    <string name="blocking_integrated_description">Open Messages 會在您的裝置上封鎖垃圾訊息。下方的選用來源會在您開啟時透過網絡下載清單，之後離線運作。</string>
+    <string name="blocking_integrated_description">Open Messages 會在您的裝置上封鎖垃圾訊息。下方的選用來源開啟後會透過網絡下載清單並保持更新，過濾始終離線進行。</string>
     <string name="blocking_category_external_apps">外部應用程式</string>
     <string name="blocked_numbers_summary">您自行封鎖的號碼</string>
     <string name="blocking_source_phishing_title">防詐騙網站</string>
-    <string name="blocking_source_phishing_summary">封鎖含有已知釣魚網站連結的訊息。開啟後會透過網絡下載清單，之後過濾會離線進行。</string>
+    <string name="blocking_source_phishing_summary">封鎖含有已知釣魚網站連結的訊息。清單會在開啟時透過網絡下載，之後每週透過 Wi-Fi 更新，過濾始終離線進行。</string>
     <string name="blocking_source_status_updating">更新中…</string>
     <string name="blocking_source_status_updated">已是最新 · %1$d 筆項目</string>
     <string name="blocking_source_status_failed">下載失敗，此來源保持關閉。請檢查連線後再試一次。</string>

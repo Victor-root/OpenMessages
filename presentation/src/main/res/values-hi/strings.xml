@@ -384,11 +384,11 @@
     <string name="blocking_drop_summary">आने वाले संदेशों को छिपाने के बजाय अवरुद्ध प्रेषकों से ड्रॉप करें</string>
     <string name="blocking_conversations">अवरुद्ध बातचीत</string>
     <string name="blocking_category_integrated">अंतर्निहित ब्लॉकिंग</string>
-    <string name="blocking_integrated_description">Open Messages आपके डिवाइस पर ही स्पैम ब्लॉक करता है। नीचे दिए गए वैकल्पिक स्रोत चालू करने पर अपनी सूची इंटरनेट से डाउनलोड करते हैं, फिर ऑफ़लाइन काम करते हैं।</string>
+    <string name="blocking_integrated_description">Open Messages आपके डिवाइस पर ही स्पैम ब्लॉक करता है। चालू करने पर नीचे दिए गए वैकल्पिक स्रोत अपनी सूची इंटरनेट से डाउनलोड करते हैं और उसे अप-टू-डेट रखते हैं; फ़िल्टरिंग ऑफ़लाइन ही रहती है।</string>
     <string name="blocking_category_external_apps">बाहरी ऐप्स</string>
     <string name="blocked_numbers_summary">वे नंबर जिन्हें आपने खुद ब्लॉक किया</string>
     <string name="blocking_source_phishing_title">एंटी-फ़िशिंग</string>
-    <string name="blocking_source_phishing_summary">जाने-माने फ़िशिंग साइटों के लिंक वाले संदेश ब्लॉक करता है। इसे चालू करने पर सूची इंटरनेट से डाउनलोड होती है; उसके बाद फ़िल्टरिंग ऑफ़लाइन होती है।</string>
+    <string name="blocking_source_phishing_summary">जाने-माने फ़िशिंग साइटों के लिंक वाले संदेश ब्लॉक करता है। सूची चालू करने पर इंटरनेट से, फिर हर हफ़्ते वाई-फ़ाई से डाउनलोड होती है; फ़िल्टरिंग ऑफ़लाइन ही रहती है।</string>
     <string name="blocking_source_status_updating">अपडेट हो रहा है…</string>
     <string name="blocking_source_status_updated">अद्यतित · %1$d प्रविष्टियाँ</string>
     <string name="blocking_source_status_failed">डाउनलोड विफल, स्रोत बंद रहेगा। अपना कनेक्शन जाँचें और फिर से कोशिश करें।</string>

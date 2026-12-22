@@ -489,11 +489,11 @@
     <string name="blocking_drop_summary">להשמיט הודעות נכנסות משולחים חסומים במקום להסתיר אותן</string>
     <string name="blocking_conversations">התכתבויות חסומות</string>
     <string name="blocking_category_integrated">חסימה מובנית</string>
-    <string name="blocking_integrated_description">Open Messages חוסמת ספאם במכשיר שלך. המקורות האופציונליים שלמטה מורידים את הרשימה שלהם מהאינטרנט כשמפעילים אותם, ואז פועלים במצב לא מקוון.</string>
+    <string name="blocking_integrated_description">Open Messages חוסמת ספאם במכשיר. לאחר הפעלתם, המקורות האופציונליים שלמטה מורידים את הרשימה שלהם מהאינטרנט ושומרים אותה מעודכנת; הסינון נשאר לא מקוון.</string>
     <string name="blocking_category_external_apps">אפליקציות חיצוניות</string>
     <string name="blocked_numbers_summary">מספרים שחסמת בעצמך</string>
     <string name="blocking_source_phishing_title">הגנה מפני דיוג</string>
-    <string name="blocking_source_phishing_summary">חוסם הודעות עם קישורים לאתרי דיוג ידועים. ההפעלה מורידה את הרשימה מהאינטרנט; לאחר מכן הסינון פועל במצב לא מקוון.</string>
+    <string name="blocking_source_phishing_summary">חוסם הודעות עם קישורים לאתרי דיוג ידועים. הרשימה יורדת מהאינטרנט בעת ההפעלה, ולאחר מכן בכל שבוע דרך Wi-Fi; הסינון נשאר לא מקוון.</string>
     <string name="blocking_source_status_updating">מעדכן…</string>
     <string name="blocking_source_status_updated">מעודכן · %1$d רשומות</string>
     <string name="blocking_source_status_failed">ההורדה נכשלה, המקור נשאר כבוי. בדוק את החיבור ונסה שוב.</string>

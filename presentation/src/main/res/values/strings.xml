@@ -515,11 +515,11 @@
 
     <!-- Blocking page sections -->
     <string name="blocking_category_integrated">Integrated blocking</string>
-    <string name="blocking_integrated_description">Open Messages blocks spam on your device. The optional sources below download their list over the internet when you turn them on, then work offline.</string>
+    <string name="blocking_integrated_description">Open Messages blocks spam on your device. Once turned on, the optional sources below download their list over the internet and keep it up to date; filtering stays offline.</string>
     <string name="blocking_category_external_apps">External apps</string>
     <string name="blocked_numbers_summary">Numbers you block yourself</string>
     <string name="blocking_source_phishing_title">Anti-phishing</string>
-    <string name="blocking_source_phishing_summary">Blocks messages linking to known phishing sites. Turning this on downloads the list over the internet; filtering is offline afterwards.</string>
+    <string name="blocking_source_phishing_summary">Blocks messages linking to known phishing sites. The list is downloaded over the internet when this is turned on, then every week over Wi-Fi; filtering stays offline.</string>
     <string name="blocking_source_status_updating">Updating…</string>
     <string name="blocking_source_status_updated">Up to date · %1$d entries</string>
     <string name="blocking_source_status_failed">Download failed, the source stays off. Check your connection and try again.</string>

@@ -447,11 +447,11 @@
     <string name="blocking_drop_summary">Премахване, а не скриване, на входящите съобщения от забранените изпращачи</string>
     <string name="blocking_conversations">Забранени разговори</string>
     <string name="blocking_category_integrated">Вградено забраняване</string>
-    <string name="blocking_integrated_description">Open Messages блокира спама на устройството ви. Допълнителните източници по-долу изтеглят списъка си от интернет, когато ги включите, и след това работят офлайн.</string>
+    <string name="blocking_integrated_description">Open Messages блокира спама на устройството ви. След включване допълнителните източници по-долу изтеглят списъка си от интернет и го поддържат актуален; филтрирането остава офлайн.</string>
     <string name="blocking_category_external_apps">Външни приложения</string>
     <string name="blocked_numbers_summary">Номера, които сте забранили сами</string>
     <string name="blocking_source_phishing_title">Защита от фишинг</string>
-    <string name="blocking_source_phishing_summary">Блокира съобщения с връзки към известни фишинг сайтове. При включване списъкът се изтегля от интернет, след това филтрирането работи офлайн.</string>
+    <string name="blocking_source_phishing_summary">Блокира съобщения с връзки към известни фишинг сайтове. Списъкът се изтегля от интернет при включване, а след това всяка седмица през Wi-Fi; филтрирането остава офлайн.</string>
     <string name="blocking_source_status_updating">Обновяване…</string>
     <string name="blocking_source_status_updated">Актуално · записи: %1$d</string>
     <string name="blocking_source_status_failed">Неуспешно изтегляне, източникът остава изключен. Проверете връзката и опитайте отново.</string>

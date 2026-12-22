@@ -457,11 +457,11 @@
     <string name="blocking_drop_summary">ブロックした送信者からの受信メッセージを非表示にする代わりにドロップします</string>
     <string name="blocking_conversations">ブロックした会話</string>
     <string name="blocking_category_integrated">内蔵ブロック</string>
-    <string name="blocking_integrated_description">Open Messages は端末上で迷惑メッセージをブロックします。以下の任意のソースは、オンにしたときにインターネットからリストをダウンロードし、その後はオフラインで動作します。</string>
+    <string name="blocking_integrated_description">Open Messages は端末上で迷惑メッセージをブロックします。以下の任意のソースは、オンにするとインターネットからリストをダウンロードし、最新の状態に保ちます。フィルタリングは常にオフラインで行われます。</string>
     <string name="blocking_category_external_apps">外部アプリ</string>
     <string name="blocked_numbers_summary">自分でブロックした番号</string>
     <string name="blocking_source_phishing_title">フィッシング対策</string>
-    <string name="blocking_source_phishing_summary">既知のフィッシングサイトへのリンクを含むメッセージをブロックします。オンにするとインターネットからリストをダウンロードし、その後のフィルタリングはオフラインで行われます。</string>
+    <string name="blocking_source_phishing_summary">既知のフィッシングサイトへのリンクを含むメッセージをブロックします。リストはオンにしたときにインターネットから、その後は毎週 Wi-Fi でダウンロードされます。フィルタリングは常にオフラインで行われます。</string>
     <string name="blocking_source_status_updating">更新中…</string>
     <string name="blocking_source_status_updated">最新 · %1$d 件</string>
     <string name="blocking_source_status_failed">ダウンロードに失敗したため、このソースはオフのままです。接続を確認して、もう一度お試しください。</string>

@@ -398,11 +398,11 @@
     <string name="blocking_drop_summary">Удалять входящие сообщения от заблокированных отправителей, а не скрывать их</string>
     <string name="blocking_conversations">Заблокированные беседы</string>
     <string name="blocking_category_integrated">Встроенная блокировка</string>
-    <string name="blocking_integrated_description">Open Messages блокирует спам прямо на устройстве. Дополнительные источники ниже загружают свой список из интернета при включении, а затем работают офлайн.</string>
+    <string name="blocking_integrated_description">Open Messages блокирует спам прямо на устройстве. После включения дополнительные источники ниже загружают свой список из интернета и обновляют его; фильтрация по-прежнему работает офлайн.</string>
     <string name="blocking_category_external_apps">Сторонние приложения</string>
     <string name="blocked_numbers_summary">Номера, которые вы заблокировали сами</string>
     <string name="blocking_source_phishing_title">Защита от фишинга</string>
-    <string name="blocking_source_phishing_summary">Блокирует сообщения со ссылками на известные фишинговые сайты. При включении список загружается из интернета, дальше фильтрация работает офлайн.</string>
+    <string name="blocking_source_phishing_summary">Блокирует сообщения со ссылками на известные фишинговые сайты. Список загружается из интернета при включении, а затем каждую неделю по Wi-Fi; фильтрация по-прежнему работает офлайн.</string>
     <string name="blocking_source_status_updating">Обновление…</string>
     <string name="blocking_source_status_updated">Актуально · записей: %1$d</string>
     <string name="blocking_source_status_failed">Не удалось загрузить, источник остаётся выключенным. Проверьте подключение и повторите попытку.</string>

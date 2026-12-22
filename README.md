@@ -40,12 +40,9 @@ highlights:
 * On-device blocking in two clear sections: **Integrated** (no third-party app) and **External apps**
   (optionally delegate to Call Control, Should I Answer? or Call Blocker).
 * Opt-in **anti-phishing** source: messages whose links point to known phishing sites.
-* **"Suspected spam"**: borderline senders stay in your inbox with a discreet label and an
-  in-conversation **Approve / Block** banner, or go straight to the blocked list. The **allowlist**
-  permanently approves a sender.
-* **Offline-first**: no network connection on its own. The phishing list downloads once when you
-  enable it (from [The Block List Project](https://github.com/blocklistproject/Lists)); all matching
-  then happens on your device.
+* **Offline-first**: no network connection unless you enable the phishing list, which is downloaded
+  from [The Block List Project](https://github.com/blocklistproject/Lists), then refreshed every week
+  over Wi-Fi. All matching happens on your device.
 
 ### 🎨 Theming & appearance
 * Tabbed theme picker with **live in-app updates**: theme, dark mode and text size crossfade instead
@@ -99,8 +96,8 @@ highlights:
   rules**, **scheduled messages** and the **archived / pinned** state of conversations.
 * Saved to **Documents/OpenMessages** or a **custom folder**, as a dated folder or a single **.zip**;
   restore from either.
-* **Automatic backups** (off, daily, weekly or a custom interval), plus a built-in **manager** to
-  rename or delete backups from inside the app.
+* **Automatic backups** (off, daily, weekly or a custom interval), keeping as many as you choose,
+  plus a built-in **manager** to rename or delete backups from inside the app.
 * MMS attachments are **streamed to separate files** to stay light on memory, and restoring
   **scheduled messages** re-arms their alarms.
 

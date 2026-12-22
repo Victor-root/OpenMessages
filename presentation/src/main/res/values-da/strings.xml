@@ -470,11 +470,11 @@
     <string name="blocking_drop_summary">Drop indgående beskeder fra blokerede afsendere i stedet for at skjule dem</string>
     <string name="blocking_conversations">Blokerede samtaler</string>
     <string name="blocking_category_integrated">Indbygget blokering</string>
-    <string name="blocking_integrated_description">Open Messages blokerer spam på din enhed. De valgfrie kilder nedenfor henter deres liste fra internettet, når du slår dem til, og fungerer derefter offline.</string>
+    <string name="blocking_integrated_description">Open Messages blokerer spam på enheden. Når de valgfrie kilder nedenfor er slået til, henter de deres liste fra internettet og holder den opdateret; filtreringen sker fortsat offline.</string>
     <string name="blocking_category_external_apps">Eksterne apps</string>
     <string name="blocked_numbers_summary">Numre, du selv blokerer</string>
     <string name="blocking_source_phishing_title">Anti-phishing</string>
-    <string name="blocking_source_phishing_summary">Blokerer beskeder med links til kendte phishingsider. Når du slår dette til, hentes listen fra internettet; derefter sker filtreringen offline.</string>
+    <string name="blocking_source_phishing_summary">Blokerer beskeder med links til kendte phishingsider. Listen hentes fra internettet ved aktivering og derefter hver uge via Wi-Fi; filtreringen sker fortsat offline.</string>
     <string name="blocking_source_status_updating">Opdaterer…</string>
     <string name="blocking_source_status_updated">Opdateret · %1$d poster</string>
     <string name="blocking_source_status_failed">Download mislykkedes, kilden forbliver slået fra. Tjek din forbindelse, og prøv igen.</string>

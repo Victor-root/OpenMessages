@@ -490,11 +490,11 @@
     <string name="blocking_drop_summary">Tilg air falbh teachdaireachdan a-steach o sheòladairean bacte seach an cur am falach</string>
     <string name="blocking_conversations">Còmhraidhean bacte</string>
     <string name="blocking_category_integrated">Bacadh amalaichte</string>
-    <string name="blocking_integrated_description">Bacaidh Open Messages spama air an uidheam agad. Luchdaichidh na tùsan roghainneil gu h-ìosal a-nall an liosta aca thar an eadar-lìn nuair a chuireas tu air iad, agus obraichidh iad far loidhne an uairsin.</string>
+    <string name="blocking_integrated_description">Bacaidh Open Messages spama air an uidheam agaibh. Nuair a bhios iad air, luchdaichidh na tùsan roghainneil gu h-ìosal a-nall an liosta aca thar an eadar-lìn is cumaidh iad ùraichte i; bidh a’ chriathradh far loidhne fhathast.</string>
     <string name="blocking_category_external_apps">Aplacaidean on taobh a-muigh</string>
     <string name="blocked_numbers_summary">Àireamhan a bhac thu fhèin</string>
     <string name="blocking_source_phishing_title">An aghaidh fiasgaireachd</string>
-    <string name="blocking_source_phishing_summary">Bacaidh seo teachdaireachdan le ceanglaichean gu làraichean fiasgaireachd aithnichte. Ma chuireas tu seo air, thèid an liosta a luchdadh a-nall thar an eadar-lìn; bidh a’ chriathradh far loidhne às a dhèidh sin.</string>
+    <string name="blocking_source_phishing_summary">Bacaidh seo teachdaireachdan le ceanglaichean gu làraichean fiasgaireachd aithnichte. Thèid an liosta a luchdadh a-nall thar an eadar-lìn nuair a thèid seo a chur air, agus gach seachdain thar Wi-Fi an uairsin; bidh a’ chriathradh far loidhne fhathast.</string>
     <string name="blocking_source_status_updating">Ga ùrachadh…</string>
     <string name="blocking_source_status_updated">Ùraichte · %1$d innteart(an)</string>
     <string name="blocking_source_status_failed">Dh’fhàillig an luchdadh a-nall, fanaidh an tùs dheth. Thoir sùil air a’ cheangal agad is feuch ris a-rithist.</string>

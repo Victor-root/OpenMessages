@@ -28,10 +28,11 @@ import javax.inject.Inject
 import javax.inject.Singleton
 
 /**
- * Downloads the opt-in blocking lists on the user's request and hands them to their stores.
+ * Downloads the opt-in blocking lists and hands them to their stores.
  *
  * This is the ONLY part of the app that touches the network: nothing here runs unless the user
- * enables an integrated source. The lists are stored locally afterwards and matched offline.
+ * enables an integrated source, which is then refreshed every week. The lists are stored locally and
+ * matched offline.
  */
 @Singleton
 class BlockingListDownloader @Inject constructor(
@@ -52,8 +53,11 @@ class BlockingListDownloader @Inject constructor(
     /** Fetches the phishing domain list, stores it, and returns the number of domains. */
     fun updatePhishing(): Single<Int> = Single.fromCallable {
         val body = fetch(PHISHING_URL)
+        val count = body.lineSequence().count { line -> line.isNotBlank() && !line.trimStart().startsWith("#") }
+        // An empty answer must not take the place of a list that still works
+        if (count == 0) throw IOException("Empty list")
         phishingStore.save(body)
-        body.lineSequence().count { line -> line.isNotBlank() && !line.trimStart().startsWith("#") }
+        count
     }
 
     private fun fetch(url: String): String {

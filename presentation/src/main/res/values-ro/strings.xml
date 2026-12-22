@@ -480,11 +480,11 @@
     <string name="blocking_drop_summary">Șterge mesajele primite de la expeditorii blocați în loc să le ascunzi</string>
     <string name="blocking_conversations">Conversații blocate</string>
     <string name="blocking_category_integrated">Blocare integrată</string>
-    <string name="blocking_integrated_description">Open Messages blochează spamul pe dispozitivul tău. Sursele opționale de mai jos își descarcă lista de pe internet când le activezi, apoi funcționează offline.</string>
+    <string name="blocking_integrated_description">Open Messages blochează spamul pe dispozitivul dvs. Odată activate, sursele opționale de mai jos își descarcă lista de pe internet și o țin la zi; filtrarea rămâne offline.</string>
     <string name="blocking_category_external_apps">Aplicații externe</string>
     <string name="blocked_numbers_summary">Numere pe care le blochezi tu</string>
     <string name="blocking_source_phishing_title">Anti-phishing</string>
-    <string name="blocking_source_phishing_summary">Blochează mesajele cu linkuri către site-uri de phishing cunoscute. Activarea descarcă lista de pe internet; apoi filtrarea se face offline.</string>
+    <string name="blocking_source_phishing_summary">Blochează mesajele cu linkuri către site-uri de phishing cunoscute. Lista se descarcă de pe internet la activare, apoi în fiecare săptămână prin Wi-Fi; filtrarea rămâne offline.</string>
     <string name="blocking_source_status_updating">Se actualizează…</string>
     <string name="blocking_source_status_updated">Actualizat · %1$d intrări</string>
     <string name="blocking_source_status_failed">Descărcarea a eșuat, sursa rămâne dezactivată. Verifică conexiunea și încearcă din nou.</string>

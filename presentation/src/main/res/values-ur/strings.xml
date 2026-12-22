@@ -470,11 +470,11 @@
     <string name="blocking_drop_summary">بلاک شدہ بھیجنے والوں کے آنے والے پیغامات چھپانے کے بجائے مسترد کریں</string>
     <string name="blocking_conversations">بلاک شدہ گفتگوئیں</string>
     <string name="blocking_category_integrated">بلٹ ان بلاکنگ</string>
-    <string name="blocking_integrated_description">Open Messages آپ کے آلے پر ہی اسپیم بلاک کرتی ہے۔ نیچے دیے گئے اختیاری ذرائع آن کرنے پر اپنی فہرست انٹرنیٹ سے ڈاؤن لوڈ کرتے ہیں، پھر آف لائن کام کرتے ہیں۔</string>
+    <string name="blocking_integrated_description">Open Messages آپ کے آلے پر ہی اسپیم بلاک کرتی ہے۔ آن کرنے پر نیچے دیے گئے اختیاری ذرائع اپنی فہرست انٹرنیٹ سے ڈاؤن لوڈ کرتے اور اسے تازہ رکھتے ہیں؛ فلٹرنگ آف لائن ہی رہتی ہے۔</string>
     <string name="blocking_category_external_apps">بیرونی ایپس</string>
     <string name="blocked_numbers_summary">وہ نمبر جو آپ نے خود بلاک کیے</string>
     <string name="blocking_source_phishing_title">اینٹی فشنگ</string>
-    <string name="blocking_source_phishing_summary">معروف فشنگ سائٹس کے لنکس والے پیغامات بلاک کرتا ہے۔ اسے آن کرنے سے فہرست انٹرنیٹ سے ڈاؤن لوڈ ہوتی ہے؛ اس کے بعد فلٹرنگ آف لائن ہوتی ہے۔</string>
+    <string name="blocking_source_phishing_summary">معروف فشنگ سائٹس کے لنکس والے پیغامات بلاک کرتا ہے۔ فہرست آن کرنے پر انٹرنیٹ سے، پھر ہر ہفتے Wi-Fi پر ڈاؤن لوڈ ہوتی ہے؛ فلٹرنگ آف لائن ہی رہتی ہے۔</string>
     <string name="blocking_source_status_updating">اپ ڈیٹ ہو رہا ہے…</string>
     <string name="blocking_source_status_updated">تازہ ترین · %1$d اندراجات</string>
     <string name="blocking_source_status_failed">ڈاؤن لوڈ ناکام، ذریعہ بند رہے گا۔ اپنا کنکشن چیک کریں اور دوبارہ کوشش کریں۔</string>

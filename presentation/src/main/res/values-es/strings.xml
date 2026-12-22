@@ -386,11 +386,11 @@
     <string name="blocking_drop_summary">Eliminar mensajes entrantes de los remitentes bloqueados en lugar de ocultarlos</string>
     <string name="blocking_conversations">Conversaciones bloqueadas</string>
     <string name="blocking_category_integrated">Bloqueo integrado</string>
-    <string name="blocking_integrated_description">Open Messages bloquea el spam en tu dispositivo. Las fuentes opcionales de abajo descargan su lista de internet al activarlas y luego funcionan sin conexión.</string>
+    <string name="blocking_integrated_description">Open Messages bloquea el spam en su dispositivo. Una vez activadas, las fuentes opcionales de abajo descargan su lista de internet y la mantienen al día; el filtrado sigue siendo sin conexión.</string>
     <string name="blocking_category_external_apps">Apps externas</string>
     <string name="blocked_numbers_summary">Números que bloqueas tú</string>
     <string name="blocking_source_phishing_title">Antiphishing</string>
-    <string name="blocking_source_phishing_summary">Bloquea mensajes con enlaces a sitios de phishing conocidos. Al activarlo se descarga la lista de internet; después el filtrado funciona sin conexión.</string>
+    <string name="blocking_source_phishing_summary">Bloquea mensajes con enlaces a sitios de phishing conocidos. La lista se descarga de internet al activar esta opción y después cada semana por Wi-Fi; el filtrado sigue siendo sin conexión.</string>
     <string name="blocking_source_status_updating">Actualizando…</string>
     <string name="blocking_source_status_updated">Actualizado · %1$d entradas</string>
     <string name="blocking_source_status_failed">Error en la descarga, la fuente sigue desactivada. Comprueba tu conexión e inténtalo de nuevo.</string>

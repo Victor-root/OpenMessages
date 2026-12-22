@@ -43,6 +43,7 @@ import io.openmessages.util.NightModeManager
 import io.openmessages.util.Preferences
 import io.openmessages.worker.AutoBackupWorker
 import io.openmessages.worker.HousekeepingWorker
+import io.openmessages.worker.PhishingListWorker
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.asExecutor
 import rxdogtag2.RxDogTag
@@ -108,14 +109,19 @@ class OpenMessagesApplication : Application(), HasAndroidInjector {
         // register, or re-register, housekeeping work manager
         HousekeepingWorker.register(applicationContext)
 
-        // The automatic backup and deletion follow their settings, whether picked on their screen or
-        // brought back by restoring a backup's settings
+        // The automatic backup and deletion and the refresh of the phishing list follow their settings,
+        // whether picked on their screen or brought back by restoring a backup's settings
         prefs.backupFrequency.asObservable()
             .subscribe { frequency -> AutoBackupWorker.register(applicationContext, frequency) }
         prefs.autoDelete.asObservable()
             .subscribe { days ->
                 if (days > 0) AutoDeleteService.scheduleJob(applicationContext)
                 else AutoDeleteService.cancelJob(applicationContext)
+            }
+        prefs.blockSourcePhishing.asObservable()
+            .subscribe { enabled ->
+                if (enabled) PhishingListWorker.register(applicationContext)
+                else PhishingListWorker.cancel(applicationContext)
             }
 
         // A contact edited while the app was away shows as soon as the app is back, whatever

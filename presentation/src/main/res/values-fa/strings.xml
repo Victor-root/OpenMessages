@@ -358,11 +358,11 @@
     <string name="blocking_drop_summary">دریافتی‌های فرستنده‌های بژکم شده را به جای مخفی کردن، دور بیانداز</string>
     <string name="blocking_conversations">گفتگوهای بژکم شده</string>
     <string name="blocking_category_integrated">بژکم درونی</string>
-    <string name="blocking_integrated_description">Open Messages هرزنامه را روی دستگاه شما بژکم می‌کند. سرچشمه‌های دلخواه زیر، هنگام روشن شدن فهرست خود را از اینترنت بارگیری می‌کنند و سپس بی‌اینترنت کار می‌کنند.</string>
+    <string name="blocking_integrated_description">Open Messages هرزنامه را روی دستگاه شما بژکم می‌کند. سرچشمه‌های دلخواه زیر پس از روشن شدن، فهرست خود را از اینترنت بارگیری می‌کنند و به‌روز نگه می‌دارند؛ پالایش همچنان بی‌اینترنت انجام می‌شود.</string>
     <string name="blocking_category_external_apps">برنامه‌های بیرونی</string>
     <string name="blocked_numbers_summary">شماره‌هایی که خودتان بژکم کرده‌اید</string>
     <string name="blocking_source_phishing_title">ضد فیشینگ</string>
-    <string name="blocking_source_phishing_summary">پیام‌هایی را که به تارنماهای فیشینگ شناخته‌شده پیوند دارند بژکم می‌کند. روشن کردن آن فهرست را از اینترنت بارگیری می‌کند؛ پس از آن پالایش بی‌اینترنت انجام می‌شود.</string>
+    <string name="blocking_source_phishing_summary">پیام‌هایی را که به تارنماهای فیشینگ شناخته‌شده پیوند دارند بژکم می‌کند. فهرست هنگام روشن کردن از اینترنت بارگیری می‌شود و سپس هر هفته با Wi-Fi؛ پالایش همچنان بی‌اینترنت انجام می‌شود.</string>
     <string name="blocking_source_status_updating">در حال به‌روزرسانی…</string>
     <string name="blocking_source_status_updated">به‌روز · %1$d درآیه</string>
     <string name="blocking_source_status_failed">بارگیری ناکام ماند، سرچشمه خاموش می‌ماند. پیوند اینترنت را بررسی کرده و دوباره بیازمایید.</string>

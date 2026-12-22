@@ -470,11 +470,11 @@
     <string name="blocking_drop_summary">Pudottaa estettyjen yhteystietojen lähettämät viestit, niiden piilottamisen sijasta</string>
     <string name="blocking_conversations">Estetyt keskustelut</string>
     <string name="blocking_category_integrated">Sisäänrakennettu esto</string>
-    <string name="blocking_integrated_description">Open Messages estää roskaviestit laitteellasi. Alla olevat valinnaiset lähteet lataavat luettelonsa internetistä, kun otat ne käyttöön, ja toimivat sen jälkeen ilman yhteyttä.</string>
+    <string name="blocking_integrated_description">Open Messages estää roskaviestit laitteellasi. Kun alla olevat valinnaiset lähteet on otettu käyttöön, ne lataavat luettelonsa internetistä ja pitävät sen ajan tasalla; suodatus toimii edelleen ilman yhteyttä.</string>
     <string name="blocking_category_external_apps">Ulkoiset sovellukset</string>
     <string name="blocked_numbers_summary">Itse estämäsi numerot</string>
     <string name="blocking_source_phishing_title">Tietojenkalastelun esto</string>
-    <string name="blocking_source_phishing_summary">Estää viestit, joissa on linkkejä tunnetuille tietojenkalastelusivustoille. Käyttöönotto lataa luettelon internetistä; sen jälkeen suodatus toimii ilman yhteyttä.</string>
+    <string name="blocking_source_phishing_summary">Estää viestit, joissa on linkkejä tunnetuille tietojenkalastelusivustoille. Luettelo ladataan internetistä käyttöönoton yhteydessä ja sen jälkeen viikoittain Wi-Fi-yhteydellä; suodatus toimii edelleen ilman yhteyttä.</string>
     <string name="blocking_source_status_updating">Päivitetään…</string>
     <string name="blocking_source_status_updated">Ajan tasalla · %1$d merkintää</string>
     <string name="blocking_source_status_failed">Lataus epäonnistui, lähde pysyy pois päältä. Tarkista yhteys ja yritä uudelleen.</string>

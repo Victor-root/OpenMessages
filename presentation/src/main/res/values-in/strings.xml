@@ -460,11 +460,11 @@
     <string name="blocking_drop_summary">Tolak pesan masuk dari pengirim yang diblokir</string>
     <string name="blocking_conversations">Percakapan diblokir</string>
     <string name="blocking_category_integrated">Pemblokiran bawaan</string>
-    <string name="blocking_integrated_description">Open Messages memblokir spam langsung di perangkat Anda. Sumber opsional di bawah mengunduh daftarnya lewat internet saat Anda mengaktifkannya, lalu bekerja secara offline.</string>
+    <string name="blocking_integrated_description">Open Messages memblokir spam langsung di perangkat Anda. Setelah diaktifkan, sumber opsional di bawah mengunduh daftarnya lewat internet dan terus memperbaruinya; penyaringan tetap offline.</string>
     <string name="blocking_category_external_apps">Aplikasi eksternal</string>
     <string name="blocked_numbers_summary">Nomor yang Anda blokir sendiri</string>
     <string name="blocking_source_phishing_title">Anti-phishing</string>
-    <string name="blocking_source_phishing_summary">Memblokir pesan yang berisi tautan ke situs phishing yang dikenal. Mengaktifkannya akan mengunduh daftar lewat internet; setelah itu penyaringan berjalan offline.</string>
+    <string name="blocking_source_phishing_summary">Memblokir pesan yang berisi tautan ke situs phishing yang dikenal. Daftar diunduh lewat internet saat diaktifkan, lalu setiap minggu lewat Wi-Fi; penyaringan tetap offline.</string>
     <string name="blocking_source_status_updating">Memperbarui…</string>
     <string name="blocking_source_status_updated">Terbaru · %1$d entri</string>
     <string name="blocking_source_status_failed">Unduhan gagal, sumber tetap nonaktif. Periksa koneksi Anda dan coba lagi.</string>

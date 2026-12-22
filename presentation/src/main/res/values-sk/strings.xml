@@ -490,11 +490,11 @@
     <string name="blocking_drop_summary">Zahodiť prichádzajúce správy od blokovaných odosielateľov namiesto ich skrytia.</string>
     <string name="blocking_conversations">Blokované konverzácie</string>
     <string name="blocking_category_integrated">Vstavané blokovanie</string>
-    <string name="blocking_integrated_description">Open Messages blokuje spam priamo vo vašom zariadení. Voliteľné zdroje nižšie si po zapnutí stiahnu svoj zoznam z internetu a potom fungujú offline.</string>
+    <string name="blocking_integrated_description">Open Messages blokuje spam priamo vo vašom zariadení. Voliteľné zdroje nižšie si po zapnutí stiahnu svoj zoznam z internetu a udržiavajú ho aktuálny; filtrovanie zostáva offline.</string>
     <string name="blocking_category_external_apps">Externé aplikácie</string>
     <string name="blocked_numbers_summary">Čísla, ktoré ste zablokovali sami</string>
     <string name="blocking_source_phishing_title">Ochrana pred phishingom</string>
-    <string name="blocking_source_phishing_summary">Blokuje správy s odkazmi na známe phishingové stránky. Zapnutím sa zoznam stiahne z internetu, potom filtrovanie prebieha offline.</string>
+    <string name="blocking_source_phishing_summary">Blokuje správy s odkazmi na známe phishingové stránky. Zoznam sa stiahne z internetu pri zapnutí a potom každý týždeň cez Wi-Fi; filtrovanie zostáva offline.</string>
     <string name="blocking_source_status_updating">Aktualizuje sa…</string>
     <string name="blocking_source_status_updated">Aktuálne · položiek: %1$d</string>
     <string name="blocking_source_status_failed">Sťahovanie zlyhalo, zdroj zostáva vypnutý. Skontrolujte pripojenie a skúste to znova.</string>

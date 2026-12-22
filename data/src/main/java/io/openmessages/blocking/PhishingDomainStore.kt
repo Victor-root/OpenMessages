@@ -21,6 +21,7 @@ package io.openmessages.blocking
 import android.content.Context
 import timber.log.Timber
 import java.io.File
+import java.io.IOException
 import javax.inject.Inject
 import javax.inject.Singleton
 
@@ -28,7 +29,7 @@ import javax.inject.Singleton
  * Stores and parses the downloaded phishing/scam domain list.
  *
  * The list (~190k domains) is far too large and too volatile to bundle, so it is fetched on the
- * user's request and cached here as a private file, then matched fully offline afterwards. The
+ * user's request, then every week, and kept here as a private file matched fully offline. The
  * file is in hosts format ("0.0.0.0 domain"), optionally with "#" comment lines.
  */
 @Singleton
@@ -48,7 +49,10 @@ class PhishingDomainStore @Inject constructor(
     @Synchronized
     fun save(content: String) {
         file.parentFile?.mkdirs()
-        file.writeText(content)
+        // Written beside the list in use, which stays whole if the app is stopped meanwhile
+        val fresh = File(file.path + ".new")
+        fresh.writeText(content)
+        if (!fresh.renameTo(file)) throw IOException("Could not replace the list")
         cache = null
     }
 

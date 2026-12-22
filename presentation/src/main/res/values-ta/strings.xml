@@ -470,11 +470,11 @@
     <string name="blocking_drop_summary">தடுத்த அனுப்புநர்களிடமிருந்து வரும் தகவல்களை மறைப்பதற்கு பதிலாக கைவிடு</string>
     <string name="blocking_conversations">தடுக்கப்பட்ட உரையாடல்கள்</string>
     <string name="blocking_category_integrated">உள்ளமைந்த தடுப்பு</string>
-    <string name="blocking_integrated_description">Open Messages உங்கள் சாதனத்திலேயே ஸ்பேமைத் தடுக்கிறது. கீழே உள்ள விருப்ப மூலங்கள் இயக்கப்படும்போது தங்கள் பட்டியலை இணையத்திலிருந்து பதிவிறக்கி, பிறகு ஆஃப்லைனில் செயல்படும்.</string>
+    <string name="blocking_integrated_description">Open Messages உங்கள் சாதனத்திலேயே ஸ்பேமைத் தடுக்கிறது. இயக்கப்பட்டதும், கீழே உள்ள விருப்ப மூலங்கள் தங்கள் பட்டியலை இணையத்திலிருந்து பதிவிறக்கி புதுப்பித்து வைக்கும்; வடிகட்டுதல் ஆஃப்லைனிலேயே நடக்கும்.</string>
     <string name="blocking_category_external_apps">வெளி ஆப்கள்</string>
     <string name="blocked_numbers_summary">நீங்களே தடுத்த எண்கள்</string>
     <string name="blocking_source_phishing_title">ஃபிஷிங் தடுப்பு</string>
-    <string name="blocking_source_phishing_summary">அறியப்பட்ட ஃபிஷிங் தளங்களுக்கான இணைப்புகள் உள்ள செய்திகளைத் தடுக்கும். இதை இயக்கினால் பட்டியல் இணையத்திலிருந்து பதிவிறக்கப்படும்; அதன் பிறகு வடிகட்டுதல் ஆஃப்லைனில் நடக்கும்.</string>
+    <string name="blocking_source_phishing_summary">அறியப்பட்ட ஃபிஷிங் தளங்களுக்கான இணைப்புகள் உள்ள செய்திகளைத் தடுக்கும். இயக்கும்போது பட்டியல் இணையத்திலிருந்தும், பின்னர் வாரந்தோறும் Wi-Fi வழியாகவும் பதிவிறக்கப்படும்; வடிகட்டுதல் ஆஃப்லைனிலேயே நடக்கும்.</string>
     <string name="blocking_source_status_updating">புதுப்பிக்கிறது…</string>
     <string name="blocking_source_status_updated">புதுப்பித்த நிலையில் · %1$d பதிவுகள்</string>
     <string name="blocking_source_status_failed">பதிவிறக்கம் தோல்வி, மூலம் முடக்கத்திலேயே இருக்கும். இணைப்பைச் சரிபார்த்து மீண்டும் முயல்.</string>

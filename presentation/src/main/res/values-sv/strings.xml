@@ -448,11 +448,11 @@
     <string name="blocking_drop_summary">Avvisa inkommande meddelanden från blockerade avsändare istället för att dölja dem</string>
     <string name="blocking_conversations">Blockerade konversationer</string>
     <string name="blocking_category_integrated">Inbyggd blockering</string>
-    <string name="blocking_integrated_description">Open Messages blockerar skräppost på din enhet. De valfria källorna nedan laddar ner sin lista från internet när du aktiverar dem och fungerar sedan offline.</string>
+    <string name="blocking_integrated_description">Open Messages blockerar skräppost på enheten. När de valfria källorna nedan har aktiverats laddar de ner sin lista från internet och håller den uppdaterad; filtreringen sker fortfarande offline.</string>
     <string name="blocking_category_external_apps">Externa appar</string>
     <string name="blocked_numbers_summary">Nummer som du själv blockerar</string>
     <string name="blocking_source_phishing_title">Antinätfiske</string>
-    <string name="blocking_source_phishing_summary">Blockerar meddelanden med länkar till kända nätfiskewebbplatser. När du aktiverar detta laddas listan ner från internet; därefter sker filtreringen offline.</string>
+    <string name="blocking_source_phishing_summary">Blockerar meddelanden med länkar till kända nätfiskewebbplatser. Listan laddas ner från internet vid aktivering och därefter varje vecka via Wi-Fi; filtreringen sker fortfarande offline.</string>
     <string name="blocking_source_status_updating">Uppdaterar…</string>
     <string name="blocking_source_status_updated">Uppdaterad · %1$d poster</string>
     <string name="blocking_source_status_failed">Nedladdningen misslyckades, källan förblir avstängd. Kontrollera anslutningen och försök igen.</string>

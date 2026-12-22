@@ -469,11 +469,11 @@
 
     <!-- Sections de la page de blocage -->
     <string name="blocking_category_integrated">Blocage intégré</string>
-    <string name="blocking_integrated_description">Open Messages bloque le spam sur votre téléphone. Les sources optionnelles ci-dessous téléchargent leur liste via Internet quand vous les activez, puis fonctionnent hors-ligne.</string>
+    <string name="blocking_integrated_description">Open Messages bloque le spam sur votre téléphone. Une fois activées, les sources optionnelles ci-dessous téléchargent leur liste via Internet et la tiennent à jour ; le filtrage reste hors-ligne.</string>
     <string name="blocking_category_external_apps">Applications externes</string>
     <string name="blocked_numbers_summary">Les numéros que vous bloquez vous-même</string>
     <string name="blocking_source_phishing_title">Anti-hameçonnage</string>
-    <string name="blocking_source_phishing_summary">Bloque les messages renvoyant vers des sites d’hameçonnage connus. L’activer télécharge la liste via Internet ; le filtrage est ensuite hors-ligne.</string>
+    <string name="blocking_source_phishing_summary">Bloque les messages renvoyant vers des sites d’hameçonnage connus. La liste est téléchargée via Internet à l’activation, puis chaque semaine en Wi-Fi ; le filtrage reste hors-ligne.</string>
     <string name="blocking_source_status_updating">Mise à jour…</string>
     <string name="blocking_source_status_updated">À jour · %1$d entrées</string>
     <string name="blocking_source_status_failed">Échec du téléchargement, la source reste désactivée. Vérifiez votre connexion et réessayez.</string>

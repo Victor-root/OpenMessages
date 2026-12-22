@@ -384,11 +384,11 @@
     <string name="blocking_drop_summary">Üzenetek eldobása a tiltott küldőktől az elrejtésük helyett</string>
     <string name="blocking_conversations">Letiltott beszélgetések</string>
     <string name="blocking_category_integrated">Beépített tiltás</string>
-    <string name="blocking_integrated_description">A Open Messages az eszközén tiltja a kéretlen üzeneteket. Az alábbi opcionális források bekapcsoláskor letöltik a listájukat az internetről, utána internet nélkül működnek.</string>
+    <string name="blocking_integrated_description">A Open Messages az eszközén tiltja a kéretlen üzeneteket. Az alábbi opcionális források bekapcsolás után letöltik a listájukat az internetről, és naprakészen tartják; a szűrés továbbra is internet nélkül működik.</string>
     <string name="blocking_category_external_apps">Külső alkalmazások</string>
     <string name="blocked_numbers_summary">Az Ön által tiltott számok</string>
     <string name="blocking_source_phishing_title">Adathalászat elleni védelem</string>
-    <string name="blocking_source_phishing_summary">Tiltja az ismert adathalász oldalakra mutató üzeneteket. Bekapcsoláskor a lista letöltődik az internetről, a szűrés utána internet nélkül működik.</string>
+    <string name="blocking_source_phishing_summary">Tiltja az ismert adathalász oldalakra mutató üzeneteket. A lista bekapcsoláskor töltődik le az internetről, majd hetente Wi-Fin; a szűrés továbbra is internet nélkül működik.</string>
     <string name="blocking_source_status_updating">Frissítés…</string>
     <string name="blocking_source_status_updated">Naprakész · %1$d bejegyzés</string>
     <string name="blocking_source_status_failed">A letöltés sikertelen, a forrás kikapcsolva marad. Ellenőrizze a kapcsolatot, és próbálja újra.</string>

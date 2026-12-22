@@ -24,6 +24,7 @@ import androidx.work.Worker
 import androidx.work.WorkerFactory
 import androidx.work.WorkerParameters
 import io.openmessages.blocking.BlockingClient
+import io.openmessages.blocking.BlockingListDownloader
 import io.openmessages.blocking.LinkSpamFilter
 import io.openmessages.interactor.UpdateBadge
 import io.openmessages.manager.ActiveConversationManager
@@ -54,6 +55,7 @@ class InjectionWorkerFactory @Inject constructor(
     private val contactRepo: ContactRepository,
     private val linkSpamFilter: LinkSpamFilter,
     private val backupRepo: BackupRepository,
+    private val blockingListDownloader: BlockingListDownloader,
 
 ) : WorkerFactory() {
     override fun createWorker(
@@ -72,6 +74,10 @@ class InjectionWorkerFactory @Inject constructor(
                 instance.scheduledMessageRepository = scheduledMessageRepository
             is AutoBackupWorker ->
                 instance.backupRepo = backupRepo
+            is PhishingListWorker -> {
+                instance.downloader = blockingListDownloader
+                instance.prefs = prefs
+            }
             is ReceiveSmsWorker -> {
                 instance.conversationRepo  = conversationRepo
                 instance.blockingClient = blockingClient

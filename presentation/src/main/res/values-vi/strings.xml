@@ -377,11 +377,11 @@
     <string name="blocking_drop_summary">Loại bỏ các tin nhắn được gửi tới từ người gửi đã chặn thay vì ẩn chúng</string>
     <string name="blocking_conversations">Các cuộc trò chuyện đã chặn</string>
     <string name="blocking_category_integrated">Chặn tích hợp</string>
-    <string name="blocking_integrated_description">Open Messages chặn thư rác ngay trên thiết bị của bạn. Các nguồn tùy chọn bên dưới sẽ tải danh sách qua Internet khi bạn bật, sau đó hoạt động ngoại tuyến.</string>
+    <string name="blocking_integrated_description">Open Messages chặn thư rác ngay trên thiết bị của bạn. Khi được bật, các nguồn tùy chọn bên dưới tải danh sách qua Internet và luôn cập nhật; việc lọc vẫn diễn ra ngoại tuyến.</string>
     <string name="blocking_category_external_apps">Ứng dụng bên ngoài</string>
     <string name="blocked_numbers_summary">Các số bạn tự chặn</string>
     <string name="blocking_source_phishing_title">Chống lừa đảo</string>
-    <string name="blocking_source_phishing_summary">Chặn tin nhắn có liên kết đến các trang lừa đảo đã biết. Khi bật, danh sách sẽ được tải qua Internet; sau đó việc lọc diễn ra ngoại tuyến.</string>
+    <string name="blocking_source_phishing_summary">Chặn tin nhắn có liên kết đến các trang lừa đảo đã biết. Danh sách được tải qua Internet khi bật, sau đó mỗi tuần qua Wi-Fi; việc lọc vẫn diễn ra ngoại tuyến.</string>
     <string name="blocking_source_status_updating">Đang cập nhật…</string>
     <string name="blocking_source_status_updated">Đã cập nhật · %1$d mục</string>
     <string name="blocking_source_status_failed">Tải xuống thất bại, nguồn vẫn tắt. Hãy kiểm tra kết nối và thử lại.</string>

@@ -396,11 +396,11 @@
     <string name="blocking_drop_summary">Verwijder inkomende berichten van geblokkeerde afzenders in plaats van ze te verbergen</string>
     <string name="blocking_conversations">Geblokkeerde gesprekken</string>
     <string name="blocking_category_integrated">Ingebouwd blokkeren</string>
-    <string name="blocking_integrated_description">Open Messages blokkeert spam op uw apparaat. De optionele bronnen hieronder downloaden hun lijst via internet wanneer u ze inschakelt en werken daarna offline.</string>
+    <string name="blocking_integrated_description">Open Messages blokkeert spam op uw apparaat. Eenmaal ingeschakeld downloaden de optionele bronnen hieronder hun lijst via internet en houden ze die actueel; het filteren blijft offline.</string>
     <string name="blocking_category_external_apps">Externe apps</string>
     <string name="blocked_numbers_summary">Nummers die u zelf blokkeert</string>
     <string name="blocking_source_phishing_title">Antiphishing</string>
-    <string name="blocking_source_phishing_summary">Blokkeert berichten met links naar bekende phishingsites. Bij inschakelen wordt de lijst via internet gedownload; daarna werkt het filteren offline.</string>
+    <string name="blocking_source_phishing_summary">Blokkeert berichten met links naar bekende phishingsites. De lijst wordt bij inschakelen via internet gedownload en daarna elke week via wifi; het filteren blijft offline.</string>
     <string name="blocking_source_status_updating">Bijwerken…</string>
     <string name="blocking_source_status_updated">Actueel · %1$d items</string>
     <string name="blocking_source_status_failed">Downloaden mislukt, de bron blijft uit. Controleer uw verbinding en probeer het opnieuw.</string>

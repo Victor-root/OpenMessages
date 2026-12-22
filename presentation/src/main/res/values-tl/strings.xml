@@ -470,11 +470,11 @@
     <string name="blocking_drop_summary">Itapon ang mga papasok na mensahe mula sa mga naka-block na nagpadala sa halip na itago ang mga ito</string>
     <string name="blocking_conversations">Mga naka-block na usapan</string>
     <string name="blocking_category_integrated">Built-in na pag-block</string>
-    <string name="blocking_integrated_description">Bina-block ng Open Messages ang spam sa iyong device. Ang mga opsyonal na source sa ibaba ay nagda-download ng listahan nila sa internet kapag in-on mo ang mga ito, tapos gumagana na offline.</string>
+    <string name="blocking_integrated_description">Bina-block ng Open Messages ang spam sa inyong device. Kapag naka-on, dina-download ng mga opsyonal na source sa ibaba ang listahan nila sa internet at pinananatili itong updated; offline pa rin ang pag-filter.</string>
     <string name="blocking_category_external_apps">Mga external na app</string>
     <string name="blocked_numbers_summary">Mga numerong ikaw mismo ang nag-block</string>
     <string name="blocking_source_phishing_title">Anti-phishing</string>
-    <string name="blocking_source_phishing_summary">Bina-block ang mga mensaheng may link sa mga kilalang phishing site. Kapag in-on ito, ida-download ang listahan sa internet; offline na ang pag-filter pagkatapos.</string>
+    <string name="blocking_source_phishing_summary">Bina-block ang mga mensaheng may link sa mga kilalang phishing site. Dina-download ang listahan sa internet kapag in-on ito, at linggo-linggo sa Wi-Fi pagkatapos; offline pa rin ang pag-filter.</string>
     <string name="blocking_source_status_updating">Ina-update…</string>
     <string name="blocking_source_status_updated">Updated · %1$d entry</string>
     <string name="blocking_source_status_failed">Nabigo ang pag-download, mananatiling naka-off ang source. Tingnan ang iyong koneksyon at subukan ulit.</string>

@@ -451,11 +451,11 @@
     <string name="blocking_drop_summary">نامە هاتووەکانی نێرەرە بلۆککراوەکان فڕێ بدە لە جیاتی شاردنەوەیان</string>
     <string name="blocking_conversations">گفتوگۆ بلۆککراوەکان</string>
     <string name="blocking_category_integrated">بلۆککردنی ناوخۆیی</string>
-    <string name="blocking_integrated_description">Open Messages سپام لەسەر ئامێرەکەت بلۆک دەکات. ئەو سەرچاوە ئارەزوومەندانەی خوارەوە کاتێک چالاکیان دەکەیت لیستەکەیان لە ئینتەرنێتەوە دادەبەزێنن، پاشان بەبێ ئینتەرنێت کار دەکەن.</string>
+    <string name="blocking_integrated_description">Open Messages سپام لەسەر ئامێرەکەتان بلۆک دەکات. سەرچاوە ئارەزوومەندانەکانی خوارەوە کاتێک چالاک دەکرێن لیستەکەیان لە ئینتەرنێتەوە دادەبەزێنن و نوێی دەکەنەوە؛ پاڵاوتن بەبێ ئینتەرنێت دەمێنێتەوە.</string>
     <string name="blocking_category_external_apps">ئەپە دەرەکییەکان</string>
     <string name="blocked_numbers_summary">ئەو ژمارانەی خۆت بلۆکیان دەکەیت</string>
     <string name="blocking_source_phishing_title">دژە فیشینگ</string>
-    <string name="blocking_source_phishing_summary">ئەو نامانە بلۆک دەکات کە بەستەری ماڵپەڕە ناسراوەکانی فیشینگیان تێدایە. چالاککردنی ئەمە لیستەکە لە ئینتەرنێتەوە دادەبەزێنێت؛ دواتر پاڵاوتن بەبێ ئینتەرنێت دەبێت.</string>
+    <string name="blocking_source_phishing_summary">ئەو نامانە بلۆک دەکات کە بەستەری ماڵپەڕە ناسراوەکانی فیشینگیان تێدایە. لیستەکە لە کاتی چالاککردندا لە ئینتەرنێتەوە دادەبەزێت، پاشان هەموو هەفتەیەک بە Wi-Fi؛ پاڵاوتن بەبێ ئینتەرنێت دەمێنێتەوە.</string>
     <string name="blocking_source_status_updating">نوێکردنەوە…</string>
     <string name="blocking_source_status_updated">نوێیە · %1$d تۆمار</string>
     <string name="blocking_source_status_failed">داگرتن سەرکەوتوو نەبوو، سەرچاوەکە ناچالاک دەمێنێتەوە. پەیوەندییەکەت بپشکنە و دووبارە هەوڵ بدەرەوە.</string>

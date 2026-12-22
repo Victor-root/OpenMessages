@@ -388,11 +388,11 @@
     <string name="blocking_drop_summary">Descartar mensagens enviadas pelos remetentes bloqueados em vez de as ocultar</string>
     <string name="blocking_conversations">Conversas bloqueadas</string>
     <string name="blocking_category_integrated">Bloqueio integrado</string>
-    <string name="blocking_integrated_description">O Open Messages bloqueia spam no seu dispositivo. As fontes opcionais abaixo transferem a sua lista da Internet quando as ativa e depois funcionam offline.</string>
+    <string name="blocking_integrated_description">O Open Messages bloqueia spam no seu dispositivo. Depois de ativadas, as fontes opcionais abaixo transferem a sua lista da Internet e mantêm-na atualizada; a filtragem continua offline.</string>
     <string name="blocking_category_external_apps">Aplicações externas</string>
     <string name="blocked_numbers_summary">Números que bloqueia manualmente</string>
     <string name="blocking_source_phishing_title">Antiphishing</string>
-    <string name="blocking_source_phishing_summary">Bloqueia mensagens com ligações para sites de phishing conhecidos. Ao ativar, a lista é transferida da Internet; depois a filtragem funciona offline.</string>
+    <string name="blocking_source_phishing_summary">Bloqueia mensagens com ligações para sites de phishing conhecidos. A lista é transferida da Internet na ativação e depois todas as semanas por Wi-Fi; a filtragem continua offline.</string>
     <string name="blocking_source_status_updating">A atualizar…</string>
     <string name="blocking_source_status_updated">Atualizado · %1$d entradas</string>
     <string name="blocking_source_status_failed">Falha na transferência, a fonte continua desativada. Verifique a ligação e tente novamente.</string>

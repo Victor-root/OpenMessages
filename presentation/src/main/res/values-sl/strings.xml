@@ -490,11 +490,11 @@
     <string name="blocking_drop_summary">Opusti prihajajoča sporočila blokiranih pošiljateljev, namesto da jih skriješ</string>
     <string name="blocking_conversations">Blokirani pogovori</string>
     <string name="blocking_category_integrated">Vgrajeno blokiranje</string>
-    <string name="blocking_integrated_description">Open Messages blokira neželeno pošto v vaši napravi. Spodnji izbirni viri ob vklopu prenesejo svoj seznam z interneta, nato delujejo brez povezave.</string>
+    <string name="blocking_integrated_description">Open Messages blokira neželeno pošto v vaši napravi. Spodnji izbirni viri ob vklopu prenesejo svoj seznam z interneta in ga posodabljajo; filtriranje še naprej deluje brez povezave.</string>
     <string name="blocking_category_external_apps">Zunanje aplikacije</string>
     <string name="blocked_numbers_summary">Številke, ki jih blokirate sami</string>
     <string name="blocking_source_phishing_title">Zaščita pred lažnim predstavljanjem</string>
-    <string name="blocking_source_phishing_summary">Blokira sporočila s povezavami na znana spletna mesta z lažnim predstavljanjem. Ob vklopu se seznam prenese z interneta, nato filtriranje deluje brez povezave.</string>
+    <string name="blocking_source_phishing_summary">Blokira sporočila s povezavami na znana spletna mesta z lažnim predstavljanjem. Seznam se prenese z interneta ob vklopu, nato vsak teden prek Wi-Fi; filtriranje še naprej deluje brez povezave.</string>
     <string name="blocking_source_status_updating">Posodabljanje…</string>
     <string name="blocking_source_status_updated">Posodobljeno · %1$d vnosov</string>
     <string name="blocking_source_status_failed">Prenos ni uspel, vir ostane izklopljen. Preverite povezavo in poskusite znova.</string>

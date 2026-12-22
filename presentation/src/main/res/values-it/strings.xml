@@ -396,11 +396,11 @@
     <string name="blocking_drop_summary">Elimina i messaggi in arrivo dai mittenti bloccati invece di nasconderli</string>
     <string name="blocking_conversations">Conversazioni bloccate</string>
     <string name="blocking_category_integrated">Blocco integrato</string>
-    <string name="blocking_integrated_description">Open Messages blocca lo spam sul tuo dispositivo. Le fonti facoltative qui sotto scaricano il loro elenco da internet quando le attivi, poi funzionano offline.</string>
+    <string name="blocking_integrated_description">Open Messages blocca lo spam sul dispositivo. Una volta attivate, le fonti facoltative qui sotto scaricano il loro elenco da internet e lo tengono aggiornato; il filtro resta offline.</string>
     <string name="blocking_category_external_apps">App esterne</string>
     <string name="blocked_numbers_summary">Numeri che blocchi tu</string>
     <string name="blocking_source_phishing_title">Anti-phishing</string>
-    <string name="blocking_source_phishing_summary">Blocca i messaggi con link a siti di phishing noti. Attivandolo, l\'elenco viene scaricato da internet; il filtro funziona poi offline.</string>
+    <string name="blocking_source_phishing_summary">Blocca i messaggi con link a siti di phishing noti. L\'elenco viene scaricato da internet all\'attivazione, poi ogni settimana tramite Wi-Fi; il filtro resta offline.</string>
     <string name="blocking_source_status_updating">Aggiornamento…</string>
     <string name="blocking_source_status_updated">Aggiornato · %1$d voci</string>
     <string name="blocking_source_status_failed">Download non riuscito, la fonte resta disattivata. Controlla la connessione e riprova.</string>

@@ -453,11 +453,11 @@
     <string name="blocking_drop_summary">Odrzuć przychodzące wiadomości od zablokowanych nadawców zamiast ich ukrywać</string>
     <string name="blocking_conversations">Zablokowane rozmowy</string>
     <string name="blocking_category_integrated">Wbudowane blokowanie</string>
-    <string name="blocking_integrated_description">Open Messages blokuje spam na Twoim urządzeniu. Opcjonalne źródła poniżej po włączeniu pobierają swoją listę z internetu, a potem działają offline.</string>
+    <string name="blocking_integrated_description">Open Messages blokuje spam na urządzeniu. Opcjonalne źródła poniżej po włączeniu pobierają swoją listę z internetu i ją aktualizują; filtrowanie nadal działa offline.</string>
     <string name="blocking_category_external_apps">Zewnętrzne aplikacje</string>
     <string name="blocked_numbers_summary">Numery zablokowane przez Ciebie</string>
     <string name="blocking_source_phishing_title">Ochrona przed phishingiem</string>
-    <string name="blocking_source_phishing_summary">Blokuje wiadomości z linkami do znanych stron phishingowych. Włączenie pobiera listę z internetu, potem filtrowanie działa offline.</string>
+    <string name="blocking_source_phishing_summary">Blokuje wiadomości z linkami do znanych stron phishingowych. Lista jest pobierana z internetu przy włączeniu, a potem co tydzień przez Wi-Fi; filtrowanie nadal działa offline.</string>
     <string name="blocking_source_status_updating">Aktualizowanie…</string>
     <string name="blocking_source_status_updated">Aktualne · wpisów: %1$d</string>
     <string name="blocking_source_status_failed">Pobieranie nie powiodło się, źródło pozostaje wyłączone. Sprawdź połączenie i spróbuj ponownie.</string>

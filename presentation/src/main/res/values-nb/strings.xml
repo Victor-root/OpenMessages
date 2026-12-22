@@ -384,11 +384,11 @@
     <string name="blocking_drop_summary">Forkast meldinger fra blokkerte sendere istedenfor å skjule dem</string>
     <string name="blocking_conversations">Blokkerte samtaler</string>
     <string name="blocking_category_integrated">Innebygd blokkering</string>
-    <string name="blocking_integrated_description">Open Messages blokkerer søppelpost på enheten din. De valgfrie kildene nedenfor laster ned listen sin fra internett når du slår dem på, og fungerer deretter uten nett.</string>
+    <string name="blocking_integrated_description">Open Messages blokkerer søppelpost på enheten. Når de valgfrie kildene nedenfor er slått på, laster de ned listen sin fra internett og holder den oppdatert; filtreringen skjer fortsatt uten nett.</string>
     <string name="blocking_category_external_apps">Eksterne apper</string>
     <string name="blocked_numbers_summary">Numre du blokkerer selv</string>
     <string name="blocking_source_phishing_title">Anti-phishing</string>
-    <string name="blocking_source_phishing_summary">Blokkerer meldinger med lenker til kjente phishing-nettsteder. Når du slår dette på, lastes listen ned fra internett; deretter skjer filtreringen uten nett.</string>
+    <string name="blocking_source_phishing_summary">Blokkerer meldinger med lenker til kjente phishing-nettsteder. Listen lastes ned fra internett ved aktivering og deretter hver uke via Wi-Fi; filtreringen skjer fortsatt uten nett.</string>
     <string name="blocking_source_status_updating">Oppdaterer…</string>
     <string name="blocking_source_status_updated">Oppdatert · %1$d oppføringer</string>
     <string name="blocking_source_status_failed">Nedlastingen mislyktes, kilden forblir av. Sjekk tilkoblingen og prøv igjen.</string>

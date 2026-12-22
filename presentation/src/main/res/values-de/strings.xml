@@ -384,11 +384,11 @@
     <string name="blocking_drop_summary">Eingehende Nachrichten von blockierten Absendern verwerfen, anstatt sie auszublenden</string>
     <string name="blocking_conversations">Blockierte Unterhaltungen</string>
     <string name="blocking_category_integrated">Integriertes Blockieren</string>
-    <string name="blocking_integrated_description">Open Messages blockiert Spam auf deinem Gerät. Die optionalen Quellen unten laden ihre Liste beim Einschalten aus dem Internet herunter und funktionieren danach offline.</string>
+    <string name="blocking_integrated_description">Open Messages blockiert Spam direkt auf dem Gerät. Die optionalen Quellen unten laden nach dem Einschalten ihre Liste aus dem Internet und halten sie aktuell; die Filterung erfolgt weiterhin offline.</string>
     <string name="blocking_category_external_apps">Externe Apps</string>
     <string name="blocked_numbers_summary">Nummern, die du selbst blockierst</string>
     <string name="blocking_source_phishing_title">Anti-Phishing</string>
-    <string name="blocking_source_phishing_summary">Blockiert Nachrichten mit Links zu bekannten Phishing-Seiten. Beim Einschalten wird die Liste aus dem Internet geladen, danach erfolgt die Filterung offline.</string>
+    <string name="blocking_source_phishing_summary">Blockiert Nachrichten mit Links zu bekannten Phishing-Seiten. Die Liste wird beim Einschalten aus dem Internet geladen, danach jede Woche über WLAN; die Filterung erfolgt weiterhin offline.</string>
     <string name="blocking_source_status_updating">Wird aktualisiert…</string>
     <string name="blocking_source_status_updated">Aktuell · %1$d Einträge</string>
     <string name="blocking_source_status_failed">Download fehlgeschlagen, die Quelle bleibt deaktiviert. Prüfe deine Verbindung und versuche es erneut.</string>

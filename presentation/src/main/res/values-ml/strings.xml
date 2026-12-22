@@ -452,11 +452,11 @@
     <string name="blocking_drop_summary">ബ്ലോക്ക് ചെയ്ത അയച്ചവരിൽ നിന്നുള്ള സന്ദേശങ്ങൾ മറയ്ക്കുന്നതിന് പകരം ഉപേക്ഷിക്കുക</string>
     <string name="blocking_conversations">ബ്ലോക്ക് ചെയ്ത സംഭാഷണങ്ങൾ</string>
     <string name="blocking_category_integrated">സംയോജിത ബ്ലോക്ക് ചെയ്യൽ</string>
-    <string name="blocking_integrated_description">Open Messages നിങ്ങളുടെ ഉപകരണത്തിൽ തന്നെ സ്പാം ബ്ലോക്ക് ചെയ്യുന്നു. താഴെയുള്ള ഓപ്ഷണൽ ഉറവിടങ്ങൾ ഓണാക്കുമ്പോൾ അവയുടെ ലിസ്റ്റ് ഇന്റർനെറ്റ് വഴി ഡൗൺലോഡ് ചെയ്യും, തുടർന്ന് ഓഫ്‌ലൈനായി പ്രവർത്തിക്കും.</string>
+    <string name="blocking_integrated_description">Open Messages നിങ്ങളുടെ ഉപകരണത്തിൽ തന്നെ സ്പാം ബ്ലോക്ക് ചെയ്യുന്നു. ഓണാക്കിയാൽ താഴെയുള്ള ഓപ്ഷണൽ ഉറവിടങ്ങൾ അവയുടെ ലിസ്റ്റ് ഇന്റർനെറ്റ് വഴി ഡൗൺലോഡ് ചെയ്ത് പുതുക്കി സൂക്ഷിക്കും; ഫിൽട്ടറിംഗ് ഓഫ്‌ലൈനായി തുടരും.</string>
     <string name="blocking_category_external_apps">ബാഹ്യ ആപ്പുകൾ</string>
     <string name="blocked_numbers_summary">നിങ്ങൾ സ്വയം ബ്ലോക്ക് ചെയ്യുന്ന നമ്പറുകൾ</string>
     <string name="blocking_source_phishing_title">ആന്റി-ഫിഷിംഗ്</string>
-    <string name="blocking_source_phishing_summary">അറിയപ്പെടുന്ന ഫിഷിംഗ് സൈറ്റുകളിലേക്കുള്ള ലിങ്കുകളുള്ള സന്ദേശങ്ങൾ ബ്ലോക്ക് ചെയ്യുന്നു. ഇത് ഓണാക്കുമ്പോൾ ലിസ്റ്റ് ഇന്റർനെറ്റ് വഴി ഡൗൺലോഡ് ചെയ്യും; തുടർന്ന് ഫിൽട്ടറിംഗ് ഓഫ്‌ലൈനായി നടക്കും.</string>
+    <string name="blocking_source_phishing_summary">അറിയപ്പെടുന്ന ഫിഷിംഗ് സൈറ്റുകളിലേക്കുള്ള ലിങ്കുകളുള്ള സന്ദേശങ്ങൾ ബ്ലോക്ക് ചെയ്യുന്നു. ഓണാക്കുമ്പോൾ ഇന്റർനെറ്റ് വഴിയും പിന്നീട് എല്ലാ ആഴ്ചയും Wi-Fi വഴിയും ലിസ്റ്റ് ഡൗൺലോഡ് ചെയ്യും; ഫിൽട്ടറിംഗ് ഓഫ്‌ലൈനായി തുടരും.</string>
     <string name="blocking_source_status_updating">അപ്‌ഡേറ്റ് ചെയ്യുന്നു…</string>
     <string name="blocking_source_status_updated">കാലികമാണ് · %1$d എൻട്രികൾ</string>
     <string name="blocking_source_status_failed">ഡൗൺലോഡ് പരാജയപ്പെട്ടു, ഉറവിടം ഓഫായി തുടരും. കണക്ഷൻ പരിശോധിച്ച് വീണ്ടും ശ്രമിക്കുക.</string>

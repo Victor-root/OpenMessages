@@ -434,11 +434,11 @@
     <string name="blocking_drop_summary">丢弃屏蔽的发件人所发送的信息</string>
     <string name="blocking_conversations">已屏蔽的会话</string>
     <string name="blocking_category_integrated">内置拦截</string>
-    <string name="blocking_integrated_description">Open Messages 在你的设备上拦截垃圾消息。下方的可选来源会在开启时通过互联网下载列表，之后离线运行。</string>
+    <string name="blocking_integrated_description">Open Messages 在您的设备上拦截垃圾消息。下方的可选来源开启后会通过互联网下载列表并保持更新，过滤始终离线进行。</string>
     <string name="blocking_category_external_apps">外部应用</string>
     <string name="blocked_numbers_summary">你自己拦截的号码</string>
     <string name="blocking_source_phishing_title">反钓鱼</string>
-    <string name="blocking_source_phishing_summary">拦截含有已知钓鱼网站链接的消息。开启后会通过互联网下载列表，之后离线过滤。</string>
+    <string name="blocking_source_phishing_summary">拦截含有已知钓鱼网站链接的消息。列表会在开启时通过互联网下载，之后每周通过 Wi-Fi 更新，过滤始终离线进行。</string>
     <string name="blocking_source_status_updating">正在更新…</string>
     <string name="blocking_source_status_updated">已是最新 · %1$d 条</string>
     <string name="blocking_source_status_failed">下载失败，此来源保持关闭。请检查网络连接后重试。</string>

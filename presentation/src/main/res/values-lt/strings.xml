@@ -490,11 +490,11 @@
     <string name="blocking_drop_summary">Atmesti gaunamas užblokuotų siuntėjų žinutes, užuot jas slėpus</string>
     <string name="blocking_conversations">Užblokuoti pokalbiai</string>
     <string name="blocking_category_integrated">Integruotas blokavimas</string>
-    <string name="blocking_integrated_description">Open Messages blokuoja šlamštą jūsų įrenginyje. Toliau nurodyti pasirenkami šaltiniai įjungus atsisiunčia savo sąrašą iš interneto, o vėliau veikia neprisijungus.</string>
+    <string name="blocking_integrated_description">Open Messages blokuoja šlamštą jūsų įrenginyje. Įjungus toliau nurodytus pasirenkamus šaltinius, jie atsisiunčia savo sąrašą iš interneto ir jį atnaujina; filtruojama ir toliau neprisijungus.</string>
     <string name="blocking_category_external_apps">Išorinės programėlės</string>
     <string name="blocked_numbers_summary">Numeriai, kuriuos blokuojate patys</string>
     <string name="blocking_source_phishing_title">Apsauga nuo sukčiavimo</string>
-    <string name="blocking_source_phishing_summary">Blokuoja žinutes su nuorodomis į žinomas sukčiavimo svetaines. Įjungus sąrašas atsisiunčiamas iš interneto, vėliau filtruojama neprisijungus.</string>
+    <string name="blocking_source_phishing_summary">Blokuoja žinutes su nuorodomis į žinomas sukčiavimo svetaines. Sąrašas atsisiunčiamas iš interneto įjungus, vėliau kas savaitę per „Wi-Fi“; filtruojama ir toliau neprisijungus.</string>
     <string name="blocking_source_status_updating">Atnaujinama…</string>
     <string name="blocking_source_status_updated">Atnaujinta · įrašų: %1$d</string>
     <string name="blocking_source_status_failed">Atsisiųsti nepavyko, šaltinis lieka išjungtas. Patikrinkite ryšį ir bandykite dar kartą.</string>

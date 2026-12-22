@@ -114,7 +114,7 @@ class BlockingPresenter @Inject constructor(
         else -> context.getString(R.string.blocking_source_phishing_summary)
     }
 
-    /** Toggle the source; the first time it is enabled, download its list (the only network call). */
+    /** Toggle the source, downloading its list when it is turned on. */
     private fun togglePhishing() {
         val enabling = !prefs.blockSourcePhishing.get()
         prefs.blockSourcePhishing.set(enabling)

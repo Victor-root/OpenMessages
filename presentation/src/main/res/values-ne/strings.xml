@@ -470,11 +470,11 @@
     <string name="blocking_drop_summary">ब्लक गरिएका पठाउनेका आगमन सन्देशहरू लुकाउनुको सट्टा अस्वीकार गर्नुहोस्</string>
     <string name="blocking_conversations">ब्लक गरिएका कुराकानीहरू</string>
     <string name="blocking_category_integrated">भित्री ब्लकिङ</string>
-    <string name="blocking_integrated_description">Open Messages ले तपाईंको यन्त्रमै स्प्याम ब्लक गर्छ। तलका ऐच्छिक स्रोतहरूले खोल्दा इन्टरनेटबाट आफ्नो सूची डाउनलोड गर्छन्, त्यसपछि अफलाइन काम गर्छन्।</string>
+    <string name="blocking_integrated_description">Open Messages ले तपाईंको यन्त्रमै स्प्याम ब्लक गर्छ। खोलेपछि तलका ऐच्छिक स्रोतहरूले इन्टरनेटबाट आफ्नो सूची डाउनलोड गर्छन् र अद्यावधिक राख्छन्; फिल्टरिङ अफलाइन नै रहन्छ।</string>
     <string name="blocking_category_external_apps">बाहिरी एपहरू</string>
     <string name="blocked_numbers_summary">तपाईंले आफैं ब्लक गरेका नम्बरहरू</string>
     <string name="blocking_source_phishing_title">एन्टी-फिसिङ</string>
-    <string name="blocking_source_phishing_summary">ज्ञात फिसिङ साइटका लिङ्क भएका सन्देशहरू ब्लक गर्छ। यसलाई खोल्दा इन्टरनेटबाट सूची डाउनलोड हुन्छ; त्यसपछि फिल्टरिङ अफलाइन हुन्छ।</string>
+    <string name="blocking_source_phishing_summary">ज्ञात फिसिङ साइटका लिङ्क भएका सन्देशहरू ब्लक गर्छ। सूची खोल्दा इन्टरनेटबाट र त्यसपछि हरेक हप्ता Wi-Fi मार्फत डाउनलोड हुन्छ; फिल्टरिङ अफलाइन नै रहन्छ।</string>
     <string name="blocking_source_status_updating">अद्यावधिक हुँदै…</string>
     <string name="blocking_source_status_updated">अद्यावधिक · %1$d प्रविष्टिहरू</string>
     <string name="blocking_source_status_failed">डाउनलोड असफल भयो, स्रोत बन्द रहन्छ। आफ्नो जडान जाँच गरी फेरि प्रयास गर्नुहोस्।</string>

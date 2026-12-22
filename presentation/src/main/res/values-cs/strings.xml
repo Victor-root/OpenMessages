@@ -398,11 +398,11 @@
     <string name="blocking_drop_summary">Zahodit příchozí zprávy od blokovaných odesílatelů namísto jejich skrytí</string>
     <string name="blocking_conversations">Blokované konverzace</string>
     <string name="blocking_category_integrated">Vestavěné blokování</string>
-    <string name="blocking_integrated_description">Open Messages blokuje spam přímo ve vašem zařízení. Volitelné zdroje níže si po zapnutí stáhnou svůj seznam z internetu a pak fungují offline.</string>
+    <string name="blocking_integrated_description">Open Messages blokuje spam přímo ve vašem zařízení. Volitelné zdroje níže si po zapnutí stáhnou svůj seznam z internetu a udržují ho aktuální; filtrování zůstává offline.</string>
     <string name="blocking_category_external_apps">Externí aplikace</string>
     <string name="blocked_numbers_summary">Čísla, která jste zablokovali sami</string>
     <string name="blocking_source_phishing_title">Ochrana proti phishingu</string>
-    <string name="blocking_source_phishing_summary">Blokuje zprávy s odkazy na známé phishingové stránky. Zapnutím se seznam stáhne z internetu, poté filtrování probíhá offline.</string>
+    <string name="blocking_source_phishing_summary">Blokuje zprávy s odkazy na známé phishingové stránky. Seznam se stáhne z internetu při zapnutí a poté každý týden přes Wi-Fi; filtrování zůstává offline.</string>
     <string name="blocking_source_status_updating">Aktualizace…</string>
     <string name="blocking_source_status_updated">Aktuální · položek: %1$d</string>
     <string name="blocking_source_status_failed">Stažení se nezdařilo, zdroj zůstává vypnutý. Zkontrolujte připojení a zkuste to znovu.</string>

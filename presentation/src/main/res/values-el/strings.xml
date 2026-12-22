@@ -470,11 +470,11 @@
     <string name="blocking_drop_summary">Απόρριψη αντί για απόκρυψη μηνυμάτων από αποστολείς σε φραγή</string>
     <string name="blocking_conversations">Συζητήσεις σε φραγή</string>
     <string name="blocking_category_integrated">Ενσωματωμένη φραγή</string>
-    <string name="blocking_integrated_description">Το Open Messages μπλοκάρει τα ανεπιθύμητα στη συσκευή σας. Οι προαιρετικές πηγές παρακάτω κατεβάζουν τη λίστα τους από το διαδίκτυο όταν τις ενεργοποιείτε και μετά λειτουργούν εκτός σύνδεσης.</string>
+    <string name="blocking_integrated_description">Το Open Messages μπλοκάρει τα ανεπιθύμητα στη συσκευή σας. Μόλις ενεργοποιηθούν, οι προαιρετικές πηγές παρακάτω κατεβάζουν τη λίστα τους από το διαδίκτυο και τη διατηρούν ενημερωμένη· το φιλτράρισμα παραμένει εκτός σύνδεσης.</string>
     <string name="blocking_category_external_apps">Εξωτερικές εφαρμογές</string>
     <string name="blocked_numbers_summary">Αριθμοί στους οποίους κάνετε φραγή εσείς</string>
     <string name="blocking_source_phishing_title">Προστασία από ηλεκτρονικό ψάρεμα</string>
-    <string name="blocking_source_phishing_summary">Μπλοκάρει μηνύματα με συνδέσμους προς γνωστούς ιστότοπους ηλεκτρονικού ψαρέματος. Η ενεργοποίηση κατεβάζει τη λίστα από το διαδίκτυο και το φιλτράρισμα γίνεται μετά εκτός σύνδεσης.</string>
+    <string name="blocking_source_phishing_summary">Μπλοκάρει μηνύματα με συνδέσμους προς γνωστούς ιστότοπους ηλεκτρονικού ψαρέματος. Η λίστα κατεβαίνει από το διαδίκτυο κατά την ενεργοποίηση και στη συνέχεια κάθε εβδομάδα μέσω Wi-Fi· το φιλτράρισμα παραμένει εκτός σύνδεσης.</string>
     <string name="blocking_source_status_updating">Ενημέρωση…</string>
     <string name="blocking_source_status_updated">Ενημερωμένο · %1$d καταχωρίσεις</string>
     <string name="blocking_source_status_failed">Η λήψη απέτυχε, η πηγή παραμένει απενεργοποιημένη. Ελέγξτε τη σύνδεσή σας και δοκιμάστε ξανά.</string>

@@ -412,11 +412,11 @@
     <string name="blocking_drop_summary">قم بحذف الرسائل الواردة من المرسلين المحظورين بدلاً من إخفائها</string>
     <string name="blocking_conversations">المحادثات المحظورة</string>
     <string name="blocking_category_integrated">الحظر المدمج</string>
-    <string name="blocking_integrated_description">يحظر Open Messages الرسائل المزعجة على جهازك. تنزّل المصادر الاختيارية أدناه قائمتها من الإنترنت عند تفعيلها، ثم تعمل دون اتصال.</string>
+    <string name="blocking_integrated_description">يحظر Open Messages الرسائل المزعجة على الجهاز. عند تفعيل المصادر الاختيارية أدناه، تُنزَّل قائمتها من الإنترنت وتبقى محدَّثة، بينما تتم التصفية دون اتصال.</string>
     <string name="blocking_category_external_apps">تطبيقات خارجية</string>
     <string name="blocked_numbers_summary">الأرقام التي حظرتها بنفسك</string>
     <string name="blocking_source_phishing_title">مكافحة التصيد</string>
-    <string name="blocking_source_phishing_summary">يحظر الرسائل التي تحتوي روابط لمواقع تصيد معروفة. تفعيله ينزّل القائمة من الإنترنت؛ ثم تتم التصفية دون اتصال.</string>
+    <string name="blocking_source_phishing_summary">يحظر الرسائل التي تحتوي روابط لمواقع تصيد معروفة. تُنزَّل القائمة من الإنترنت عند التفعيل، ثم كل أسبوع عبر Wi-Fi، بينما تتم التصفية دون اتصال.</string>
     <string name="blocking_source_status_updating">جارٍ التحديث…</string>
     <string name="blocking_source_status_updated">محدّث · %1$d إدخال</string>
     <string name="blocking_source_status_failed">فشل التنزيل، سيبقى المصدر متوقفًا. تحقق من اتصالك وحاول مجددًا.</string>
