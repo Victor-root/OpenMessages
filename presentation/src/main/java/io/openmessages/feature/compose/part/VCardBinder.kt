@@ -77,7 +77,7 @@ class VCardBinder @Inject constructor(colors: Colors, private val context: Conte
             binding.vCardBackground.setBackgroundTint(theme.theme)
             binding.vCardAvatar.setTint(theme.textPrimary)
             binding.name.setTextColor(theme.textPrimary)
-            binding.label.setTextColor(theme.textTertiary)
+            binding.label.setTextColor(theme.textSecondary)
         } else {
             binding.vCardBackground.setBackgroundTint(holder.itemView.context.resolveThemeColor(R.attr.bubbleColor))
             binding.vCardAvatar.setTint(holder.itemView.context.resolveThemeColor(android.R.attr.textColorSecondary))

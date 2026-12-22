@@ -60,7 +60,7 @@ class DetailedChipView(context: Context) : RelativeLayout(context) {
         colors.theme(recipient).let { theme ->
             binding.card.setBackgroundTint(theme.theme)
             binding.name.setTextColor(theme.textPrimary)
-            binding.info.setTextColor(theme.textTertiary)
+            binding.info.setTextColor(theme.textSecondary)
             binding.delete.setTint(theme.textPrimary)
         }
     }

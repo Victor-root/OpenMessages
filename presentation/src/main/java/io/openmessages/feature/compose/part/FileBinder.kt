@@ -80,7 +80,7 @@ class FileBinder @Inject constructor(colors: Colors, private val context: Contex
             binding.fileBackground.setBackgroundTint(theme.theme)
             binding.icon.setTint(theme.textPrimary)
             binding.filename.setTextColor(theme.textPrimary)
-            binding.size.setTextColor(theme.textTertiary)
+            binding.size.setTextColor(theme.textSecondary)
         } else {
             binding.fileBackground.setBackgroundTint(holder.itemView.context.resolveThemeColor(R.attr.bubbleColor))
             binding.icon.setTint(holder.itemView.context.resolveThemeColor(android.R.attr.textColorSecondary))

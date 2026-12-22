@@ -19,10 +19,12 @@
 package io.openmessages.feature.compose.part
 
 import android.content.Context
+import android.graphics.drawable.ColorDrawable
 import com.bumptech.glide.Glide
 import io.openmessages.R
 import io.openmessages.common.base.BaseViewHolder
 import io.openmessages.common.util.Colors
+import io.openmessages.common.util.extensions.resolveThemeColor
 import io.openmessages.common.util.extensions.setVisible
 import io.openmessages.common.widget.BubbleImageView
 import io.openmessages.databinding.MmsImagePreviewListItemBinding
@@ -60,7 +62,12 @@ class ImageBinder @Inject constructor(colors: Colors, private val context: Conte
         }
 
         tryOrNull(true) {
-            Glide.with(context).load(part.getUri()).fitCenter().into(binding.thumbnail)
+            Glide.with(context)
+                .load(part.getUri())
+                .fitCenter()
+                // A picture that can't be read, in the grey it also has among the media
+                .error(ColorDrawable(holder.itemView.context.resolveThemeColor(android.R.attr.divider)))
+                .into(binding.thumbnail)
         }
     }
 
