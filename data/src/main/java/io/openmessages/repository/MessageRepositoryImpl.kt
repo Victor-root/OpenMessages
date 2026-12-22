@@ -45,6 +45,8 @@ import io.openmessages.database.MessageWithRelations
 import io.openmessages.database.PartWithMessages
 import io.openmessages.extensions.Optional
 import io.openmessages.extensions.isImage
+import io.openmessages.extensions.isSmil
+import io.openmessages.extensions.isText
 import io.openmessages.extensions.isVideo
 import io.openmessages.extensions.map
 import io.openmessages.extensions.resourceExists
@@ -430,6 +432,12 @@ open class MessageRepositoryImpl @Inject constructor(
     override fun sendNewMessages(
         subId: Int, threadId: Long, toAddresses: Collection<String>, body: String,
         attachments: Collection<Attachment>, sendAsGroup: Boolean, delayMs: Int
+    ) = sendNewMessages(
+        subId, threadId, toAddresses, body, prefs.signature.get(), attachments, sendAsGroup, delayMs)
+
+    private fun sendNewMessages(
+        subId: Int, threadId: Long, toAddresses: Collection<String>, body: String, signature: String,
+        attachments: Collection<Attachment>, sendAsGroup: Boolean, delayMs: Int
     ): Collection<Message> {
         Timber.v("sending message(s)")
 
@@ -672,7 +680,7 @@ open class MessageRepositoryImpl @Inject constructor(
         // 3 stage sending process - stage 1, create records in os provider
         val group = (sendAsGroup && (toAddresses.size > 1))
         val messageUri = MessageTransaction.createMessage(
-            context, subId, threadId, body, prefs.signature.get(),
+            context, subId, threadId, body, signature,
             toAddresses.map(phoneNumberUtils::normalizeNumber).toTypedArray(),
             parts, group, prefs.longAsMms.get(), prefs.unicode.get()
         )
@@ -780,7 +788,7 @@ open class MessageRepositoryImpl @Inject constructor(
         // attachments and let it through the same shrinking a first send gets, so a retry is one.
         if (message.isMms() && message.isFailedMessage()) {
             val attachments = message.parts
-                .filter { part -> part.type.startsWith("image/") || part.type.startsWith("video/") }
+                .filterNot { part -> part.isSmil() || part.isText() }
                 .map { part -> Attachment(context, part.getUri()) }
 
             val addresses = conversationRepo.getConversation(message.threadId)
@@ -791,8 +799,10 @@ open class MessageRepositoryImpl @Inject constructor(
                 if (BuildConfig.DEBUG) Timber.v("rebuilding failed message $messageId from " +
                         "${attachments.size} attachment(s) before retrying")
 
+                // Its text was signed when it was first written
                 val rebuilt = sendNewMessages(message.subId, message.threadId, addresses,
-                    message.getText(withSubject = false), attachments, message.sendAsGroup)
+                    message.getText(withSubject = false), signature = "", attachments,
+                    message.sendAsGroup, delayMs = 0)
 
                 // Only once the replacement exists, so a rebuild that comes to nothing leaves the
                 // message where it was rather than losing it.
