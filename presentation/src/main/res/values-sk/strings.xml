@@ -603,6 +603,12 @@
         <item quantity="many">Archivácia zrušená pre %d konverzácie</item>
         <item quantity="other">Archivácia zrušená pre %d konverzácií</item>
     </plurals>
+    <plurals name="toast_blocked">
+        <item quantity="one">Konverzácia bola zablokovaná</item>
+        <item quantity="few">Zablokované %d konverzácie</item>
+        <item quantity="many">Zablokovaných %d konverzácie</item>
+        <item quantity="other">Zablokovaných %d konverzácií</item>
+    </plurals>
     <plurals name="notification_new_messages">
         <item quantity="one">Nová správa</item>
         <item quantity="few">%s nové správy</item>

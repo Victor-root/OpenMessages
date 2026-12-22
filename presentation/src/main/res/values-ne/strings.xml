@@ -575,6 +575,10 @@
         <item quantity="one">कुराकानी आर्काइभबाट निकालियो</item>
         <item quantity="other">%d कुराकानीहरू आर्काइभबाट निकालिए</item>
     </plurals>
+    <plurals name="toast_blocked">
+        <item quantity="one">कुराकानी ब्लक गरियो</item>
+        <item quantity="other">%d कुराकानीहरू ब्लक गरिए</item>
+    </plurals>
     <plurals name="notification_new_messages">
         <item quantity="one">नयाँ सन्देश</item>
         <item quantity="other">%s नयाँ सन्देशहरू</item>

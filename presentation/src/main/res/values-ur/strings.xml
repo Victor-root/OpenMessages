@@ -575,6 +575,10 @@
         <item quantity="one">گفتگو آرکائیو سے نکال دی گئی</item>
         <item quantity="other">%d گفتگوئیں آرکائیو سے نکال دی گئیں</item>
     </plurals>
+    <plurals name="toast_blocked">
+        <item quantity="one">گفتگو بلاک ہو گئی</item>
+        <item quantity="other">%d گفتگوئیں بلاک ہو گئیں</item>
+    </plurals>
     <plurals name="notification_new_messages">
         <item quantity="one">نیا پیغام</item>
         <item quantity="other">%s نئے پیغامات</item>

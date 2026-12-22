@@ -627,6 +627,10 @@
         <item quantity="one">Ikke arkivert samtale</item>
         <item quantity="other">Ikke arkivert %d samtaler</item>
     </plurals>
+    <plurals name="toast_blocked">
+        <item quantity="one">Samtalen er blokkert</item>
+        <item quantity="other">%d samtaler er blokkert</item>
+    </plurals>
     <string name="settings_mms_weblink_title">Håndtering av lenker i meldinger</string>
     <string name="settings_disable_screenshots_title">Skruv av Skjermbilder</string>
     <string name="settings_diable_screenshots_summary">Hindre at operativsystemet og andre apper tar skjermbilder av appen.</string>

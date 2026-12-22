@@ -616,6 +616,9 @@
     <plurals name="toast_unarchived">
         <item quantity="other">已取消封存 %d 個對話</item>
     </plurals>
+    <plurals name="toast_blocked">
+        <item quantity="other">已封鎖 %d 個對話</item>
+    </plurals>
     <string name="notification_message_failed_action">重新傳送</string>
     <string name="speak_no_messages">沒有訊息</string>
     <string name="speak_unseen_messages">朗讀未讀訊息</string>

@@ -603,6 +603,12 @@
         <item quantity="few">Chaidh %d còmhraidhean a thoirt às an tasglann</item>
         <item quantity="other">Chaidh %d còmhradh a thoirt às an tasglann</item>
     </plurals>
+    <plurals name="toast_blocked">
+        <item quantity="one">Chaidh %d chòmhradh a bhacadh</item>
+        <item quantity="two">Chaidh %d chòmhradh a bhacadh</item>
+        <item quantity="few">Chaidh %d còmhraidhean a bhacadh</item>
+        <item quantity="other">Chaidh %d còmhradh a bhacadh</item>
+    </plurals>
     <plurals name="notification_new_messages">
         <item quantity="one">%s theachdaireachd ùr</item>
         <item quantity="two">%s theachdaireachd ùr</item>

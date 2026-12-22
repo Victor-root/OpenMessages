@@ -708,6 +708,14 @@
         <item quantity="many">محادثات غير مؤرشفة %d</item>
         <item quantity="other">محادثات غير مؤرشفة %d</item>
     </plurals>
+    <plurals name="toast_blocked">
+        <item quantity="zero">تم حظر %d محادثة</item>
+        <item quantity="one">تم حظر المحادثة</item>
+        <item quantity="two">تم حظر محادثتين</item>
+        <item quantity="few">تم حظر %d محادثات</item>
+        <item quantity="many">تم حظر %d محادثة</item>
+        <item quantity="other">تم حظر %d محادثة</item>
+    </plurals>
     <string name="notification_foreground_worker_title">استلام الرسائل</string>
     <string name="notification_foreground_worker_text">في نظام Android 12 والإصدارات الأقدم، يلزم وجود إشعار للعمل في الخلفية الذي يتيح استقبال الرسائل.</string>
     <string name="notification_foreground_worker_channel_name">إشعار عملية استلام الرسائل</string>

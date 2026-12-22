@@ -589,6 +589,11 @@
         <item quantity="few">Vraćena iz arhive %d razgovora</item>
         <item quantity="other">Vraćeno iz arhive %d razgovora</item>
     </plurals>
+    <plurals name="toast_blocked">
+        <item quantity="one">Blokiran %d razgovor</item>
+        <item quantity="few">Blokirana %d razgovora</item>
+        <item quantity="other">Blokirano %d razgovora</item>
+    </plurals>
     <plurals name="notification_new_messages">
         <item quantity="one">%s nova poruka</item>
         <item quantity="few">%s nove poruke</item>

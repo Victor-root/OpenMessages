@@ -628,6 +628,10 @@
         <item quantity="one">Archiválatlan beszélgetés</item>
         <item quantity="other">%d archiválatlan beszélgetés</item>
     </plurals>
+    <plurals name="toast_blocked">
+        <item quantity="one">Beszélgetés letiltva</item>
+        <item quantity="other">%d beszélgetés letiltva</item>
+    </plurals>
     <string name="notification_message_failed_action">Újraküldés</string>
     <string name="speak_no_messages">Nincs üzenet</string>
     <string name="speak_unseen_messages">Olvasatlan üzenetek felolvasása</string>

@@ -575,6 +575,10 @@
         <item quantity="one">Samtalen er gendannet fra arkivet</item>
         <item quantity="other">%d samtaler er gendannet fra arkivet</item>
     </plurals>
+    <plurals name="toast_blocked">
+        <item quantity="one">Samtalen er blokeret</item>
+        <item quantity="other">%d samtaler er blokeret</item>
+    </plurals>
     <plurals name="notification_new_messages">
         <item quantity="one">Ny besked</item>
         <item quantity="other">%s nye beskeder</item>

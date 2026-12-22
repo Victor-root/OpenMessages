@@ -628,6 +628,10 @@
         <item quantity="one">Unterhaltung wiederhergestellt</item>
         <item quantity="other">%d Unterhaltungen wiederhergestellt</item>
     </plurals>
+    <plurals name="toast_blocked">
+        <item quantity="one">Unterhaltung blockiert</item>
+        <item quantity="other">%d Unterhaltungen blockiert</item>
+    </plurals>
     <string name="notification_message_failed_action">Erneut senden</string>
     <string name="speak_no_messages">Keine Nachrichten</string>
     <string name="speak_unseen_messages">Ungesehene Nachrichten vorlesen</string>

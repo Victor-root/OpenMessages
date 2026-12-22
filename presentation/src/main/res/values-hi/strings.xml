@@ -649,6 +649,10 @@
         <item quantity="one">%d वार्तालाप संग्रह से निकाला गया</item>
         <item quantity="other">%d वार्तालाप संग्रह से निकाले गए</item>
     </plurals>
+    <plurals name="toast_blocked">
+        <item quantity="one">%d वार्तालाप ब्लॉक किया गया</item>
+        <item quantity="other">%d वार्तालाप ब्लॉक किए गए</item>
+    </plurals>
     <string name="notification_foreground_worker_title">संदेश प्राप्त हो रहा है</string>
     <string name="notification_foreground_worker_text">Android 12 और उससे पुराने संस्करणों में, संदेश प्राप्त करने के लिए आवश्यक बैकग्राउंड कार्य हेतु एक सूचना आवश्यक है।</string>
     <string name="notification_foreground_worker_channel_name">संदेश प्राप्ति प्रक्रिया की सूचना</string>

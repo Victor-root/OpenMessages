@@ -658,6 +658,12 @@
         <item quantity="many">Разархивированы %d разговоров</item>
         <item quantity="other">Разархивированы %d разговоров</item>
     </plurals>
+    <plurals name="toast_blocked">
+        <item quantity="one">Заблокирован %d разговор</item>
+        <item quantity="few">Заблокированы %d разговора</item>
+        <item quantity="many">Заблокировано %d разговоров</item>
+        <item quantity="other">Заблокировано %d разговора</item>
+    </plurals>
     <string name="notification_message_failed_action">Отправить повторно</string>
     <string name="speak_no_messages">Нет Сообщений</string>
     <string name="speak_unseen_messages">Проговорить непрочитанные сообщения</string>

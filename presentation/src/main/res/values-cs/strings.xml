@@ -624,6 +624,12 @@
         <item quantity="many">Nearchivované %d konverzací</item>
         <item quantity="other">Nearchivované %d konverzací</item>
     </plurals>
+    <plurals name="toast_blocked">
+        <item quantity="one">Konverzace zablokována</item>
+        <item quantity="few">Zablokovány %d konverzace</item>
+        <item quantity="many">Zablokováno %d konverzace</item>
+        <item quantity="other">Zablokováno %d konverzací</item>
+    </plurals>
     <string name="notification_message_failed_action">Znovu odeslat</string>
     <string name="speak_no_messages">Žádné zprávy</string>
     <string name="speak_unseen_messages">Čtení neviditelných zpráv</string>

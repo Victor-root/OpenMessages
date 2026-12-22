@@ -680,6 +680,12 @@
         <item quantity="many">Розархівувати %d розмов</item>
         <item quantity="other">Розархівувати %d розмов</item>
     </plurals>
+    <plurals name="toast_blocked">
+        <item quantity="one">Заблоковано %d розмову</item>
+        <item quantity="few">Заблоковано %d розмови</item>
+        <item quantity="many">Заблоковано %d розмов</item>
+        <item quantity="other">Заблоковано %d розмови</item>
+    </plurals>
     <string name="notification_foreground_worker_title">Отримання повідомлення</string>
     <string name="notification_foreground_worker_text">На Android 12 і старіших версіях для фонової роботи потрібне сповіщення, яке дозволяє отримувати повідомлення.</string>
     <string name="notification_foreground_worker_channel_name">Повідомлення про отримання робочого сповіщення</string>

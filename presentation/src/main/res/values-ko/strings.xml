@@ -561,6 +561,9 @@
     <plurals name="toast_unarchived">
         <item quantity="other">대화 %d개를 보관 해제했습니다</item>
     </plurals>
+    <plurals name="toast_blocked">
+        <item quantity="other">대화 %d개를 차단했습니다</item>
+    </plurals>
     <plurals name="notification_new_messages">
         <item quantity="other">새로운 메세지
 

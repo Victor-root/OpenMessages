@@ -628,6 +628,10 @@
         <item quantity="one">Konuşma arşivden çıkarıldı</item>
         <item quantity="other">%d konuşma arşivden çıkarıldı</item>
     </plurals>
+    <plurals name="toast_blocked">
+        <item quantity="one">Konuşma engellendi</item>
+        <item quantity="other">%d konuşma engellendi</item>
+    </plurals>
     <string name="notification_message_failed_action">Tekrar gönder</string>
     <string name="speak_no_messages">İleti yok</string>
     <string name="speak_unseen_messages">Görülmemiş iletileri konuş</string>

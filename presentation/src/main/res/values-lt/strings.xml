@@ -603,6 +603,12 @@
         <item quantity="many">Išarchyvuota %d pokalbių</item>
         <item quantity="other">Išarchyvuota %d pokalbių</item>
     </plurals>
+    <plurals name="toast_blocked">
+        <item quantity="one">Užblokuotas %d pokalbis</item>
+        <item quantity="few">Užblokuoti %d pokalbiai</item>
+        <item quantity="many">Užblokuota %d pokalbių</item>
+        <item quantity="other">Užblokuota %d pokalbių</item>
+    </plurals>
     <plurals name="notification_new_messages">
         <item quantity="one">%s naujas pranešimas</item>
         <item quantity="few">%s nauji pranešimai</item>

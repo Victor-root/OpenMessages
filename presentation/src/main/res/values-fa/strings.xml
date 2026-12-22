@@ -546,6 +546,10 @@
         <item quantity="one">%d گفتگو وابایگانی شد</item>
         <item quantity="other">%d گفتگو وابایگانی شدند</item>
     </plurals>
+    <plurals name="toast_blocked">
+        <item quantity="one">%d گفتگو بژکم شد</item>
+        <item quantity="other">%d گفتگو بژکم شدند</item>
+    </plurals>
     <string name="all_conversations_widget_title">همه‌ی گفتگو‌ها</string>
     <string name="menu_mms_part_forward">بازفرست</string>
     <string name="menu_mms_part_open">گشودن برونی</string>

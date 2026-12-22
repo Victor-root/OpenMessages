@@ -647,6 +647,9 @@
     <plurals name="toast_unarchived">
         <item quantity="other">Đã bỏ lưu trữ %d cuộc trò chuyện</item>
     </plurals>
+    <plurals name="toast_blocked">
+        <item quantity="other">Đã chặn %d cuộc trò chuyện</item>
+    </plurals>
     <string name="notification_foreground_worker_channel_name">Nhận thông báo về tin nhắn</string>
     <string name="notification_me">Tôi</string>
     <string name="no_app_found">Không có ứng dụng nào trên điện thoại này làm được việc này</string>

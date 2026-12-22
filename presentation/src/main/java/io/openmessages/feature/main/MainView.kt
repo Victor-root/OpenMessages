@@ -51,7 +51,8 @@ interface MainView : BaseView<MainState> {
     fun clearSelection()
     fun toggleSelectAll()
     fun themeChanged()
-    fun showBlockingDialog(conversations: List<Long>, block: Boolean)
+    /** Blocks the conversations, then offers to undo it */
+    fun blockConversations(conversations: List<Long>)
     fun showArchivedSnackbar(countConversationsArchived: Int, isArchiving: Boolean)
     fun drawerToggled(opened: Boolean)
 }

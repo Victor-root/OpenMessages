@@ -611,6 +611,11 @@
         <item quantity="many">Conversazioni non archiviate</item>
         <item quantity="other">%d conversazioni non archiviate</item>
     </plurals>
+    <plurals name="toast_blocked">
+        <item quantity="one">Conversazione bloccata</item>
+        <item quantity="many">%d conversazioni bloccate</item>
+        <item quantity="other">%d conversazioni bloccate</item>
+    </plurals>
     <string name="compose_attach_file_cd">Allega qualsiasi file</string>
     <string name="clipboard_too_large_to_copy">La dimensione dei dati supera il limite degli appunti</string>
     <string name="compose_no_valid_recipients">Impossibile inviare agli altri partecipanti</string>

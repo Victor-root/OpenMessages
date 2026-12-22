@@ -585,6 +585,11 @@
         <item quantity="many">%d conversas desarquivadas</item>
         <item quantity="other">%d conversas desarquivadas</item>
     </plurals>
+    <plurals name="toast_blocked">
+        <item quantity="one">%d conversa bloqueada</item>
+        <item quantity="many">%d conversas bloqueadas</item>
+        <item quantity="other">%d conversas bloqueadas</item>
+    </plurals>
     <plurals name="notification_new_messages">
         <item quantity="one">%s nova mensagem</item>
         <item quantity="other">%s novas mensagens</item>

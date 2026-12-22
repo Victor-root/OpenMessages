@@ -575,6 +575,10 @@
         <item quantity="one">Keskustelu palautettu arkistosta</item>
         <item quantity="other">%d keskustelua palautettu arkistosta</item>
     </plurals>
+    <plurals name="toast_blocked">
+        <item quantity="one">Keskustelu estetty</item>
+        <item quantity="other">%d keskustelua estetty</item>
+    </plurals>
     <plurals name="notification_new_messages">
         <item quantity="one">Uusi viesti</item>
         <item quantity="other">%s uutta viestiä</item>

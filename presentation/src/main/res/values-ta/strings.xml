@@ -575,6 +575,10 @@
         <item quantity="one">உரையாடல் காப்பகத்திலிருந்து நீக்கப்பட்டது</item>
         <item quantity="other">%d உரையாடல்கள் காப்பகத்திலிருந்து நீக்கப்பட்டன</item>
     </plurals>
+    <plurals name="toast_blocked">
+        <item quantity="one">உரையாடல் தடுக்கப்பட்டது</item>
+        <item quantity="other">%d உரையாடல்கள் தடுக்கப்பட்டன</item>
+    </plurals>
     <plurals name="notification_new_messages">
         <item quantity="one">புது தகவல்</item>
         <item quantity="other">%s புது தகவல்கள்</item>

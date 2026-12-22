@@ -635,6 +635,11 @@
         <item quantity="many">%d conversas desarquivadas</item>
         <item quantity="other">%d conversas desarquivadas</item>
     </plurals>
+    <plurals name="toast_blocked">
+        <item quantity="one">%d conversa bloqueada</item>
+        <item quantity="many">%d conversas bloqueadas</item>
+        <item quantity="other">%d conversas bloqueadas</item>
+    </plurals>
     <string name="notification_foreground_worker_text">Em Android 12 ou anterior, é necessária uma notificação para que o serviço em segundo plano possa permitir a receção de mensagens.</string>
     <string name="notification_message_failed_action">Reenviar</string>
     <string name="speak_no_messages">Não existem mensagens</string>

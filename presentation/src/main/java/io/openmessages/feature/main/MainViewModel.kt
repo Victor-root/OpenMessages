@@ -429,7 +429,7 @@ class MainViewModel @Inject constructor(
         view.optionsItemIntent
                 .filter { itemId -> itemId == R.id.block }
                 .withLatestFrom(view.conversationsSelectedIntent) { _, conversations ->
-                    view.showBlockingDialog(conversations.toList(), true)
+                    view.blockConversations(conversations.toList())
                     view.clearSelection()
                 }
                 .autoDispose(view.scope())
@@ -536,7 +536,7 @@ class MainViewModel @Inject constructor(
                         Preferences.SWIPE_ACTION_DELETE ->
                             newState { copy(dialog = MainDialog.DeleteConversations(listOf(threadId))) }
                         Preferences.SWIPE_ACTION_BLOCK ->
-                            view.showBlockingDialog(listOf(threadId), true)
+                            view.blockConversations(listOf(threadId))
                         Preferences.SWIPE_ACTION_CALL ->
                             Maybe
                                 .fromCallable<String> {

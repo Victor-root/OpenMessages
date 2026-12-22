@@ -681,6 +681,12 @@
         <item quantity="many">Niezarchiwizowano %d rozmów</item>
         <item quantity="other">Niezarchiwizowano %d rozmów</item>
     </plurals>
+    <plurals name="toast_blocked">
+        <item quantity="one">Zablokowano rozmowę</item>
+        <item quantity="few">Zablokowano %d rozmowy</item>
+        <item quantity="many">Zablokowano %d rozmów</item>
+        <item quantity="other">Zablokowano %d rozmowy</item>
+    </plurals>
     <string name="notification_message_failed_action">Wyślij ponownie</string>
     <string name="messages_text_share_file_error">Ups! Coś poszło nie tak podczas udostępniania</string>
     <string name="compose_send_group_summary_on">Odbiorcy i odpowiedzi będą widoczne dla wszystkich</string>

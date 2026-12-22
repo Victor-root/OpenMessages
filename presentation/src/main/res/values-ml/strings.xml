@@ -557,6 +557,10 @@
         <item quantity="one">സംഭാഷണം ആർക്കൈവിൽ നിന്ന് മാറ്റി</item>
         <item quantity="other">%d സംഭാഷണങ്ങൾ ആർക്കൈവിൽ നിന്ന് മാറ്റി</item>
     </plurals>
+    <plurals name="toast_blocked">
+        <item quantity="one">സംഭാഷണം ബ്ലോക്ക് ചെയ്തു</item>
+        <item quantity="other">%d സംഭാഷണങ്ങൾ ബ്ലോക്ക് ചെയ്തു</item>
+    </plurals>
     <plurals name="notification_new_messages">
         <item quantity="one">പുതിയ സന്ദേശം</item>
         <item quantity="other">%s പുതിയ സന്ദേശങ്ങൾ</item>

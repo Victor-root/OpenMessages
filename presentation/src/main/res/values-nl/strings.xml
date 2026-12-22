@@ -653,6 +653,10 @@
         <item quantity="one">Niet gearchiveerde conversatie</item>
         <item quantity="other">Niet gearchiveerde conversaties %d</item>
     </plurals>
+    <plurals name="toast_blocked">
+        <item quantity="one">Conversatie geblokkeerd</item>
+        <item quantity="other">%d conversaties geblokkeerd</item>
+    </plurals>
     <string name="notification_message_failed_action">Opnieuw versturen</string>
     <string name="speak_no_messages">Geen berichten</string>
     <string name="speak_unseen_messages">Spreek ongelezen berichten</string>

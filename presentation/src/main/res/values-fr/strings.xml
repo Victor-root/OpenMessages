@@ -706,6 +706,11 @@
         <item quantity="many">%d conversations désarchivées</item>
         <item quantity="other">%d conversations désarchivées</item>
     </plurals>
+    <plurals name="toast_blocked" tools:ignore="ImpliedQuantity">
+        <item quantity="one">Conversation bloquée</item>
+        <item quantity="many">%d conversations bloquées</item>
+        <item quantity="other">%d conversations bloquées</item>
+    </plurals>
     <string name="notification_foreground_worker_channel_name">Réception des messages</string>
     <string name="notification_me">Moi</string>
     <string name="notification_message_failed_action">Réenvoyer</string>

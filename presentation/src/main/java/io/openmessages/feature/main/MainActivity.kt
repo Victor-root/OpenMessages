@@ -36,6 +36,7 @@ import android.view.MenuItem
 import android.view.MotionEvent
 import android.view.View
 import androidx.activity.addCallback
+import androidx.annotation.PluralsRes
 import androidx.appcompat.app.ActionBarDrawerToggle
 import androidx.appcompat.app.AlertDialog
 import androidx.core.animation.doOnEnd
@@ -818,8 +819,12 @@ class MainActivity : ThemedActivity(), MainView {
 
     override fun themeChanged() = binding.recyclerView.scrapViews()
 
-    override fun showBlockingDialog(conversations: List<Long>, block: Boolean) {
-        blockingDialog.show(conversations, block)
+    override fun blockConversations(conversations: List<Long>) {
+        blockingDialog.show(conversations, true) {
+            showUndoSnackbar(R.plurals.toast_blocked, conversations.size) {
+                blockingDialog.show(conversations, false)
+            }
+        }
     }
 
     private fun buildDialog(spec: MainDialog): AlertDialog = when (spec) {
@@ -920,17 +925,19 @@ class MainActivity : ThemedActivity(), MainView {
     }
 
     override fun showArchivedSnackbar(countConversationsArchived: Int, isArchiving: Boolean) =
+        showUndoSnackbar(
+            if (isArchiving) R.plurals.toast_archived else R.plurals.toast_unarchived,
+            countConversationsArchived
+        ) { undoArchiveIntent.onNext(Unit) }
+
+    /** Says what was just done to [count] conversations, and offers to undo it */
+    private fun showUndoSnackbar(@PluralsRes text: Int, count: Int, undo: () -> Unit) =
         Snackbar.make(
             binding.mainContent,
-            if (isArchiving) {
-                resources.getQuantityString(R.plurals.toast_archived, countConversationsArchived, countConversationsArchived)
-            } else {
-                resources.getQuantityString(R.plurals.toast_unarchived, countConversationsArchived, countConversationsArchived)
-            },
-            if (countConversationsArchived < 10) Snackbar.LENGTH_LONG
-            else Snackbar.LENGTH_INDEFINITE
+            resources.getQuantityString(text, count, count),
+            if (count < 10) Snackbar.LENGTH_LONG else Snackbar.LENGTH_INDEFINITE
         ).let {
-            it.setAction(R.string.button_undo) { undoArchiveIntent.onNext(Unit) }
+            it.setAction(R.string.button_undo) { undo() }
             it.setActionTextColor(Colors.readableOnDark(colors.theme().theme))
             it.show()
         }

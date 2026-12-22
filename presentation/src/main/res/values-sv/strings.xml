@@ -546,6 +546,10 @@
         <item quantity="one">Konversationen avarkiverades</item>
         <item quantity="other">%d konversationer avarkiverades</item>
     </plurals>
+    <plurals name="toast_blocked">
+        <item quantity="one">Konversationen blockerades</item>
+        <item quantity="other">%d konversationer blockerades</item>
+    </plurals>
     <plurals name="notification_new_messages">
         <item quantity="one">Nytt meddelande</item>
         <item quantity="other">%s nya meddelanden</item>

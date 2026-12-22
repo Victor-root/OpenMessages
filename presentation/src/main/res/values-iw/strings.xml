@@ -602,6 +602,12 @@
         <item quantity="many">%d התכתבויות הוצאו מהארכיון</item>
         <item quantity="other">%d התכתבויות הוצאו מהארכיון</item>
     </plurals>
+    <plurals name="toast_blocked">
+        <item quantity="one">ההתכתבות נחסמה</item>
+        <item quantity="two">%d התכתבויות נחסמו</item>
+        <item quantity="many">%d התכתבויות נחסמו</item>
+        <item quantity="other">%d התכתבויות נחסמו</item>
+    </plurals>
     <plurals name="notification_new_messages">
         <item quantity="one">הודעה חדשה</item>
         <item quantity="two">%s הודעות חדשות</item>

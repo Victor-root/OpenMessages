@@ -561,6 +561,9 @@
     <plurals name="toast_unarchived">
         <item quantity="other">ยกเลิกการเก็บ %d การสนทนาแล้ว</item>
     </plurals>
+    <plurals name="toast_blocked">
+        <item quantity="other">บล็อก %d การสนทนาแล้ว</item>
+    </plurals>
     <plurals name="notification_new_messages">
         <item quantity="other">มี %s ข้อความใหม่</item>
     </plurals>

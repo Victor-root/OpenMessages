@@ -636,6 +636,11 @@
         <item quantity="many"/>
         <item quantity="other">%d conversaciones desarchivadas</item>
     </plurals>
+    <plurals name="toast_blocked">
+        <item quantity="one">Conversación bloqueada</item>
+        <item quantity="many">%d conversaciones bloqueadas</item>
+        <item quantity="other">%d conversaciones bloqueadas</item>
+    </plurals>
     <string name="notification_foreground_worker_title">Recibiendo mensaje</string>
     <string name="notification_foreground_worker_text">En Android 12 y versiones anteriores, se requiere una notificación para el trabajo en segundo plano que permite recibir mensajes.</string>
     <string name="notification_foreground_worker_channel_name">Recepción de mensajes</string>

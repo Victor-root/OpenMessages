@@ -589,6 +589,11 @@
         <item quantity="few">%d conversații dezarhivate</item>
         <item quantity="other">%d de conversații dezarhivate</item>
     </plurals>
+    <plurals name="toast_blocked">
+        <item quantity="one">Conversație blocată</item>
+        <item quantity="few">%d conversații blocate</item>
+        <item quantity="other">%d de conversații blocate</item>
+    </plurals>
     <plurals name="notification_new_messages">
         <item quantity="one">Mesaj nou</item>
         <item quantity="few">%s mesaje noi</item>
