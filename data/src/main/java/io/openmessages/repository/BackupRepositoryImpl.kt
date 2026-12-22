@@ -105,6 +105,9 @@ class BackupRepositoryImpl @Inject constructor(
         /** Backups are written automatically under this folder inside the shared Documents directory. */
         private const val BACKUP_DIR = "OpenMessages"
 
+        /** What a file name can't hold, and what stands for any name when looking for a backup's files */
+        private val UNSAFE_NAME_CHARACTERS = Regex("""[/\\:*?"<>|%]""")
+
         /** Sub-folder of a backup set that holds the MMS attachment binaries, one file per part. */
         private const val ATTACHMENTS_DIR = "attachments"
 
@@ -1482,8 +1485,12 @@ class BackupRepositoryImpl @Inject constructor(
     }
 
     override fun renameBackup(item: BackupItem, newName: String): Boolean {
-        val safeName = newName.trim().replace('/', '-')
-        if (safeName.isEmpty() || safeName == item.name) return false
+        val safeName = newName.replace(UNSAFE_NAME_CHARACTERS, "-").trim { it.isWhitespace() || it == '.' }
+        if (safeName == item.name) return true
+        if (safeName.isEmpty()) return false
+        // The files of one backup would end up among those of the other
+        val others = getManagedBackups() - item
+        if (others.any { it.isZip == item.isZip && it.name.equals(safeName, ignoreCase = true) }) return false
         val tree = getBackupDocumentTree()
         return try {
             when {
