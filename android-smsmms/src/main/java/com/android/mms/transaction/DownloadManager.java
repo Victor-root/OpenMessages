@@ -35,6 +35,9 @@ public class DownloadManager {
     /** The locations being downloaded, until the worker that processes them is done */
     private static final Set<String> downloading = Collections.newSetFromMap(new ConcurrentHashMap<>());
 
+    /** The locations received since the app started, which a carrier may announce again */
+    private static final Set<String> downloaded = Collections.newSetFromMap(new ConcurrentHashMap<>());
+
     public static DownloadManager getInstance() {
         return ourInstance;
     }
@@ -98,5 +101,13 @@ public class DownloadManager {
         if (location != null) {
             downloading.remove(location);
         }
+    }
+
+    public static void setDownloaded(String location) {
+        downloaded.add(location);
+    }
+
+    public static boolean isDownloaded(String location) {
+        return downloaded.contains(location);
     }
 }

@@ -58,8 +58,6 @@ import io.openmessages.repository.SyncRepository
 import io.openmessages.util.Preferences
 import timber.log.Timber
 import java.io.File
-import java.io.FileInputStream
-import java.io.FileNotFoundException
 import java.io.FileOutputStream
 import java.io.IOException
 import java.util.UUID
@@ -119,9 +117,8 @@ class ReceiveMmsWorker(appContext: Context, workerParams: WorkerParameters)
 
         val downloadFile = File(filePath)
         try {
-            // read file into a bytearray
-            // read whole: a single read may stop short of a large file
-            val mmsData = FileInputStream(downloadFile).use { inputStream -> inputStream.readBytes() }
+            // empty or absent when it could not be downloaded
+            val mmsData = if (downloadFile.exists()) downloadFile.readBytes() else ByteArray(0)
 
             Timber.v("response buffered length: ${mmsData.size}")
 
@@ -145,6 +142,8 @@ class ReceiveMmsWorker(appContext: Context, workerParams: WorkerParameters)
 
                 // if message was persisted ok
                 if (messageUri != null) {
+                    DownloadManager.setDownloaded(locationUrl)
+
                     // Received, whatever is decided about it below: a message blocked or filtered
                     // out here and left unacknowledged would be pushed again by the carrier
                     sendAcknowledgeInd(applicationContext, subscriptionId, notificationInd)
@@ -273,9 +272,10 @@ class ReceiveMmsWorker(appContext: Context, workerParams: WorkerParameters)
                     }
                 }
             }
-            else Timber.e("empty mms data")
-        } catch (e: FileNotFoundException) {
-            Timber.e("file not found: ${e.message}")
+            else {
+                Timber.e("empty mms data")
+                RetryMmsDownloadWorker.schedule(applicationContext, extraUri.toUri(), subscriptionId)
+            }
         } catch (e: IOException) {
             Timber.e("io exception: ${e.message}")
         } catch (e: Exception) {

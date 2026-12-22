@@ -44,8 +44,6 @@ import com.google.android.mms.util_alt.SqliteWrapper;
 import com.klinker.android.send_message.Settings;
 import com.klinker.android.send_message.SmsManagerFactory;
 import timber.log.Timber;
-import java.util.HashSet;
-import java.util.Set;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 
@@ -73,7 +71,6 @@ public class PushReceiver extends BroadcastReceiver {
      */
     private static final boolean GROUP_MMS = true;
 
-    private static Set<String> downloadedUrls = new HashSet<String>();
     private static final ExecutorService PUSH_RECEIVER_EXECUTOR = Executors.newSingleThreadExecutor();
 
     @Override
@@ -173,11 +170,10 @@ public class PushReceiver extends BroadcastReceiver {
                         }
                     }
 
-                    if (downloadedUrls.contains(location)) {
+                    if (DownloadManager.isDownloaded(location)) {
                         Timber.v("already added this download, don't download again");
+                        SqliteWrapper.delete(context, cr, uri, null, null);
                         return;
-                    } else {
-                        downloadedUrls.add(location);
                     }
 
                     DownloadManager.getInstance().downloadMultimediaMessage(context, location, uri, subId);
