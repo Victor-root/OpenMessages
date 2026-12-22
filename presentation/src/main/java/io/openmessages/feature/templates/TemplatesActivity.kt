@@ -61,6 +61,9 @@ class TemplatesActivity : ThemedActivity(), TemplatesView {
     /** Body of the template awaiting a recipient, held between the picker launch and its result. */
     private var pendingTemplateBody: String? = null
 
+    /** What the editor holds while it is open, to open it again as it was after a rotation */
+    private var editorContent: (() -> Bundle)? = null
+
     private val recipientPicker = registerForActivityResult(StartActivityForResult()) { result ->
         val body = pendingTemplateBody
         pendingTemplateBody = null
@@ -105,19 +108,38 @@ class TemplatesActivity : ThemedActivity(), TemplatesView {
                 binding.add.setBackgroundTint(theme.theme)
                 binding.add.setTint(theme.textPrimary)
             }
+
+        pendingTemplateBody = savedInstanceState?.getString(KEY_PENDING_BODY)
+        savedInstanceState?.getBundle(KEY_EDITOR)?.let { content ->
+            openEditor(
+                content.getLong(KEY_ID).takeIf { content.containsKey(KEY_ID) },
+                content.getString(KEY_TITLE).orEmpty(),
+                content.getString(EXTRA_BODY).orEmpty()
+            )
+        }
+    }
+
+    override fun onSaveInstanceState(outState: Bundle) {
+        outState.putString(KEY_PENDING_BODY, pendingTemplateBody)
+        outState.putBundle(KEY_EDITOR, editorContent?.invoke())
+        super.onSaveInstanceState(outState)
     }
 
     override fun render(state: TemplatesState) {
         templatesAdapter.data = state.templates
     }
 
-    override fun showEditor(template: Template?) {
+    override fun showEditor(template: Template?) =
+        openEditor(template?.id, template?.title.orEmpty(), template?.body.orEmpty())
+
+    /** Opens the editor on the template of that [id], or on a new one with null */
+    private fun openEditor(id: Long?, title: String, body: String) {
         val editor = TemplateEditorDialogBinding.inflate(layoutInflater)
-        editor.heading.setText(if (template == null) R.string.template_new else R.string.template_edit)
-        editor.titleField.setText(template?.title.orEmpty())
-        editor.field.setText(template?.body.orEmpty())
+        editor.heading.setText(if (id == null) R.string.template_new else R.string.template_edit)
+        editor.titleField.setText(title)
+        editor.field.setText(body)
         editor.field.setSelection(editor.field.length())
-        editor.actions.delete.isVisible = template != null
+        editor.actions.delete.isVisible = id != null
 
         val dialog = AlertDialog.Builder(this)
             .setView(editor.root)
@@ -130,12 +152,12 @@ class TemplatesActivity : ThemedActivity(), TemplatesView {
 
         editor.actions.save.setOnClickListener {
             saveTemplateIntent.onNext(
-                Triple(template?.id, editor.titleField.text.toString(), editor.field.text.toString())
+                Triple(id, editor.titleField.text.toString(), editor.field.text.toString())
             )
             dialog.dismiss()
         }
         editor.actions.delete.setOnClickListener {
-            template?.let { deleteTemplateIntent.onNext(it.id) }
+            id?.let(deleteTemplateIntent::onNext)
             dialog.dismiss()
         }
         editor.actions.cancel.setOnClickListener { dialog.dismiss() }
@@ -144,7 +166,16 @@ class TemplatesActivity : ThemedActivity(), TemplatesView {
         editor.field.requestFocus()
         dialog.window?.setSoftInputMode(WindowManager.LayoutParams.SOFT_INPUT_STATE_ALWAYS_VISIBLE)
         dialog.keepAboveKeyboard()
+        dialog.setOnDismissListener { editorContent = null }
         dialog.show()
+
+        editorContent = {
+            Bundle().apply {
+                id?.let { putLong(KEY_ID, it) }
+                putString(KEY_TITLE, editor.titleField.text.toString())
+                putString(EXTRA_BODY, editor.field.text.toString())
+            }
+        }
     }
 
     override fun finishActivity() {
@@ -169,6 +200,11 @@ class TemplatesActivity : ThemedActivity(), TemplatesView {
         /** When true, tapping a template returns it (via setResult) instead of opening the composer. */
         const val EXTRA_PICK = "pick"
         const val EXTRA_BODY = "body"
+
+        private const val KEY_PENDING_BODY = "pendingBody"
+        private const val KEY_EDITOR = "editor"
+        private const val KEY_ID = "id"
+        private const val KEY_TITLE = "title"
     }
 
 }

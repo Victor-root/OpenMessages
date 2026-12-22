@@ -103,6 +103,7 @@ class ScheduledMessageAdapter @Inject constructor(
 
         holder.binding.date.text = dateFormatter.getScheduledTimestamp(message.date)
         holder.binding.body.text = message.body
+        holder.binding.body.isVisible = message.body.isNotEmpty()
 
         // update the selected/highlighted state
         holder.binding.root.isActivated = isSelected(message.id)
