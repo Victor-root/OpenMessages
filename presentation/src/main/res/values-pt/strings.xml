@@ -187,6 +187,7 @@
     <string name="message_status_sending">A enviar…</string>
     <string name="message_status_delivered">%s entregue</string>
     <string name="message_status_failed">Falha ao enviar. Toque para tentar novamente.</string>
+    <string name="message_status_undelivered">Não entregue</string>
     <string name="info_copied_address">Endereço copiado</string>
     <string name="info_name">Título da conversa</string>
     <string name="info_notifications">Notificações</string>

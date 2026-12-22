@@ -196,6 +196,7 @@
     <string name="message_status_sending">Invio in corso…</string>
     <string name="message_status_delivered">Consegnato %s</string>
     <string name="message_status_failed">Impossibile inviare. Tocca per riprovare</string>
+    <string name="message_status_undelivered">Non consegnato</string>
     <string name="info_copied_address">Indirizzo copiato</string>
     <string name="info_name">Titolo della conversazione</string>
     <string name="info_notifications">Notifiche</string>

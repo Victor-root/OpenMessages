@@ -185,6 +185,7 @@
     <string name="message_status_sending">Küldés…</string>
     <string name="message_status_delivered">Kézbesítve %s</string>
     <string name="message_status_failed">Sikertelen küldés. Koppintson az újraküldésre</string>
+    <string name="message_status_undelivered">Nem kézbesített</string>
     <string name="info_copied_address">Cím másolva</string>
     <string name="info_name">Beszélgetés témája</string>
     <string name="info_notifications">Értesítések</string>

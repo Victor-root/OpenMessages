@@ -239,6 +239,7 @@
     <string name="message_status_sending">正在發送…</string>
     <string name="message_status_delivered">已傳遞 %s</string>
     <string name="message_status_failed">發送失敗，點擊重試</string>
+    <string name="message_status_undelivered">未能傳遞</string>
     <string name="message_body_too_long_to_display">⚠ 訊息過長。請複製或儲存以查看全文</string>
     <string name="conversation_menu">對話選項</string>
     <string name="conversation_menu_media">查看所有媒體</string>

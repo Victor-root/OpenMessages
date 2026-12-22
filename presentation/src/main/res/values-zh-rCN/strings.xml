@@ -213,6 +213,7 @@
     <string name="message_status_sending">正在发送...</string>
     <string name="message_status_delivered">已送达 %s</string>
     <string name="message_status_failed">发送失败。点击再试一次</string>
+    <string name="message_status_undelivered">未送达</string>
     <string name="message_body_too_long_to_display">⚠ 消息过长。请复制或保存以查看全文</string>
     <string name="conversation_menu">对话选项</string>
     <string name="conversation_menu_media">查看所有媒体</string>

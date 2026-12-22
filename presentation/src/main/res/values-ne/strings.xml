@@ -246,6 +246,7 @@
     <string name="message_status_sending">पठाउँदै…</string>
     <string name="message_status_delivered">पुग्यो %s</string>
     <string name="message_status_failed">पठाउन सकिएन। फेरि प्रयास गर्न थिच्नुहोस्</string>
+    <string name="message_status_undelivered">पुगेन</string>
     <string name="message_body_too_long_to_display">⚠ सन्देश लामो छ। पूरा पाठका लागि प्रतिलिपि वा सुरक्षित गर्नुहोस्</string>
     <string name="conversation_menu">कुराकानीका विकल्पहरू</string>
     <string name="conversation_menu_media">सबै मिडिया हेर्नुहोस्</string>

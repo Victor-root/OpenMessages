@@ -252,6 +252,7 @@
     <string name="message_status_sending">Enviando…</string>
     <string name="message_status_delivered">Entregue %s</string>
     <string name="message_status_failed">Falha ao enviar. Toque para tentar novamente</string>
+    <string name="message_status_undelivered">Não entregue</string>
     <string name="message_body_too_long_to_display">⚠ Mensagem longa. Copie ou salve para ver o texto completo</string>
     <string name="conversation_menu">Opções da conversa</string>
     <string name="conversation_menu_media">Ver todas as mídias</string>

@@ -193,6 +193,7 @@
     <string name="message_status_sending">Отправка…</string>
     <string name="message_status_delivered">Доставлено %s</string>
     <string name="message_status_failed">Не удалось отправить. Нажмите, чтобы попробовать ещё раз</string>
+    <string name="message_status_undelivered">Не доставлено</string>
     <string name="info_copied_address">Адрес скопирован</string>
     <string name="info_name">Название разговора</string>
     <string name="info_notifications">Уведомления</string>

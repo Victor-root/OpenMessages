@@ -246,6 +246,7 @@
     <string name="message_status_sending">بھیجا جا رہا ہے…</string>
     <string name="message_status_delivered">پہنچ گیا %s</string>
     <string name="message_status_failed">بھیجا نہیں جا سکا۔ دوبارہ کوشش کے لیے ٹیپ کریں</string>
+    <string name="message_status_undelivered">نہیں پہنچا</string>
     <string name="message_body_too_long_to_display">⚠ پیغام لمبا ہے۔ پورا متن دیکھنے کے لیے کاپی یا محفوظ کریں</string>
     <string name="conversation_menu">گفتگو کے اختیارات</string>
     <string name="conversation_menu_media">تمام میڈیا دیکھیں</string>

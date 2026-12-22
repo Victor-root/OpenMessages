@@ -181,6 +181,7 @@
     <string name="message_status_sending">Đang gửi…</string>
     <string name="message_status_delivered">Đã chuyển %s</string>
     <string name="message_status_failed">Gửi thất bại. Bấm để thử lại lần nữa</string>
+    <string name="message_status_undelivered">Chưa chuyển đến</string>
     <string name="info_copied_address">Địa chỉ đã được sao chép</string>
     <string name="info_name">Tiêu đề cuộc trò chuyện</string>
     <string name="info_notifications">Thông báo</string>

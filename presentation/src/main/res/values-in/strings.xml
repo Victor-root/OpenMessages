@@ -239,6 +239,7 @@
     <string name="message_status_sending">Mengirim…</string>
     <string name="message_status_delivered">%s terkirim</string>
     <string name="message_status_failed">Gagal mengirim. Ketuk untuk mencoba lagi</string>
+    <string name="message_status_undelivered">Tidak terkirim</string>
     <string name="message_body_too_long_to_display">⚠ Pesan panjang. Salin atau Simpan untuk melihat teks lengkap</string>
     <string name="conversation_menu">Opsi percakapan</string>
     <string name="conversation_menu_media">Lihat semua media</string>

@@ -253,6 +253,7 @@
     <string name="message_status_sending">Slanje…</string>
     <string name="message_status_delivered">Isporučeno %s</string>
     <string name="message_status_failed">Slanje nije uspjelo. Dodirnite da biste pokušali ponovno</string>
+    <string name="message_status_undelivered">Nije isporučeno</string>
     <string name="message_body_too_long_to_display">⚠ Poruka je duga. Kopirajte ili spremite za cijeli tekst</string>
     <string name="conversation_menu">Opcije razgovora</string>
     <string name="conversation_menu_media">Prikaži sve medije</string>

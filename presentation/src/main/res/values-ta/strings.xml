@@ -246,6 +246,7 @@
     <string name="message_status_sending">அனுப்புகிறது…</string>
     <string name="message_status_delivered">%s வழங்கப்பட்டது</string>
     <string name="message_status_failed">அனுப்பப்படவில்லை. மீண்டும் முயல தட்டு</string>
+    <string name="message_status_undelivered">வழங்கப்படவில்லை</string>
     <string name="message_body_too_long_to_display">⚠ செய்தி நீளமானது. முழு உரைக்கு நகலெடு அல்லது சேமி</string>
     <string name="conversation_menu">உரையாடல் விருப்பங்கள்</string>
     <string name="conversation_menu_media">எல்லா மீடியாவையும் பார்</string>

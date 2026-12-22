@@ -875,7 +875,7 @@ open class MessageRepositoryImpl @Inject constructor(
         val message = getMessage(messageId) ?: return
 
         // Update the message in the database
-        dao.setBoxId(message.id, when (message.isSms()) {
+        dao.setSending(message.id, when (message.isSms()) {
             true -> Sms.MESSAGE_TYPE_OUTBOX
             false -> Mms.MESSAGE_BOX_OUTBOX
         })
@@ -884,7 +884,10 @@ open class MessageRepositoryImpl @Inject constructor(
         context.contentResolver.update(
             message.getUri(),
             when (message.isSms()) {
-                true -> contentValuesOf(Sms.TYPE to Sms.MESSAGE_TYPE_OUTBOX)
+                true -> contentValuesOf(
+                    Sms.TYPE to Sms.MESSAGE_TYPE_OUTBOX,
+                    Sms.STATUS to Sms.STATUS_NONE
+                )
                 false -> contentValuesOf(Mms.MESSAGE_BOX to Mms.MESSAGE_BOX_OUTBOX)
             },
             null,
@@ -1000,6 +1003,9 @@ open class MessageRepositoryImpl @Inject constructor(
         Timber.v("mark message id $messageId as delivered")
 
         val message = getMessage(messageId) ?: return
+
+        // Each part of a long SMS has its own report: one that never arrived leaves it undelivered
+        if (message.isDeliveryFailed()) return
 
         // Read the clock once: the two stores must record the same instant, not two
         // readings a few milliseconds apart (see insertReceivedSms).

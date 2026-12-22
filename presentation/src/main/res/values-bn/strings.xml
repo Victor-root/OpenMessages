@@ -246,6 +246,7 @@
     <string name="message_status_sending">পাঠানো হচ্ছে…</string>
     <string name="message_status_delivered">প্রেরিত হয়েছে: %s</string>
     <string name="message_status_failed">পাঠাতে ব্যর্থ। আবার চেষ্টা করতে টিপ দাও</string>
+    <string name="message_status_undelivered">পৌঁছায়নি</string>
     <string name="message_body_too_long_to_display">⚠ বার্তাটি লম্বা। পুরো লেখার জন্য কপি বা সংরক্ষণ করো</string>
     <string name="conversation_menu">আলাপের বিকল্প</string>
     <string name="conversation_menu_media">সব মিডিয়া দেখো</string>

@@ -246,6 +246,7 @@
     <string name="message_status_sending">Ipinapadala…</string>
     <string name="message_status_delivered">Naihatid %s</string>
     <string name="message_status_failed">Hindi naipadala. I-tap para subukang muli</string>
+    <string name="message_status_undelivered">Hindi naihatid</string>
     <string name="message_body_too_long_to_display">⚠ Mahaba ang mensahe. Kopyahin o I-save para makita ang buong text</string>
     <string name="conversation_menu">Mga opsyon sa usapan</string>
     <string name="conversation_menu_media">Tingnan lahat ng media</string>

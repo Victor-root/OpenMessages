@@ -181,6 +181,7 @@
     <string name="message_status_sending">正在傳送…</string>
     <string name="message_status_delivered">已傳遞 %s</string>
     <string name="message_status_failed">傳送失敗，點擊重試</string>
+    <string name="message_status_undelivered">未能傳遞</string>
     <string name="info_copied_address">已複製位址</string>
     <string name="info_name">對話標題</string>
     <string name="info_notifications">通知</string>

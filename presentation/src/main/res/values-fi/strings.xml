@@ -246,6 +246,7 @@
     <string name="message_status_sending">Lähetetään…</string>
     <string name="message_status_delivered">Toimitettu: %s</string>
     <string name="message_status_failed">Lähettäminen epäonnistui. Yritä uudelleen napauttamalla</string>
+    <string name="message_status_undelivered">Ei toimitettu</string>
     <string name="message_body_too_long_to_display">⚠ Viesti on pitkä. Kopioi tai tallenna nähdäksesi koko tekstin</string>
     <string name="conversation_menu">Keskustelun asetukset</string>
     <string name="conversation_menu_media">Näytä kaikki mediat</string>

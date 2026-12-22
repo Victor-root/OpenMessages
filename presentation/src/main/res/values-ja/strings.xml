@@ -236,6 +236,7 @@
     <string name="message_status_sending">送信中…</string>
     <string name="message_status_delivered">%s を配信しました</string>
     <string name="message_status_failed">送信に失敗しました。タップすると、もう一度やり直します</string>
+    <string name="message_status_undelivered">配信されませんでした</string>
     <string name="message_body_too_long_to_display">⚠ 長いメッセージです。全文はコピーまたは保存してください</string>
     <string name="conversation_menu">会話のオプション</string>
     <string name="conversation_menu_media">すべてのメディアを表示</string>

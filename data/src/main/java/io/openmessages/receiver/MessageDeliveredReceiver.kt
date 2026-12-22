@@ -22,6 +22,7 @@ import android.app.Activity
 import android.content.BroadcastReceiver
 import android.content.Context
 import android.content.Intent
+import android.provider.Telephony.Sms
 import android.telephony.SmsMessage
 import dagger.android.AndroidInjection
 import io.openmessages.data.BuildConfig
@@ -50,26 +51,25 @@ class MessageDeliveredReceiver : BroadcastReceiver() {
 
                 Timber.v("resultcode: ${pendingResult.resultCode}")
 
-                // What the carrier's report itself says, to compare with the result code above:
-                // 0 delivered, 32 to 63 still being tried, 64 and over given up on
-                if (BuildConfig.DEBUG) {
-                    val status = tryOrNull(false) {
-                        intent.getByteArrayExtra("pdu")?.let { pdu ->
-                            SmsMessage.createFromPdu(pdu, intent.getStringExtra("format")).status
-                        }
+                // Android passes every report on as a success, so what became of the message is only
+                // told by the report itself
+                val status = tryOrNull(false) {
+                    intent.getByteArrayExtra("pdu")?.let { pdu ->
+                        SmsMessage.createFromPdu(pdu, intent.getStringExtra("format")).status
                     }
-                    Timber.v("delivery report of message $messageId: status $status")
-                }
+                } ?: if (resultCode == Activity.RESULT_OK) Sms.STATUS_COMPLETE else Sms.STATUS_FAILED
 
-                when (pendingResult.resultCode) {
-                    // TODO notify about delivery
-                    Activity.RESULT_OK -> markDelivered.execute(messageId) { pendingResult.finish() }
+                if (BuildConfig.DEBUG) Timber.v("delivery report of message $messageId: status $status")
 
-                    // TODO notify about delivery failure
-                    else ->
-                        markDeliveryFailed.execute(MarkDeliveryFailed.Params(messageId, resultCode)) {
-                            pendingResult.finish()
-                        }
+                when {
+                    status < Sms.STATUS_PENDING -> markDelivered.execute(messageId) { pendingResult.finish() }
+
+                    // The carrier is still trying, and will report again
+                    status < Sms.STATUS_FAILED -> pendingResult.finish()
+
+                    else -> markDeliveryFailed.execute(MarkDeliveryFailed.Params(messageId, status)) {
+                        pendingResult.finish()
+                    }
                 }
             } ?: let { Timber.e("couldn't get message id") }
     }

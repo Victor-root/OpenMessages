@@ -224,6 +224,7 @@
     <string name="message_status_sending">Skickar…</string>
     <string name="message_status_delivered">Levererade %s</string>
     <string name="message_status_failed">Misslyckades med att skicka. Knacka för att försöka igen</string>
+    <string name="message_status_undelivered">Inte levererat</string>
     <string name="message_body_too_long_to_display">⚠ Meddelandet är långt. Kopiera eller spara för hela texten</string>
     <string name="conversation_menu">Konversationsalternativ</string>
     <string name="conversation_menu_media">Visa all media</string>

@@ -19,6 +19,7 @@
 package io.openmessages.database
 
 import android.database.Cursor
+import android.provider.Telephony.Sms
 import androidx.room.Dao
 import androidx.room.Insert
 import androidx.room.OnConflictStrategy
@@ -284,6 +285,10 @@ abstract class MessageDao {
 
     @Query("UPDATE message SET boxId = :boxId WHERE id = :id")
     abstract fun setBoxId(id: Long, boxId: Int)
+
+    /** A message sent again no longer stands where its former attempt left it */
+    @Query("UPDATE message SET boxId = :boxId, deliveryStatus = ${Sms.STATUS_NONE} WHERE id = :id")
+    abstract fun setSending(id: Long, boxId: Int)
 
     @Query("UPDATE message SET boxId = :boxId, errorCode = :errorCode WHERE id = :id")
     abstract fun setFailed(id: Long, boxId: Int, errorCode: Int)

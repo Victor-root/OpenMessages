@@ -260,6 +260,7 @@
     <string name="message_status_sending">Odosiela sa…</string>
     <string name="message_status_delivered">Doručené %s</string>
     <string name="message_status_failed">Odoslanie zlyhalo. Klepnutím skúste znovu</string>
+    <string name="message_status_undelivered">Nedoručené</string>
     <string name="message_body_too_long_to_display">⚠ Správa je dlhá. Celý text získate cez Kopírovať alebo Uložiť</string>
     <string name="conversation_menu">Možnosti konverzácie</string>
     <string name="conversation_menu_media">Zobraziť všetky médiá</string>

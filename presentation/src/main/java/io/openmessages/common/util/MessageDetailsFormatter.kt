@@ -19,7 +19,6 @@
 package io.openmessages.common.util
 
 import android.content.Context
-import android.provider.Telephony
 import com.google.android.mms.pdu_alt.EncodedStringValue
 import com.google.android.mms.pdu_alt.MultimediaMessagePdu
 import com.google.android.mms.pdu_alt.PduPersister
@@ -91,14 +90,16 @@ class MessageDetailsFormatter @Inject constructor(
             ?.let(builder::appendLine)
 
         message.dateSent
-            .takeIf { it > 0 && message.isMe() }
+            .takeIf { it > 0 && message.isMe() && message.isDelivered() }
             ?.let(dateFormatter::getDetailedTimestamp)
             ?.let { context.getString(R.string.compose_details_delivered, it) }
             ?.let(builder::appendLine)
 
+        if (message.isDeliveryFailed()) builder.appendLine(context.getString(R.string.message_status_undelivered))
+
         // Android stores -1 for a message without an error, and keeps the code of a failure once
         // the message went out after all
-        val failed = message.isFailedMessage() || message.deliveryStatus == Telephony.Sms.STATUS_FAILED
+        val failed = message.isFailedMessage() || message.isDeliveryFailed()
         message.errorCode
             .takeIf { it > 0 && message.isSms() && failed }
             ?.let { context.getString(R.string.compose_details_error_code, it) }

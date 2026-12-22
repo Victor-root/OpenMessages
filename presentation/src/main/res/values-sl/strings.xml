@@ -260,6 +260,7 @@
     <string name="message_status_sending">Pošiljanje…</string>
     <string name="message_status_delivered">Dostavljeno %s</string>
     <string name="message_status_failed">Napaka pri pošiljanju. Pritisni za ponovni poskus</string>
+    <string name="message_status_undelivered">Ni dostavljeno</string>
     <string name="message_body_too_long_to_display">⚠ Sporočilo je dolgo. Za celotno besedilo ga kopirajte ali shranite</string>
     <string name="conversation_menu">Možnosti pogovora</string>
     <string name="conversation_menu_media">Prikaži vso predstavnost</string>

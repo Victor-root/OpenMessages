@@ -246,6 +246,7 @@
     <string name="message_status_sending">Afsender…</string>
     <string name="message_status_delivered">Leveret %s</string>
     <string name="message_status_failed">Mislykkedes at afsende. Tryk for at forsøge igen</string>
+    <string name="message_status_undelivered">Ikke leveret</string>
     <string name="message_body_too_long_to_display">⚠ Beskeden er lang. Kopiér eller gem for at se hele teksten</string>
     <string name="conversation_menu">Samtaleindstillinger</string>
     <string name="conversation_menu_media">Se alle medier</string>

@@ -197,6 +197,7 @@
     <string name="message_status_sending">Verzenden…</string>
     <string name="message_status_delivered">Afgeleverd %s</string>
     <string name="message_status_failed">Fout bij verzenden. Tik om opnieuw te proberen</string>
+    <string name="message_status_undelivered">Niet afgeleverd</string>
     <string name="info_copied_address">Adres gekopieerd</string>
     <string name="info_name">Titel van conversatie</string>
     <string name="info_notifications">Notificaties</string>

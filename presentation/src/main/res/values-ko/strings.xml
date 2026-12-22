@@ -239,6 +239,7 @@
     <string name="message_status_sending">전송 중...</string>
     <string name="message_status_delivered">%s 전송됨</string>
     <string name="message_status_failed">전송 실패, 눌러서 다시 시도하세요</string>
+    <string name="message_status_undelivered">전달되지 않음</string>
     <string name="message_body_too_long_to_display">⚠ 긴 메시지입니다. 전체 내용은 복사하거나 저장하세요</string>
     <string name="conversation_menu">대화 옵션</string>
     <string name="conversation_menu_media">모든 미디어 보기</string>

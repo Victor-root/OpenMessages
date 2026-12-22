@@ -228,6 +228,7 @@
     <string name="message_status_sending">അയയ്ക്കുന്നു…</string>
     <string name="message_status_delivered">%s-ന് ഡെലിവർ ചെയ്തു</string>
     <string name="message_status_failed">അയയ്ക്കാനായില്ല. വീണ്ടും ശ്രമിക്കാൻ ടാപ്പ് ചെയ്യുക</string>
+    <string name="message_status_undelivered">ഡെലിവർ ചെയ്തില്ല</string>
     <string name="message_body_too_long_to_display">⚠ സന്ദേശം ദൈർഘ്യമേറിയതാണ്. പൂർണ്ണ ടെക്സ്റ്റിനായി പകർത്തുകയോ സംരക്ഷിക്കുകയോ ചെയ്യുക</string>
     <string name="conversation_menu">സംഭാഷണ ഓപ്ഷനുകൾ</string>
     <string name="conversation_menu_media">എല്ലാ മീഡിയയും കാണുക</string>

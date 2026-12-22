@@ -253,6 +253,7 @@
     <string name="message_status_sending">Se trimite…</string>
     <string name="message_status_delivered">Livrat %s</string>
     <string name="message_status_failed">Trimitere eșuată. Atinge pentru a încerca din nou</string>
+    <string name="message_status_undelivered">Nelivrat</string>
     <string name="message_body_too_long_to_display">⚠ Mesajul este lung. Copiază-l sau salvează-l pentru textul complet</string>
     <string name="conversation_menu">Opțiuni conversație</string>
     <string name="conversation_menu_media">Vezi toate fișierele media</string>

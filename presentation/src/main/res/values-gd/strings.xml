@@ -260,6 +260,7 @@
     <string name="message_status_sending">Ga cur…</string>
     <string name="message_status_delivered">Air a lìbhrigeadh %s</string>
     <string name="message_status_failed">Cha deach a cur. Thoir gnogag airson feuchainn ris a-rithist</string>
+    <string name="message_status_undelivered">Cha deach a lìbhrigeadh</string>
     <string name="message_body_too_long_to_display">⚠ Tha an teachdaireachd fada. Dèan lethbhreac no sàbhail i airson an teacsa slàn</string>
     <string name="conversation_menu">Roghainnean a’ chòmhraidh</string>
     <string name="conversation_menu_media">Seall a h-uile meadhan</string>

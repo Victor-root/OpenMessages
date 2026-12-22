@@ -174,6 +174,9 @@ data class Message(
         return isDeliveredMms || isDeliveredSms
     }
 
+    /** Sent, but reported by the carrier as never having reached its recipient */
+    fun isDeliveryFailed(): Boolean = isSms() && deliveryStatus == Sms.STATUS_FAILED
+
     fun isFailedMessage(): Boolean {
         val isFailedMms = isMms() && (errorType >= MmsSms.ERR_TYPE_GENERIC_PERMANENT || boxId == Mms.MESSAGE_BOX_FAILED)
         val isFailedSms = isSms() && boxId == Sms.MESSAGE_TYPE_FAILED

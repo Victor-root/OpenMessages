@@ -233,6 +233,7 @@
     <string name="message_status_sending">Wysyłanie…</string>
     <string name="message_status_delivered">Dostarczono %s</string>
     <string name="message_status_failed">Nie udało się wysłać wiadomości. Dotknij, aby spróbować ponownie</string>
+    <string name="message_status_undelivered">Nie dostarczono</string>
     <string name="info_copied_address">Adres został skopiowany</string>
     <string name="info_name">Tytuł rozmowy</string>
     <string name="info_notifications">Powiadomienia</string>

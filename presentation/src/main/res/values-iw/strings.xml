@@ -259,6 +259,7 @@
     <string name="message_status_sending">שולח…</string>
     <string name="message_status_delivered">%s נמסרה</string>
     <string name="message_status_failed">השליחה נכשלה. הקש כדי לנסות שוב</string>
+    <string name="message_status_undelivered">לא נמסרה</string>
     <string name="message_body_too_long_to_display">⚠ ההודעה ארוכה. העתק או שמור לקבלת הטקסט המלא</string>
     <string name="conversation_menu">אפשרויות התכתבות</string>
     <string name="conversation_menu_media">כל המדיה</string>

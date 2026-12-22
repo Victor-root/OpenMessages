@@ -228,6 +228,7 @@
     <string name="message_status_sending">دەنێردرێت…</string>
     <string name="message_status_delivered">گەیشت %s</string>
     <string name="message_status_failed">ناردن سەرکەوتوو نەبوو. لێی بدە بۆ دووبارە هەوڵدانەوە</string>
+    <string name="message_status_undelivered">نەگەیشت</string>
     <string name="message_body_too_long_to_display">⚠ نامەکە درێژە. بۆ دەقی تەواو لەبەری بگرەوە یان پاشەکەوتی بکە</string>
     <string name="conversation_menu">هەڵبژاردەکانی گفتوگۆ</string>
     <string name="conversation_menu_media">بینینی هەموو میدیاکان</string>

@@ -572,7 +572,7 @@ class MessagesAdapter @Inject constructor(
 
     /**
      * The line under a bubble. Its time and state already sit in the bubble's corner, so it is kept
-     * for what the corner can't say: a failure to retry, text cut short, who wrote in a group, the
+     * for what the corner can't say: a failure to retry, a message never delivered, text cut short, who wrote in a group, the
      * time of a message with no text, and the full date and state of a message tapped open.
      */
     private fun bindStatus(
@@ -587,11 +587,12 @@ class MessagesAdapter @Inject constructor(
         statusView.apply {
             text = when {
                 message.isSending() -> context.getString(R.string.message_status_sending)
+                message.isFailedMessage() -> context.getString(R.string.message_status_failed)
+                message.isDeliveryFailed() -> context.getString(R.string.message_status_undelivered)
                 message.isDelivered() -> context.getString(
                     R.string.message_status_delivered,
                     dateFormatter.getTimestamp(message.dateSent)
                 )
-                message.isFailedMessage() -> context.getString(R.string.message_status_failed)
                 bodyTextTruncated -> context.getString(R.string.message_body_too_long_to_display)
                 incomingInGroup -> contactCache[message.address]?.let(displayNames::of)
                 !hasBody -> dateFormatter.getTimestamp(message.date)
@@ -601,7 +602,7 @@ class MessagesAdapter @Inject constructor(
             setVisible(
                 when {
                     expanded[message.id] == true -> true
-                    message.isFailedMessage() -> true
+                    message.isFailedMessage() || message.isDeliveryFailed() -> true
                     bodyTextTruncated -> true
                     expanded[message.id] == false -> false
                     incomingInGroup && next?.compareSender(message) != true -> true
@@ -617,6 +618,7 @@ class MessagesAdapter @Inject constructor(
         !message.isMe() -> null
         message.isFailedMessage() -> R.drawable.ic_error_outline_black_24dp
         message.isSending() -> R.drawable.ic_schedule_black_24dp
+        message.isDeliveryFailed() -> R.drawable.ic_cancel_black_24dp
         message.isDelivered() -> R.drawable.ic_done_all_black_24dp
         else -> R.drawable.ic_check_white_24dp
     }

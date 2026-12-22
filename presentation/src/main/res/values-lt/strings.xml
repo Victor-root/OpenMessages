@@ -260,6 +260,7 @@
     <string name="message_status_sending">Siunčiama…</string>
     <string name="message_status_delivered">Nusiųsta %s</string>
     <string name="message_status_failed">Nepavyko nusiųsti. Spausk dar kartą norint persiųsti</string>
+    <string name="message_status_undelivered">Nepristatyta</string>
     <string name="message_body_too_long_to_display">⚠ Žinutė ilga. Nukopijuokite arba išsaugokite, kad matytumėte visą tekstą</string>
     <string name="conversation_menu">Pokalbio parinktys</string>
     <string name="conversation_menu_media">Visa medija</string>

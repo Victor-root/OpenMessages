@@ -44,6 +44,7 @@ import android.os.Bundle
 import android.provider.Telephony
 import android.telephony.SmsManager
 import android.telephony.SmsMessage
+import androidx.core.app.PendingIntentCompat
 import androidx.core.content.contentValuesOf
 import androidx.core.net.toUri
 import com.android.mms.dom.smil.parser.SmilXmlSerializer
@@ -333,9 +334,9 @@ object MessageTransaction {
         )
 
         val deliveredPI =
-            if (deliveryIntent != null) PendingIntent.getBroadcast(
-                context, -id, deliveryIntent.setData(messageUri),
-                PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
+            // Mutable, as Android adds the carrier's report to it
+            if (deliveryIntent != null) PendingIntentCompat.getBroadcast(
+                context, -id, deliveryIntent.setData(messageUri), PendingIntent.FLAG_UPDATE_CURRENT, true
             )
             else null
 
