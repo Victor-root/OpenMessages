@@ -24,12 +24,14 @@ import android.content.res.ColorStateList
 import android.graphics.Typeface
 import android.net.Uri
 import android.os.Build
+import android.provider.DocumentsContract
 import android.provider.Settings
 import android.text.InputType
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import androidx.activity.result.ActivityResultLauncher
+import androidx.activity.result.contract.ActivityResultContract
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.appcompat.app.AlertDialog
 import androidx.core.view.children
@@ -149,7 +151,7 @@ class BackupController : BaseController<BackupControllerBinding, BackupView, Bac
 
     private lateinit var openDirectory: ActivityResultLauncher<Uri?>
     private lateinit var openRestoreDirectory: ActivityResultLauncher<Uri?>
-    private lateinit var openRestoreZip: ActivityResultLauncher<Array<String>>
+    private lateinit var openRestoreZip: ActivityResultLauncher<Uri?>
     private lateinit var exactAlarmSettings: ActivityResultLauncher<Intent>
 
     private var backupManagerDialog: AlertDialog? = null
@@ -174,7 +176,7 @@ class BackupController : BaseController<BackupControllerBinding, BackupView, Bac
             }
 
         openRestoreZip = themedActivity!!
-            .registerForActivityResult(ActivityResultContracts.OpenDocument()) { uri ->
+            .registerForActivityResult(OpenBackupFile()) { uri ->
                 uri?.let(restoreZipSelectedSubject::onNext)
             }
 
@@ -358,10 +360,8 @@ class BackupController : BaseController<BackupControllerBinding, BackupView, Bac
         openRestoreDirectory.launchOrTell(activity!!, initialUri)
     }
 
-    override fun selectRestoreZip() {
-        // Accept any file: third-party file managers report .zip under inconsistent MIME types, so we
-        // let the user pick freely and validate the archive when reading it.
-        openRestoreZip.launchOrTell(activity!!, arrayOf("*/*"))
+    override fun selectRestoreZip(initialUri: Uri) {
+        openRestoreZip.launchOrTell(activity!!, initialUri)
     }
 
     override fun showRestoreSourceChoice(initialUri: Uri) {
@@ -374,7 +374,7 @@ class BackupController : BaseController<BackupControllerBinding, BackupView, Bac
                 .setItems(labels) { _, which ->
                     when (which) {
                         0 -> selectRestoreFolder(initialUri)
-                        else -> selectRestoreZip()
+                        else -> selectRestoreZip(initialUri)
                     }
                 }
                 .setNegativeButton(R.string.button_cancel, null)
@@ -561,6 +561,21 @@ class BackupController : BaseController<BackupControllerBinding, BackupView, Bac
         }
 
         fun release() = setShowing(false)
+    }
+
+    /**
+     * Picks one backup file, starting from the given folder. Any file is accepted: third-party file
+     * managers report .zip under inconsistent MIME types, so the archive is validated when read.
+     */
+    private class OpenBackupFile : ActivityResultContract<Uri?, Uri?>() {
+        private val openDocument = ActivityResultContracts.OpenDocument()
+
+        override fun createIntent(context: Context, input: Uri?): Intent =
+            openDocument.createIntent(context, arrayOf("*/*"))
+                .putExtra(DocumentsContract.EXTRA_INITIAL_URI, input)
+
+        override fun parseResult(resultCode: Int, intent: Intent?): Uri? =
+            openDocument.parseResult(resultCode, intent)
     }
 
 }

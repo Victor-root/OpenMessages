@@ -111,6 +111,9 @@ class BackupRepositoryImpl @Inject constructor(
         /** How many messages a backup reads from the database at a time. */
         private const val MESSAGE_PAGE_SIZE = 500
 
+        // SMS written back at once: enough to be quick, few enough to fit in one call to the system
+        private const val SMS_BATCH_SIZE = 100
+
         /** Cache sub-folder a picked .zip backup is extracted into before it's restored. */
         private const val RESTORE_TEMP_DIR = "restore-backup"
 
@@ -1142,6 +1145,8 @@ class BackupRepositoryImpl @Inject constructor(
     private fun smsKey(address: String?, date: Long, boxId: Int, body: String?) =
             "${address.orEmpty()}|$date|$boxId|${body.orEmpty()}"
 
+    private fun smsKey(message: BackupMessage) = smsKey(message.address, message.date, message.type, message.body)
+
     /**
      * Same for an MMS, keyed on thread, timestamp (the provider stores seconds) and direction. The
      * thread matters: sending one MMS to several people individually produces messages sharing a
@@ -1210,51 +1215,17 @@ class BackupRepositoryImpl @Inject constructor(
         val existingSms = existingSmsKeys()
         val existingMms = existingMmsKeys()
 
-        backup.messages.forEachIndexed { index, message ->
+        backup.messages.chunked(SMS_BATCH_SIZE).forEachIndexed { index, batch ->
             if (stopFlag) {
                 stopFlag = false
                 return null
             }
 
-            // Update the progress
-            restoreProgress.onNext(BackupRepository.Progress.Running(total, index))
+            restoreProgress.onNext(BackupRepository.Progress.Running(total, index * SMS_BATCH_SIZE))
 
-            val key = smsKey(message.address, message.date, message.type, message.body)
-            if (!existingSms.add(key)) {
-                skippedCount++
-                return@forEachIndexed
-            }
-
-            try {
-                val values = contentValuesOf(
-                        Telephony.Sms.TYPE to message.type,
-                        Telephony.Sms.ADDRESS to message.address,
-                        Telephony.Sms.DATE to message.date,
-                        Telephony.Sms.DATE_SENT to message.dateSent,
-                        Telephony.Sms.READ to message.read,
-                        Telephony.Sms.SEEN to 1,
-                        Telephony.Sms.STATUS to message.status,
-                        Telephony.Sms.BODY to message.body,
-                        Telephony.Sms.PROTOCOL to message.protocol,
-                        Telephony.Sms.SERVICE_CENTER to message.serviceCenter,
-                        Telephony.Sms.LOCKED to message.locked
-                )
-
-                if (prefs.canUseSubId.get()) {
-                    values.put(Telephony.Sms.SUBSCRIPTION_ID, message.subId)
-                }
-
-                message.recipients?.takeIf { it.isNotEmpty() }?.let { recipients ->
-                    values.put(Telephony.Sms.THREAD_ID, TelephonyCompat.getOrCreateThreadId(context, recipients))
-                }
-
-                if (context.contentResolver.insert(Telephony.Sms.CONTENT_URI, values) == null) {
-                    errorCount++
-                }
-            } catch (e: Exception) {
-                Timber.w(e)
-                errorCount++
-            }
+            val missing = batch.filter { message -> existingSms.add(smsKey(message)) }
+            skippedCount += batch.size - missing.size
+            errorCount += restoreSmsBatch(missing)
         }
 
         backup.mms.forEachIndexed { index, mms ->
@@ -1282,6 +1253,56 @@ class BackupRepositoryImpl @Inject constructor(
 
         syncRestoredMessages()
         return BackupRepository.Progress.Finished(errorCount, total)
+    }
+
+    /**
+     * Writes these SMS at once: the system tells every app about each write, which one by one takes
+     * longer than the writes themselves. Returns how many could not be written.
+     */
+    private fun restoreSmsBatch(messages: List<BackupMessage>): Int {
+        if (messages.isEmpty()) return 0
+
+        return try {
+            val values = messages.map(::smsValues).toTypedArray()
+            messages.size - context.contentResolver.bulkInsert(Telephony.Sms.CONTENT_URI, values)
+        } catch (e: Exception) {
+            Timber.w(e)
+            val written = existingSmsKeys()
+            messages.filterNot { message -> smsKey(message) in written }.count { message -> !restoreSms(message) }
+        }
+    }
+
+    private fun restoreSms(message: BackupMessage): Boolean = try {
+        context.contentResolver.insert(Telephony.Sms.CONTENT_URI, smsValues(message)) != null
+    } catch (e: Exception) {
+        Timber.w(e)
+        false
+    }
+
+    private fun smsValues(message: BackupMessage): ContentValues {
+        val values = contentValuesOf(
+                Telephony.Sms.TYPE to message.type,
+                Telephony.Sms.ADDRESS to message.address,
+                Telephony.Sms.DATE to message.date,
+                Telephony.Sms.DATE_SENT to message.dateSent,
+                Telephony.Sms.READ to message.read,
+                Telephony.Sms.SEEN to 1,
+                Telephony.Sms.STATUS to message.status,
+                Telephony.Sms.BODY to message.body,
+                Telephony.Sms.PROTOCOL to message.protocol,
+                Telephony.Sms.SERVICE_CENTER to message.serviceCenter,
+                Telephony.Sms.LOCKED to message.locked
+        )
+
+        if (prefs.canUseSubId.get()) {
+            values.put(Telephony.Sms.SUBSCRIPTION_ID, message.subId)
+        }
+
+        message.recipients?.takeIf { it.isNotEmpty() }?.let { recipients ->
+            values.put(Telephony.Sms.THREAD_ID, TelephonyCompat.getOrCreateThreadId(context, recipients))
+        }
+
+        return values
     }
 
     /**

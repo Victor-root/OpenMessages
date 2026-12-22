@@ -92,7 +92,7 @@ interface BackupView : ControllerView<BackupState> {
 
     fun selectFolder(initialUri: Uri)
     fun selectRestoreFolder(initialUri: Uri)
-    fun selectRestoreZip()
+    fun selectRestoreZip(initialUri: Uri)
 
     /** Lets the user choose whether to restore from a folder or a .zip file. */
     fun showRestoreSourceChoice(initialUri: Uri)
