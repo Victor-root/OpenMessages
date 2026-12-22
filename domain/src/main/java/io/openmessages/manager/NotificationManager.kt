@@ -38,7 +38,8 @@ interface NotificationManager {
 
     fun getNotificationForBackup(): NotificationCompat.Builder
 
-    fun cancel(i: Int)
+    /** Removes the notification of a message of [threadId] that failed */
+    fun cancelFailed(threadId: Long)
 
     /**
      * Removes the notification of [threadId] once the user has replied to it from its Reply action

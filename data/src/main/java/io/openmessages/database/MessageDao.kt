@@ -291,9 +291,6 @@ abstract class MessageDao {
     @Query("UPDATE message SET parentId = :parentId WHERE id = :id")
     abstract fun setParentId(id: Long, parentId: Long?)
 
-    @Query("SELECT parentId FROM message WHERE id = :id")
-    abstract fun getParentId(id: Long): Long?
-
     /** The copies the message with [parentId] was sent as, one per recipient */
     @Query("SELECT * FROM message WHERE parentId = :parentId")
     abstract fun getCopies(parentId: Long): List<Message>

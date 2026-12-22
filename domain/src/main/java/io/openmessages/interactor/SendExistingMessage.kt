@@ -19,21 +19,26 @@
 package io.openmessages.interactor
 
 import io.openmessages.manager.NotificationManager
+import io.openmessages.repository.ConversationRepository
 import io.openmessages.repository.MessageRepository
 import io.reactivex.rxjava3.core.Flowable
 import javax.inject.Inject
 
 class SendExistingMessage @Inject constructor(
+    private val conversationRepo: ConversationRepository,
     private val messageRepo: MessageRepository,
     private val notificationManager: NotificationManager
 ) : Interactor<Long>() {
     override fun buildObservable(params: Long): Flowable<Long> =
         Flowable.just(params)
             .doOnNext { messageId ->
-                val message = messageRepo.getMessage(messageId)
-                messageRepo.sendMessage(messageId)
+                // Sent to several people separately, it failed in the conversation of each of them
+                (listOfNotNull(messageRepo.getMessage(messageId)) + messageRepo.getCopies(messageId))
+                    .forEach { message -> notificationManager.cancelFailed(message.threadId) }
 
-                val threadId = message!!.threadId
-                notificationManager.cancel(threadId.toInt() + 100000)
+                // An MMS is sent again as a new message in place of the failed one, which its
+                // conversation has to be pointed at to stay in the list
+                val sent = messageRepo.sendMessage(messageId)
+                conversationRepo.updateConversations(sent.map { message -> message.threadId }.distinct())
             }
 }

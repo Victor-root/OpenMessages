@@ -822,6 +822,8 @@ open class MessageRepositoryImpl @Inject constructor(
         return sendMessage(message)
     }
 
+    override fun getCopies(messageId: Long) = dao.getCopies(messageId)
+
     override fun cancelDelayedSmsAlarm(messageId: Long) =
         (context.getSystemService(Context.ALARM_SERVICE) as AlarmManager)
             .cancel(getIntentForDelayedSms(messageId))

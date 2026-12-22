@@ -90,6 +90,9 @@ class NotificationManagerImpl @Inject constructor(
         const val RECEIVING_WORKER_CHANNEL_ID = "notifications_receiving_worker"
         private const val DIRECT_REPLY_DISMISS_DELAY_MS = 1000L
 
+        /** Sets the notification of a failed message apart from the one of its conversation */
+        private const val FAILED_NOTIFICATION_OFFSET = 100000
+
         val MARK_TYPE_COUNT = MessageMarkReceiver.MarkType.values().size
 
         val VIBRATE_PATTERN = longArrayOf(0, 200, 0, 200)
@@ -129,22 +132,24 @@ class NotificationManagerImpl @Inject constructor(
      * Updates the notification for a particular conversation
      */
     override fun update(threadId: Long) {
-        // If notifications are disabled, don't do anything
+        val messages = messageRepo.getUnreadUnseenMessages(threadId)
+
+        // If there are no messages to be displayed, make sure that the notification is dismissed,
+        // whether the conversation still notifies or not: it may have when this one was shown, and
+        // a failed message is notified either way
+        if (messages.isEmpty()) {
+            notificationManager.cancel(threadId.toInt())
+            cancelFailed(threadId)
+            return
+        }
+
+        // If notifications are disabled, don't show any
         if (!prefs.notifications(threadId).get()) {
             return
         }
 
         if (!permissions.hasNotifications()) {
             Timber.w("Cannot update notification because we don't have the notification permission")
-            return
-        }
-
-        val messages = messageRepo.getUnreadUnseenMessages(threadId)
-
-        // If there are no messages to be displayed, make sure that the notification is dismissed
-        if (messages.isEmpty()) {
-            notificationManager.cancel(threadId.toInt())
-            notificationManager.cancel(threadId.toInt() + 100000)
             return
         }
 
@@ -489,7 +494,7 @@ class NotificationManagerImpl @Inject constructor(
                 .setLights(Color.WHITE, 500, 2000)
                 .setVibrate(if (prefs.vibration(threadId).get()) VIBRATE_PATTERN else longArrayOf(0))
 
-        notificationManager.notify(threadId.toInt() + 100000, notification.build())
+        notificationManager.notify(failedNotificationId(threadId), notification.build())
     }
 
     /** A conversation's sound, or none if "None" was picked: as no preference can be null, it is stored empty */
@@ -637,9 +642,11 @@ class NotificationManagerImpl @Inject constructor(
                 .setOngoing(true)
     }
 
-    override fun cancel(i: Int) {
-        notificationManager.cancel(i)
+    override fun cancelFailed(threadId: Long) {
+        notificationManager.cancel(failedNotificationId(threadId))
     }
+
+    private fun failedNotificationId(threadId: Long) = threadId.toInt() + FAILED_NOTIFICATION_OFFSET
 
     /**
      * From Android 15 the system holds on to a notification the user replied to from its Reply

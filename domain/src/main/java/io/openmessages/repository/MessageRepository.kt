@@ -131,6 +131,9 @@ interface MessageRepository {
 
     fun sendMessage(messageId: Long): Collection<Message>
 
+    /** The copies a message was sent as to each of its recipients separately, none if it was not */
+    fun getCopies(messageId: Long): List<Message>
+
     fun cancelDelayedSmsAlarm(messageId: Long)
 
     /**
