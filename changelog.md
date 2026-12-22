@@ -10,6 +10,8 @@ A major update: this is a rewrite of the app's foundations more than a redesign.
 - **Time and sending state inside each bubble**, with day headings only when the day changes.
 - **Contacts grouped by initial**, with a letter rail to jump through them.
 - **Voice recorder as a bottom sheet**, any file attachable, and videos shrunk to fit an MMS.
+- **A limit on automatic backups:** only the latest are kept, five by default. Those made by hand are never deleted.
+- **An undo bar after blocking** a conversation from the list.
 - **Translations completed** in every language the app ships.
 
 ### 🔄 Changed
@@ -17,6 +19,8 @@ A major update: this is a rewrite of the app's foundations more than a redesign.
 - **Voice messages and sounds as a slim player** in their bubble, with a play button, a progress bar and the time, instead of a large card.
 - **Conversation list laid out like Google Messages,** with an unread count on each conversation and the contact's company next to their name.
 - **"Strip accents" now removes them from every SMS sent,** as its description says, instead of only from those they would make longer.
+- **The phishing list, once turned on, is refreshed every week** over Wi-Fi.
+- **The "suspected spam" label is gone,** along with its setting.
 
 ### ⚡ Faster
 - **A sent SMS appears the moment you tap send,** and long conversations open at once, older messages loading as you scroll.
@@ -27,6 +31,7 @@ A major update: this is a rewrite of the app's foundations more than a redesign.
 - **Removing duplicates deleted different pictures** received from one person at the same moment.
 - **An MMS that could not be downloaded was lost:** it is now tried again until it comes through. A blocked or filtered one is no longer pushed again by the carrier.
 - **A long SMS one of whose parts failed** showed as sent, and an SMS received without text was lost.
+- **A message the carrier could not deliver** showed as delivered: it now says so.
 - **The automatic clean-up emptied the app's cache,** and automatic deletion and backups stopped after settings were restored.
 - **Restoring a backup,** on another phone as well, brings back every message, picture and conversation setting without duplicates, tells what could not be restored, and takes half the time.
 - **Scheduled pictures** could be erased before they were sent, or reach only the first of several people.
