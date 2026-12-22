@@ -277,6 +277,9 @@ class ComposeActivity : ThemedActivity(), ComposeView {
     /** A message asked to be scrolled to before the list held it, see [scrollToMessage] */
     private var pendingScrollId = -1L
 
+    /** The message the list was scrolled up to when the screen was last taken down, to go back to it */
+    private var restoredScrollId = -1L
+
     /** The conversation's colour, as its toolbar wears it */
     private var conversationColor = 0
 
@@ -762,7 +765,15 @@ class ComposeActivity : ThemedActivity(), ComposeView {
         messageAdapter.highlight = state.searchSelectionId
         state.scheduledMessages?.let { scheduledMessagesAdapter.data = it }
         // Once both lists are in, or the scheduled ones would take the list back to its end
-        if (state.messages != null && pendingScrollId != -1L) scrollToMessage(pendingScrollId)
+        if (state.messages != null) {
+            // Left at the end if it is no longer among the messages loaded: they start over from the
+            // latest ones once the app has been closed meanwhile
+            if (pendingScrollId == -1L && messageAdapter.data.any { it.id == restoredScrollId }) {
+                pendingScrollId = restoredScrollId
+            }
+            restoredScrollId = -1L
+            if (pendingScrollId != -1L) scrollToMessage(pendingScrollId)
+        }
 
         binding.scheduledGroup.isVisible = state.scheduled != 0L
         binding.scheduledTime.text = dateFormatter.getScheduledTimestamp(state.scheduled)
@@ -1221,13 +1232,22 @@ class ComposeActivity : ThemedActivity(), ComposeView {
     override fun onSaveInstanceState(outState: Bundle) {
         outState.putParcelable(ComposeView.CAMERA_DESTINATION_KEY, cameraDestination)
         messageAdapter.saveSelection(outState)
+        outState.putLong(SCROLL_ID_KEY, scrolledUpMessageId())
         super.onSaveInstanceState(outState)
+    }
+
+    /** The last message on screen where the list is scrolled up, -1 where it shows its end */
+    private fun scrolledUpMessageId(): Long {
+        val position = (binding.messageList.layoutManager as LinearLayoutManager).findLastVisibleItemPosition()
+        return messageAdapter.data.getOrNull(position)?.id
+            ?.takeIf { binding.messageList.canScrollVertically(1) } ?: -1L
     }
 
     override fun onRestoreInstanceState(savedInstanceState: Bundle) {
         cameraDestination = BundleCompat.getParcelable(savedInstanceState, ComposeView.CAMERA_DESTINATION_KEY, Uri::class.java)
         super.onRestoreInstanceState(savedInstanceState)
         messageAdapter.restoreSelection(savedInstanceState)
+        restoredScrollId = savedInstanceState.getLong(SCROLL_ID_KEY, -1L)
     }
 
     override fun focusMessage() {
@@ -1237,6 +1257,7 @@ class ComposeActivity : ThemedActivity(), ComposeView {
     companion object {
         /** How many messages short of the oldest one loaded the next older page is asked for */
         private const val LOAD_OLDER_AHEAD = 40
+        private const val SCROLL_ID_KEY = "scrollId"
         /** How far the conversation menu sits in from the corner of the ⋮ it opens from */
         private const val MENU_INSET_DP = 8
         /** How the buttons at the end of the compose bar take each other's place, see swapShown */
