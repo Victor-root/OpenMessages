@@ -410,7 +410,7 @@
         <item>Appeler</item>
         <item>Marquer comme lu</item>
         <item>Marquer comme non-lu</item>
-        <item>Parler</item>
+        <item>Écouter</item>
         <item>Marquer comme lu/non-lu</item>
     </string-array>
     <string name="settings_delivery_title">Accusés de réception</string>
@@ -537,7 +537,7 @@
         <item>Appeler</item>
         <item>Marquer comme lu</item>
         <item>Répondre</item>
-        <item>Parler</item>
+        <item>Écouter</item>
     </string-array>
     <string name="button_yes">Oui</string>
     <string name="button_continue">Continuer</string>
@@ -661,7 +661,7 @@
         <item>C’est d’accord</item>
     </string-array>
     <string name="speak_no_messages">Aucun message</string>
-    <string name="speak_unseen_messages">Exprimer les messages non vus</string>
+    <string name="speak_unseen_messages">Écouter les nouveaux messages</string>
     <string name="messageLinkHandling_dialog_title">Alerte de lien extérieur</string>
     <string name="messageLinkHandling_dialog_body">Certains liens pourraient être non sécurisés ou vous rediriger frauduleusement. Vérifiez le lien ci-dessous avant de continuer :\n\n%1$s\n\nVoulez-vous continuer ?</string>
     <string name="messageLinkHandling_dialog_positive">Oui, ouvrir le lien</string>

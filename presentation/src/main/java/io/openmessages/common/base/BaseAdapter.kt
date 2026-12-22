@@ -62,6 +62,7 @@ abstract class BaseAdapter<T, VHT : RecyclerView.ViewHolder> : RecyclerView.Adap
             field?.setVisible(loaded && data.isEmpty())
         }
 
+    /** Each value is a copy, as what is done with it may only run once the selection was cleared */
     val selectionChanges: Subject<List<Long>> = BehaviorSubject.create()
 
     private val selection = mutableListOf<Long>()
@@ -80,7 +81,7 @@ abstract class BaseAdapter<T, VHT : RecyclerView.ViewHolder> : RecyclerView.Adap
             false -> selection.add(id)
         }
 
-        selectionChanges.onNext(selection)
+        selectionChanges.onNext(selection.toList())
         return true
     }
 
@@ -92,12 +93,12 @@ abstract class BaseAdapter<T, VHT : RecyclerView.ViewHolder> : RecyclerView.Adap
     private fun dropSelectionGone() {
         if (selection.isEmpty()) return
         val ids = (0 until itemCount).mapTo(HashSet(), ::getItemId)
-        if (selection.retainAll(ids)) selectionChanges.onNext(selection)
+        if (selection.retainAll(ids)) selectionChanges.onNext(selection.toList())
     }
 
     fun clearSelection() {
         selection.clear()
-        selectionChanges.onNext(selection)
+        selectionChanges.onNext(selection.toList())
         notifyDataSetChanged()
     }
 
@@ -114,7 +115,7 @@ abstract class BaseAdapter<T, VHT : RecyclerView.ViewHolder> : RecyclerView.Adap
         val ids = savedInstanceState.getLongArray(SELECTION_KEY)?.takeIf { it.isNotEmpty() } ?: return
         selection.clear()
         selection += ids.toList()
-        selectionChanges.onNext(selection)
+        selectionChanges.onNext(selection.toList())
         notifyDataSetChanged()
     }
 
@@ -129,7 +130,7 @@ abstract class BaseAdapter<T, VHT : RecyclerView.ViewHolder> : RecyclerView.Adap
         }
 
         // fire a single change event now
-        selectionChanges.onNext(selection)
+        selectionChanges.onNext(selection.toList())
 
         notifyDataSetChanged()
     }
