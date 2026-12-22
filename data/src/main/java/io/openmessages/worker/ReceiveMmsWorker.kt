@@ -317,8 +317,9 @@ class ReceiveMmsWorker(appContext: Context, workerParams: WorkerParameters)
             .scheme(ContentResolver.SCHEME_CONTENT)
             .build()
 
+        val file = File(context.cacheDir, fileName)
         try {
-            FileOutputStream(File(context.cacheDir, fileName)).use { outputStream ->
+            FileOutputStream(file).use { outputStream ->
                 outputStream.write(pduBytes)
             }
             Timber.v("notify send file $fileName")
@@ -338,7 +339,7 @@ class ReceiveMmsWorker(appContext: Context, workerParams: WorkerParameters)
                 context, 0,
                 Intent(context, MessageSentReceiver::class.java)
                     .setData(contentUri) // this is only used to make pending intent unique
-                    .putExtra(MmsIntents.EXTRA_FILE_PATH, fileName)
+                    .putExtra(MmsIntents.EXTRA_FILE_PATH, file.path)
                     .putExtra(MessageSentReceiver.EXTRA_IS_NOTIFY, 1),
                 PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
             )

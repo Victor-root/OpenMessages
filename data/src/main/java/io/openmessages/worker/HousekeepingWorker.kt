@@ -93,7 +93,7 @@ class HousekeepingWorker(appContext: Context, workerParams: WorkerParameters)
             // filter out any dirs that have an associated scheduled message in db
             // (and leave alone any whose name is not one of ours, rather than fail on it)
             ?.filterNot {
-                it.name.substringAfter('-').toLongOrNull()?.let(scheduledMessageIds::contains) ?: true
+                it.name.substringAfterLast('-').toLongOrNull()?.let(scheduledMessageIds::contains) ?: true
             }
             // recursively delete orphan dir
             ?.forEach { it.deleteRecursively() }

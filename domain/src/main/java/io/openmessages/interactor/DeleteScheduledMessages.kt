@@ -20,6 +20,7 @@ package io.openmessages.interactor
 
 import android.content.Context
 import io.openmessages.repository.ScheduledMessageRepository
+import io.openmessages.util.Constants
 import io.reactivex.rxjava3.core.Flowable
 import timber.log.Timber
 import java.io.File
@@ -37,7 +38,7 @@ class DeleteScheduledMessages @Inject constructor(
                     // for each message id to delete
                     params.forEach { scheduledMessageId ->
                         // recursively delete scheduled message top level dir
-                        val topDir = File(context.filesDir, "scheduled-${scheduledMessageId}")
+                        val topDir = File(context.filesDir, "${Constants.SCHEDULED_MESSAGE_FILE_PREFIX}$scheduledMessageId")
                         topDir.exists() && topDir.deleteRecursively()
                     }
                 } catch (e: Exception) {
