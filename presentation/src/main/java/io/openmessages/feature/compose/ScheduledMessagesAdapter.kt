@@ -63,14 +63,16 @@ class ScheduledMessagesAdapter @Inject constructor(
     override fun onBindViewHolder(holder: BindingViewHolder<ScheduledMessageBubbleBinding>, position: Int) {
         val message = getItemOrNull(position) ?: return
 
-        // A scheduled message can be attachments only, and an empty bubble would read as a bug.
-        holder.binding.body.text = message.body.takeIf { it.isNotBlank() }
-                ?: context.resources.getQuantityString(
-                        R.plurals.compose_scheduled_bubble_attachments,
-                        message.attachments.size,
-                        message.attachments.size)
-
-        holder.binding.scheduledAt.text =
+        val attachments = message.attachments.size.takeIf { it > 0 }?.let { count ->
+            context.resources.getQuantityString(R.plurals.compose_scheduled_bubble_attachments, count, count)
+        }
+        val scheduledAt =
                 context.getString(R.string.compose_scheduled_bubble, dateFormatter.getScheduledTimestamp(message.date))
+
+        // A scheduled message can be attachments only, and an empty bubble would read as a bug.
+        val hasText = message.body.isNotBlank()
+        holder.binding.body.text = if (hasText) message.body else attachments
+        holder.binding.scheduledAt.text =
+                listOfNotNull(scheduledAt, attachments.takeIf { hasText }).joinToString(" · ")
     }
 }

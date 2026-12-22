@@ -354,6 +354,17 @@ class ComposeActivity : ThemedActivity(), ComposeView {
 
         binding.contentView.layoutTransition = LayoutTransition().apply {
             disableTransitionType(LayoutTransition.CHANGING)
+            addTransitionListener(object : LayoutTransition.TransitionListener {
+                override fun startTransition(
+                    transition: LayoutTransition, container: ViewGroup, view: View, type: Int) = Unit
+
+                // The list is stretched along with the compose bar without being laid out: a message
+                // changing meanwhile would leave it laid out for a height it only passed through
+                override fun endTransition(
+                    transition: LayoutTransition, container: ViewGroup, view: View, type: Int) {
+                    if (view === binding.messageList) view.requestLayout()
+                }
+            })
         }
             chipsAdapter.view = binding.chips
             // The whole row turns group sending on and off, not just its switch
