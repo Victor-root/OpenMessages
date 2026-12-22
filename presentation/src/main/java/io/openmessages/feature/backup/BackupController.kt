@@ -93,7 +93,7 @@ class BackupController : BaseController<BackupControllerBinding, BackupView, Bac
     private val restoreSourceSelectedSubject: Subject<Pair<Uri, BackupFolder>> = PublishSubject.create()
     private val restoreCategoriesSelectedSubject: Subject<Triple<Uri, String, Set<BackupCategory>>> = PublishSubject.create()
 
-    private val stopRestoreDialog by lazy {
+    private val stopRestoreDialog = StateDialog {
         AlertDialog.Builder(activity!!)
                 .setTitle(R.string.backup_restore_stop_title)
                 .setMessage(R.string.backup_restore_stop_message)
@@ -104,7 +104,7 @@ class BackupController : BaseController<BackupControllerBinding, BackupView, Bac
                 .themeButtons(colors.theme().theme)
     }
 
-    private val iconChangeDialog by lazy {
+    private val iconChangeDialog = StateDialog {
         AlertDialog.Builder(activity!!)
                 .setTitle(R.string.backup_icon_change_title)
                 .setMessage(R.string.backup_icon_change_message)
@@ -115,7 +115,7 @@ class BackupController : BaseController<BackupControllerBinding, BackupView, Bac
                 .themeButtons(colors.theme().theme)
     }
 
-    private val selectedBackupErrorDialog by lazy {
+    private val selectedBackupErrorDialog = StateDialog {
         AlertDialog.Builder(activity!!)
                 .setTitle(R.string.backup_selected_backup_error_title)
                 .setMessage(R.string.backup_selected_backup_error_message)
@@ -125,17 +125,18 @@ class BackupController : BaseController<BackupControllerBinding, BackupView, Bac
                 .themeButtons(colors.theme().theme)
     }
 
-    private val restoreIncompleteDialog by lazy {
+    private var restoreIncompleteMessage: String? = null
+    private val restoreIncompleteDialog = StateDialog {
         AlertDialog.Builder(activity!!)
                 .setTitle(R.string.backup_restore_incomplete_title)
-                .setMessage("")
+                .setMessage(restoreIncompleteMessage)
                 .setPositiveButton(R.string.button_close, restoreIncompleteConfirmSubject)
                 .setCancelable(false)
                 .create()
                 .themeButtons(colors.theme().theme)
     }
 
-    private val exactAlarmDialog by lazy {
+    private val exactAlarmDialog = StateDialog {
         AlertDialog.Builder(activity!!)
                 .setTitle(R.string.backup_exact_alarm_title)
                 .setMessage(R.string.backup_exact_alarm_message)
@@ -207,6 +208,8 @@ class BackupController : BaseController<BackupControllerBinding, BackupView, Bac
     }
 
     override fun onDestroyView(view: View) {
+        listOf(stopRestoreDialog, iconChangeDialog, selectedBackupErrorDialog, restoreIncompleteDialog, exactAlarmDialog)
+                .forEach(StateDialog::release)
         backupManagerDialog?.dismiss()
         backupManagerDialog = null
         backupsAdapter = null
@@ -265,9 +268,8 @@ class BackupController : BaseController<BackupControllerBinding, BackupView, Bac
 
         selectedBackupErrorDialog.setShowing(state.showSelectedBackupError)
 
-        state.restoreIncomplete?.let { (failed, total) ->
-            restoreIncompleteDialog.setMessage(
-                activity!!.getString(R.string.backup_restore_incomplete_message, failed, total))
+        restoreIncompleteMessage = state.restoreIncomplete?.let { (failed, total) ->
+            activity!!.getString(R.string.backup_restore_incomplete_message, failed, total)
         }
         restoreIncompleteDialog.setShowing(state.restoreIncomplete != null)
 
@@ -543,6 +545,22 @@ class BackupController : BaseController<BackupControllerBinding, BackupView, Bac
         BackupCategory.BLOCKING -> R.string.backup_category_blocking
         BackupCategory.CONVERSATIONS -> R.string.backup_category_conversations
         BackupCategory.SCHEDULED -> R.string.backup_category_scheduled
+    }
+
+    /**
+     * A dialog shown for as long as the state asks for it. The controller outlives the activity when
+     * the phone is turned, which a dialog can't, so it is let go of with the view and built again.
+     */
+    private class StateDialog(private val build: () -> AlertDialog) {
+        private var dialog: AlertDialog? = null
+
+        fun setShowing(show: Boolean) {
+            if (show && dialog == null) dialog = build()
+            dialog?.setShowing(show)
+            if (!show) dialog = null
+        }
+
+        fun release() = setShowing(false)
     }
 
 }

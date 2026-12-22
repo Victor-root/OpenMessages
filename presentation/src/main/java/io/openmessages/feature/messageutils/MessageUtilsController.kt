@@ -36,9 +36,6 @@ class MessageUtilsController : BaseController<MessageUtilsControllerBinding, Mes
     @Inject lateinit var context: Context
     @Inject lateinit var colors: Colors
     @Inject override lateinit var presenter: MessageUtilsPresenter
-    private val autoDeleteDialog: AutoDeleteDialog by lazy {
-        AutoDeleteDialog(activity!!, colors, colors.theme().theme, autoDeleteSubject::onNext)
-    }
     private val autoDeleteSubject: Subject<Int> = PublishSubject.create()
     override val autoDeduplicateClickIntent by lazy { binding.autoDeduplicate.clicks() }
     override val deduplicateClickIntent by lazy { binding.deduplicateMessages.clicks() }
@@ -117,7 +114,8 @@ class MessageUtilsController : BaseController<MessageUtilsControllerBinding, Mes
 
     override fun autoDeleteChanged(): Observable<Int> = autoDeleteSubject
 
-    override fun showAutoDeleteDialog(days: Int) = autoDeleteDialog.setExpiry(days).show()
+    override fun showAutoDeleteDialog(days: Int) =
+        AutoDeleteDialog(activity!!, colors, colors.theme().theme, autoDeleteSubject::onNext).setExpiry(days).show()
 
     override suspend fun showAutoDeleteWarningDialog(messages: Int): Boolean = withContext(Dispatchers.Main) {
         suspendCancellableCoroutine { cont ->

@@ -78,10 +78,6 @@ class SettingsController : BaseController<SettingsControllerBinding, SettingsVie
 
     @Inject override lateinit var presenter: SettingsPresenter
 
-    private val signatureDialog: TextInputDialog by lazy {
-        TextInputDialog(activity!!, colors, colors.theme().theme, context.getString(R.string.settings_signature_title), listener = signatureSubject::onNext)
-    }
-
     private val sendSoundVolumeBinding: SendSoundVolumeBinding by lazy {
         SendSoundVolumeBinding.inflate(LayoutInflater.from(activity!!))
     }
@@ -312,7 +308,9 @@ class SettingsController : BaseController<SettingsControllerBinding, SettingsVie
         }
     }
 
-    override fun showSignatureDialog(signature: String) = signatureDialog.setText(signature).show()
+    override fun showSignatureDialog(signature: String) =
+        TextInputDialog(activity!!, colors, colors.theme().theme, context.getString(R.string.settings_signature_title),
+            listener = signatureSubject::onNext).setText(signature).show()
 
     override fun showMmsSizePicker() = mmsSizeDialog.show(activity!!)
 
