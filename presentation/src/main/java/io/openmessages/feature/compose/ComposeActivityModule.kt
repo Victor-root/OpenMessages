@@ -32,6 +32,9 @@ import javax.inject.Named
 
 @Module
 class ComposeActivityModule {
+    private companion object {
+        val MESSAGE_SCHEMES = setOf("sms", "smsto", "mms", "mmsto")
+    }
 
     @Provides
     @Named("query")
@@ -48,45 +51,42 @@ class ComposeActivityModule {
     @Provides
     @Named("addresses")
     fun provideAddresses(activity: ComposeActivity): List<String> =
-        if ((activity.intent?.data?.scheme == "sms") || (activity.intent?.data?.scheme == "smsto"))
-            activity.intent?.data
-                ?.schemeSpecificPart
-                ?.removeSuffix("?${activity.intent?.data?.query}")
-                ?.split(",", ";")
-                ?.filter { it.isNotEmpty() }
-                ?: listOf()
-        else
-            listOf()
+        activity.messageUri
+            ?.encodedSchemeSpecificPart
+            ?.substringBefore('?')
+            ?.let(Uri::decode)
+            ?.removePrefix("//")
+            ?.split(",", ";")
+            ?.map(String::trim)
+            ?.filter { it.isNotEmpty() }
+            ?: listOf()
 
     @Provides
     @Named("text")
     fun provideSharedText(activity: ComposeActivity): String {
-        val retVal = StringBuilder()
+        val subject = activity.intent?.getStringExtra(Intent.EXTRA_SUBJECT)
 
-        // from subject, if passed in intent
-        retVal.append(activity.intent?.getStringExtra(Intent.EXTRA_SUBJECT) ?: "")
-        if (retVal.isNotEmpty())
-            retVal.append("\n")
+        // Apps may give the same text several ways, of which only one is kept
+        val text = sequenceOf(
+            activity.intent?.getCharSequenceExtra(Intent.EXTRA_TEXT),
+            activity.intent?.getCharSequenceExtra("sms_body"),
+            activity.messageUri?.bodies
+        ).firstOrNull { !it.isNullOrEmpty() }
 
-        // from extra_text or sms_body extras, if passed in intent
-        retVal.append(
-            activity.intent?.extras?.getString(Intent.EXTRA_TEXT)
-                ?: activity.intent?.extras?.getString("sms_body")
-                ?: "")
-
-        // from body param value(s) if intent data uri is like
-        // sms:12345678?body=hello%20there&body=goodbye
-        if ((activity.intent?.data?.scheme == "sms") || (activity.intent?.data?.scheme == "smsto"))
-            retVal.append(
-                activity.intent?.data?.query
-                    ?.split("&")
-                    ?.filter { it.startsWith("body=") }
-                    ?.joinToString("\n") { it.removePrefix("body=") }
-                    ?: ""
-            )
-
-        return retVal.toString()
+        return listOf(subject, text).filterNot { it.isNullOrEmpty() }.joinToString("\n")
     }
+
+    /** The link the screen was opened with, when it is one to write a message with */
+    private val ComposeActivity.messageUri: Uri?
+        get() = intent?.data?.takeIf { uri -> uri.scheme in MESSAGE_SCHEMES }
+
+    /** The text of a link such as sms:12345678?body=hello%20there&body=goodbye */
+    private val Uri.bodies: String?
+        get() = encodedQuery
+            // Taken apart before it is decoded: the text may itself hold what separates its parts
+            ?.split("&")
+            ?.filter { it.startsWith("body=") }
+            ?.joinToString("\n") { Uri.decode(it.removePrefix("body=")) }
 
     @Provides
     @Named("attachments")
