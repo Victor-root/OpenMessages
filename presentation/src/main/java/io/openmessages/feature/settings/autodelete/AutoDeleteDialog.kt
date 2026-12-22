@@ -23,6 +23,7 @@ import android.view.LayoutInflater
 import android.view.WindowManager
 import androidx.appcompat.app.AlertDialog
 import io.openmessages.common.util.Colors
+import io.openmessages.common.util.extensions.hideKeyboard
 import io.openmessages.common.util.extensions.keepAboveKeyboard
 import io.openmessages.common.util.extensions.outlinedFieldBackground
 import io.openmessages.common.util.extensions.setBackgroundTint
@@ -64,6 +65,12 @@ class AutoDeleteDialog(
         layout.field.setSelection(layout.field.length())
         window?.setSoftInputMode(WindowManager.LayoutParams.SOFT_INPUT_STATE_ALWAYS_VISIBLE)
         keepAboveKeyboard()
+    }
+
+    override fun dismiss() {
+        // It would otherwise stay up behind the confirmation that may follow
+        layout.field.hideKeyboard()
+        super.dismiss()
     }
 
     fun setExpiry(days: Int): AutoDeleteDialog {
