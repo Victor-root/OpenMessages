@@ -26,10 +26,13 @@ class PhoneNumberFilter @Inject constructor(
 ) : Filter<String>() {
 
     override fun filter(item: String, query: CharSequence): Boolean {
-        val allCharactersDialable = query.all { phoneNumberUtils.isReallyDialable(it) }
-        if (!allCharactersDialable) return false
+        // Typed as numbers are written, with spaces, dots, hyphens or brackets
+        val isNumber = query.all { phoneNumberUtils.isReallyDialable(it) || it.isWhitespace() || it in ".-()" }
+        if (!isNumber) return false
 
         val normalizedQuery = phoneNumberUtils.normalizeNumber(query.toString())
+        if (normalizedQuery.isEmpty()) return false
+
         return phoneNumberUtils.compare(item, query.toString()) ||
                 phoneNumberUtils.normalizeNumber(item).contains(normalizedQuery) ||
                 // The start of a number as it is dialled at home, "06 12" for +33 6 12 34 56 78
