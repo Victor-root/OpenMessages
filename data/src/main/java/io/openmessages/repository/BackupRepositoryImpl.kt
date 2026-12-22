@@ -321,7 +321,9 @@ class BackupRepositoryImpl @Inject constructor(
     }
 
     override fun getBackupPathUriForPicker(): Uri {
+        // A folder the user granted is a tree, which the picker only opens on as the document it is
         return prefs.backupDirectory.get().takeIf { uri -> uri != Uri.EMPTY }
+                ?.let { tree -> DocumentsContract.buildDocumentUriUsingTree(tree, DocumentsContract.getTreeDocumentId(tree)) }
                 ?: DocumentsContract.buildDocumentUri("com.android.externalstorage.documents",
                         "primary:${Environment.DIRECTORY_DOCUMENTS}/$BACKUP_DIR")
     }
