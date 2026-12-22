@@ -9,27 +9,32 @@ import android.util.TypedValue
 import android.view.ContextThemeWrapper
 import android.view.Gravity
 import android.view.LayoutInflater
-import android.view.View.GONE
 import android.view.View.MeasureSpec
-import android.view.View.VISIBLE
 import android.widget.FrameLayout
 import android.widget.ImageView
 import androidx.core.app.Person
 import androidx.core.graphics.createBitmap
 import androidx.core.graphics.drawable.IconCompat
+import androidx.core.view.isVisible
 import androidx.core.widget.TextViewCompat
 import com.bumptech.glide.Glide
 import io.openmessages.R
 import io.openmessages.common.util.Colors
 import io.openmessages.common.widget.AppTextView
+import io.openmessages.common.widget.initialsOf
 import io.openmessages.model.Recipient
 import io.openmessages.util.DisplayNames
 import io.openmessages.util.tryOrNull
 import timber.log.Timber
 
 
-fun Recipient.getThemedIcon(context: Context, theme: Colors.Theme, width: Int, height: Int): IconCompat {
-    var icon : IconCompat? = null
+fun Recipient.getThemedIcon(context: Context, theme: Colors.Theme, width: Int, height: Int): IconCompat =
+    getThemedBitmap(context, theme, width, height)
+        ?.let(IconCompat::createWithBitmap)
+        ?: IconCompat.createWithResource(context, R.mipmap.ic_shortcut_person)
+
+/** The photo of this recipient, or its initials or a person on [theme], in a circle; not on the main thread */
+fun Recipient.getThemedBitmap(context: Context, theme: Colors.Theme, width: Int, height: Int): Bitmap? {
     val photoUri = contact?.photoUri
     if (photoUri != null) {
         val req = Glide.with(context)
@@ -38,84 +43,59 @@ fun Recipient.getThemedIcon(context: Context, theme: Colors.Theme, width: Int, h
             .load(photoUri)
             .submit(width, height)
 
-        val bitmap = tryOrNull { req.get() }
-        if (bitmap == null)
-            icon = null
-        else
-            icon = IconCompat.createWithBitmap(bitmap)
+        tryOrNull { req.get() }?.let { photo -> return photo }
     }
-    if (icon == null) {
-        // If there is no contact or no photo, create the default icon using the avatar_view layout
-        try {
-            val themedContext = ContextThemeWrapper(context, R.style.AppTheme)
-            val inflater = LayoutInflater.from(themedContext)
-            val container = FrameLayout(themedContext)
-            container.layoutParams = FrameLayout.LayoutParams(width, height)
-            val view = inflater.inflate(R.layout.avatar_view, container)
-            val textView = view.findViewById<AppTextView>(R.id.initial)
-            val iconView = view.findViewById<ImageView>(R.id.icon)
-            val photoView = view.findViewById<ImageView>(R.id.photo)
 
-            photoView.visibility = GONE
-            view.setBackgroundColor(theme.theme)
-            view.setBackgroundTint(theme.theme)
-            textView.setTextColor(theme.textPrimary)
-            TextViewCompat.setAutoSizeTextTypeWithDefaults(textView, TextViewCompat.AUTO_SIZE_TEXT_TYPE_NONE)
-            textView.setTextSize(TypedValue.COMPLEX_UNIT_PX, height * 0.5f)
-            iconView.layoutParams = FrameLayout.LayoutParams((width * 0.5).toInt(), (height * 0.5).toInt(),
-                Gravity.CENTER)
+    // If there is no contact or no photo, create the default icon using the avatar_view layout
+    return try {
+        val themedContext = ContextThemeWrapper(context, R.style.AppTheme)
+        val inflater = LayoutInflater.from(themedContext)
+        val container = FrameLayout(themedContext)
+        container.layoutParams = FrameLayout.LayoutParams(width, height)
+        val view = inflater.inflate(R.layout.avatar_view, container)
+        val textView = view.findViewById<AppTextView>(R.id.initial)
+        val iconView = view.findViewById<ImageView>(R.id.icon)
+        val photoView = view.findViewById<ImageView>(R.id.photo)
 
-            if (contact != null) {
-                val initials = contact!!.name
-                    .substringBefore(',')
-                    .split(" ")
-                    .filter { name -> name.isNotEmpty() }
-                    .map { name -> name[0] }
-                    .filter { initial -> initial.isLetterOrDigit() }
-                    .map { initial -> initial.toString() }
-                if (initials.isNotEmpty()) {
-                    textView.text =
-                        if (initials.size > 1) initials.first() + initials.last() else initials.first()
-                    iconView.visibility = GONE
-                } else {
-                    textView.text = null
-                    iconView.visibility = VISIBLE
-                }
-            }
-            else {
-                textView.visibility = GONE
-                iconView.visibility = VISIBLE
-                iconView.setTint(theme.textPrimary)
-            }
+        photoView.isVisible = false
+        view.setBackgroundColor(theme.theme)
+        view.setBackgroundTint(theme.theme)
+        textView.setTextColor(theme.textPrimary)
+        TextViewCompat.setAutoSizeTextTypeWithDefaults(textView, TextViewCompat.AUTO_SIZE_TEXT_TYPE_NONE)
+        textView.setTextSize(TypedValue.COMPLEX_UNIT_PX, height * 0.5f)
+        iconView.layoutParams = FrameLayout.LayoutParams((width * 0.5).toInt(), (height * 0.5).toInt(),
+            Gravity.CENTER)
 
-            container.apply {
-                measure(
-                    MeasureSpec.makeMeasureSpec(width, MeasureSpec.EXACTLY),
-                    MeasureSpec.makeMeasureSpec(height, MeasureSpec.EXACTLY)
-                )
-                layout(0, 0, measuredWidth, measuredHeight)
-            }
+        val initials = initialsOf(contact?.name)
+        textView.text = initials
+        iconView.isVisible = initials == null
+        iconView.setTint(theme.textPrimary)
 
-            val bitmap = createBitmap(container.measuredWidth, container.measuredHeight, Bitmap.Config.ARGB_8888)
-            val canvas = android.graphics.Canvas(bitmap)
-            canvas.clipPath(Path().apply {
-                addCircle(
-                    (width / 2).toFloat(),
-                    (height / 2).toFloat(),
-                    (width / 2).toFloat(),
-                    Path.Direction.CW
-                )
-            })
-            container.draw(canvas)
-
-            icon = IconCompat.createWithBitmap(bitmap)
+        container.apply {
+            measure(
+                MeasureSpec.makeMeasureSpec(width, MeasureSpec.EXACTLY),
+                MeasureSpec.makeMeasureSpec(height, MeasureSpec.EXACTLY)
+            )
+            layout(0, 0, measuredWidth, measuredHeight)
         }
-        catch (e: Exception) {
-            Timber.e(e)
-            return IconCompat.createWithResource(context, R.mipmap.ic_shortcut_person)
-        }
+
+        val bitmap = createBitmap(container.measuredWidth, container.measuredHeight, Bitmap.Config.ARGB_8888)
+        val canvas = android.graphics.Canvas(bitmap)
+        canvas.clipPath(Path().apply {
+            addCircle(
+                (width / 2).toFloat(),
+                (height / 2).toFloat(),
+                (width / 2).toFloat(),
+                Path.Direction.CW
+            )
+        })
+        container.draw(canvas)
+
+        bitmap
+    } catch (e: Exception) {
+        Timber.e(e)
+        null
     }
-    return icon
 }
 
 @TargetApi(29)

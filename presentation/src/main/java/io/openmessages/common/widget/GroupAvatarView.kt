@@ -42,7 +42,7 @@ class GroupAvatarView @JvmOverloads constructor(
 
     var recipients: List<Recipient> = ArrayList()
         set(value) {
-            field = value.sortedWith(compareByDescending { contact -> contact.contact?.lookupKey })
+            field = value.inAvatarOrder()
             updateView()
         }
 
@@ -91,3 +91,6 @@ class GroupAvatarView @JvmOverloads constructor(
     }
 
 }
+
+/** The order the recipients of a group take in its picture, which shows the first two */
+fun List<Recipient>.inAvatarOrder() = sortedWith(compareByDescending { recipient -> recipient.contact?.lookupKey })

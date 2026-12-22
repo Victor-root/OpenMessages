@@ -104,6 +104,7 @@ class ShortcutManagerImpl @Inject constructor(
             else -> {
                 conversation.getThemedIcon(
                     context,
+                    colors,
                     ShortcutManagerCompat.getIconMaxWidth(context),
                     ShortcutManagerCompat.getIconMaxHeight(context)
                 )
