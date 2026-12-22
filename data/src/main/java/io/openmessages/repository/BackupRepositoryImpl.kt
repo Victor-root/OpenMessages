@@ -1228,7 +1228,7 @@ class BackupRepositoryImpl @Inject constructor(
 
             restoreProgress.onNext(BackupRepository.Progress.Running(total, index * SMS_BATCH_SIZE))
 
-            val missing = batch.filter { message -> existingSms.add(smsKey(message)) }
+            val missing = batch.filter { message -> !isStrayGroupCopy(message) && existingSms.add(smsKey(message)) }
             skippedCount += batch.size - missing.size
             errorCount += restoreSmsBatch(missing)
         }
@@ -1259,6 +1259,15 @@ class BackupRepositoryImpl @Inject constructor(
         syncRestoredMessages()
         return BackupRepository.Progress.Finished(errorCount, total)
     }
+
+    /**
+     * Whether this is the copy a group kept of an SMS sent to each of its members, from a backup that
+     * doesn't tell which group. It would end up in a conversation with nobody, and each member's
+     * conversation has its own copy.
+     */
+    private fun isStrayGroupCopy(message: BackupMessage) =
+            message.address.isBlank() && message.recipients.isNullOrEmpty() &&
+                    message.type != Telephony.Sms.MESSAGE_TYPE_INBOX
 
     /**
      * Writes these SMS at once: the system tells every app about each write, which one by one takes
