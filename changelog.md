@@ -25,16 +25,20 @@ A major update: this is a rewrite of the app's foundations more than a redesign.
 ### 🐛 Fixed
 - **Messages arriving during a synchronisation** were stored twice, the oldest went missing, and the app could stop responding while it waited.
 - **Removing duplicates deleted different pictures** received from one person at the same moment.
-- **A blocked or filtered MMS was pushed again by the carrier,** and one whose download had failed could not be downloaded again.
+- **An MMS that could not be downloaded was lost:** it is now tried again until it comes through. A blocked or filtered one is no longer pushed again by the carrier.
 - **A long SMS one of whose parts failed** showed as sent, and an SMS received without text was lost.
 - **The automatic clean-up emptied the app's cache,** and automatic deletion and backups stopped after settings were restored.
-- **Restoring a backup** no longer duplicates filters or scheduled messages, and a stopped restore no longer blocks the next one.
-- **A scheduled picture message sent to several people separately** reached only the first with its picture.
-- **Selections were lost when the phone was turned,** and the app's icon closed the conversation that was open.
+- **Restoring a backup,** on another phone as well, brings back every message, picture and conversation setting without duplicates, tells what could not be restored, and takes half the time.
+- **Scheduled pictures** could be erased before they were sent, or reach only the first of several people.
+- **Turning the phone** lost selections, the place in a conversation, the text being typed in a dialog and a voice recording, and the app's icon closed the conversation that was open.
+- **A conversation emptied of its messages** became a second one, without its name or colour, when written in again.
+- **Conversations could not be unblocked** from the blocked messages page.
+- **Links that start a message** lost part of their text, and searching a number missed it when typed without its spaces.
 - **A conversation left open under the share sheet** notified its new messages instead of reading them.
 - **Forwarding** keeps the pictures, and a shared text, a cancelled delayed message and a draft no longer lose what was typed.
 - **Replying from a notification** dismisses it, and a tap on a conversation in the home screen widget opens it again on Android 16.
 - **Videos in a conversation** show their picture again, and a light theme colour such as yellow stays readable.
+- **Various fixes.**
 
 ### 🗑️ Removed
 - **The quick reply popup** on Android 10 and later, where the system no longer lets it show reliably.
