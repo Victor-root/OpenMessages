@@ -83,7 +83,6 @@ class BackupRepositoryImpl @Inject constructor(
     private val sharedPrefs: SharedPreferences,
     private val syncRepo: SyncRepository,
     private val blockingRepo: BlockingRepository,
-    private val allowlistRepo: AllowlistRepository,
     private val messageContentFilterRepo: MessageContentFilterRepository,
     private val conversationRepo: ConversationRepository,
     private val scheduledMessageRepo: ScheduledMessageRepository,
@@ -244,10 +243,9 @@ class BackupRepositoryImpl @Inject constructor(
         val counts: Map<String, Int> = emptyMap()
     )
 
-    /** Blocklist, allowlist and content filters. Restored through the dedicated repositories. */
+    /** Blocklist and content filters. Restored through the dedicated repositories. */
     data class BlockingBackup(
         val blockedNumbers: List<String> = emptyList(),
-        val allowedNumbers: List<String> = emptyList(),
         val contentFilters: List<ContentFilterBackup> = emptyList()
     )
 
@@ -259,7 +257,7 @@ class BackupRepositoryImpl @Inject constructor(
     )
 
     /**
-     * Per-conversation overlay (archived / pinned / blocked / custom name / flagged) that isn't stored
+     * Per-conversation overlay (archived / pinned / blocked / custom name) that isn't stored
      * in the SMS provider. Keyed by recipient [addresses] rather than thread id, since thread ids are
      * re-assigned on restore; the addresses are matched fuzzily against the synced conversations.
      */
@@ -275,8 +273,6 @@ class BackupRepositoryImpl @Inject constructor(
         val name: String = "",
         val blockingClient: Int? = null,
         val blockReason: String? = null,
-        val flagged: Boolean = false,
-        val flagReason: String? = null,
         /** Its own settings, by [CONVERSATION_SETTINGS] */
         val settings: SettingsBackup? = null,
         /** The colours chosen for its recipients, by address */
@@ -402,14 +398,13 @@ class BackupRepositoryImpl @Inject constructor(
             if (BackupCategory.BLOCKING in categories) {
                 val blocking = BlockingBackup(
                         blockedNumbers = db.blockedNumberDao().getAll().map { it.address },
-                        allowedNumbers = db.allowedNumberDao().getAll().map { it.address },
                         contentFilters = db.messageContentFilterDao().getAll().map { filter ->
                             ContentFilterBackup(filter.value, filter.caseSensitive, filter.isRegex, filter.includeContacts)
                         })
                 val bytes = moshi.adapter(BlockingBackup::class.java).indent("\t").toJson(blocking).toByteArray()
                 payloads[BackupCategory.BLOCKING] = "blocking.json" to bytes
                 counts[BackupCategory.BLOCKING.name] =
-                        blocking.blockedNumbers.size + blocking.allowedNumbers.size + blocking.contentFilters.size
+                        blocking.blockedNumbers.size + blocking.contentFilters.size
             }
 
             if (BackupCategory.CONVERSATIONS in categories) {
@@ -429,12 +424,12 @@ class BackupRepositoryImpl @Inject constructor(
                                     .mapNotNull { (address, color) -> color?.let { address to it } }
                                     .toMap()
                             val isAsNew = !conversation.archived && !conversation.pinned && !conversation.blocked &&
-                                    !conversation.flagged && conversation.name.isBlank() &&
+                                    conversation.name.isBlank() &&
                                     settings.isEmpty() && colors.isEmpty()
                             if (addresses.isEmpty() || isAsNew) null
                             else ConversationBackup(addresses, conversation.archived, conversation.pinned,
                                     conversation.blocked, conversation.name, conversation.blockingClient,
-                                    conversation.blockReason, conversation.flagged, conversation.flagReason,
+                                    conversation.blockReason,
                                     settings.takeIf { it.isNotEmpty() }?.let(::toSettingsBackup),
                                     colors.takeIf { it.isNotEmpty() })
                         }
@@ -1040,15 +1035,12 @@ class BackupRepositoryImpl @Inject constructor(
         }.apply()
     }
 
-    /** Restores the blocklist, allowlist and content filters through their repositories (idempotent). */
+    /** Restores the blocklist and content filters through their repositories (idempotent). */
     private fun restoreBlocking(dir: DocumentFile, fileName: String) {
         val blocking = readJson(dir, fileName, moshi.adapter(BlockingBackup::class.java)) ?: return
 
         if (blocking.blockedNumbers.isNotEmpty()) {
             blockingRepo.blockNumber(*blocking.blockedNumbers.toTypedArray())
-        }
-        if (blocking.allowedNumbers.isNotEmpty()) {
-            allowlistRepo.allowNumber(*blocking.allowedNumbers.toTypedArray())
         }
         blocking.contentFilters.forEach { filter ->
             messageContentFilterRepo.createFilter(
@@ -1073,7 +1065,6 @@ class BackupRepositoryImpl @Inject constructor(
             if (conversation.blocked) {
                 conversationRepo.markBlocked(listOf(threadId), conversation.blockingClient ?: 0, conversation.blockReason)
             }
-            if (conversation.flagged) conversationRepo.markFlagged(listOf(threadId), conversation.flagReason)
             if (conversation.name.isNotBlank()) {
                 conversationRepo.setConversationName(threadId, conversation.name).blockingAwait()
             }

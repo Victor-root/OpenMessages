@@ -383,8 +383,6 @@
     <string name="blocked_numbers_summary">Números que bloqueas tú</string>
     <string name="blocking_source_phishing_title">Antiphishing</string>
     <string name="blocking_source_phishing_summary">Bloquea mensajes con enlaces a sitios de phishing conocidos. Al activarlo se descarga la lista de internet; después el filtrado funciona sin conexión.</string>
-    <string name="blocking_source_flag_block_title">Bloquear posible spam</string>
-    <string name="blocking_source_flag_block_summary">Envía los mensajes marcados como posible spam directamente a la lista de bloqueados en lugar de solo etiquetarlos en la bandeja de entrada</string>
     <string name="blocking_source_status_updating">Actualizando…</string>
     <string name="blocking_source_status_updated">Actualizado · %1$d entradas</string>
     <string name="blocking_source_status_failed">Error en la descarga, la fuente sigue desactivada. Comprueba tu conexión e inténtalo de nuevo.</string>
@@ -539,7 +537,6 @@
     <string name="main_menu_edit_message">Editar mensaje</string>
     <string name="main_menu_rename_conversation">Renombrar conversación</string>
     <string name="main_sender_draft">Borrador: %s</string>
-    <string name="conversation_flagged_label">Posible spam</string>
     <string name="snippet_picture">Imagen</string>
     <string name="snippet_video">Vídeo</string>
     <string name="snippet_audio">Audio</string>
@@ -570,9 +567,6 @@
         <item quantity="other">%d archivos adjuntos</item>
     </plurals>
     <string name="compose_no_valid_recipients">No se puede enviar a otros participantes</string>
-    <string name="compose_flagged_title">Posible spam</string>
-    <string name="compose_flagged_approve">Aprobar</string>
-    <string name="compose_flagged_block">Bloquear</string>
     <string name="compose_menu_show_status">Mostrar estado</string>
     <string name="compose_attach_file_cd">Adjuntar cualquier archivo</string>
     <string name="compose_audio_message_cd">Grabar un mensaje de voz</string>

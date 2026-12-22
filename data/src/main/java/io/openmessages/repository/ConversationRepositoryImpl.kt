@@ -232,14 +232,6 @@ class ConversationRepositoryImpl @Inject constructor(
 
     override fun markUnblocked(vararg threadIds: Long) = dao.markUnblocked(threadIds.toList())
 
-    override fun markFlagged(threadIds: Collection<Long>, flagReason: String?) =
-        // Already-flagged conversations used to be filtered out here, which meant a second flag
-        // for a different reason left the banner explaining the first one. They are included now
-        // so the reason shown is the one that flagged the conversation most recently.
-        dao.markFlagged(threadIds, flagReason)
-
-    override fun markUnflagged(vararg threadIds: Long) = dao.markUnflagged(threadIds.toList())
-
     override fun deleteConversations(vararg threadIds: Long) {
         dao.delete(threadIds.toList(), messageDao)
 
@@ -300,7 +292,7 @@ class ConversationRepositoryImpl @Inject constructor(
                         lastMessage = messageDao.getNewest(threadId)?.toModel()
                     }
 
-                    // Let the caller seed initial state (e.g. blocked/flagged) so it is part of
+                    // Let the caller seed initial state (e.g. blocked) so it is part of
                     // the very first commit, instead of a follow-up transaction that a live inbox
                     // query would briefly observe (which caused blocked spam to flash in the list).
                     onCreate?.invoke(conversation)

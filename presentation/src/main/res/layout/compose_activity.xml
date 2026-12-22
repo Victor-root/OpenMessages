@@ -72,72 +72,9 @@
         app:layout_constraintBottom_toTopOf="@id/messageBackground"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@id/flaggedBanner"
+        app:layout_constraintTop_toBottomOf="@id/sendAsGroupBackground"
         app:stackFromEnd="true"
         tools:listitem="@layout/message_list_item_in" />
-
-    <!-- "Suspected spam" warning bar, shown for flagged conversations. Collapses to nothing when
-         gone, so it leaves the message list where it was. -->
-    <LinearLayout
-        android:id="@+id/flaggedBanner"
-        android:layout_width="0dp"
-        android:layout_height="wrap_content"
-        android:background="#22F57C00"
-        android:orientation="vertical"
-        android:paddingStart="16dp"
-        android:paddingTop="10dp"
-        android:paddingEnd="8dp"
-        android:paddingBottom="6dp"
-        android:visibility="gone"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@id/sendAsGroupBackground"
-        tools:visibility="visible">
-
-        <io.openmessages.common.widget.AppTextView
-            android:id="@+id/flaggedReason"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:textColor="#E65100"
-            android:textStyle="bold"
-            app:textSize="secondary"
-            tools:text="Spam potentiel - Démarchage ARCEP" />
-
-        <LinearLayout
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:gravity="end"
-            android:orientation="horizontal">
-
-            <io.openmessages.common.widget.AppTextView
-                android:id="@+id/flaggedApprove"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:background="?attr/selectableItemBackground"
-                android:clickable="true"
-                android:focusable="true"
-                android:padding="10dp"
-                android:text="@string/compose_flagged_approve"
-                android:textColor="?android:attr/textColorPrimary"
-                android:textStyle="bold"
-                app:textSize="secondary" />
-
-            <io.openmessages.common.widget.AppTextView
-                android:id="@+id/flaggedBlock"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:background="?attr/selectableItemBackground"
-                android:clickable="true"
-                android:focusable="true"
-                android:padding="10dp"
-                android:text="@string/compose_flagged_block"
-                android:textColor="#E65100"
-                android:textStyle="bold"
-                app:textSize="secondary" />
-
-        </LinearLayout>
-
-    </LinearLayout>
 
     <io.openmessages.common.widget.AppTextView
         android:id="@+id/messagesEmpty"

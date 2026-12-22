@@ -1,6 +1,5 @@
 package io.openmessages.blocking
 
-import io.openmessages.repository.AllowlistRepository
 import io.openmessages.util.Preferences
 import io.reactivex.rxjava3.core.Completable
 import io.reactivex.rxjava3.core.Single
@@ -10,17 +9,13 @@ import javax.inject.Singleton
 /**
  * Combines every active blocking source into a single decision.
  *
- * Sources are additive (OR): a message is blocked/flagged if any active source says so. The user's
+ * Sources are additive (OR): a message is blocked if any active source says so. The user's
  * manual blocklist is always active; and at most one external app (Call Control / Should I Answer? /
- * Call Blocker) can be added on top. Precedence is Block > Flag > Unblock.
- *
- * The allowlist is honoured here: an approved sender is ignored by the automatic sources, but the
- * user's own manual blocklist still wins over it.
+ * Call Blocker) can be added on top.
  */
 @Singleton
 class BlockingManager @Inject constructor(
     private val prefs: Preferences,
-    private val allowlistRepo: AllowlistRepository,
     private val builtInBlockingClient: BuiltInBlockingClient,
     private val callBlockerBlockingClient: CallBlockerBlockingClient,
     private val callControlBlockingClient: CallControlBlockingClient,
@@ -57,25 +52,19 @@ class BlockingManager @Inject constructor(
         address: String,
         query: (BlockingClient) -> Single<BlockingClient.Action>
     ): Single<BlockingClient.Action> = Single.fromCallable {
-        // The manual blocklist wins over everything, including the allowlist.
+        // The manual blocklist wins over everything.
         val manual = query(builtInBlockingClient).blockingGet()
         if (manual is BlockingClient.Action.Block) return@fromCallable manual
 
-        // An approved sender is ignored by the automatic sources.
-        if (allowlistRepo.isAllowed(address)) return@fromCallable BlockingClient.Action.Unblock
-
-        val results = autoSources().map { client -> query(client).blockingGet() }
-        results.firstOrNull { it is BlockingClient.Action.Block }
-            ?: results.firstOrNull { it is BlockingClient.Action.Flag }
+        autoSources()
+            .map { client -> query(client).blockingGet() }
+            .firstOrNull { it is BlockingClient.Action.Block }
             ?: BlockingClient.Action.Unblock
     }
 
     override fun block(addresses: List<String>): Completable {
-        // Blocking always lands in the manual blocklist, and overrides any previous approval.
-        val operations = mutableListOf(
-            Completable.fromAction { allowlistRepo.removeNumbers(*addresses.toTypedArray()) },
-            builtInBlockingClient.block(addresses)
-        )
+        // Blocking always lands in the manual blocklist.
+        val operations = mutableListOf(builtInBlockingClient.block(addresses))
         // Best-effort sync to an external app that supports pushing numbers (not Should I Answer?).
         externalApp()
             ?.takeIf { it.getClientCapability() != BlockingClient.Capability.CANT_BLOCK }

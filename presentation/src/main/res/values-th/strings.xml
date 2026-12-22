@@ -73,7 +73,6 @@
     <string name="main_sync_emojis">กำลังประมวลผลรีแอคชันอีโมจิ…</string>
     <string name="main_sender_you">คุณ: %s</string>
     <string name="main_sender_draft">ฉบับร่าง: %s</string>
-    <string name="conversation_flagged_label">สงสัยว่าเป็นสแปม</string>
     <string name="snippet_picture">รูปภาพ</string>
     <string name="snippet_video">วิดีโอ</string>
     <string name="snippet_audio">เสียง</string>
@@ -173,9 +172,6 @@
     <string name="compose_expand_cd">ขยายเต็มหน้าจอ</string>
     <string name="compose_collapse_cd">ย่อ</string>
     <string name="compose_no_valid_recipients">ส่งถึงผู้เข้าร่วมคนอื่นไม่ได้</string>
-    <string name="compose_flagged_title">สงสัยว่าเป็นสแปม</string>
-    <string name="compose_flagged_approve">อนุมัติ</string>
-    <string name="compose_flagged_block">บล็อก</string>
     <string name="compose_menu_copy">คัดลอกข้อความ</string>
     <string name="compose_menu_forward">ส่งต่อ</string>
     <string name="compose_menu_show_status">แสดงสถานะ</string>
@@ -463,8 +459,6 @@
     <string name="blocked_numbers_summary">หมายเลขที่คุณบล็อกเอง</string>
     <string name="blocking_source_phishing_title">ป้องกันฟิชชิง</string>
     <string name="blocking_source_phishing_summary">บล็อกข้อความที่มีลิงก์ไปยังเว็บไซต์ฟิชชิงที่รู้จัก การเปิดใช้จะดาวน์โหลดรายการทางอินเทอร์เน็ต หลังจากนั้นการกรองจะทำงานแบบออฟไลน์</string>
-    <string name="blocking_source_flag_block_title">บล็อกข้อความที่สงสัยว่าเป็นสแปม</string>
-    <string name="blocking_source_flag_block_summary">ย้ายข้อความที่ถูกระบุว่าอาจเป็นสแปมไปยังรายการที่บล็อกทันที แทนที่จะแค่ติดป้ายไว้ในกล่องขาเข้า</string>
     <string name="blocking_source_status_updating">กำลังอัปเดต…</string>
     <string name="blocking_source_status_updated">เป็นปัจจุบัน · %1$d รายการ</string>
     <string name="blocking_source_status_failed">ดาวน์โหลดไม่สำเร็จ แหล่งข้อมูลจะยังปิดอยู่ โปรดตรวจสอบการเชื่อมต่อแล้วลองอีกครั้ง</string>

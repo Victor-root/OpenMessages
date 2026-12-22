@@ -229,8 +229,6 @@ class ComposeActivity : ThemedActivity(), ComposeView {
     override val scheduleIntent: Subject<Unit> = PublishSubject.create()
     override val attachContactIntent: Subject<Unit> = PublishSubject.create()
     override val templateIntent: Subject<Unit> = PublishSubject.create()
-    override val flaggedApproveIntent by lazy { binding.flaggedApprove.clicks() }
-    override val flaggedBlockIntent by lazy { binding.flaggedBlock.clicks() }
     override val attachAnyFileSelectedIntent: Subject<Uri> = PublishSubject.create()
     override val contactSelectedIntent: Subject<Uri> = PublishSubject.create()
     override val inputContentIntent by lazy { binding.message.inputContentSelected }
@@ -665,14 +663,6 @@ class ComposeActivity : ThemedActivity(), ComposeView {
         threadId.onNext(state.threadId)
 
         dialogHost.render(state.dialog)
-
-        binding.flaggedBanner.isVisible = state.flagged
-        if (state.flagged) {
-            binding.flaggedReason.text = when {
-                state.flagReason.isBlank() -> getString(R.string.compose_flagged_title)
-                else -> getString(R.string.compose_flagged_title) + " - " + state.flagReason
-            }
-        }
 
         title = when {
             state.selectedMessages > 0 -> resources.getQuantityString(R.plurals.compose_title_selected, state.selectedMessages, state.selectedMessages)

@@ -73,7 +73,6 @@
     <string name="main_sync_emojis">Ανάλυση αντιδράσεων emoji…</string>
     <string name="main_sender_you">Εσείς: %s</string>
     <string name="main_sender_draft">Πρόχειρο: %s</string>
-    <string name="conversation_flagged_label">Πιθανό ανεπιθύμητο</string>
     <string name="snippet_picture">Εικόνα</string>
     <string name="snippet_video">Βίντεο</string>
     <string name="snippet_audio">Ήχος</string>
@@ -179,9 +178,6 @@
     <string name="compose_expand_cd">Ανάπτυξη σε πλήρη οθόνη</string>
     <string name="compose_collapse_cd">Σύμπτυξη</string>
     <string name="compose_no_valid_recipients">Δεν είναι δυνατή η αποστολή στους άλλους συμμετέχοντες</string>
-    <string name="compose_flagged_title">Πιθανό ανεπιθύμητο</string>
-    <string name="compose_flagged_approve">Έγκριση</string>
-    <string name="compose_flagged_block">Φραγή</string>
     <string name="compose_menu_copy">Αντιγραφή κειμένου</string>
     <string name="compose_menu_forward">Προώθηση</string>
     <string name="compose_menu_show_status">Εμφάνιση κατάστασης</string>
@@ -472,8 +468,6 @@
     <string name="blocked_numbers_summary">Αριθμοί στους οποίους κάνετε φραγή εσείς</string>
     <string name="blocking_source_phishing_title">Προστασία από ηλεκτρονικό ψάρεμα</string>
     <string name="blocking_source_phishing_summary">Μπλοκάρει μηνύματα με συνδέσμους προς γνωστούς ιστότοπους ηλεκτρονικού ψαρέματος. Η ενεργοποίηση κατεβάζει τη λίστα από το διαδίκτυο και το φιλτράρισμα γίνεται μετά εκτός σύνδεσης.</string>
-    <string name="blocking_source_flag_block_title">Φραγή πιθανών ανεπιθύμητων</string>
-    <string name="blocking_source_flag_block_summary">Στέλνει τα μηνύματα που επισημαίνονται ως πιθανά ανεπιθύμητα κατευθείαν στη λίστα φραγής, αντί απλώς να τα επισημαίνει στα εισερχόμενα</string>
     <string name="blocking_source_status_updating">Ενημέρωση…</string>
     <string name="blocking_source_status_updated">Ενημερωμένο · %1$d καταχωρίσεις</string>
     <string name="blocking_source_status_failed">Η λήψη απέτυχε, η πηγή παραμένει απενεργοποιημένη. Ελέγξτε τη σύνδεσή σας και δοκιμάστε ξανά.</string>

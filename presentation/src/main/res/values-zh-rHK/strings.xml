@@ -73,7 +73,6 @@
     <string name="main_sync_emojis">正在解析表情回應…</string>
     <string name="main_sender_you">您：%s</string>
     <string name="main_sender_draft">草稿：%s</string>
-    <string name="conversation_flagged_label">疑似垃圾訊息</string>
     <string name="snippet_picture">圖片</string>
     <string name="snippet_video">影片</string>
     <string name="snippet_audio">音訊</string>
@@ -173,9 +172,6 @@
     <string name="compose_expand_cd">展開為全螢幕</string>
     <string name="compose_collapse_cd">收合</string>
     <string name="compose_no_valid_recipients">無法傳送給其他參與者</string>
-    <string name="compose_flagged_title">疑似垃圾訊息</string>
-    <string name="compose_flagged_approve">核准</string>
-    <string name="compose_flagged_block">封鎖</string>
     <string name="compose_menu_copy">複製文本</string>
     <string name="compose_menu_forward">轉寄</string>
     <string name="compose_menu_show_status">顯示狀態</string>
@@ -463,8 +459,6 @@
     <string name="blocked_numbers_summary">您自行封鎖的號碼</string>
     <string name="blocking_source_phishing_title">防詐騙網站</string>
     <string name="blocking_source_phishing_summary">封鎖含有已知釣魚網站連結的訊息。開啟後會透過網絡下載清單，之後過濾會離線進行。</string>
-    <string name="blocking_source_flag_block_title">封鎖疑似垃圾訊息</string>
-    <string name="blocking_source_flag_block_summary">將標記為可能是垃圾訊息的訊息直接移到封鎖清單，而不只是在收件匣中加上標籤</string>
     <string name="blocking_source_status_updating">更新中…</string>
     <string name="blocking_source_status_updated">已是最新 · %1$d 筆項目</string>
     <string name="blocking_source_status_failed">下載失敗，此來源保持關閉。請檢查連線後再試一次。</string>

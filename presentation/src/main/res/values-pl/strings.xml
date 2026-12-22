@@ -164,9 +164,6 @@
     <string name="compose_expand_cd">Rozwiń na pełny ekran</string>
     <string name="compose_collapse_cd">Zwiń</string>
     <string name="compose_no_valid_recipients">Nie można wysyłać do innych uczestników</string>
-    <string name="compose_flagged_title">Podejrzenie spamu</string>
-    <string name="compose_flagged_approve">To nie spam</string>
-    <string name="compose_flagged_block">Zablokuj</string>
     <string name="compose_menu_copy">Kopiuj tekst</string>
     <string name="compose_menu_forward">Przekaż</string>
     <string name="compose_menu_show_status">Pokaż stan</string>
@@ -452,8 +449,6 @@
     <string name="blocked_numbers_summary">Numery zablokowane przez Ciebie</string>
     <string name="blocking_source_phishing_title">Ochrona przed phishingiem</string>
     <string name="blocking_source_phishing_summary">Blokuje wiadomości z linkami do znanych stron phishingowych. Włączenie pobiera listę z internetu, potem filtrowanie działa offline.</string>
-    <string name="blocking_source_flag_block_title">Blokuj podejrzany spam</string>
-    <string name="blocking_source_flag_block_summary">Przenoś wiadomości oznaczone jako możliwy spam od razu do zablokowanych, zamiast tylko oznaczać je w skrzynce</string>
     <string name="blocking_source_status_updating">Aktualizowanie…</string>
     <string name="blocking_source_status_updated">Aktualne · wpisów: %1$d</string>
     <string name="blocking_source_status_failed">Pobieranie nie powiodło się, źródło pozostaje wyłączone. Sprawdź połączenie i spróbuj ponownie.</string>
@@ -636,7 +631,6 @@
     <string name="error_stt_toast">Brak dostępnej usługi zamiany mowy na tekst.</string>
     <string name="stt_toast_extra_prompt">Wypowiedz swoją wiadomość</string>
     <string name="main_sender_draft">Szkic: %s</string>
-    <string name="conversation_flagged_label">Podejrzenie spamu</string>
     <string name="snippet_picture">Zdjęcie</string>
     <string name="snippet_video">Wideo</string>
     <string name="snippet_audio">Audio</string>

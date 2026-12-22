@@ -55,7 +55,6 @@
     <string name="main_sync_emojis">ഇമോജി പ്രതികരണങ്ങൾ വിശകലനം ചെയ്യുന്നു…</string>
     <string name="main_sender_you">നിങ്ങൾ: %s</string>
     <string name="main_sender_draft">ഡ്രാഫ്റ്റ്: %s</string>
-    <string name="conversation_flagged_label">സ്പാം എന്ന് സംശയിക്കുന്നു</string>
     <string name="snippet_picture">ചിത്രം</string>
     <string name="snippet_video">വീഡിയോ</string>
     <string name="snippet_audio">ഓഡിയോ</string>
@@ -161,9 +160,6 @@
     <string name="compose_expand_cd">പൂർണ്ണ സ്ക്രീനിലേക്ക് വികസിപ്പിക്കുക</string>
     <string name="compose_collapse_cd">ചുരുക്കുക</string>
     <string name="compose_no_valid_recipients">മറ്റ് പങ്കാളികൾക്ക് അയയ്ക്കാനാവില്ല</string>
-    <string name="compose_flagged_title">സ്പാം എന്ന് സംശയിക്കുന്നു</string>
-    <string name="compose_flagged_approve">അംഗീകരിക്കുക</string>
-    <string name="compose_flagged_block">ബ്ലോക്ക് ചെയ്യുക</string>
     <string name="compose_menu_copy">ടെക്സ്റ്റ് പകർത്തുക</string>
     <string name="compose_menu_share">ടെക്സ്റ്റ് പങ്കിടുക</string>
     <string name="compose_menu_forward">ഫോർവേഡ് ചെയ്യുക</string>
@@ -454,8 +450,6 @@
     <string name="blocked_numbers_summary">നിങ്ങൾ സ്വയം ബ്ലോക്ക് ചെയ്യുന്ന നമ്പറുകൾ</string>
     <string name="blocking_source_phishing_title">ആന്റി-ഫിഷിംഗ്</string>
     <string name="blocking_source_phishing_summary">അറിയപ്പെടുന്ന ഫിഷിംഗ് സൈറ്റുകളിലേക്കുള്ള ലിങ്കുകളുള്ള സന്ദേശങ്ങൾ ബ്ലോക്ക് ചെയ്യുന്നു. ഇത് ഓണാക്കുമ്പോൾ ലിസ്റ്റ് ഇന്റർനെറ്റ് വഴി ഡൗൺലോഡ് ചെയ്യും; തുടർന്ന് ഫിൽട്ടറിംഗ് ഓഫ്‌ലൈനായി നടക്കും.</string>
-    <string name="blocking_source_flag_block_title">സ്പാം എന്ന് സംശയിക്കുന്നവ ബ്ലോക്ക് ചെയ്യുക</string>
-    <string name="blocking_source_flag_block_summary">സ്പാം ആകാൻ സാധ്യതയുള്ളതായി ടാഗ് ചെയ്ത സന്ദേശങ്ങൾ ഇൻബോക്സിൽ ലേബൽ ചെയ്യുന്നതിന് പകരം നേരിട്ട് ബ്ലോക്ക് ലിസ്റ്റിലേക്ക് അയയ്ക്കുക</string>
     <string name="blocking_source_status_updating">അപ്‌ഡേറ്റ് ചെയ്യുന്നു…</string>
     <string name="blocking_source_status_updated">കാലികമാണ് · %1$d എൻട്രികൾ</string>
     <string name="blocking_source_status_failed">ഡൗൺലോഡ് പരാജയപ്പെട്ടു, ഉറവിടം ഓഫായി തുടരും. കണക്ഷൻ പരിശോധിച്ച് വീണ്ടും ശ്രമിക്കുക.</string>

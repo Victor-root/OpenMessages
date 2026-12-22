@@ -73,7 +73,6 @@
     <string name="main_sync_emojis">이모지 반응 분석 중…</string>
     <string name="main_sender_you">나: %s</string>
     <string name="main_sender_draft">임시 저장: %s</string>
-    <string name="conversation_flagged_label">스팸 의심</string>
     <string name="snippet_picture">사진</string>
     <string name="snippet_video">동영상</string>
     <string name="snippet_audio">오디오</string>
@@ -173,9 +172,6 @@
     <string name="compose_expand_cd">전체 화면으로 펼치기</string>
     <string name="compose_collapse_cd">접기</string>
     <string name="compose_no_valid_recipients">다른 참여자에게 보낼 수 없습니다</string>
-    <string name="compose_flagged_title">스팸 의심</string>
-    <string name="compose_flagged_approve">승인</string>
-    <string name="compose_flagged_block">차단</string>
     <string name="compose_menu_copy">문자 복사하기</string>
     <string name="compose_menu_forward">전달</string>
     <string name="compose_menu_show_status">상태 표시</string>
@@ -463,8 +459,6 @@
     <string name="blocked_numbers_summary">직접 차단한 번호</string>
     <string name="blocking_source_phishing_title">피싱 방지</string>
     <string name="blocking_source_phishing_summary">알려진 피싱 사이트로 연결되는 메시지를 차단합니다. 켜면 인터넷에서 목록을 다운로드하며, 이후 필터링은 오프라인으로 이루어집니다.</string>
-    <string name="blocking_source_flag_block_title">스팸 의심 메시지 차단</string>
-    <string name="blocking_source_flag_block_summary">스팸으로 의심되는 메시지를 받은편지함에 표시만 하지 않고 바로 차단 목록으로 보냅니다</string>
     <string name="blocking_source_status_updating">업데이트 중…</string>
     <string name="blocking_source_status_updated">최신 상태 · 항목 %1$d개</string>
     <string name="blocking_source_status_failed">다운로드에 실패하여 이 소스는 꺼진 상태로 유지됩니다. 연결을 확인하고 다시 시도하세요.</string>

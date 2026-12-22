@@ -54,7 +54,5 @@ data class ComposeState(
     val recipientCount: Int = 1,
     val audioMsgRecording: Boolean = false,
     val saveDraft: Boolean = true,
-    val flagged: Boolean = false,
-    val flagReason: String = "",
     val dialog: ComposeDialog? = null,
 )

@@ -73,7 +73,6 @@
     <string name="main_sync_emojis">Pinoproseso ang mga emoji reaction…</string>
     <string name="main_sender_you">Ikaw: %s</string>
     <string name="main_sender_draft">Draft: %s</string>
-    <string name="conversation_flagged_label">Pinaghihinalaang spam</string>
     <string name="snippet_picture">Larawan</string>
     <string name="snippet_video">Video</string>
     <string name="snippet_audio">Audio</string>
@@ -179,9 +178,6 @@
     <string name="compose_expand_cd">I-full screen</string>
     <string name="compose_collapse_cd">I-collapse</string>
     <string name="compose_no_valid_recipients">Hindi maipadala sa ibang kalahok</string>
-    <string name="compose_flagged_title">Pinaghihinalaang spam</string>
-    <string name="compose_flagged_approve">Aprubahan</string>
-    <string name="compose_flagged_block">I-block</string>
     <string name="compose_menu_copy">Kopyahin ang text</string>
     <string name="compose_menu_forward">Ipasa</string>
     <string name="compose_menu_show_status">Ipakita ang status</string>
@@ -472,8 +468,6 @@
     <string name="blocked_numbers_summary">Mga numerong ikaw mismo ang nag-block</string>
     <string name="blocking_source_phishing_title">Anti-phishing</string>
     <string name="blocking_source_phishing_summary">Bina-block ang mga mensaheng may link sa mga kilalang phishing site. Kapag in-on ito, ida-download ang listahan sa internet; offline na ang pag-filter pagkatapos.</string>
-    <string name="blocking_source_flag_block_title">I-block ang pinaghihinalaang spam</string>
-    <string name="blocking_source_flag_block_summary">Ipadala nang diretso sa listahan ng naka-block ang mga mensaheng minarkahang posibleng spam sa halip na lagyan lang ng label sa inbox</string>
     <string name="blocking_source_status_updating">Ina-update…</string>
     <string name="blocking_source_status_updated">Updated · %1$d entry</string>
     <string name="blocking_source_status_failed">Nabigo ang pag-download, mananatiling naka-off ang source. Tingnan ang iyong koneksyon at subukan ulit.</string>

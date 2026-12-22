@@ -74,7 +74,6 @@
     <string name="main_menu_rename_conversation">Renommer la conversation</string>
     <string name="main_syncing">Synchronisation des messages…</string>
     <string name="main_sender_you">Vous : %s</string>
-    <string name="conversation_flagged_label">Spam potentiel</string>
     <string name="search_group_conversations">Conversations</string>
     <string name="main_message_results_title">Résultats dans les messages</string>
     <plurals name="main_message_results">
@@ -169,9 +168,6 @@
     <string name="compose_expand_cd">Agrandir en plein écran</string>
     <string name="compose_collapse_cd">Réduire</string>
     <string name="compose_no_valid_recipients">Impossible d’envoyer aux autres participants</string>
-    <string name="compose_flagged_title">Spam potentiel</string>
-    <string name="compose_flagged_approve">Approuver</string>
-    <string name="compose_flagged_block">Bloquer</string>
     <string name="compose_menu_copy">Copier le texte</string>
     <string name="compose_menu_share">Partager le texte</string>
     <string name="compose_menu_forward">Transférer</string>
@@ -470,8 +466,6 @@
     <string name="blocked_numbers_summary">Les numéros que vous bloquez vous-même</string>
     <string name="blocking_source_phishing_title">Anti-hameçonnage</string>
     <string name="blocking_source_phishing_summary">Bloque les messages renvoyant vers des sites d’hameçonnage connus. L’activer télécharge la liste via Internet ; le filtrage est ensuite hors-ligne.</string>
-    <string name="blocking_source_flag_block_title">Bloquer le spam potentiel</string>
-    <string name="blocking_source_flag_block_summary">Envoie les messages étiquetés « spam potentiel » directement dans la liste des bloqués au lieu de seulement les signaler dans la boîte de réception</string>
     <string name="blocking_source_status_updating">Mise à jour…</string>
     <string name="blocking_source_status_updated">À jour · %1$d entrées</string>
     <string name="blocking_source_status_failed">Échec du téléchargement, la source reste désactivée. Vérifiez votre connexion et réessayez.</string>

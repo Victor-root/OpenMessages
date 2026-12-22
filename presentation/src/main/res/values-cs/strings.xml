@@ -394,8 +394,6 @@
     <string name="blocked_numbers_summary">Čísla, která jste zablokovali sami</string>
     <string name="blocking_source_phishing_title">Ochrana proti phishingu</string>
     <string name="blocking_source_phishing_summary">Blokuje zprávy s odkazy na známé phishingové stránky. Zapnutím se seznam stáhne z internetu, poté filtrování probíhá offline.</string>
-    <string name="blocking_source_flag_block_title">Blokovat podezřelý spam</string>
-    <string name="blocking_source_flag_block_summary">Přesouvat zprávy označené jako možný spam rovnou mezi blokované, místo pouhého označení v příchozích</string>
     <string name="blocking_source_status_updating">Aktualizace…</string>
     <string name="blocking_source_status_updated">Aktuální · položek: %1$d</string>
     <string name="blocking_source_status_failed">Stažení se nezdařilo, zdroj zůstává vypnutý. Zkontrolujte připojení a zkuste to znovu.</string>
@@ -555,7 +553,6 @@
     <string name="main_menu_edit_message">Upravit zprávu</string>
     <string name="main_menu_rename_conversation">Přejmenovat konverzaci</string>
     <string name="main_sender_draft">Koncept: %s</string>
-    <string name="conversation_flagged_label">Podezření na spam</string>
     <string name="snippet_picture">Obrázek</string>
     <string name="snippet_video">Video</string>
     <string name="snippet_audio">Zvuk</string>
@@ -589,9 +586,6 @@
         <item quantity="other">%d příloh</item>
     </plurals>
     <string name="compose_no_valid_recipients">Nelze odeslat ostatním účastníkům</string>
-    <string name="compose_flagged_title">Podezření na spam</string>
-    <string name="compose_flagged_approve">Není to spam</string>
-    <string name="compose_flagged_block">Blokovat</string>
     <string name="compose_menu_show_status">Zobrazit stav</string>
     <string name="compose_attach_file_cd">Přiložte libovolný soubor</string>
     <string name="compose_audio_message_cd">Nahrávání zvukové zprávy</string>

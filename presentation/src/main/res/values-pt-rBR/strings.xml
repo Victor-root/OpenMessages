@@ -73,7 +73,6 @@
     <string name="main_sync_emojis">Analisando reações com emoji…</string>
     <string name="main_sender_you">Você: %s</string>
     <string name="main_sender_draft">Rascunho: %s</string>
-    <string name="conversation_flagged_label">Possível spam</string>
     <string name="snippet_picture">Foto</string>
     <string name="snippet_video">Vídeo</string>
     <string name="snippet_audio">Áudio</string>
@@ -184,9 +183,6 @@
     <string name="compose_expand_cd">Expandir para tela cheia</string>
     <string name="compose_collapse_cd">Recolher</string>
     <string name="compose_no_valid_recipients">Não é possível enviar para os outros participantes</string>
-    <string name="compose_flagged_title">Possível spam</string>
-    <string name="compose_flagged_approve">Aprovar</string>
-    <string name="compose_flagged_block">Bloquear</string>
     <string name="compose_menu_copy">Copiar texto</string>
     <string name="compose_menu_forward">Encaminhar</string>
     <string name="compose_menu_show_status">Mostrar status</string>
@@ -479,8 +475,6 @@
     <string name="blocked_numbers_summary">Números que você mesmo bloqueia</string>
     <string name="blocking_source_phishing_title">Antiphishing</string>
     <string name="blocking_source_phishing_summary">Bloqueia mensagens com links para sites de phishing conhecidos. Ativar esta opção baixa a lista pela internet; depois, a filtragem é feita offline.</string>
-    <string name="blocking_source_flag_block_title">Bloquear possível spam</string>
-    <string name="blocking_source_flag_block_summary">Envia as mensagens marcadas como possível spam direto para a lista de bloqueadas, em vez de só sinalizá-las na caixa de entrada</string>
     <string name="blocking_source_status_updating">Atualizando…</string>
     <string name="blocking_source_status_updated">Atualizado · %1$d entradas</string>
     <string name="blocking_source_status_failed">Falha no download, a fonte continua desativada. Verifique sua conexão e tente novamente.</string>

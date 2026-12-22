@@ -73,7 +73,6 @@
     <string name="main_sync_emojis">Apdorojamos jaustukų reakcijos…</string>
     <string name="main_sender_you">Tu: %s</string>
     <string name="main_sender_draft">Juodraštis: %s</string>
-    <string name="conversation_flagged_label">Įtariamas šlamštas</string>
     <string name="snippet_picture">Nuotrauka</string>
     <string name="snippet_video">Vaizdo įrašas</string>
     <string name="snippet_audio">Garso įrašas</string>
@@ -191,9 +190,6 @@
     <string name="compose_expand_cd">Išskleisti per visą ekraną</string>
     <string name="compose_collapse_cd">Sutraukti</string>
     <string name="compose_no_valid_recipients">Negalima siųsti kitiems dalyviams</string>
-    <string name="compose_flagged_title">Įtariamas šlamštas</string>
-    <string name="compose_flagged_approve">Patvirtinti</string>
-    <string name="compose_flagged_block">Blokuoti</string>
     <string name="compose_menu_copy">Kopijuoti tekstą</string>
     <string name="compose_menu_forward">Persiųsti</string>
     <string name="compose_menu_show_status">Rodyti būseną</string>
@@ -490,8 +486,6 @@
     <string name="blocked_numbers_summary">Numeriai, kuriuos blokuojate patys</string>
     <string name="blocking_source_phishing_title">Apsauga nuo sukčiavimo</string>
     <string name="blocking_source_phishing_summary">Blokuoja žinutes su nuorodomis į žinomas sukčiavimo svetaines. Įjungus sąrašas atsisiunčiamas iš interneto, vėliau filtruojama neprisijungus.</string>
-    <string name="blocking_source_flag_block_title">Blokuoti įtariamą šlamštą</string>
-    <string name="blocking_source_flag_block_summary">Žinutes, pažymėtas kaip galimas šlamštas, siųsti tiesiai į blokuotųjų sąrašą, užuot tik pažymėjus jas gautuosiuose</string>
     <string name="blocking_source_status_updating">Atnaujinama…</string>
     <string name="blocking_source_status_updated">Atnaujinta · įrašų: %1$d</string>
     <string name="blocking_source_status_failed">Atsisiųsti nepavyko, šaltinis lieka išjungtas. Patikrinkite ryšį ir bandykite dar kartą.</string>

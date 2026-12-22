@@ -385,8 +385,6 @@
     <string name="blocked_numbers_summary">Números que bloqueia manualmente</string>
     <string name="blocking_source_phishing_title">Antiphishing</string>
     <string name="blocking_source_phishing_summary">Bloqueia mensagens com ligações para sites de phishing conhecidos. Ao ativar, a lista é transferida da Internet; depois a filtragem funciona offline.</string>
-    <string name="blocking_source_flag_block_title">Bloquear possível spam</string>
-    <string name="blocking_source_flag_block_summary">Enviar as mensagens marcadas como possível spam diretamente para a lista de bloqueadas, em vez de apenas as assinalar na caixa de entrada</string>
     <string name="blocking_source_status_updating">A atualizar…</string>
     <string name="blocking_source_status_updated">Atualizado · %1$d entradas</string>
     <string name="blocking_source_status_failed">Falha na transferência, a fonte continua desativada. Verifique a ligação e tente novamente.</string>
@@ -543,7 +541,6 @@
     <string name="main_menu_edit_message">Editar mensagem</string>
     <string name="main_menu_rename_conversation">Mudar nome da conversa</string>
     <string name="main_sender_draft">Rascunho: %s</string>
-    <string name="conversation_flagged_label">Possível spam</string>
     <string name="snippet_picture">Imagem</string>
     <string name="snippet_video">Vídeo</string>
     <string name="snippet_audio">Áudio</string>
@@ -575,9 +572,6 @@
         <item quantity="other">%d anexos</item>
     </plurals>
     <string name="compose_no_valid_recipients">Não foi possível enviar para os outros participantes</string>
-    <string name="compose_flagged_title">Possível spam</string>
-    <string name="compose_flagged_approve">Aprovar</string>
-    <string name="compose_flagged_block">Bloquear</string>
     <string name="compose_menu_show_status">Mostrar estado</string>
     <string name="compose_attach_file_cd">Anexar um ficheiro</string>
     <string name="compose_audio_message_cd">Gravar uma mensagem de áudio</string>

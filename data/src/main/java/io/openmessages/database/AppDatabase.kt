@@ -21,11 +21,13 @@ package io.openmessages.database
 import android.content.Context
 import androidx.room.AutoMigration
 import androidx.room.Database
+import androidx.room.DeleteColumn
+import androidx.room.DeleteTable
 import androidx.room.Room
 import androidx.room.RoomDatabase
 import androidx.room.TypeConverters
+import androidx.room.migration.AutoMigrationSpec
 import io.openmessages.migration.LegacyRealmImport
-import io.openmessages.model.AllowedNumber
 import io.openmessages.model.BlockedNumber
 import io.openmessages.model.Contact
 import io.openmessages.model.ContactGroup
@@ -41,12 +43,14 @@ import io.openmessages.model.ScheduledMessage
 import io.openmessages.model.SyncLog
 
 @Database(
-    version = 3,
+    version = 4,
     autoMigrations = [
         // Contacts' companies
         AutoMigration(from = 1, to = 2),
         // The message each separately sent copy comes from
-        AutoMigration(from = 2, to = 3)
+        AutoMigration(from = 2, to = 3),
+        // The "suspected spam" label and the senders approved despite it
+        AutoMigration(from = 3, to = 4, spec = AppDatabase.WithoutSpamLabel::class)
     ],
     entities = [
         Conversation::class,
@@ -62,7 +66,6 @@ import io.openmessages.model.SyncLog
         EmojiReaction::class,
         ScheduledMessage::class,
         BlockedNumber::class,
-        AllowedNumber::class,
         MessageContentFilter::class,
         SyncLog::class,
         EmojiSyncNeeded::class
@@ -77,9 +80,13 @@ abstract class AppDatabase : RoomDatabase() {
     abstract fun emojiReactionDao(): EmojiReactionDao
     abstract fun scheduledMessageDao(): ScheduledMessageDao
     abstract fun blockedNumberDao(): BlockedNumberDao
-    abstract fun allowedNumberDao(): AllowedNumberDao
     abstract fun messageContentFilterDao(): MessageContentFilterDao
     abstract fun syncDao(): SyncDao
+
+    @DeleteColumn(tableName = "conversation", columnName = "flagged")
+    @DeleteColumn(tableName = "conversation", columnName = "flagReason")
+    @DeleteTable(tableName = "allowed_number")
+    class WithoutSpamLabel : AutoMigrationSpec
 
     companion object {
         private const val NAME = "openmessages.db"

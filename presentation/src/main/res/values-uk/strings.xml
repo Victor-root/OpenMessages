@@ -394,8 +394,6 @@
     <string name="blocked_numbers_summary">Номери, які ви заблокували самі</string>
     <string name="blocking_source_phishing_title">Захист від фішингу</string>
     <string name="blocking_source_phishing_summary">Блокує повідомлення з посиланнями на відомі фішингові сайти. Після ввімкнення список завантажується з інтернету, далі фільтрування працює офлайн.</string>
-    <string name="blocking_source_flag_block_title">Блокувати можливий спам</string>
-    <string name="blocking_source_flag_block_summary">Надсилати повідомлення, позначені як можливий спам, одразу до заблокованих, а не лише позначати їх у вхідних</string>
     <string name="blocking_source_status_updating">Оновлення…</string>
     <string name="blocking_source_status_updated">Актуально · записів: %1$d</string>
     <string name="blocking_source_status_failed">Не вдалося завантажити, джерело залишається вимкненим. Перевірте з\'єднання та спробуйте ще раз.</string>
@@ -556,7 +554,6 @@
     <string name="main_menu_rename_conversation">Перейменувати розмову</string>
     <string name="main_sync_emojis">Розбір реакцій емодзі…</string>
     <string name="main_sender_draft">Чернетка: %s</string>
-    <string name="conversation_flagged_label">Можливо, спам</string>
     <string name="snippet_picture">Зображення</string>
     <string name="snippet_video">Відео</string>
     <string name="snippet_audio">Аудіо</string>
@@ -600,9 +597,6 @@
         <item quantity="other">%d вкладення</item>
     </plurals>
     <string name="compose_no_valid_recipients">Неможливо надіслати іншим учасникам</string>
-    <string name="compose_flagged_title">Можливо, спам</string>
-    <string name="compose_flagged_approve">Це не спам</string>
-    <string name="compose_flagged_block">Блокувати</string>
     <string name="compose_menu_show_status">Подивитись статус</string>
     <string name="compose_reactions_title">Реакції</string>
     <string name="compose_attach_file_cd">Прикріпити будь-який файл</string>

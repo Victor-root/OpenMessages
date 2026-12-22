@@ -382,8 +382,6 @@
     <string name="blocked_numbers_summary">Numre du blokkerer selv</string>
     <string name="blocking_source_phishing_title">Anti-phishing</string>
     <string name="blocking_source_phishing_summary">Blokkerer meldinger med lenker til kjente phishing-nettsteder. Når du slår dette på, lastes listen ned fra internett; deretter skjer filtreringen uten nett.</string>
-    <string name="blocking_source_flag_block_title">Blokker mistenkt søppelpost</string>
-    <string name="blocking_source_flag_block_summary">Send meldinger som er merket som mulig søppelpost rett til blokkeringslisten i stedet for bare å merke dem i innboksen</string>
     <string name="blocking_source_status_updating">Oppdaterer…</string>
     <string name="blocking_source_status_updated">Oppdatert · %1$d oppføringer</string>
     <string name="blocking_source_status_failed">Nedlastingen mislyktes, kilden forblir av. Sjekk tilkoblingen og prøv igjen.</string>
@@ -537,7 +535,6 @@
     <string name="main_menu_edit_message">Rediger melding</string>
     <string name="main_menu_rename_conversation">Omkall samtale</string>
     <string name="main_sender_draft">Utkast: %s</string>
-    <string name="conversation_flagged_label">Mistenkt søppelpost</string>
     <string name="snippet_picture">Bilde</string>
     <string name="snippet_video">Video</string>
     <string name="snippet_audio">Lyd</string>
@@ -579,9 +576,6 @@
         <item quantity="other">%d vedlegg</item>
     </plurals>
     <string name="compose_no_valid_recipients">Kan ikke sendes til andre deltakere</string>
-    <string name="compose_flagged_title">Mistenkt søppelpost</string>
-    <string name="compose_flagged_approve">Godkjenn</string>
-    <string name="compose_flagged_block">Blokker</string>
     <string name="compose_menu_show_status">Vis status</string>
     <string name="compose_audio_message_cd">Ta opp en lydmelding</string>
     <string name="compose_record_audio_msg_attach_cd">Legg til lydmelding</string>

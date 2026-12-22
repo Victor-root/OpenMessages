@@ -83,7 +83,6 @@
     <string name="main_sync_emojis">Parsing emoji reactions…</string>
     <string name="main_sender_you">You: %s</string>
     <string name="main_sender_draft">Draft: %s</string>
-    <string name="conversation_flagged_label">Suspected spam</string>
     <string name="snippet_picture">Picture</string>
     <string name="snippet_video">Video</string>
     <string name="snippet_audio">Audio</string>
@@ -203,9 +202,6 @@
     <string name="compose_expand_cd">Expand to full screen</string>
     <string name="compose_collapse_cd">Collapse</string>
     <string name="compose_no_valid_recipients">Can\'t send to other participants</string>
-    <string name="compose_flagged_title">Suspected spam</string>
-    <string name="compose_flagged_approve">Approve</string>
-    <string name="compose_flagged_block">Block</string>
     <string name="compose_menu_copy">Copy text</string>
     <string name="compose_menu_share">Share text</string>
     <string name="compose_menu_forward">Forward</string>
@@ -517,8 +513,6 @@
     <string name="blocked_numbers_summary">Numbers you block yourself</string>
     <string name="blocking_source_phishing_title">Anti-phishing</string>
     <string name="blocking_source_phishing_summary">Blocks messages linking to known phishing sites. Turning this on downloads the list over the internet; filtering is offline afterwards.</string>
-    <string name="blocking_source_flag_block_title">Block suspected spam</string>
-    <string name="blocking_source_flag_block_summary">Send messages tagged as potential spam straight to the blocked list instead of just labelling them in the inbox</string>
     <string name="blocking_source_status_updating">Updating…</string>
     <string name="blocking_source_status_updated">Up to date · %1$d entries</string>
     <string name="blocking_source_status_failed">Download failed, the source stays off. Check your connection and try again.</string>

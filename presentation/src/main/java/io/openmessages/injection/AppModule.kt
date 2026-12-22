@@ -65,8 +65,6 @@ import io.openmessages.mapper.CursorToRecipient
 import io.openmessages.mapper.CursorToRecipientImpl
 import io.openmessages.mapper.RatingManagerImpl
 import io.openmessages.migration.LegacyRealmImport
-import io.openmessages.repository.AllowlistRepository
-import io.openmessages.repository.AllowlistRepositoryImpl
 import io.openmessages.repository.BackupRepository
 import io.openmessages.repository.BackupRepositoryImpl
 import io.openmessages.repository.BlockingRepository
@@ -200,9 +198,6 @@ class AppModule(private var application: Application) {
 
     @Provides
     fun provideBlockingRepository(repository: BlockingRepositoryImpl): BlockingRepository = repository
-
-    @Provides
-    fun provideAllowlistRepository(repository: AllowlistRepositoryImpl): AllowlistRepository = repository
 
     @Provides
     fun provideMessageContentFilterRepository(repository: MessageContentFilterRepositoryImpl): MessageContentFilterRepository = repository

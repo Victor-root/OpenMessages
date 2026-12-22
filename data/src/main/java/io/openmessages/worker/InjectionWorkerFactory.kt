@@ -29,7 +29,6 @@ import io.openmessages.interactor.UpdateBadge
 import io.openmessages.manager.ActiveConversationManager
 import io.openmessages.manager.NotificationManager
 import io.openmessages.manager.ShortcutManager
-import io.openmessages.repository.AllowlistRepository
 import io.openmessages.repository.BackupRepository
 import io.openmessages.repository.ContactRepository
 import io.openmessages.repository.ConversationRepository
@@ -54,7 +53,6 @@ class InjectionWorkerFactory @Inject constructor(
     private val filterRepo: MessageContentFilterRepository,
     private val contactRepo: ContactRepository,
     private val linkSpamFilter: LinkSpamFilter,
-    private val allowlistRepo: AllowlistRepository,
     private val backupRepo: BackupRepository,
 
 ) : WorkerFactory() {
@@ -86,7 +84,6 @@ class InjectionWorkerFactory @Inject constructor(
                 instance.filterRepo = filterRepo
                 instance.contactsRepo = contactRepo
                 instance.linkSpamFilter = linkSpamFilter
-                instance.allowlistRepo = allowlistRepo
             }
             is ReceiveMmsWorker -> {
                 instance.syncRepo = syncRepo
@@ -101,7 +98,6 @@ class InjectionWorkerFactory @Inject constructor(
                 instance.filterRepo = filterRepo
                 instance.contactsRepo = contactRepo
                 instance.linkSpamFilter = linkSpamFilter
-                instance.allowlistRepo = allowlistRepo
             }
         }
 

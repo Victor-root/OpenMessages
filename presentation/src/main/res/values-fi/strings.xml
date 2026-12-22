@@ -73,7 +73,6 @@
     <string name="main_sync_emojis">Käsitellään emojireaktioita…</string>
     <string name="main_sender_you">Sinä: %s</string>
     <string name="main_sender_draft">Luonnos: %s</string>
-    <string name="conversation_flagged_label">Epäilty roskaviesti</string>
     <string name="snippet_picture">Kuva</string>
     <string name="snippet_video">Video</string>
     <string name="snippet_audio">Ääni</string>
@@ -179,9 +178,6 @@
     <string name="compose_expand_cd">Laajenna koko näytölle</string>
     <string name="compose_collapse_cd">Pienennä</string>
     <string name="compose_no_valid_recipients">Muille osallistujille ei voi lähettää</string>
-    <string name="compose_flagged_title">Epäilty roskaviesti</string>
-    <string name="compose_flagged_approve">Hyväksy</string>
-    <string name="compose_flagged_block">Estä</string>
     <string name="compose_menu_copy">Kopioi teksti</string>
     <string name="compose_menu_forward">Edelleenlähetä</string>
     <string name="compose_menu_show_status">Näytä tila</string>
@@ -472,8 +468,6 @@
     <string name="blocked_numbers_summary">Itse estämäsi numerot</string>
     <string name="blocking_source_phishing_title">Tietojenkalastelun esto</string>
     <string name="blocking_source_phishing_summary">Estää viestit, joissa on linkkejä tunnetuille tietojenkalastelusivustoille. Käyttöönotto lataa luettelon internetistä; sen jälkeen suodatus toimii ilman yhteyttä.</string>
-    <string name="blocking_source_flag_block_title">Estä epäillyt roskaviestit</string>
-    <string name="blocking_source_flag_block_summary">Siirrä mahdollisiksi roskaviesteiksi merkityt viestit suoraan estolistalle sen sijaan, että ne vain merkitään saapuneissa</string>
     <string name="blocking_source_status_updating">Päivitetään…</string>
     <string name="blocking_source_status_updated">Ajan tasalla · %1$d merkintää</string>
     <string name="blocking_source_status_failed">Lataus epäonnistui, lähde pysyy pois päältä. Tarkista yhteys ja yritä uudelleen.</string>

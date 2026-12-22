@@ -376,8 +376,6 @@
     <string name="blocked_numbers_summary">Các số bạn tự chặn</string>
     <string name="blocking_source_phishing_title">Chống lừa đảo</string>
     <string name="blocking_source_phishing_summary">Chặn tin nhắn có liên kết đến các trang lừa đảo đã biết. Khi bật, danh sách sẽ được tải qua Internet; sau đó việc lọc diễn ra ngoại tuyến.</string>
-    <string name="blocking_source_flag_block_title">Chặn tin nghi là thư rác</string>
-    <string name="blocking_source_flag_block_summary">Chuyển thẳng tin nhắn bị gắn cờ có thể là thư rác vào danh sách chặn thay vì chỉ gắn nhãn trong hộp thư</string>
     <string name="blocking_source_status_updating">Đang cập nhật…</string>
     <string name="blocking_source_status_updated">Đã cập nhật · %1$d mục</string>
     <string name="blocking_source_status_failed">Tải xuống thất bại, nguồn vẫn tắt. Hãy kiểm tra kết nối và thử lại.</string>
@@ -535,7 +533,6 @@
     <string name="menu_mms_part_open">Mở bằng ứng dụng khác</string>
     <string name="main_menu_send_now">Gửi ngay</string>
     <string name="main_sender_draft">Bản nháp: %s</string>
-    <string name="conversation_flagged_label">Nghi là thư rác</string>
     <string name="snippet_picture">Hình ảnh</string>
     <string name="snippet_video">Video</string>
     <string name="snippet_audio">Âm thanh</string>
@@ -552,9 +549,6 @@
         <item quantity="other">%d tệp đính kèm</item>
     </plurals>
     <string name="compose_no_valid_recipients">Không thể gửi đến người nhận</string>
-    <string name="compose_flagged_title">Nghi là thư rác</string>
-    <string name="compose_flagged_approve">Chấp nhận</string>
-    <string name="compose_flagged_block">Chặn</string>
     <string name="message_management_title">Quản lý tin nhắn</string>
     <string name="templates_title">Mẫu tin nhắn</string>
     <string name="templates_empty">Chưa có tin nhắn nào được lưu.\nNhấn + để lưu tin nhắn bạn hay gửi, rồi nhấn vào nó để chọn người nhận.</string>

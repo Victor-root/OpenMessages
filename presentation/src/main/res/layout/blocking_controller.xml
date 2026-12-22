@@ -70,15 +70,6 @@
                 app:widget="@layout/settings_switch_widget" />
 
             <io.openmessages.common.widget.PreferenceView
-                android:id="@+id/flagBlockSource"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                app:icon="@drawable/ic_alert_triangle"
-                app:summary="@string/blocking_source_flag_block_summary"
-                app:title="@string/blocking_source_flag_block_title"
-                app:widget="@layout/settings_switch_widget" />
-
-            <io.openmessages.common.widget.PreferenceView
                 android:id="@+id/messageContentFilters"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"

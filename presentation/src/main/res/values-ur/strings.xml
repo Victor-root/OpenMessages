@@ -73,7 +73,6 @@
     <string name="main_sync_emojis">ایموجی ردعمل پڑھے جا رہے ہیں…</string>
     <string name="main_sender_you">آپ: %s</string>
     <string name="main_sender_draft">مسودہ: %s</string>
-    <string name="conversation_flagged_label">مشتبہ اسپیم</string>
     <string name="snippet_picture">تصویر</string>
     <string name="snippet_video">ویڈیو</string>
     <string name="snippet_audio">آڈیو</string>
@@ -179,9 +178,6 @@
     <string name="compose_expand_cd">پوری اسکرین پر پھیلائیں</string>
     <string name="compose_collapse_cd">سکیڑیں</string>
     <string name="compose_no_valid_recipients">دوسرے شرکاء کو نہیں بھیجا جا سکتا</string>
-    <string name="compose_flagged_title">مشتبہ اسپیم</string>
-    <string name="compose_flagged_approve">منظور کریں</string>
-    <string name="compose_flagged_block">بلاک کریں</string>
     <string name="compose_menu_copy">متن کاپی کریں</string>
     <string name="compose_menu_forward">آگے بھیجیں</string>
     <string name="compose_menu_show_status">حالت دکھائیں</string>
@@ -472,8 +468,6 @@
     <string name="blocked_numbers_summary">وہ نمبر جو آپ نے خود بلاک کیے</string>
     <string name="blocking_source_phishing_title">اینٹی فشنگ</string>
     <string name="blocking_source_phishing_summary">معروف فشنگ سائٹس کے لنکس والے پیغامات بلاک کرتا ہے۔ اسے آن کرنے سے فہرست انٹرنیٹ سے ڈاؤن لوڈ ہوتی ہے؛ اس کے بعد فلٹرنگ آف لائن ہوتی ہے۔</string>
-    <string name="blocking_source_flag_block_title">مشتبہ اسپیم بلاک کریں</string>
-    <string name="blocking_source_flag_block_summary">ممکنہ اسپیم کے طور پر نشان زد پیغامات کو ان باکس میں صرف لیبل لگانے کے بجائے سیدھا بلاک فہرست میں بھیجیں</string>
     <string name="blocking_source_status_updating">اپ ڈیٹ ہو رہا ہے…</string>
     <string name="blocking_source_status_updated">تازہ ترین · %1$d اندراجات</string>
     <string name="blocking_source_status_failed">ڈاؤن لوڈ ناکام، ذریعہ بند رہے گا۔ اپنا کنکشن چیک کریں اور دوبارہ کوشش کریں۔</string>

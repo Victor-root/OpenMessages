@@ -363,8 +363,6 @@
     <string name="blocked_numbers_summary">شماره‌هایی که خودتان بژکم کرده‌اید</string>
     <string name="blocking_source_phishing_title">ضد فیشینگ</string>
     <string name="blocking_source_phishing_summary">پیام‌هایی را که به تارنماهای فیشینگ شناخته‌شده پیوند دارند بژکم می‌کند. روشن کردن آن فهرست را از اینترنت بارگیری می‌کند؛ پس از آن پالایش بی‌اینترنت انجام می‌شود.</string>
-    <string name="blocking_source_flag_block_title">بژکم هرزنامه‌های گمانی</string>
-    <string name="blocking_source_flag_block_summary">پیام‌هایی که شاید هرزنامه باشند را به جای تنها برچسب زدن در دریافتی، یکراست به فهرست بژکم‌شدگان بفرست</string>
     <string name="blocking_source_status_updating">در حال به‌روزرسانی…</string>
     <string name="blocking_source_status_updated">به‌روز · %1$d درآیه</string>
     <string name="blocking_source_status_failed">بارگیری ناکام ماند، سرچشمه خاموش می‌ماند. پیوند اینترنت را بررسی کرده و دوباره بیازمایید.</string>
@@ -557,16 +555,12 @@
     <string name="dialog_edit_scheduled_message">ویرایش این پیام آن را از زمان‌بندی می‌سترداند.\n\nاُستیگان شوید که آن را دوباره در برگه پسین بفرستید، وگرنه از دست خواهد رفت.\n\nآیا می‌خواهید ادامه دهید؟</string>
     <string name="main_menu_rename_conversation">بازنامیدن گفتگو</string>
     <string name="main_sender_draft">پیش‌نویش: %s</string>
-    <string name="conversation_flagged_label">گمان هرزنامه</string>
     <string name="snippet_picture">نگاره</string>
     <string name="snippet_video">ویدیو</string>
     <string name="snippet_audio">آوا</string>
     <string name="snippet_contact_card">کارت همدرنگ</string>
     <string name="search_group_conversations">گفتگوها</string>
     <string name="compose_no_valid_recipients">نمی‌توان آن را به دیگر هَنبازان فرستاد</string>
-    <string name="compose_flagged_title">گمان هرزنامه</string>
-    <string name="compose_flagged_approve">پذیرفتن</string>
-    <string name="compose_flagged_block">بژکم کردن</string>
     <string name="compose_audio_message_cd">آوانگاری یک پیام</string>
     <string name="compose_menu_show_status">نمایش جاور</string>
     <string name="compose_schedule_cancel_cd">وازدن پیام برنامه‌ریزی شده</string>

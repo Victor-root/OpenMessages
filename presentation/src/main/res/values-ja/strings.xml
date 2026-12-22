@@ -70,7 +70,6 @@
     <string name="main_sync_emojis">絵文字リアクションを解析中…</string>
     <string name="main_sender_you">あなた: %s</string>
     <string name="main_sender_draft">下書き: %s</string>
-    <string name="conversation_flagged_label">迷惑メッセージの疑い</string>
     <string name="snippet_picture">画像</string>
     <string name="snippet_video">動画</string>
     <string name="snippet_audio">音声</string>
@@ -170,9 +169,6 @@
     <string name="compose_expand_cd">全画面表示</string>
     <string name="compose_collapse_cd">折りたたむ</string>
     <string name="compose_no_valid_recipients">他の参加者に送信できません</string>
-    <string name="compose_flagged_title">迷惑メッセージの疑い</string>
-    <string name="compose_flagged_approve">承認</string>
-    <string name="compose_flagged_block">ブロック</string>
     <string name="compose_menu_copy">テキストをコピー</string>
     <string name="compose_menu_forward">転送</string>
     <string name="compose_menu_show_status">ステータスを表示</string>
@@ -460,8 +456,6 @@
     <string name="blocked_numbers_summary">自分でブロックした番号</string>
     <string name="blocking_source_phishing_title">フィッシング対策</string>
     <string name="blocking_source_phishing_summary">既知のフィッシングサイトへのリンクを含むメッセージをブロックします。オンにするとインターネットからリストをダウンロードし、その後のフィルタリングはオフラインで行われます。</string>
-    <string name="blocking_source_flag_block_title">迷惑メッセージの疑いをブロック</string>
-    <string name="blocking_source_flag_block_summary">迷惑メッセージの可能性があるメッセージを、受信トレイでラベル表示するだけでなく、直接ブロックリストに送ります</string>
     <string name="blocking_source_status_updating">更新中…</string>
     <string name="blocking_source_status_updated">最新 · %1$d 件</string>
     <string name="blocking_source_status_failed">ダウンロードに失敗したため、このソースはオフのままです。接続を確認して、もう一度お試しください。</string>

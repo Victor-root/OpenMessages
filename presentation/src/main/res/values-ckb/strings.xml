@@ -55,7 +55,6 @@
     <string name="main_sync_emojis">شیکردنەوەی کاردانەوە ئیمۆجییەکان…</string>
     <string name="main_sender_you">تۆ: %s</string>
     <string name="main_sender_draft">ڕەشنووس: %s</string>
-    <string name="conversation_flagged_label">گومانی سپام</string>
     <string name="snippet_picture">وێنە</string>
     <string name="snippet_video">ڤیدیۆ</string>
     <string name="snippet_audio">دەنگ</string>
@@ -161,9 +160,6 @@
     <string name="compose_expand_cd">فراوانکردن بۆ پڕی شاشە</string>
     <string name="compose_collapse_cd">بچووککردنەوە</string>
     <string name="compose_no_valid_recipients">ناتوانرێت بۆ بەشداربووانی تر بنێردرێت</string>
-    <string name="compose_flagged_title">گومانی سپام</string>
-    <string name="compose_flagged_approve">پەسەندکردن</string>
-    <string name="compose_flagged_block">بلۆککردن</string>
     <string name="compose_menu_copy">لەبەرگرتنەوەی دەق</string>
     <string name="compose_menu_share">هاوبەشکردنی دەق</string>
     <string name="compose_menu_forward">ناردنەوە</string>
@@ -453,8 +449,6 @@
     <string name="blocked_numbers_summary">ئەو ژمارانەی خۆت بلۆکیان دەکەیت</string>
     <string name="blocking_source_phishing_title">دژە فیشینگ</string>
     <string name="blocking_source_phishing_summary">ئەو نامانە بلۆک دەکات کە بەستەری ماڵپەڕە ناسراوەکانی فیشینگیان تێدایە. چالاککردنی ئەمە لیستەکە لە ئینتەرنێتەوە دادەبەزێنێت؛ دواتر پاڵاوتن بەبێ ئینتەرنێت دەبێت.</string>
-    <string name="blocking_source_flag_block_title">بلۆککردنی گومانی سپام</string>
-    <string name="blocking_source_flag_block_summary">ئەو نامانەی وەک سپامی ئەگەری نیشانکراون ڕاستەوخۆ بنێرە بۆ لیستی بلۆککراو لە جیاتی تەنها نیشانکردنیان لە هاتووەکاندا</string>
     <string name="blocking_source_status_updating">نوێکردنەوە…</string>
     <string name="blocking_source_status_updated">نوێیە · %1$d تۆمار</string>
     <string name="blocking_source_status_failed">داگرتن سەرکەوتوو نەبوو، سەرچاوەکە ناچالاک دەمێنێتەوە. پەیوەندییەکەت بپشکنە و دووبارە هەوڵ بدەرەوە.</string>

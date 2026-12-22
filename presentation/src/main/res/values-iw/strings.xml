@@ -73,7 +73,6 @@
     <string name="main_sync_emojis">מעבד תגובות אימוג׳י…</string>
     <string name="main_sender_you">אתה: %s</string>
     <string name="main_sender_draft">טיוטה: %s</string>
-    <string name="conversation_flagged_label">חשד לספאם</string>
     <string name="snippet_picture">תמונה</string>
     <string name="snippet_video">סרטון</string>
     <string name="snippet_audio">שמע</string>
@@ -190,9 +189,6 @@
     <string name="compose_expand_cd">הרחב למסך מלא</string>
     <string name="compose_collapse_cd">כווץ</string>
     <string name="compose_no_valid_recipients">לא ניתן לשלוח למשתתפים האחרים</string>
-    <string name="compose_flagged_title">חשד לספאם</string>
-    <string name="compose_flagged_approve">אשר</string>
-    <string name="compose_flagged_block">חסום</string>
     <string name="compose_menu_copy">העתק טקסט</string>
     <string name="compose_menu_forward">העבר</string>
     <string name="compose_menu_show_status">הצג סטטוס</string>
@@ -489,8 +485,6 @@
     <string name="blocked_numbers_summary">מספרים שחסמת בעצמך</string>
     <string name="blocking_source_phishing_title">הגנה מפני דיוג</string>
     <string name="blocking_source_phishing_summary">חוסם הודעות עם קישורים לאתרי דיוג ידועים. ההפעלה מורידה את הרשימה מהאינטרנט; לאחר מכן הסינון פועל במצב לא מקוון.</string>
-    <string name="blocking_source_flag_block_title">חסום חשד לספאם</string>
-    <string name="blocking_source_flag_block_summary">העבר הודעות שסומנו כספאם אפשרי ישירות לרשימת החסומים במקום רק לסמן אותן בדואר הנכנס</string>
     <string name="blocking_source_status_updating">מעדכן…</string>
     <string name="blocking_source_status_updated">מעודכן · %1$d רשומות</string>
     <string name="blocking_source_status_failed">ההורדה נכשלה, המקור נשאר כבוי. בדוק את החיבור ונסה שוב.</string>

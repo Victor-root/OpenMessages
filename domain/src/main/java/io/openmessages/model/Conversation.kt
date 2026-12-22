@@ -25,7 +25,7 @@ import androidx.room.PrimaryKey
 
 @Entity(
     tableName = "conversation",
-    indices = [Index("archived"), Index("blocked"), Index("pinned"), Index("flagged"), Index("lastMessageId")]
+    indices = [Index("archived"), Index("blocked"), Index("pinned"), Index("lastMessageId")]
 )
 data class Conversation(
     @PrimaryKey var id: Long = 0,
@@ -39,11 +39,6 @@ data class Conversation(
 
     var blockingClient: Int? = null,
     var blockReason: String? = null,
-
-    // Soft "suspected spam" state: the message stays in the inbox but the conversation is tagged.
-    // Cleared when the user approves the sender (see AllowlistRepository).
-    var flagged: Boolean = false,
-    var flagReason: String? = null,
 
     var name: String = "", // custom title
 

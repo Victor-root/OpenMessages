@@ -111,10 +111,6 @@ interface ConversationRepository {
 
     fun markUnblocked(vararg threadIds: Long)
 
-    fun markFlagged(threadIds: Collection<Long>, flagReason: String?)
-
-    fun markUnflagged(vararg threadIds: Long)
-
     fun deleteConversations(vararg threadIds: Long)
 
 }

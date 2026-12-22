@@ -382,8 +382,6 @@
     <string name="blocked_numbers_summary">Nummern, die du selbst blockierst</string>
     <string name="blocking_source_phishing_title">Anti-Phishing</string>
     <string name="blocking_source_phishing_summary">Blockiert Nachrichten mit Links zu bekannten Phishing-Seiten. Beim Einschalten wird die Liste aus dem Internet geladen, danach erfolgt die Filterung offline.</string>
-    <string name="blocking_source_flag_block_title">Spamverdacht blockieren</string>
-    <string name="blocking_source_flag_block_summary">Als möglicher Spam markierte Nachrichten direkt in die Blockierliste verschieben, statt sie nur im Posteingang zu kennzeichnen</string>
     <string name="blocking_source_status_updating">Wird aktualisiert…</string>
     <string name="blocking_source_status_updated">Aktuell · %1$d Einträge</string>
     <string name="blocking_source_status_failed">Download fehlgeschlagen, die Quelle bleibt deaktiviert. Prüfe deine Verbindung und versuche es erneut.</string>
@@ -537,7 +535,6 @@
     <string name="main_menu_edit_message">Nachricht bearbeiten</string>
     <string name="main_menu_rename_conversation">Unterhaltung umbenennen</string>
     <string name="main_sender_draft">Entwurf: %s</string>
-    <string name="conversation_flagged_label">Spamverdacht</string>
     <string name="snippet_picture">Bild</string>
     <string name="snippet_video">Video</string>
     <string name="snippet_audio">Audio</string>
@@ -565,9 +562,6 @@
         <item quantity="other">%d Anhänge</item>
     </plurals>
     <string name="compose_no_valid_recipients">Kann sie nicht an andere Empfänger senden</string>
-    <string name="compose_flagged_title">Spamverdacht</string>
-    <string name="compose_flagged_approve">Zulassen</string>
-    <string name="compose_flagged_block">Blockieren</string>
     <string name="compose_menu_show_status">Status anzeigen</string>
     <string name="compose_attach_file_cd">Beliebige Datei anhängen</string>
     <string name="compose_audio_message_cd">Audio-Nachricht aufnehmen</string>

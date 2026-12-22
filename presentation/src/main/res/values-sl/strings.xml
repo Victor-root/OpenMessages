@@ -73,7 +73,6 @@
     <string name="main_sync_emojis">Obdelava odzivov s čustvenčki…</string>
     <string name="main_sender_you">Vi: %s</string>
     <string name="main_sender_draft">Osnutek: %s</string>
-    <string name="conversation_flagged_label">Domnevna neželena pošta</string>
     <string name="snippet_picture">Slika</string>
     <string name="snippet_video">Videoposnetek</string>
     <string name="snippet_audio">Zvok</string>
@@ -191,9 +190,6 @@
     <string name="compose_expand_cd">Razširi na celoten zaslon</string>
     <string name="compose_collapse_cd">Strni</string>
     <string name="compose_no_valid_recipients">Pošiljanje drugim udeležencem ni mogoče</string>
-    <string name="compose_flagged_title">Domnevna neželena pošta</string>
-    <string name="compose_flagged_approve">Odobri</string>
-    <string name="compose_flagged_block">Blokiraj</string>
     <string name="compose_menu_copy">Kopiraj besedilo</string>
     <string name="compose_menu_forward">Posreduj</string>
     <string name="compose_menu_show_status">Prikaži stanje</string>
@@ -490,8 +486,6 @@
     <string name="blocked_numbers_summary">Številke, ki jih blokirate sami</string>
     <string name="blocking_source_phishing_title">Zaščita pred lažnim predstavljanjem</string>
     <string name="blocking_source_phishing_summary">Blokira sporočila s povezavami na znana spletna mesta z lažnim predstavljanjem. Ob vklopu se seznam prenese z interneta, nato filtriranje deluje brez povezave.</string>
-    <string name="blocking_source_flag_block_title">Blokiraj domnevno neželeno pošto</string>
-    <string name="blocking_source_flag_block_summary">Sporočila, označena kot morebitna neželena pošta, pošlje naravnost na seznam blokiranih, namesto da jih le označi v mapi prejetih</string>
     <string name="blocking_source_status_updating">Posodabljanje…</string>
     <string name="blocking_source_status_updated">Posodobljeno · %1$d vnosov</string>
     <string name="blocking_source_status_failed">Prenos ni uspel, vir ostane izklopljen. Preverite povezavo in poskusite znova.</string>

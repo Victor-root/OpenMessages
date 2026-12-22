@@ -73,7 +73,6 @@
     <string name="main_sync_emojis">Memproses reaksi emoji…</string>
     <string name="main_sender_you">Anda: %s</string>
     <string name="main_sender_draft">Draf: %s</string>
-    <string name="conversation_flagged_label">Diduga spam</string>
     <string name="snippet_picture">Gambar</string>
     <string name="snippet_video">Video</string>
     <string name="snippet_audio">Audio</string>
@@ -173,9 +172,6 @@
     <string name="compose_expand_cd">Perluas ke layar penuh</string>
     <string name="compose_collapse_cd">Ciutkan</string>
     <string name="compose_no_valid_recipients">Tidak dapat mengirim ke peserta lain</string>
-    <string name="compose_flagged_title">Diduga spam</string>
-    <string name="compose_flagged_approve">Setujui</string>
-    <string name="compose_flagged_block">Blokir</string>
     <string name="compose_menu_copy">Salin teks</string>
     <string name="compose_menu_forward">Teruskan</string>
     <string name="compose_menu_show_status">Tampilkan status</string>
@@ -463,8 +459,6 @@
     <string name="blocked_numbers_summary">Nomor yang Anda blokir sendiri</string>
     <string name="blocking_source_phishing_title">Anti-phishing</string>
     <string name="blocking_source_phishing_summary">Memblokir pesan yang berisi tautan ke situs phishing yang dikenal. Mengaktifkannya akan mengunduh daftar lewat internet; setelah itu penyaringan berjalan offline.</string>
-    <string name="blocking_source_flag_block_title">Blokir yang diduga spam</string>
-    <string name="blocking_source_flag_block_summary">Kirim pesan yang ditandai sebagai kemungkinan spam langsung ke daftar blokir, bukan sekadar diberi label di kotak masuk</string>
     <string name="blocking_source_status_updating">Memperbarui…</string>
     <string name="blocking_source_status_updated">Terbaru · %1$d entri</string>
     <string name="blocking_source_status_failed">Unduhan gagal, sumber tetap nonaktif. Periksa koneksi Anda dan coba lagi.</string>

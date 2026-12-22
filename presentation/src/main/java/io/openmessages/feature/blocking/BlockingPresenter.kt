@@ -60,9 +60,6 @@ class BlockingPresenter @Inject constructor(
         disposables += prefs.blockSourcePhishing.asObservable()
                 .subscribe { enabled -> newState { copy(phishingEnabled = enabled) } }
 
-        disposables += prefs.blockFlaggedAsSpam.asObservable()
-                .subscribe { enabled -> newState { copy(flagBlockEnabled = enabled) } }
-
         disposables += prefs.drop.asObservable()
                 .subscribe { enabled -> newState { copy(dropEnabled = enabled) } }
 
@@ -97,10 +94,6 @@ class BlockingPresenter @Inject constructor(
         view.phishingSourceIntent
                 .autoDispose(view.scope())
                 .subscribe { togglePhishing() }
-
-        view.flagBlockSourceIntent
-                .autoDispose(view.scope())
-                .subscribe { prefs.blockFlaggedAsSpam.set(!prefs.blockFlaggedAsSpam.get()) }
 
         view.messageContentFiltersIntent
                 .autoDispose(view.scope())

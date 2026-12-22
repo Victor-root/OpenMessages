@@ -73,7 +73,6 @@
     <string name="main_sync_emojis">Обрађујем емоџи реакције…</string>
     <string name="main_sender_you">Ја: %s</string>
     <string name="main_sender_draft">Нацрт: %s</string>
-    <string name="conversation_flagged_label">Могући спам</string>
     <string name="snippet_picture">Слика</string>
     <string name="snippet_video">Видео</string>
     <string name="snippet_audio">Звук</string>
@@ -185,9 +184,6 @@
     <string name="compose_expand_cd">Прошири на цео екран</string>
     <string name="compose_collapse_cd">Скупи</string>
     <string name="compose_no_valid_recipients">Није могуће слање осталим учесницима</string>
-    <string name="compose_flagged_title">Могући спам</string>
-    <string name="compose_flagged_approve">Одобри</string>
-    <string name="compose_flagged_block">Блокирај</string>
     <string name="compose_menu_copy">Копирај текст</string>
     <string name="compose_menu_forward">Проследи</string>
     <string name="compose_menu_show_status">Прикажи статус</string>
@@ -481,8 +477,6 @@
     <string name="blocked_numbers_summary">Бројеви које сам блокираш</string>
     <string name="blocking_source_phishing_title">Заштита од пецања</string>
     <string name="blocking_source_phishing_summary">Блокира поруке са линковима ка познатим сајтовима за пецање. Укључивањем се листа преузима са интернета, а филтрирање затим ради без мреже.</string>
-    <string name="blocking_source_flag_block_title">Блокирај могући спам</string>
-    <string name="blocking_source_flag_block_summary">Шаље поруке означене као могући спам право на листу блокираних, уместо да их само означи у пријемном сандучету</string>
     <string name="blocking_source_status_updating">Ажурирање…</string>
     <string name="blocking_source_status_updated">Ажурно · %1$d уноса</string>
     <string name="blocking_source_status_failed">Преузимање није успело, извор остаје искључен. Провери везу и покушај поново.</string>

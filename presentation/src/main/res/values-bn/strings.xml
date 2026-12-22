@@ -73,7 +73,6 @@
     <string name="main_sync_emojis">ইমোজি প্রতিক্রিয়া পড়া হচ্ছে…</string>
     <string name="main_sender_you">তুমি: %s</string>
     <string name="main_sender_draft">খসড়া: %s</string>
-    <string name="conversation_flagged_label">সন্দেহজনক স্প্যাম</string>
     <string name="snippet_picture">ছবি</string>
     <string name="snippet_video">ভিডিও</string>
     <string name="snippet_audio">অডিও</string>
@@ -179,9 +178,6 @@
     <string name="compose_expand_cd">পূর্ণ স্ক্রিনে বড় করো</string>
     <string name="compose_collapse_cd">ছোট করো</string>
     <string name="compose_no_valid_recipients">অন্য অংশগ্রহণকারীদের পাঠানো যাচ্ছে না</string>
-    <string name="compose_flagged_title">সন্দেহজনক স্প্যাম</string>
-    <string name="compose_flagged_approve">অনুমোদন করো</string>
-    <string name="compose_flagged_block">অবরুদ্ধ করো</string>
     <string name="compose_menu_copy">পাঠ্য অনুলিপি করুন</string>
     <string name="compose_menu_forward">সামনে পাঠান</string>
     <string name="compose_menu_show_status">স্থিতি দেখাও</string>
@@ -472,8 +468,6 @@
     <string name="blocked_numbers_summary">যে নম্বরগুলো তুমি নিজে অবরুদ্ধ করেছ</string>
     <string name="blocking_source_phishing_title">অ্যান্টি-ফিশিং</string>
     <string name="blocking_source_phishing_summary">পরিচিত ফিশিং সাইটের লিংকযুক্ত বার্তা আটকায়। চালু করলে ইন্টারনেট থেকে তালিকা ডাউনলোড হয়; এরপর ছাঁকনি অফলাইনে চলে।</string>
-    <string name="blocking_source_flag_block_title">সন্দেহজনক স্প্যাম অবরুদ্ধ করো</string>
-    <string name="blocking_source_flag_block_summary">সম্ভাব্য স্প্যাম হিসেবে চিহ্নিত বার্তা ইনবক্সে শুধু লেবেল না দিয়ে সরাসরি অবরুদ্ধ তালিকায় পাঠাও</string>
     <string name="blocking_source_status_updating">হালনাগাদ হচ্ছে…</string>
     <string name="blocking_source_status_updated">হালনাগাদ · %1$dটি এন্ট্রি</string>
     <string name="blocking_source_status_failed">ডাউনলোড ব্যর্থ, উৎসটি বন্ধ থাকবে। সংযোগ দেখে আবার চেষ্টা করো।</string>

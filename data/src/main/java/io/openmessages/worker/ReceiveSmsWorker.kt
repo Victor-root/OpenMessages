@@ -29,7 +29,6 @@ import io.openmessages.blocking.LinkSpamFilter
 import io.openmessages.interactor.UpdateBadge
 import io.openmessages.manager.NotificationManager
 import io.openmessages.manager.ShortcutManager
-import io.openmessages.repository.AllowlistRepository
 import io.openmessages.repository.ContactRepository
 import io.openmessages.repository.ConversationRepository
 import io.openmessages.repository.MessageContentFilterRepository
@@ -57,7 +56,6 @@ class ReceiveSmsWorker(appContext: Context, workerParams: WorkerParameters)
     @Inject lateinit var filterRepo: MessageContentFilterRepository
     @Inject lateinit var contactsRepo: ContactRepository
     @Inject lateinit var linkSpamFilter: LinkSpamFilter
-    @Inject lateinit var allowlistRepo: AllowlistRepository
 
     override fun doWork(): Result {
         Timber.v("started")
@@ -76,23 +74,14 @@ class ReceiveSmsWorker(appContext: Context, workerParams: WorkerParameters)
         val baseAction = blockingClient.shouldBlock(message.address).blockingGet()
 
         // Phishing links: if not already blocked and the source is on, treat the message as blocked
-        // when its body contains a link to a known phishing domain (approved senders are exempt).
-        val phishingAction = when {
+        // when its body contains a link to a known phishing domain.
+        val action = when {
             baseAction !is BlockingClient.Action.Block &&
-                prefs.blockSourcePhishing.get() &&
-                !allowlistRepo.isAllowed(message.address) ->
+                prefs.blockSourcePhishing.get() ->
                 linkSpamFilter.firstBlockedDomain(message.getText())
                     ?.let { domain -> BlockingClient.Action.Block(domain) }
                     ?: baseAction
             else -> baseAction
-        }
-
-        // "Block suspected spam" option: when enabled, a soft Flag is upgraded to a full block so the
-        // message skips the inbox entirely instead of just being tagged as potential spam.
-        val action = when {
-            phishingAction is BlockingClient.Action.Flag && prefs.blockFlaggedAsSpam.get() ->
-                BlockingClient.Action.Block(phishingAction.reason)
-            else -> phishingAction
         }
 
         // Handle the "delete and bail" cases first, before the conversation row is created below.
@@ -112,28 +101,21 @@ class ReceiveSmsWorker(appContext: Context, workerParams: WorkerParameters)
             return Result.failure(inputData)
         }
 
-        // Create/refresh the conversation row *before* applying the block/flag state. A message from
+        // Create/refresh the conversation row *before* applying the block state. A message from
         // a brand-new sender has no conversation row yet at this point (insertReceivedSms only
-        // saves the Message), so marking it blocked/flagged first would no-op and the row created
+        // saves the Message), so marking it blocked first would no-op and the row created
         // afterwards would default to not-blocked, letting spam slip into the inbox.
         //
-        // The onCreate hook seeds the blocked/flagged state *inside* the creation transaction, so a
+        // The onCreate hook seeds the blocked state *inside* the creation transaction, so a
         // newly arrived spam conversation is born blocked and never flashes in the inbox before a
         // separate block transaction lands. The when() below still covers conversations that already
         // existed (onCreate only runs when the row is actually created).
         conversationRepo.updateConversations(listOf(message.threadId))
         val conversation = conversationRepo.getOrCreateConversation(message.threadId) { created ->
-            when (action) {
-                is BlockingClient.Action.Block -> {
-                    created.blocked = true
-                    created.blockingClient = prefs.blockingManager.get()
-                    created.blockReason = action.reason
-                }
-                is BlockingClient.Action.Flag -> {
-                    created.flagged = true
-                    created.flagReason = action.reason
-                }
-                else -> Unit
+            if (action is BlockingClient.Action.Block) {
+                created.blocked = true
+                created.blockingClient = prefs.blockingManager.get()
+                created.blockReason = action.reason
             }
         } ?: return Result.failure(inputData)
 
@@ -147,20 +129,12 @@ class ReceiveSmsWorker(appContext: Context, workerParams: WorkerParameters)
                     prefs.blockingManager.get(),
                     action.reason
                 )
-                conversationRepo.markUnflagged(message.threadId)
-            }
-
-            action is BlockingClient.Action.Flag -> {
-                // suspected spam: keep the message in the inbox, just tag the conversation
-                Timber.v("address flagged as suspected spam")
-                conversationRepo.markFlagged(listOf(message.threadId), action.reason)
             }
 
             action is BlockingClient.Action.Unblock -> {
                 // unblock
                 Timber.v("unblock conversation if blocked")
                 conversationRepo.markUnblocked(message.threadId)
-                conversationRepo.markUnflagged(message.threadId)
             }
         }
 

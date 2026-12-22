@@ -236,10 +236,9 @@ abstract class ConversationDao {
         ids.chunked(MAX_IN_LIST).forEach { chunk -> setPinnedIn(chunk, pinned) }
     }
 
-    /** Blocking supersedes the soft "suspected spam" flag, so it is cleared along the way */
     @Query("""
         UPDATE conversation
-        SET blocked = 1, blockingClient = :blockingClient, blockReason = :blockReason, flagged = 0, flagReason = NULL
+        SET blocked = 1, blockingClient = :blockingClient, blockReason = :blockReason
         WHERE blocked = 0 AND id IN (:ids)
     """)
     protected abstract fun markBlockedIn(ids: List<Long>, blockingClient: Int, blockReason: String?)
@@ -255,26 +254,6 @@ abstract class ConversationDao {
     @Transaction
     open fun markUnblocked(ids: Collection<Long>) {
         ids.chunked(MAX_IN_LIST).forEach(::markUnblockedIn)
-    }
-
-    /** A flag that carries no reason leaves the existing one in place */
-    @Query("""
-        UPDATE conversation SET flagged = 1, flagReason = COALESCE(:flagReason, flagReason)
-        WHERE id IN (:ids)
-    """)
-    protected abstract fun markFlaggedIn(ids: List<Long>, flagReason: String?)
-
-    @Transaction
-    open fun markFlagged(ids: Collection<Long>, flagReason: String?) {
-        ids.chunked(MAX_IN_LIST).forEach { chunk -> markFlaggedIn(chunk, flagReason) }
-    }
-
-    @Query("UPDATE conversation SET flagged = 0, flagReason = NULL WHERE flagged = 1 AND id IN (:ids)")
-    protected abstract fun markUnflaggedIn(ids: List<Long>)
-
-    @Transaction
-    open fun markUnflagged(ids: Collection<Long>) {
-        ids.chunked(MAX_IN_LIST).forEach(::markUnflaggedIn)
     }
 
     @Upsert

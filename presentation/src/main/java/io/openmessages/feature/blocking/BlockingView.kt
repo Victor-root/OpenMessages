@@ -26,7 +26,6 @@ interface BlockingView : ControllerView<BlockingState> {
     val blockingManagerIntent: Observable<*>
     val blockedNumbersIntent: Observable<*>
     val phishingSourceIntent: Observable<*>
-    val flagBlockSourceIntent: Observable<*>
     val messageContentFiltersIntent: Observable<*>
     val blockedMessagesIntent: Observable<*>
     val dropClickedIntent: Observable<*>

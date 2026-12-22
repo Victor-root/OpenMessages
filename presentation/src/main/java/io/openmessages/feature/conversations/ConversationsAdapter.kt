@@ -26,7 +26,6 @@ import android.view.LayoutInflater
 import android.view.ViewGroup
 import androidx.core.content.ContextCompat
 import androidx.core.graphics.ColorUtils
-import androidx.core.text.bold
 import androidx.core.text.buildSpannedString
 import androidx.core.text.color
 import androidx.core.view.isVisible
@@ -164,22 +163,10 @@ class ConversationsAdapter @Inject constructor(
         }
 
         val localSnippet = context.localiseSnippet(conversation)
-        val snippetText = when {
+        binding.snippet.text = when {
             conversation.draft.isNotEmpty() -> context.getString(R.string.main_sender_draft, conversation.draft)
             conversation.me -> context.getString(R.string.main_sender_you, localSnippet)
             else -> localSnippet
-        }
-        // Flagged ("suspected spam") conversations stay in the inbox but carry a discreet amber label
-        binding.snippet.text = when {
-            conversation.flagged -> buildSpannedString {
-                // Amber so it stands out from the grey snippet regardless of the app theme
-                color(0xFFF57C00.toInt()) {
-                    bold { append(context.getString(R.string.conversation_flagged_label)) }
-                }
-                append("  ")
-                append(snippetText.orEmpty())
-            }
-            else -> snippetText
         }
 
         // The preview is in italics for a draft, and set back for anything else: rows are reused

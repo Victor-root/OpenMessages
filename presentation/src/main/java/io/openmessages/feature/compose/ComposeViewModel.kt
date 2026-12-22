@@ -79,7 +79,6 @@ import io.openmessages.model.Message
 import io.openmessages.model.MmsPart
 import io.openmessages.model.Recipient
 import io.openmessages.model.getText
-import io.openmessages.repository.AllowlistRepository
 import io.openmessages.repository.ContactRepository
 import io.openmessages.repository.ConversationRepository
 import io.openmessages.repository.MessageRepository
@@ -130,7 +129,6 @@ class ComposeViewModel @Inject constructor(
     private val addScheduledMessage: AddScheduledMessage,
     private val actionDelayedMessage: ActionDelayedMessage,
     private val conversationRepo: ConversationRepository,
-    private val allowlistRepo: AllowlistRepository,
     private val deleteConversations: DeleteConversations,
     private val deleteMessages: DeleteMessages,
     private val markArchived: MarkArchived,
@@ -330,11 +328,6 @@ class ComposeViewModel @Inject constructor(
                 .subscribe { title -> newState { copy(conversationtitle = title) } }
 
         disposables += conversation
-                .map { conversation -> conversation.flagged to (conversation.flagReason ?: "") }
-                .distinctUntilChanged()
-                .subscribe { (flagged, reason) -> newState { copy(flagged = flagged, flagReason = reason) } }
-
-        disposables += conversation
                 .map { conversation -> conversation.id }
                 .distinctUntilChanged()
                 .withLatestFrom(state, BiFunction { id, state -> messageRepo.getMessages(id, state.query) })
@@ -433,26 +426,6 @@ class ComposeViewModel @Inject constructor(
             shouldShowContacts = false
             view.showContacts(sharing, selectedChips.blockingFirst())
         }
-
-        // Flagged ("suspected spam") banner: approve adds the sender to the allowlist and clears the
-        // flag; block routes through the standard blocking dialog (which also clears the flag).
-        view.flaggedApproveIntent
-                .map { Unit }
-                .withLatestFrom(conversation, BiFunction { _: Unit, conv: Conversation ->
-                    conv.id to conv.recipients.map { it.address }
-                })
-                .observeOn(Schedulers.io())
-                .autoDispose(view.scope())
-                .subscribe { (threadId, addresses) ->
-                    if (addresses.isNotEmpty()) allowlistRepo.allowNumber(*addresses.toTypedArray())
-                    conversationRepo.markUnflagged(threadId)
-                }
-
-        view.flaggedBlockIntent
-                .map { Unit }
-                .withLatestFrom(conversation, BiFunction { _: Unit, conv: Conversation -> conv.id })
-                .autoDispose(view.scope())
-                .subscribe { threadId -> view.showBlockingDialog(listOf(threadId), true) }
 
         view.chipsSelectedIntent
                 .withLatestFrom(selectedChips, BiFunction { hashmap, chips ->

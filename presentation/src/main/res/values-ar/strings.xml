@@ -406,8 +406,6 @@
     <string name="blocked_numbers_summary">الأرقام التي حظرتها بنفسك</string>
     <string name="blocking_source_phishing_title">مكافحة التصيد</string>
     <string name="blocking_source_phishing_summary">يحظر الرسائل التي تحتوي روابط لمواقع تصيد معروفة. تفعيله ينزّل القائمة من الإنترنت؛ ثم تتم التصفية دون اتصال.</string>
-    <string name="blocking_source_flag_block_title">حظر الرسائل المشتبه بها</string>
-    <string name="blocking_source_flag_block_summary">إرسال الرسائل الموسومة كرسائل مزعجة محتملة مباشرة إلى قائمة المحظورات بدلًا من الاكتفاء بوسمها في صندوق الوارد</string>
     <string name="blocking_source_status_updating">جارٍ التحديث…</string>
     <string name="blocking_source_status_updated">محدّث · %1$d إدخال</string>
     <string name="blocking_source_status_failed">فشل التنزيل، سيبقى المصدر متوقفًا. تحقق من اتصالك وحاول مجددًا.</string>
@@ -573,7 +571,6 @@
     <string name="main_menu_rename_conversation">إعادة تسمية المحادثة</string>
     <string name="main_sync_emojis">تحليل ردود فعل الرموز التعبيرية…</string>
     <string name="main_sender_draft">مسودة: %s</string>
-    <string name="conversation_flagged_label">يُشتبه بأنها رسالة مزعجة</string>
     <string name="snippet_picture">صورة</string>
     <string name="snippet_video">فيديو</string>
     <string name="snippet_audio">صوت</string>
@@ -624,9 +621,6 @@
         <item quantity="other">%d مرفق</item>
     </plurals>
     <string name="compose_no_valid_recipients">لا يمكن إرسالها إلى المشاركين الآخرين</string>
-    <string name="compose_flagged_title">يُشتبه بأنها رسالة مزعجة</string>
-    <string name="compose_flagged_approve">موافقة</string>
-    <string name="compose_flagged_block">حظر</string>
     <string name="compose_menu_show_status">عرض الحالة</string>
     <string name="compose_reactions_title">الردود</string>
     <string name="compose_attach_file_cd">أرفق أي ملف</string>

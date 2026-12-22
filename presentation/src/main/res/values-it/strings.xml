@@ -393,8 +393,6 @@
     <string name="blocked_numbers_summary">Numeri che blocchi tu</string>
     <string name="blocking_source_phishing_title">Anti-phishing</string>
     <string name="blocking_source_phishing_summary">Blocca i messaggi con link a siti di phishing noti. Attivandolo, l\'elenco viene scaricato da internet; il filtro funziona poi offline.</string>
-    <string name="blocking_source_flag_block_title">Blocca possibile spam</string>
-    <string name="blocking_source_flag_block_summary">Sposta i messaggi segnalati come possibile spam direttamente nell\'elenco dei bloccati invece di etichettarli soltanto nella posta in arrivo</string>
     <string name="blocking_source_status_updating">Aggiornamento…</string>
     <string name="blocking_source_status_updated">Aggiornato · %1$d voci</string>
     <string name="blocking_source_status_failed">Download non riuscito, la fonte resta disattivata. Controlla la connessione e riprova.</string>
@@ -565,7 +563,6 @@
     <string name="message_content_filters_dialog_create">Crea</string>
     <string name="menu_mms_part_forward">Inoltra</string>
     <string name="main_sender_draft">Bozza: %s</string>
-    <string name="conversation_flagged_label">Possibile spam</string>
     <string name="snippet_picture">Immagine</string>
     <string name="snippet_video">Video</string>
     <string name="snippet_audio">Audio</string>
@@ -608,9 +605,6 @@
     <string name="compose_attach_file_cd">Allega qualsiasi file</string>
     <string name="clipboard_too_large_to_copy">La dimensione dei dati supera il limite degli appunti</string>
     <string name="compose_no_valid_recipients">Impossibile inviare agli altri partecipanti</string>
-    <string name="compose_flagged_title">Possibile spam</string>
-    <string name="compose_flagged_approve">Approva</string>
-    <string name="compose_flagged_block">Blocca</string>
     <string name="settings_unread_at_top_summary">Mostra le conversazioni non lette in alto</string>
     <string name="settings_mms_weblink_title">Gestione dei link nei messaggi</string>
     <string name="compose_record_audio_msg_cd">Registra messaggio vocale</string>

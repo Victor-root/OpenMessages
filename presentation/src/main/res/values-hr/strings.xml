@@ -73,7 +73,6 @@
     <string name="main_sync_emojis">Obrada emoji reakcija…</string>
     <string name="main_sender_you">Vi: %s</string>
     <string name="main_sender_draft">Skica: %s</string>
-    <string name="conversation_flagged_label">Mogući spam</string>
     <string name="snippet_picture">Slika</string>
     <string name="snippet_video">Videozapis</string>
     <string name="snippet_audio">Zvuk</string>
@@ -185,9 +184,6 @@
     <string name="compose_expand_cd">Proširi na cijeli zaslon</string>
     <string name="compose_collapse_cd">Sažmi</string>
     <string name="compose_no_valid_recipients">Nije moguće slati ostalim sudionicima</string>
-    <string name="compose_flagged_title">Mogući spam</string>
-    <string name="compose_flagged_approve">Odobri</string>
-    <string name="compose_flagged_block">Blokiraj</string>
     <string name="compose_menu_copy">Kopiraj tekst</string>
     <string name="compose_menu_forward">Proslijedi</string>
     <string name="compose_menu_show_status">Prikaži status</string>
@@ -481,8 +477,6 @@
     <string name="blocked_numbers_summary">Brojevi koje sami blokirate</string>
     <string name="blocking_source_phishing_title">Zaštita od krađe identiteta</string>
     <string name="blocking_source_phishing_summary">Blokira poruke s poveznicama na poznate stranice za krađu identiteta. Uključivanjem se popis preuzima s interneta, a filtriranje je zatim izvanmrežno.</string>
-    <string name="blocking_source_flag_block_title">Blokiraj mogući spam</string>
-    <string name="blocking_source_flag_block_summary">Šalje poruke označene kao mogući spam ravno na popis blokiranih umjesto da ih samo označi u pristigloj pošti</string>
     <string name="blocking_source_status_updating">Ažuriranje…</string>
     <string name="blocking_source_status_updated">Ažurno · %1$d unosa</string>
     <string name="blocking_source_status_failed">Preuzimanje nije uspjelo, izvor ostaje isključen. Provjerite vezu i pokušajte ponovno.</string>

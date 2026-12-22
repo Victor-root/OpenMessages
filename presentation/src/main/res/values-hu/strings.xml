@@ -382,8 +382,6 @@
     <string name="blocked_numbers_summary">Az Ön által tiltott számok</string>
     <string name="blocking_source_phishing_title">Adathalászat elleni védelem</string>
     <string name="blocking_source_phishing_summary">Tiltja az ismert adathalász oldalakra mutató üzeneteket. Bekapcsoláskor a lista letöltődik az internetről, a szűrés utána internet nélkül működik.</string>
-    <string name="blocking_source_flag_block_title">Feltételezett kéretlen üzenetek tiltása</string>
-    <string name="blocking_source_flag_block_summary">A lehetséges kéretlenként megjelölt üzeneteket egyenesen a tiltólistára küldi ahelyett, hogy csak megjelölné őket a beérkezők között</string>
     <string name="blocking_source_status_updating">Frissítés…</string>
     <string name="blocking_source_status_updated">Naprakész · %1$d bejegyzés</string>
     <string name="blocking_source_status_failed">A letöltés sikertelen, a forrás kikapcsolva marad. Ellenőrizze a kapcsolatot, és próbálja újra.</string>
@@ -537,7 +535,6 @@
     <string name="main_menu_edit_message">Üzenet szerkesztése</string>
     <string name="main_menu_rename_conversation">Beszélgetés átnevezése</string>
     <string name="main_sender_draft">Vázlat: %s</string>
-    <string name="conversation_flagged_label">Feltételezett kéretlen üzenet</string>
     <string name="snippet_picture">Kép</string>
     <string name="snippet_video">Videó</string>
     <string name="snippet_audio">Hang</string>
@@ -565,9 +562,6 @@
         <item quantity="other">%d melléklet</item>
     </plurals>
     <string name="compose_no_valid_recipients">Nem küldhető a többi résztvevőnek</string>
-    <string name="compose_flagged_title">Feltételezett kéretlen üzenet</string>
-    <string name="compose_flagged_approve">Jóváhagyás</string>
-    <string name="compose_flagged_block">Tiltás</string>
     <string name="compose_menu_show_status">Állapot megjelenítése</string>
     <string name="compose_attach_file_cd">Fájl mellékelése</string>
     <string name="compose_audio_message_cd">Hangüzenet rögzítése</string>

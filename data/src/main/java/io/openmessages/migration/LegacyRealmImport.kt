@@ -104,7 +104,7 @@ class LegacyRealmImport @Inject constructor(
         db.insertAll(
             "conversation",
             listOf("id", "archived", "blocked", "pinned", "lastMessageId", "draft", "draftDate",
-                "blockingClient", "blockReason", "flagged", "flagReason", "name", "sendAsGroup"),
+                "blockingClient", "blockReason", "name", "sendAsGroup"),
             conversations.asSequence().map { conversation ->
                 listOf(
                     conversation.getLong("id"),
@@ -116,8 +116,6 @@ class LegacyRealmImport @Inject constructor(
                     conversation.getLong("draftDate"),
                     conversation.getNullableInt("blockingClient"),
                     conversation.getString("blockReason"),
-                    conversation.getBoolean("flagged"),
-                    conversation.getString("flagReason"),
                     conversation.getString("name") ?: "",
                     conversation.getBoolean("sendAsGroup")
                 )
@@ -295,13 +293,11 @@ class LegacyRealmImport @Inject constructor(
             }
         )
 
-        listOf("BlockedNumber" to "blocked_number", "AllowedNumber" to "allowed_number").forEach { (from, to) ->
-            db.insertAll(
-                to,
-                listOf("id", "address"),
-                realm.where(from).findAll().asSequence().map { number -> listOf(number.getLong("id"), number.getString("address") ?: "") }
-            )
-        }
+        db.insertAll(
+            "blocked_number",
+            listOf("id", "address"),
+            realm.where("BlockedNumber").findAll().asSequence().map { number -> listOf(number.getLong("id"), number.getString("address") ?: "") }
+        )
 
         db.insertAll(
             "message_content_filter",
@@ -359,7 +355,7 @@ class LegacyRealmImport @Inject constructor(
         private val TABLES = listOf(
             "conversation", "conversation_recipient", "recipient", "contact", "phone_number",
             "contact_group", "contact_group_member", "message", "message_part", "mms_part",
-            "emoji_reaction", "scheduled_message", "blocked_number", "allowed_number",
+            "emoji_reaction", "scheduled_message", "blocked_number",
             "message_content_filter", "sync_log", "emoji_sync_needed"
         )
     }

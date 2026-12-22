@@ -22,6 +22,5 @@ data class BlockingState(
     val blockingManager: String = "",
     val phishingEnabled: Boolean = false,
     val phishingSummary: String = "",
-    val flagBlockEnabled: Boolean = false,
     val dropEnabled: Boolean = false
 )

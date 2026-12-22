@@ -73,7 +73,6 @@
     <string name="main_sync_emojis">எமோஜி எதிர்வினைகள் படிக்கப்படுகின்றன…</string>
     <string name="main_sender_you">நீங்கள்: %s</string>
     <string name="main_sender_draft">வரைவு: %s</string>
-    <string name="conversation_flagged_label">ஸ்பேம் என சந்தேகம்</string>
     <string name="snippet_picture">படம்</string>
     <string name="snippet_video">வீடியோ</string>
     <string name="snippet_audio">ஆடியோ</string>
@@ -179,9 +178,6 @@
     <string name="compose_expand_cd">முழுத் திரைக்கு விரிவாக்கு</string>
     <string name="compose_collapse_cd">சுருக்கு</string>
     <string name="compose_no_valid_recipients">மற்ற பங்கேற்பாளர்களுக்கு அனுப்ப முடியாது</string>
-    <string name="compose_flagged_title">ஸ்பேம் என சந்தேகம்</string>
-    <string name="compose_flagged_approve">அனுமதி</string>
-    <string name="compose_flagged_block">தடு</string>
     <string name="compose_menu_copy">சொற்சரத்தை நகலெடு</string>
     <string name="compose_menu_forward">முன்னனுப்பு</string>
     <string name="compose_menu_show_status">நிலையைக் காட்டு</string>
@@ -472,8 +468,6 @@
     <string name="blocked_numbers_summary">நீங்களே தடுத்த எண்கள்</string>
     <string name="blocking_source_phishing_title">ஃபிஷிங் தடுப்பு</string>
     <string name="blocking_source_phishing_summary">அறியப்பட்ட ஃபிஷிங் தளங்களுக்கான இணைப்புகள் உள்ள செய்திகளைத் தடுக்கும். இதை இயக்கினால் பட்டியல் இணையத்திலிருந்து பதிவிறக்கப்படும்; அதன் பிறகு வடிகட்டுதல் ஆஃப்லைனில் நடக்கும்.</string>
-    <string name="blocking_source_flag_block_title">சந்தேகமான ஸ்பேமைத் தடு</string>
-    <string name="blocking_source_flag_block_summary">ஸ்பேமாக இருக்கலாம் எனக் குறிக்கப்பட்ட செய்திகளை உட்பெட்டியில் குறியிடுவதற்குப் பதிலாக நேரடியாகத் தடுப்புப் பட்டியலுக்கு அனுப்பு</string>
     <string name="blocking_source_status_updating">புதுப்பிக்கிறது…</string>
     <string name="blocking_source_status_updated">புதுப்பித்த நிலையில் · %1$d பதிவுகள்</string>
     <string name="blocking_source_status_failed">பதிவிறக்கம் தோல்வி, மூலம் முடக்கத்திலேயே இருக்கும். இணைப்பைச் சரிபார்த்து மீண்டும் முயல்.</string>

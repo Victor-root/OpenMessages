@@ -38,16 +38,11 @@ interface BlockingClient {
         // shouldn't unblock the conversation in that case
         object DoNothing : Action()
 
-        // Soft outcome: the message stays in the inbox, but the conversation is tagged as suspected spam.
-        // Used by sources that only flag a number (e.g. "potential spam" ranges) rather than block it.
-        class Flag(val reason: String? = null) : Action()
-
         override fun toString(): String {
             return when (this) {
                 is Block -> "Block"
                 is Unblock -> "Unblock"
                 is DoNothing -> "DoNothing"
-                is Flag -> "Flag"
             }
         }
     }

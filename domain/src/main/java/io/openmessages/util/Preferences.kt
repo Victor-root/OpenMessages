@@ -153,9 +153,6 @@ class Preferences @Inject constructor(
     val blockSourcePhishing = rxPrefs.getBoolean("blockSourcePhishing", false)
     // Number of entries in the downloaded list, kept only to show a status without re-parsing
     val blockPhishingCount = rxPrefs.getInteger("blockPhishingCount", 0)
-    // When on, a "suspected spam" soft-flag is upgraded to a full block so the message skips the
-    // inbox entirely instead of just being tagged with the "potential spam" banner.
-    val blockFlaggedAsSpam = rxPrefs.getBoolean("blockFlaggedAsSpam", false)
     val drop = rxPrefs.getBoolean("drop", false)
     val silentNotContact = rxPrefs.getBoolean("silentNotContact", false)
     // Offer a "copy code" action on notifications for SMS that carry a one-time / verification code

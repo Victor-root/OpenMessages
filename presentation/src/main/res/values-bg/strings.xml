@@ -54,7 +54,6 @@
     <string name="main_syncing">Синхронизиране на съобщенията…</string>
     <string name="main_sender_you">Вие: %s</string>
     <string name="main_sender_draft">Чернова: %s</string>
-    <string name="conversation_flagged_label">Възможен спам</string>
     <string name="snippet_picture">Снимка</string>
     <string name="snippet_video">Видео</string>
     <string name="snippet_audio">Аудио</string>
@@ -170,9 +169,6 @@
     <string name="compose_expand_cd">Разгъване на цял екран</string>
     <string name="compose_collapse_cd">Свиване</string>
     <string name="compose_no_valid_recipients">Не може да бъде изпратено до другите получатели</string>
-    <string name="compose_flagged_title">Възможен спам</string>
-    <string name="compose_flagged_approve">Не е спам</string>
-    <string name="compose_flagged_block">Забраняване</string>
     <string name="compose_menu_copy">Копиране</string>
     <string name="compose_menu_share">Споделяне</string>
     <string name="compose_menu_forward">Препращане</string>
@@ -449,8 +445,6 @@
     <string name="blocked_numbers_summary">Номера, които сте забранили сами</string>
     <string name="blocking_source_phishing_title">Защита от фишинг</string>
     <string name="blocking_source_phishing_summary">Блокира съобщения с връзки към известни фишинг сайтове. При включване списъкът се изтегля от интернет, след това филтрирането работи офлайн.</string>
-    <string name="blocking_source_flag_block_title">Забраняване на възможния спам</string>
-    <string name="blocking_source_flag_block_summary">Съобщенията, отбелязани като възможен спам, отиват направо в забранените, вместо само да се отбелязват във входящите</string>
     <string name="blocking_source_status_updating">Обновяване…</string>
     <string name="blocking_source_status_updated">Актуално · записи: %1$d</string>
     <string name="blocking_source_status_failed">Неуспешно изтегляне, източникът остава изключен. Проверете връзката и опитайте отново.</string>

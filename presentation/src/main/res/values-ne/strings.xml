@@ -73,7 +73,6 @@
     <string name="main_sync_emojis">इमोजी प्रतिक्रियाहरू पढ्दै…</string>
     <string name="main_sender_you">तपाईं: %s</string>
     <string name="main_sender_draft">मस्यौदा: %s</string>
-    <string name="conversation_flagged_label">शंकास्पद स्प्याम</string>
     <string name="snippet_picture">तस्बिर</string>
     <string name="snippet_video">भिडियो</string>
     <string name="snippet_audio">अडियो</string>
@@ -179,9 +178,6 @@
     <string name="compose_expand_cd">पूरा स्क्रिनमा फैलाउनुहोस्</string>
     <string name="compose_collapse_cd">खुम्च्याउनुहोस्</string>
     <string name="compose_no_valid_recipients">अन्य सहभागीहरूलाई पठाउन सकिँदैन</string>
-    <string name="compose_flagged_title">शंकास्पद स्प्याम</string>
-    <string name="compose_flagged_approve">स्वीकृत गर्नुहोस्</string>
-    <string name="compose_flagged_block">ब्लक गर्नुहोस्</string>
     <string name="compose_menu_copy">पाठ प्रतिलिपि गर्नुहोस्</string>
     <string name="compose_menu_forward">फर्वार्ड गर्नुहोस्</string>
     <string name="compose_menu_show_status">स्थिति देखाउनुहोस्</string>
@@ -472,8 +468,6 @@
     <string name="blocked_numbers_summary">तपाईंले आफैं ब्लक गरेका नम्बरहरू</string>
     <string name="blocking_source_phishing_title">एन्टी-फिसिङ</string>
     <string name="blocking_source_phishing_summary">ज्ञात फिसिङ साइटका लिङ्क भएका सन्देशहरू ब्लक गर्छ। यसलाई खोल्दा इन्टरनेटबाट सूची डाउनलोड हुन्छ; त्यसपछि फिल्टरिङ अफलाइन हुन्छ।</string>
-    <string name="blocking_source_flag_block_title">शंकास्पद स्प्याम ब्लक गर्नुहोस्</string>
-    <string name="blocking_source_flag_block_summary">सम्भावित स्प्याम भनी चिनो लगाइएका सन्देशहरूलाई इनबक्समा लेबल मात्र नलगाई सिधै ब्लक सूचीमा पठाउनुहोस्</string>
     <string name="blocking_source_status_updating">अद्यावधिक हुँदै…</string>
     <string name="blocking_source_status_updated">अद्यावधिक · %1$d प्रविष्टिहरू</string>
     <string name="blocking_source_status_failed">डाउनलोड असफल भयो, स्रोत बन्द रहन्छ। आफ्नो जडान जाँच गरी फेरि प्रयास गर्नुहोस्।</string>

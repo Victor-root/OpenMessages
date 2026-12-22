@@ -394,8 +394,6 @@
     <string name="blocked_numbers_summary">Nummers die u zelf blokkeert</string>
     <string name="blocking_source_phishing_title">Antiphishing</string>
     <string name="blocking_source_phishing_summary">Blokkeert berichten met links naar bekende phishingsites. Bij inschakelen wordt de lijst via internet gedownload; daarna werkt het filteren offline.</string>
-    <string name="blocking_source_flag_block_title">Mogelijke spam blokkeren</string>
-    <string name="blocking_source_flag_block_summary">Berichten die als mogelijke spam zijn gemarkeerd direct naar de blokkeerlijst sturen in plaats van ze alleen in de inbox te labelen</string>
     <string name="blocking_source_status_updating">Bijwerken…</string>
     <string name="blocking_source_status_updated">Actueel · %1$d items</string>
     <string name="blocking_source_status_failed">Downloaden mislukt, de bron blijft uit. Controleer uw verbinding en probeer het opnieuw.</string>
@@ -562,7 +560,6 @@
     <string name="main_menu_edit_message">Bewerk bericht</string>
     <string name="main_menu_rename_conversation">Hernoem conversatie</string>
     <string name="main_sender_draft">Concept: %s</string>
-    <string name="conversation_flagged_label">Mogelijke spam</string>
     <string name="snippet_picture">Afbeelding</string>
     <string name="snippet_video">Video</string>
     <string name="snippet_audio">Audio</string>
@@ -590,9 +587,6 @@
         <item quantity="other">%d bijlagen</item>
     </plurals>
     <string name="compose_no_valid_recipients">Kan niet versturen naar andere participanten</string>
-    <string name="compose_flagged_title">Mogelijke spam</string>
-    <string name="compose_flagged_approve">Goedkeuren</string>
-    <string name="compose_flagged_block">Blokkeren</string>
     <string name="compose_menu_show_status">Toon status</string>
     <string name="compose_attach_file_cd">Bestand toevoegen</string>
     <string name="compose_audio_message_cd">Audio bericht opnemen</string>

@@ -394,8 +394,6 @@
     <string name="blocked_numbers_summary">Номера, которые вы заблокировали сами</string>
     <string name="blocking_source_phishing_title">Защита от фишинга</string>
     <string name="blocking_source_phishing_summary">Блокирует сообщения со ссылками на известные фишинговые сайты. При включении список загружается из интернета, дальше фильтрация работает офлайн.</string>
-    <string name="blocking_source_flag_block_title">Блокировать возможный спам</string>
-    <string name="blocking_source_flag_block_summary">Отправлять сообщения, помеченные как возможный спам, сразу в заблокированные, а не просто отмечать их во входящих</string>
     <string name="blocking_source_status_updating">Обновление…</string>
     <string name="blocking_source_status_updated">Актуально · записей: %1$d</string>
     <string name="blocking_source_status_failed">Не удалось загрузить, источник остаётся выключенным. Проверьте подключение и повторите попытку.</string>
@@ -552,7 +550,6 @@
     <string name="main_menu_edit_message">Редактировать сообщение</string>
     <string name="main_menu_rename_conversation">Переименовать разговор</string>
     <string name="main_sender_draft">Черновик: %s</string>
-    <string name="conversation_flagged_label">Возможно, спам</string>
     <string name="snippet_picture">Изображение</string>
     <string name="snippet_video">Видео</string>
     <string name="snippet_audio">Аудио</string>
@@ -586,9 +583,6 @@
         <item quantity="other">%d вложения</item>
     </plurals>
     <string name="compose_no_valid_recipients">Не могу отправить другим участникам</string>
-    <string name="compose_flagged_title">Возможно, спам</string>
-    <string name="compose_flagged_approve">Это не спам</string>
-    <string name="compose_flagged_block">Блокировать</string>
     <string name="compose_menu_show_status">Показать статус</string>
     <string name="compose_attach_file_cd">Прикрепить файл</string>
     <string name="compose_audio_message_cd">Записать аудиосообщение</string>

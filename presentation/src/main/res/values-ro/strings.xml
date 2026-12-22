@@ -72,7 +72,6 @@
     <string name="main_sync_emojis">Se analizează reacțiile emoji…</string>
     <string name="main_sender_you">Tu: %s</string>
     <string name="main_sender_draft">Ciornă: %s</string>
-    <string name="conversation_flagged_label">Posibil spam</string>
     <string name="snippet_picture">Imagine</string>
     <string name="snippet_video">Videoclip</string>
     <string name="snippet_audio">Audio</string>
@@ -184,9 +183,6 @@
     <string name="compose_expand_cd">Extinde pe tot ecranul</string>
     <string name="compose_collapse_cd">Restrânge</string>
     <string name="compose_no_valid_recipients">Nu se poate trimite altor participanți</string>
-    <string name="compose_flagged_title">Posibil spam</string>
-    <string name="compose_flagged_approve">Aprobă</string>
-    <string name="compose_flagged_block">Blochează</string>
     <string name="compose_menu_copy">Copiază textul</string>
     <string name="compose_menu_share">Distribuie textul</string>
     <string name="compose_menu_forward">Redirecționează</string>
@@ -481,8 +477,6 @@
     <string name="blocked_numbers_summary">Numere pe care le blochezi tu</string>
     <string name="blocking_source_phishing_title">Anti-phishing</string>
     <string name="blocking_source_phishing_summary">Blochează mesajele cu linkuri către site-uri de phishing cunoscute. Activarea descarcă lista de pe internet; apoi filtrarea se face offline.</string>
-    <string name="blocking_source_flag_block_title">Blochează posibilul spam</string>
-    <string name="blocking_source_flag_block_summary">Trimite mesajele marcate ca posibil spam direct în lista celor blocate, în loc să le marcheze doar în inbox</string>
     <string name="blocking_source_status_updating">Se actualizează…</string>
     <string name="blocking_source_status_updated">Actualizat · %1$d intrări</string>
     <string name="blocking_source_status_failed">Descărcarea a eșuat, sursa rămâne dezactivată. Verifică conexiunea și încearcă din nou.</string>

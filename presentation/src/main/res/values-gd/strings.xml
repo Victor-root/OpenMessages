@@ -73,7 +73,6 @@
     <string name="main_sync_emojis">A’ pàrsadh freagairtean emoji…</string>
     <string name="main_sender_you">Thusa: %s</string>
     <string name="main_sender_draft">Dreachd: %s</string>
-    <string name="conversation_flagged_label">Spama, ma dh’fhaoidte</string>
     <string name="snippet_picture">Dealbh</string>
     <string name="snippet_video">Video</string>
     <string name="snippet_audio">Fuaim</string>
@@ -191,9 +190,6 @@
     <string name="compose_expand_cd">Leudaich gu làn-sgrìn</string>
     <string name="compose_collapse_cd">Co-theannaich</string>
     <string name="compose_no_valid_recipients">Chan urrainn dhut cur gu com-pàirtichean eile</string>
-    <string name="compose_flagged_title">Spama, ma dh’fhaoidte</string>
-    <string name="compose_flagged_approve">Gabh ris</string>
-    <string name="compose_flagged_block">Bac</string>
     <string name="compose_menu_copy">Dèan lethbhreac dhen teacsa</string>
     <string name="compose_menu_forward">Sìn air adhart</string>
     <string name="compose_menu_show_status">Seall an staid</string>
@@ -490,8 +486,6 @@
     <string name="blocked_numbers_summary">Àireamhan a bhac thu fhèin</string>
     <string name="blocking_source_phishing_title">An aghaidh fiasgaireachd</string>
     <string name="blocking_source_phishing_summary">Bacaidh seo teachdaireachdan le ceanglaichean gu làraichean fiasgaireachd aithnichte. Ma chuireas tu seo air, thèid an liosta a luchdadh a-nall thar an eadar-lìn; bidh a’ chriathradh far loidhne às a dhèidh sin.</string>
-    <string name="blocking_source_flag_block_title">Bac spama a thathar an dùil</string>
-    <string name="blocking_source_flag_block_summary">Cuir teachdaireachdan le comharra spama a dh’fhaodadh a bhith ann dìreach gu liosta nam bacaidhean seach dìreach leubail a chur orra sa bhogsa a-steach</string>
     <string name="blocking_source_status_updating">Ga ùrachadh…</string>
     <string name="blocking_source_status_updated">Ùraichte · %1$d innteart(an)</string>
     <string name="blocking_source_status_failed">Dh’fhàillig an luchdadh a-nall, fanaidh an tùs dheth. Thoir sùil air a’ cheangal agad is feuch ris a-rithist.</string>

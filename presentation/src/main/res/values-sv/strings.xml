@@ -66,7 +66,6 @@
     <string name="main_sync_emojis">Tolkar emojireaktioner…</string>
     <string name="main_sender_you">Du: %s</string>
     <string name="main_sender_draft">Utkast: %s</string>
-    <string name="conversation_flagged_label">Misstänkt skräppost</string>
     <string name="snippet_picture">Bild</string>
     <string name="snippet_video">Video</string>
     <string name="snippet_audio">Ljud</string>
@@ -157,9 +156,6 @@
     <string name="compose_expand_cd">Visa i helskärm</string>
     <string name="compose_collapse_cd">Fäll ihop</string>
     <string name="compose_no_valid_recipients">Kan inte skicka till de andra deltagarna</string>
-    <string name="compose_flagged_title">Misstänkt skräppost</string>
-    <string name="compose_flagged_approve">Godkänn</string>
-    <string name="compose_flagged_block">Blockera</string>
     <string name="compose_menu_copy">Kopiera text</string>
     <string name="compose_menu_forward">Vidarebefordra</string>
     <string name="compose_menu_show_status">Visa status</string>
@@ -450,8 +446,6 @@
     <string name="blocked_numbers_summary">Nummer som du själv blockerar</string>
     <string name="blocking_source_phishing_title">Antinätfiske</string>
     <string name="blocking_source_phishing_summary">Blockerar meddelanden med länkar till kända nätfiskewebbplatser. När du aktiverar detta laddas listan ner från internet; därefter sker filtreringen offline.</string>
-    <string name="blocking_source_flag_block_title">Blockera misstänkt skräppost</string>
-    <string name="blocking_source_flag_block_summary">Skicka meddelanden som märkts som möjlig skräppost direkt till blockeringslistan i stället för att bara märka dem i inkorgen</string>
     <string name="blocking_source_status_updating">Uppdaterar…</string>
     <string name="blocking_source_status_updated">Uppdaterad · %1$d poster</string>
     <string name="blocking_source_status_failed">Nedladdningen misslyckades, källan förblir avstängd. Kontrollera anslutningen och försök igen.</string>

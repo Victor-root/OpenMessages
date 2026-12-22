@@ -73,7 +73,6 @@
     <string name="main_sync_emojis">Behandler emoji-reaktioner…</string>
     <string name="main_sender_you">Dig: %s</string>
     <string name="main_sender_draft">Kladde: %s</string>
-    <string name="conversation_flagged_label">Mistænkt spam</string>
     <string name="snippet_picture">Billede</string>
     <string name="snippet_video">Video</string>
     <string name="snippet_audio">Lyd</string>
@@ -179,9 +178,6 @@
     <string name="compose_expand_cd">Udvid til fuld skærm</string>
     <string name="compose_collapse_cd">Skjul</string>
     <string name="compose_no_valid_recipients">Kan ikke sende til de andre deltagere</string>
-    <string name="compose_flagged_title">Mistænkt spam</string>
-    <string name="compose_flagged_approve">Godkend</string>
-    <string name="compose_flagged_block">Blokér</string>
     <string name="compose_menu_copy">Kopier tekst</string>
     <string name="compose_menu_forward">Videresend</string>
     <string name="compose_menu_show_status">Vis status</string>
@@ -472,8 +468,6 @@
     <string name="blocked_numbers_summary">Numre, du selv blokerer</string>
     <string name="blocking_source_phishing_title">Anti-phishing</string>
     <string name="blocking_source_phishing_summary">Blokerer beskeder med links til kendte phishingsider. Når du slår dette til, hentes listen fra internettet; derefter sker filtreringen offline.</string>
-    <string name="blocking_source_flag_block_title">Blokér mistænkt spam</string>
-    <string name="blocking_source_flag_block_summary">Send beskeder, der er markeret som mulig spam, direkte til blokeringslisten i stedet for blot at mærke dem i indbakken</string>
     <string name="blocking_source_status_updating">Opdaterer…</string>
     <string name="blocking_source_status_updated">Opdateret · %1$d poster</string>
     <string name="blocking_source_status_failed">Download mislykkedes, kilden forbliver slået fra. Tjek din forbindelse, og prøv igen.</string>

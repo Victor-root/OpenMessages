@@ -58,8 +58,6 @@ interface ComposeView : BaseView<ComposeState> {
     val scheduleAction: Observable<*>
     val attachContactIntent: Observable<*>
     val templateIntent: Observable<*>
-    val flaggedApproveIntent: Observable<*>
-    val flaggedBlockIntent: Observable<*>
     val attachAnyFileSelectedIntent: Observable<Uri>
     val contactSelectedIntent: Observable<Uri>
     val inputContentIntent: Observable<Uri>

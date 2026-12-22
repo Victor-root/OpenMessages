@@ -382,8 +382,6 @@
     <string name="blocked_numbers_summary">Kendi engellediğiniz numaralar</string>
     <string name="blocking_source_phishing_title">Kimlik avı koruması</string>
     <string name="blocking_source_phishing_summary">Bilinen kimlik avı sitelerine bağlantı içeren iletileri engeller. Açıldığında liste internetten indirilir; filtreleme sonrasında çevrimdışı yapılır.</string>
-    <string name="blocking_source_flag_block_title">Şüpheli istenmeyen iletileri engelle</string>
-    <string name="blocking_source_flag_block_summary">Olası istenmeyen ileti olarak etiketlenenleri gelen kutusunda yalnızca etiketlemek yerine doğrudan engellenenler listesine gönderir</string>
     <string name="blocking_source_status_updating">Güncelleniyor…</string>
     <string name="blocking_source_status_updated">Güncel · %1$d kayıt</string>
     <string name="blocking_source_status_failed">İndirme başarısız, kaynak kapalı kalıyor. Bağlantınızı kontrol edip tekrar deneyin.</string>
@@ -537,7 +535,6 @@
     <string name="main_menu_edit_message">İletiyi düzenle</string>
     <string name="main_menu_rename_conversation">Konuşmayı yeniden adlandır</string>
     <string name="main_sender_draft">Taslak: %s</string>
-    <string name="conversation_flagged_label">Şüpheli istenmeyen ileti</string>
     <string name="snippet_picture">Resim</string>
     <string name="snippet_video">Video</string>
     <string name="snippet_audio">Ses</string>
@@ -584,9 +581,6 @@
     <string name="media_title">Medya</string>
     <string name="media_empty">Bu konuşmada paylaşılan fotoğraflar ve videolar burada görünür</string>
     <string name="compose_no_valid_recipients">Diğer katılımcılara gönderilemez</string>
-    <string name="compose_flagged_title">Şüpheli istenmeyen ileti</string>
-    <string name="compose_flagged_approve">Onayla</string>
-    <string name="compose_flagged_block">Engelle</string>
     <string name="clipboard_too_large_to_copy">Veri boyutu pano sınırını aşıyor</string>
     <string name="clipboard_unable_to_copy_to">Panoya kopyalanamıyor</string>
     <string name="scheduled_send_cd">Bu iletiyi planla</string>

@@ -44,7 +44,6 @@ class BlockingController : BaseController<BlockingControllerBinding, BlockingVie
     override val blockingManagerIntent get() = binding.blockingManager.clicks()
     override val blockedNumbersIntent get() = binding.blockedNumbers.clicks()
     override val phishingSourceIntent get() = binding.phishingSource.clicks()
-    override val flagBlockSourceIntent get() = binding.flagBlockSource.clicks()
     override val messageContentFiltersIntent get() = binding.messageContentFilters.clicks()
     override val blockedMessagesIntent get() = binding.blockedMessages.clicks()
     override val dropClickedIntent get() = binding.drop.clicks()
@@ -73,7 +72,6 @@ class BlockingController : BaseController<BlockingControllerBinding, BlockingVie
         binding.blockingManager.summary = state.blockingManager
         binding.phishingSource.checkbox?.isChecked = state.phishingEnabled
         if (state.phishingSummary.isNotEmpty()) binding.phishingSource.summary = state.phishingSummary
-        binding.flagBlockSource.checkbox?.isChecked = state.flagBlockEnabled
         binding.drop.checkbox?.isChecked = state.dropEnabled
         binding.blockedMessages.isEnabled = !state.dropEnabled
     }

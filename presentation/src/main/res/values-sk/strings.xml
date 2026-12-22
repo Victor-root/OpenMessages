@@ -73,7 +73,6 @@
     <string name="main_sync_emojis">Spracúvajú sa reakcie emoji…</string>
     <string name="main_sender_you">Vy: %s</string>
     <string name="main_sender_draft">Koncept: %s</string>
-    <string name="conversation_flagged_label">Podozrenie na spam</string>
     <string name="snippet_picture">Obrázok</string>
     <string name="snippet_video">Video</string>
     <string name="snippet_audio">Zvuk</string>
@@ -191,9 +190,6 @@
     <string name="compose_expand_cd">Rozbaliť na celú obrazovku</string>
     <string name="compose_collapse_cd">Zbaliť</string>
     <string name="compose_no_valid_recipients">Ostatným účastníkom nie je možné poslať správu</string>
-    <string name="compose_flagged_title">Podozrenie na spam</string>
-    <string name="compose_flagged_approve">Nie je to spam</string>
-    <string name="compose_flagged_block">Zablokovať</string>
     <string name="compose_menu_copy">Kopírovať text</string>
     <string name="compose_menu_forward">Preposlať</string>
     <string name="compose_menu_show_status">Zobraziť stav</string>
@@ -490,8 +486,6 @@
     <string name="blocked_numbers_summary">Čísla, ktoré ste zablokovali sami</string>
     <string name="blocking_source_phishing_title">Ochrana pred phishingom</string>
     <string name="blocking_source_phishing_summary">Blokuje správy s odkazmi na známe phishingové stránky. Zapnutím sa zoznam stiahne z internetu, potom filtrovanie prebieha offline.</string>
-    <string name="blocking_source_flag_block_title">Blokovať podozrivý spam</string>
-    <string name="blocking_source_flag_block_summary">Presúvať správy označené ako možný spam rovno medzi blokované, namiesto ich obyčajného označenia v doručených</string>
     <string name="blocking_source_status_updating">Aktualizuje sa…</string>
     <string name="blocking_source_status_updated">Aktuálne · položiek: %1$d</string>
     <string name="blocking_source_status_failed">Sťahovanie zlyhalo, zdroj zostáva vypnutý. Skontrolujte pripojenie a skúste to znova.</string>
