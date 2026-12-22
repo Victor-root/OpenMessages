@@ -67,6 +67,7 @@ import io.openmessages.R
 import io.openmessages.common.Navigator
 import io.openmessages.common.ViewModelFactory
 import io.openmessages.common.base.ThemedActivity
+import io.openmessages.common.util.Colors
 import io.openmessages.common.util.DialogHost
 import io.openmessages.common.util.extensions.applyInsetBottomMargin
 import io.openmessages.common.util.extensions.applyInsetMargins
@@ -930,7 +931,7 @@ class MainActivity : ThemedActivity(), MainView {
             else Snackbar.LENGTH_INDEFINITE
         ).let {
             it.setAction(R.string.button_undo) { undoArchiveIntent.onNext(Unit) }
-            it.setActionTextColor(colors.theme().theme)
+            it.setActionTextColor(Colors.readableOnDark(colors.theme().theme))
             it.show()
         }
 

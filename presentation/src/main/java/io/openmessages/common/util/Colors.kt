@@ -62,7 +62,7 @@ class Colors @Inject constructor(
         fun readableOnBackground(themed: Context, color: Int): Int {
             val night = themed.resources.configuration.uiMode and Configuration.UI_MODE_NIGHT_MASK ==
                     Configuration.UI_MODE_NIGHT_YES
-            if (night) return ColorUtils.blendARGB(color, Color.WHITE, 0.45f)
+            if (night) return readableOnDark(color)
 
             var readable = color
             var black = 0f
@@ -72,6 +72,9 @@ class Colors @Inject constructor(
             }
             return readable
         }
+
+        /** [color] as text or an icon on a surface that is dark in either mode */
+        fun readableOnDark(color: Int): Int = ColorUtils.blendARGB(color, Color.WHITE, 0.45f)
     }
 
     /**
