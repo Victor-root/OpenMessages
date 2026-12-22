@@ -328,16 +328,23 @@ class MessagesAdapter @Inject constructor(
                 binding.sendNowIcon.setOnClickListener(null)
             }
 
-            // bind the resend icon view
-            if (message.isFailedMessage()) {
-                binding.resendIcon.visibility = View.VISIBLE
-                binding.resendIcon.setOnClickListener {
-                    resendClicks.onNext(message.id)
-                    binding.resendIcon.visibility = View.GONE
+            // The line under a failed message sends it again, its text as well as its icon. While
+            // messages are being selected it selects its own, as the rest of the row does.
+            val failed = message.isFailedMessage()
+            binding.resendIcon.setVisible(failed)
+            binding.statusLine.apply {
+                setOnClickListener {
+                    if (toggleSelection(message.id, false)) {
+                        holder.itemView.isActivated = isSelected(message.id)
+                    } else {
+                        resendClicks.onNext(message.id)
+                        binding.resendIcon.setVisible(false)
+                        isClickable = false
+                    }
                 }
-            } else {
-                binding.resendIcon.visibility = View.GONE
-                binding.resendIcon.setOnClickListener(null)
+                setOnLongClickListener { holder.itemView.performLongClick() }
+                isClickable = failed
+                isLongClickable = failed
             }
 
             body.apply {
