@@ -55,6 +55,9 @@ class GalleryActivity : BaseActivity(), GalleryView {
 
     val partId by lazy { intent.getLongExtra("partId", 0L) }
 
+    /** The part on screen: the one tapped at first, then whichever was swiped to */
+    private var shownPartId = 0L
+
     private val optionsItemSubject: Subject<Int> = PublishSubject.create()
     private val pageChangedSubject: Subject<MmsPart> = PublishSubject.create()
     private val viewModel by lazy { ViewModelProvider(this, viewModelFactory)[GalleryViewModel::class.java] }
@@ -65,6 +68,7 @@ class GalleryActivity : BaseActivity(), GalleryView {
         binding = GalleryActivityBinding.inflate(layoutInflater)
         setContentView(binding.root)
         applySystemBars(Color.BLACK)
+        shownPartId = savedInstanceState?.getLong(SHOWN_PART_KEY) ?: partId
         showBackButton(true)
         viewModel.bindView(this)
 
@@ -75,10 +79,10 @@ class GalleryActivity : BaseActivity(), GalleryView {
             }
         })
 
-        // Open on the part that was tapped, once the parts have come in
+        // Open on the part to show, once the parts have come in
         pagerAdapter.registerAdapterDataObserver(object : RecyclerView.AdapterDataObserver() {
             override fun onItemRangeInserted(positionStart: Int, itemCount: Int) {
-                pagerAdapter.data.indexOfFirst { part -> part.id == partId }
+                pagerAdapter.data.indexOfFirst { part -> part.id == shownPartId }
                         .takeIf { index -> index != -1 }
                         ?.let { index ->
                             onPageSelected(index)
@@ -95,7 +99,15 @@ class GalleryActivity : BaseActivity(), GalleryView {
                 ?.let(dateFormatter::getDetailedTimestamp)
         binding.toolbarSubtitle.isVisible = binding.toolbarTitle.text.isNotBlank()
 
-        pagerAdapter.getItemOrNull(position)?.run(pageChangedSubject::onNext)
+        pagerAdapter.getItemOrNull(position)?.let { part ->
+            shownPartId = part.id
+            pageChangedSubject.onNext(part)
+        }
+    }
+
+    override fun onSaveInstanceState(outState: Bundle) {
+        outState.putLong(SHOWN_PART_KEY, shownPartId)
+        super.onSaveInstanceState(outState)
     }
 
     override fun render(state: GalleryState) {
@@ -136,6 +148,10 @@ class GalleryActivity : BaseActivity(), GalleryView {
     override fun onDestroy() {
         super.onDestroy()
         pagerAdapter.destroy()
+    }
+
+    private companion object {
+        const val SHOWN_PART_KEY = "shownPart"
     }
 
 }
