@@ -49,6 +49,9 @@ private const val LISTED = """
 private const val LISTED_ORDER = "conversation.pinned DESC, conversation.draft != '' DESC, " +
         "CASE WHEN conversation.draft != '' THEN conversation.draftDate END DESC, lastMessage.date DESC"
 
+/** Those with an unread last message first; one holding nothing but a draft has none, and is read */
+private const val UNREAD_FIRST = "COALESCE(lastMessage.read, 1) ASC"
+
 /** The conversations that have recipients and a last message, blocked or archived or not */
 private const val WITH_MESSAGE = """
     FROM conversation
@@ -65,7 +68,7 @@ abstract class ConversationDao {
     abstract fun observeListed(archived: Boolean): Flowable<List<ConversationWithRelations>>
 
     @Transaction
-    @Query("SELECT conversation.* $LISTED ORDER BY lastMessage.read ASC, $LISTED_ORDER")
+    @Query("SELECT conversation.* $LISTED ORDER BY $UNREAD_FIRST, $LISTED_ORDER")
     abstract fun observeListedUnreadFirst(archived: Boolean): Flowable<List<ConversationWithRelations>>
 
     @Transaction
@@ -73,7 +76,7 @@ abstract class ConversationDao {
     abstract fun getListed(archived: Boolean): List<ConversationWithRelations>
 
     @Transaction
-    @Query("SELECT conversation.* $LISTED ORDER BY lastMessage.read ASC, $LISTED_ORDER")
+    @Query("SELECT conversation.* $LISTED ORDER BY $UNREAD_FIRST, $LISTED_ORDER")
     abstract fun getListedUnreadFirst(archived: Boolean): List<ConversationWithRelations>
 
     /** The conversations that are pinned or had a message since [since], outside the archive */
