@@ -61,6 +61,15 @@ abstract class MessageDao {
         val attachmentTypeString: String
     )
 
+    /** What only the app knows of a message, which the system's messages can't give back to a sync */
+    class LocalState(
+        val id: Long,
+        val type: String,
+        val contentId: Long,
+        val sendAsGroup: Boolean,
+        val parentId: Long?
+    )
+
     @Transaction
     @Query("SELECT * FROM message WHERE threadId = :threadId AND isEmojiReaction = 0 ORDER BY date")
     abstract fun observeMessages(threadId: Long): Flowable<List<MessageWithRelations>>
@@ -204,6 +213,12 @@ abstract class MessageDao {
         WHERE mms_part.text IS NOT NULL AND mms_part.text != ''
     """)
     abstract fun getTexts(): Cursor
+
+    @Query("SELECT id, type, contentId, sendAsGroup, parentId FROM message")
+    abstract fun getLocalStates(): List<LocalState>
+
+    @Query("SELECT id, type, contentId, sendAsGroup, parentId FROM message WHERE id = :id")
+    abstract fun getLocalState(id: Long): LocalState?
 
     @Query("SELECT MAX(id) FROM message")
     abstract fun getMaxId(): Long?

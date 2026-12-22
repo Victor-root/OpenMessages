@@ -24,6 +24,7 @@ import android.net.Uri
 import android.os.SystemClock
 import android.provider.Telephony
 import io.openmessages.data.BuildConfig
+import io.openmessages.database.MessageDao
 import io.openmessages.database.AppDatabase
 import io.openmessages.database.ConversationWithRelations
 import io.openmessages.database.RecipientWithContact
@@ -124,9 +125,14 @@ class SyncRepositoryImpl @Inject constructor(
                 // one thing about them the provider does not hold
                 val contacts = getContacts()
 
-                removeOldMessages()
-
+                // A message keeps its id: a notification's buttons, a send being waited for and the
+                // copies of a message sent to several people all name it by that id, and would act
+                // on whichever message had it next
+                val localStates = messageDao.getLocalStates()
+                    .associateBy { state -> state.type to state.contentId }
                 keys.reset()
+
+                removeOldMessages()
 
                 val partsCursor = cursorToPart.getPartsCursor()
                 val messageCursor = cursorToMessage.getMessagesCursor()
@@ -170,6 +176,7 @@ class SyncRepositoryImpl @Inject constructor(
                                 )
                             )
                             messages += cursorToMessage.map(Pair(cursor, messageColumns)).apply {
+                                localStates[type to contentId]?.let { state -> restore(state) }
                                 if (isMms()) {
                                     parts = messageDao.getPartsOfMms(contentId)
                                 }
@@ -342,10 +349,7 @@ class SyncRepositoryImpl @Inject constructor(
 
                 val columnsMap = CursorToMessage.MessageColumns(cursor)
                 cursorToMessage.map(Pair(cursor, columnsMap)).apply {
-                    existingId?.let { existing ->
-                        id = existing
-                        parentId = messageDao.getParentId(existing)
-                    }
+                    existingId?.let(messageDao::getLocalState)?.let { state -> restore(state) }
 
                     if (isMms()) {
                         parts = cursorToPart.getPartsCursor(contentId)?.use { it.map(cursorToPart::map) }.orEmpty()
@@ -363,6 +367,12 @@ class SyncRepositoryImpl @Inject constructor(
                 }
             }
         }
+    }
+
+    private fun Message.restore(state: MessageDao.LocalState) {
+        id = state.id
+        sendAsGroup = state.sendAsGroup
+        parentId = state.parentId
     }
 
     /** When the contacts were last read, see [syncContacts]; 0 before the first time */

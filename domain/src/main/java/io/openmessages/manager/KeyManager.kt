@@ -24,7 +24,8 @@ package io.openmessages.manager
 interface KeyManager {
 
     /**
-     * Should be called when a new sync is being started
+     * Should be called when a new sync is being started, before it empties the messages: those that
+     * come back keep their ids, so the new ones are given ids above all of them
      */
     fun reset()
 
