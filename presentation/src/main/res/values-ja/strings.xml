@@ -303,6 +303,8 @@
     <string name="backup_select_location_rationale_title">バックアップの場所を選択</string>
     <string name="backup_select_location_rationale_message">バックアップを保存するフォルダーを選択してください</string>
     <string name="backup_details">%1$s\n%2$d メッセージ</string>
+    <string name="backup_restore_incomplete_title">復元が完了していません</string>
+    <string name="backup_restore_incomplete_message">復元できなかったメッセージ：%2$d 件中 %1$d 件</string>
     <string name="backup_selected_backup_error_title">エラー</string>
     <string name="backup_selected_backup_error_message">バックアップファイルを読み込めませんでした</string>
     <string name="backup_selected_backup_details_title">バックアップの詳細</string>
@@ -645,4 +647,5 @@
     <string name="menu_mms_part_share">共有</string>
     <string name="menu_mms_part_forward">転送</string>
     <string name="menu_mms_part_open">外部アプリで開く</string>
+    <string name="no_app_found">この端末にはこの操作に対応するアプリがありません</string>
 </resources>

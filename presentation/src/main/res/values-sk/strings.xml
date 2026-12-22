@@ -330,6 +330,8 @@
     <string name="backup_select_location_rationale_title">Vyberte umiestnenie zálohy</string>
     <string name="backup_select_location_rationale_message">Vyberte priečinok, do ktorého sa budú ukladať zálohy</string>
     <string name="backup_details">%1$s\nPočet správ: %2$d</string>
+    <string name="backup_restore_incomplete_title">Obnovenie nie je úplné</string>
+    <string name="backup_restore_incomplete_message">Neobnovené správy: %1$d z %2$d</string>
     <string name="backup_selected_backup_error_title">Chyba</string>
     <string name="backup_selected_backup_error_message">Súbor zálohy sa nepodarilo načítať</string>
     <string name="backup_selected_backup_details_title">Detaily zálohy</string>
@@ -687,4 +689,5 @@
     <string name="error_stt_toast">Ľutujeme, pri načítaní služby prevodu reči na text nastala chyba.</string>
     <string name="stt_toast_extra_prompt">Vyslovte svoju správu</string>
     <string name="messages_text_share_file_error">Ups! Pri zdieľaní sa niečo pokazilo</string>
+    <string name="no_app_found">Žiadna aplikácia v tomto telefóne to nedokáže</string>
 </resources>

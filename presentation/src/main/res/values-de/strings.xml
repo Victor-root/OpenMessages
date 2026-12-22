@@ -244,6 +244,8 @@
     <string name="backup_select_location_rationale_title">Sicherungsort auswählen</string>
     <string name="backup_select_location_rationale_message">Bitte wähle einen Ordner in dem du deine Sicherungen speichern möchtest</string>
     <string name="backup_details">%1$s\n%2$d Nachrichten</string>
+    <string name="backup_restore_incomplete_title">Wiederherstellung unvollständig</string>
+    <string name="backup_restore_incomplete_message">Nicht wiederhergestellte Nachrichten: %1$d von %2$d</string>
     <string name="backup_selected_backup_error_title">Fehler</string>
     <string name="backup_selected_backup_error_message">Sicherungsdatei konnte nicht gelesen werden</string>
     <string name="backup_selected_backup_details_title">Sicherungsdetails</string>
@@ -660,4 +662,5 @@
     <string name="deduplicating_messages_failed">Die Deduplizierung der Nachrichten ist fehlgeschlagen. Bitte versuche es erneut</string>
     <string name="compose_reactions_title">Reaktionen</string>
     <string name="about_developer">Ein Team aus wunderbaren Menschen aus aller Welt!</string>
+    <string name="no_app_found">Keine App auf diesem Telefon kann dies ausführen</string>
 </resources>

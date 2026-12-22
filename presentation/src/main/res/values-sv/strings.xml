@@ -292,6 +292,8 @@
     <string name="backup_select_location_rationale_title">Välj plats för säkerhetskopiering</string>
     <string name="backup_select_location_rationale_message">Var god välj en mapp att spara dina säkerhetskopior i</string>
     <string name="backup_details">%1$s\n%2$d meddelanden</string>
+    <string name="backup_restore_incomplete_title">Ofullständig återställning</string>
+    <string name="backup_restore_incomplete_message">Meddelanden som inte återställdes: %1$d av %2$d</string>
     <string name="backup_selected_backup_error_title">Fel</string>
     <string name="backup_selected_backup_error_message">Kunde inte läsa säkerhetskopieringsfil</string>
     <string name="backup_selected_backup_details_title">Detaljer om säkerhetskopia</string>
@@ -659,4 +661,5 @@
     <string name="message_content_filters_dialog_regex_switch">Reguljärt uttryck</string>
     <string name="message_content_filters_dialog_contacts_switch">Inkludera kontakter</string>
     <string name="message_content_filters_dialog_create">Skapa</string>
+    <string name="no_app_found">Ingen app på den här telefonen kan göra detta</string>
 </resources>

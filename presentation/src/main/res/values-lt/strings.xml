@@ -330,6 +330,8 @@
     <string name="backup_select_location_rationale_title">Pasirinkite atsarginių kopijų vietą</string>
     <string name="backup_select_location_rationale_message">Pasirinkite aplanką, kuriame bus saugomos atsarginės kopijos</string>
     <string name="backup_details">%1$s\nŽinučių: %2$d</string>
+    <string name="backup_restore_incomplete_title">Atkūrimas nebaigtas</string>
+    <string name="backup_restore_incomplete_message">Neatkurti pranešimai: %1$d iš %2$d</string>
     <string name="backup_selected_backup_error_title">Klaida</string>
     <string name="backup_selected_backup_error_message">Nepavyko nuskaityti atsarginės kopijos failo</string>
     <string name="backup_selected_backup_details_title">Atsarginės kopijos informacija</string>
@@ -687,4 +689,5 @@
     <string name="error_stt_toast">Atsiprašome, įkeliant kalbos vertimo į tekstą paslaugą įvyko klaida.</string>
     <string name="stt_toast_extra_prompt">Pasakykite savo žinutę</string>
     <string name="messages_text_share_file_error">Oi! Bendrinant kažkas nutiko</string>
+    <string name="no_app_found">Jokia šio telefono programa negali to atlikti</string>
 </resources>

@@ -297,6 +297,8 @@
     <string name="backup_select_location_rationale_title">Wybierz lokalizację kopii zapasowej</string>
     <string name="backup_select_location_rationale_message">Wybierz katalog do zapisania kopii zapasowych</string>
     <string name="backup_details">%1$s\n%2$d wiadomości</string>
+    <string name="backup_restore_incomplete_title">Przywracanie niekompletne</string>
+    <string name="backup_restore_incomplete_message">Nieprzywrócone wiadomości: %1$d z %2$d</string>
     <string name="backup_selected_backup_error_title">Błąd</string>
     <string name="backup_selected_backup_error_message">Nie można odczytać pliku kopii zapasowej</string>
     <string name="backup_selected_backup_details_title">Szczegóły kopii zapasowej</string>
@@ -703,4 +705,5 @@
     <string name="about_developer">Zespół wspaniałych ludzi z całego świata!</string>
     <string name="notification_foreground_worker_channel_name">Powiadomienie dla modułu obsługującego odbiór wiadomości</string>
     <string name="notification_me">Ja</string>
+    <string name="no_app_found">Żadna aplikacja na tym telefonie nie może tego zrobić</string>
 </resources>

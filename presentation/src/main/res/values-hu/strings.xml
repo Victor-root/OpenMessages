@@ -244,6 +244,8 @@
     <string name="backup_select_location_rationale_title">Válassza ki a biztonsági mentés helyét</string>
     <string name="backup_select_location_rationale_message">Válasszon ki egy mappát, ahová a biztonsági másolatokat szeretné menteni</string>
     <string name="backup_details">%1$s\n%2$d üzenet</string>
+    <string name="backup_restore_incomplete_title">Hiányos visszaállítás</string>
+    <string name="backup_restore_incomplete_message">Vissza nem állított üzenetek: %1$d / %2$d</string>
     <string name="backup_selected_backup_error_title">Hiba</string>
     <string name="backup_selected_backup_error_message">Nem sikerült beolvasni a biztonsági mentési fájlt</string>
     <string name="backup_selected_backup_details_title">Biztonsági mentés részletei</string>
@@ -660,4 +662,5 @@
     <string name="about_developer">Egy csodálatos emberekből álló csapat a világ minden tájáról!</string>
     <string name="notification_foreground_worker_channel_name">Üzenetfogadás értesítés</string>
     <string name="notification_me">Én</string>
+    <string name="no_app_found">Ezen a telefonon egyetlen alkalmazás sem képes erre</string>
 </resources>

@@ -307,6 +307,8 @@
     <string name="backup_select_location_rationale_title">Sélectionnez l’emplacement de sauvegarde</string>
     <string name="backup_select_location_rationale_message">Veuillez sélectionner un dossier dans lequel enregistrer vos sauvegardes</string>
     <string name="backup_details">%1$s\n%2$d messages</string>
+    <string name="backup_restore_incomplete_title">Restauration incomplète</string>
+    <string name="backup_restore_incomplete_message">Messages non restaurés : %1$d sur %2$d</string>
     <string name="backup_selected_backup_error_title">Erreur</string>
     <string name="backup_selected_backup_error_message">Impossible de lire le fichier de sauvegarde</string>
     <string name="backup_selected_backup_details_title">Détails de la sauvegarde</string>
@@ -727,4 +729,5 @@
     <string name="deduplicating_messages_no_messages">Aucun message dupliqué trouvé.</string>
     <string name="deduplicating_messages_failed">La déduplication des messages a échoué, veuillez réessayer</string>
     <string name="auto_deduplicate_messages_summary">La déduplication sera réalisée pendant la synchronisation. Notez que cela supprimera automatiquement des messages, et bien que les chances de détection d’un duplicata erroné sont faibles, une erreur n’est pas impossible.\nFaites preuve de prudence.</string>
+    <string name="no_app_found">Aucune application de ce téléphone ne permet cette action</string>
 </resources>

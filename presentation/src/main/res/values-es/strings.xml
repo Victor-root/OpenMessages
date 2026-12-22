@@ -245,6 +245,8 @@
     <string name="backup_select_location_rationale_title">Seleccionar ubicación de las copias</string>
     <string name="backup_select_location_rationale_message">Seleccione una carpeta donde guardar sus copias de seguridad</string>
     <string name="backup_details">%1$s\n%2$d mensajes</string>
+    <string name="backup_restore_incomplete_title">Restauración incompleta</string>
+    <string name="backup_restore_incomplete_message">Mensajes no restaurados: %1$d de %2$d</string>
     <string name="backup_selected_backup_error_title">Error</string>
     <string name="backup_selected_backup_error_message">No se pudo leer el archivo de copia de seguridad</string>
     <string name="backup_selected_backup_details_title">Detalles de la copia de seguridad</string>
@@ -664,4 +666,5 @@
     <string name="deduplicating_messages_finished">¡Finalizó la desduplicación de mensajes!</string>
     <string name="deduplicating_messages_no_messages">No se encontraron mensajes duplicados.</string>
     <string name="deduplicating_messages_failed">La desduplición de mensajes falló, por favor inténtalo de nuevo</string>
+    <string name="no_app_found">Ninguna aplicación de este teléfono permite hacerlo</string>
 </resources>

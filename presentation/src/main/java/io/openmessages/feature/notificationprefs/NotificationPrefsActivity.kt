@@ -38,6 +38,7 @@ import io.openmessages.common.MenuDialog
 import io.openmessages.common.ViewModelFactory
 import io.openmessages.common.base.ThemedActivity
 import io.openmessages.common.util.extensions.animateLayoutChanges
+import io.openmessages.common.util.extensions.launchOrTell
 import io.openmessages.common.util.extensions.setVisible
 import io.openmessages.common.widget.PreferenceView
 import io.openmessages.databinding.NotificationPrefsActivityBinding
@@ -159,7 +160,7 @@ class NotificationPrefsActivity : ThemedActivity(), NotificationPrefsView {
         intent.putExtra(RingtoneManager.EXTRA_RINGTONE_SHOW_DEFAULT, true)
         intent.putExtra(RingtoneManager.EXTRA_RINGTONE_EXISTING_URI, default)
         intent.putExtra(RingtoneManager.EXTRA_RINGTONE_TYPE, RingtoneManager.TYPE_NOTIFICATION)
-        ringtonePicker.launch(intent)
+        ringtonePicker.launchOrTell(this, intent)
     }
 
     override fun showActionDialog(selected: Int) {

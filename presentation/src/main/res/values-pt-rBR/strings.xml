@@ -321,6 +321,8 @@
     <string name="backup_select_location_rationale_title">Selecionar local do backup</string>
     <string name="backup_select_location_rationale_message">Selecione uma pasta para salvar seus backups</string>
     <string name="backup_details">%1$s\n%2$d mensagens</string>
+    <string name="backup_restore_incomplete_title">Restauração incompleta</string>
+    <string name="backup_restore_incomplete_message">Mensagens não restauradas: %1$d de %2$d</string>
     <string name="backup_selected_backup_error_title">Erro</string>
     <string name="backup_selected_backup_error_message">Não foi possível ler o arquivo de backup</string>
     <string name="backup_selected_backup_details_title">Detalhes do backup</string>
@@ -668,4 +670,5 @@
     <string name="error_stt_toast">Desculpe, ocorreu um erro ao carregar o serviço de voz para texto.</string>
     <string name="stt_toast_extra_prompt">Fale sua mensagem</string>
     <string name="messages_text_share_file_error">Ops! Algo deu errado ao compartilhar</string>
+    <string name="no_app_found">Nenhum aplicativo neste telefone permite fazer isso</string>
 </resources>

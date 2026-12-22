@@ -330,6 +330,8 @@
     <string name="backup_select_location_rationale_title">Tagh ionad nan lethbhreacan-glèidhidh</string>
     <string name="backup_select_location_rationale_message">Tagh pasgan far an sàbhail thu na lethbhreacan-glèidhidh agad</string>
     <string name="backup_details">%1$s\n%2$d teachdaireachd(an)</string>
+    <string name="backup_restore_incomplete_title">Aiseag neo-choileanta</string>
+    <string name="backup_restore_incomplete_message">Teachdaireachdan nach deach aiseag: %1$d à %2$d</string>
     <string name="backup_selected_backup_error_title">Mearachd</string>
     <string name="backup_selected_backup_error_message">Cha b’ urrainn dhuinn faidhle an lethbhreac-ghlèidhidh a leughadh</string>
     <string name="backup_selected_backup_details_title">Fiosrachadh an lethbhreac-ghlèidhidh</string>
@@ -687,4 +689,5 @@
     <string name="error_stt_toast">Tha sinn duilich, thachair mearachd le luchdadh solaraiche na cainnt gu teacsa.</string>
     <string name="stt_toast_extra_prompt">Can do theachdaireachd</string>
     <string name="messages_text_share_file_error">Obh obh! Chaidh rudeigin ceàrr leis a’ cho-roinneadh</string>
+    <string name="no_app_found">Chan urrainn do dh’aplacaid sam bith air an fhòn seo seo a dhèanamh</string>
 </resources>

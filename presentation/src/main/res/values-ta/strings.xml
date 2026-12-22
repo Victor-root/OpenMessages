@@ -314,6 +314,8 @@
     <string name="backup_select_location_rationale_title">காப்புப்பிரதி இருப்பிடத்தைத் தேர்ந்தெடு</string>
     <string name="backup_select_location_rationale_message">உங்கள் காப்புப்பிரதிகளைச் சேமிக்க ஒரு கோப்புறையைத் தேர்ந்தெடுக்கவும்</string>
     <string name="backup_details">%1$s\n%2$d தகவல்கள்</string>
+    <string name="backup_restore_incomplete_title">மீட்டமைப்பு முழுமையடையவில்லை</string>
+    <string name="backup_restore_incomplete_message">மீட்டமைக்கப்படாத செய்திகள்: %2$d இல் %1$d</string>
     <string name="backup_selected_backup_error_title">பிழை</string>
     <string name="backup_selected_backup_error_message">காப்புப்பிரதி கோப்பைப் படிக்க முடியவில்லை</string>
     <string name="backup_selected_backup_details_title">காப்புப்பிரதி விவரங்கள்</string>
@@ -659,4 +661,5 @@
     <string name="error_stt_toast">மன்னிக்கவும், பேச்சிலிருந்து உரை சேவையை ஏற்றுவதில் பிழை ஏற்பட்டது.</string>
     <string name="stt_toast_extra_prompt">உங்கள் செய்தியைப் பேசுங்கள்</string>
     <string name="messages_text_share_file_error">அச்சச்சோ! பகிரும்போது ஏதோ தவறு நடந்தது</string>
+    <string name="no_app_found">இந்த ஃபோனில் உள்ள எந்தச் செயலியாலும் இதைச் செய்ய முடியாது</string>
 </resources>

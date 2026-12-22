@@ -314,6 +314,8 @@
     <string name="backup_select_location_rationale_title">Επιλογή τοποθεσίας αντιγράφων</string>
     <string name="backup_select_location_rationale_message">Επιλέξτε έναν φάκελο για την αποθήκευση των αντιγράφων ασφαλείας σας</string>
     <string name="backup_details">%1$s\n%2$d μηνύματα</string>
+    <string name="backup_restore_incomplete_title">Ελλιπής επαναφορά</string>
+    <string name="backup_restore_incomplete_message">Μηνύματα που δεν επαναφέρθηκαν: %1$d από %2$d</string>
     <string name="backup_selected_backup_error_title">Σφάλμα</string>
     <string name="backup_selected_backup_error_message">Δεν ήταν δυνατή η ανάγνωση του αρχείου αντιγράφου ασφαλείας</string>
     <string name="backup_selected_backup_details_title">Λεπτομέρειες αντιγράφου</string>
@@ -659,4 +661,5 @@
     <string name="error_stt_toast">Δυστυχώς, παρουσιάστηκε σφάλμα κατά τη φόρτωση της υπηρεσίας μετατροπής ομιλίας σε κείμενο.</string>
     <string name="stt_toast_extra_prompt">Πείτε το μήνυμά σας</string>
     <string name="messages_text_share_file_error">Ωχ! Κάτι πήγε στραβά κατά την κοινή χρήση</string>
+    <string name="no_app_found">Καμία εφαρμογή σε αυτό το τηλέφωνο δεν μπορεί να το κάνει</string>
 </resources>

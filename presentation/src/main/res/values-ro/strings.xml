@@ -322,6 +322,8 @@
     <string name="backup_select_location_rationale_title">Alege locația pentru copiile de rezervă</string>
     <string name="backup_select_location_rationale_message">Selectează un dosar pentru a salva copiile de rezervă</string>
     <string name="backup_details">%1$s\n%2$d mesaje</string>
+    <string name="backup_restore_incomplete_title">Restaurare incompletă</string>
+    <string name="backup_restore_incomplete_message">Mesaje nerestaurate: %1$d din %2$d</string>
     <string name="backup_selected_backup_error_title">Eroare</string>
     <string name="backup_selected_backup_error_message">Nu s-a putut citi fișierul copiei de rezervă</string>
     <string name="backup_selected_backup_details_title">Detalii copie de rezervă</string>
@@ -673,4 +675,5 @@
     <string name="error_stt_toast">Nici un serviciu vorbire-în-text disponibil</string>
     <string name="stt_toast_extra_prompt">Vorbește mesajul</string>
     <string name="messages_text_share_file_error">Hopa! Ceva n-a mers bine la distribuire</string>
+    <string name="no_app_found">Nicio aplicație de pe acest telefon nu poate face acest lucru</string>
 </resources>

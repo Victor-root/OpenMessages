@@ -314,6 +314,8 @@
     <string name="backup_select_location_rationale_title">بیک اپ کا مقام منتخب کریں</string>
     <string name="backup_select_location_rationale_message">براہ کرم وہ فولڈر منتخب کریں جہاں بیک اپ محفوظ کرنے ہیں</string>
     <string name="backup_details">%1$s\n%2$d پیغامات</string>
+    <string name="backup_restore_incomplete_title">بحالی نامکمل رہی</string>
+    <string name="backup_restore_incomplete_message">بحال نہ ہونے والے پیغامات: %2$d میں سے %1$d</string>
     <string name="backup_selected_backup_error_title">خرابی</string>
     <string name="backup_selected_backup_error_message">بیک اپ فائل پڑھی نہیں جا سکی</string>
     <string name="backup_selected_backup_details_title">بیک اپ کی تفصیلات</string>
@@ -659,4 +661,5 @@
     <string name="error_stt_toast">معذرت، بول کر لکھنے کی سروس لوڈ کرنے میں خرابی ہوئی۔</string>
     <string name="stt_toast_extra_prompt">اپنا پیغام بولیں</string>
     <string name="messages_text_share_file_error">اوہ! شیئر کرتے وقت کچھ غلط ہو گیا</string>
+    <string name="no_app_found">اس فون پر کوئی ایپ یہ نہیں کر سکتی</string>
 </resources>

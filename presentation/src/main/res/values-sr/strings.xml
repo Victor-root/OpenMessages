@@ -322,6 +322,8 @@
     <string name="backup_select_location_rationale_title">Изабери локацију копија</string>
     <string name="backup_select_location_rationale_message">Изабери фасциклу у коју ће се чувати резервне копије</string>
     <string name="backup_details">%1$s\nБрој порука: %2$d</string>
+    <string name="backup_restore_incomplete_title">Враћање није потпуно</string>
+    <string name="backup_restore_incomplete_message">Невраћене поруке: %1$d од %2$d</string>
     <string name="backup_selected_backup_error_title">Грешка</string>
     <string name="backup_selected_backup_error_message">Није могуће прочитати датотеку резервне копије</string>
     <string name="backup_selected_backup_details_title">Детаљи копије</string>
@@ -673,4 +675,5 @@
     <string name="error_stt_toast">Нажалост, дошло је до грешке при учитавању услуге за претварање говора у текст.</string>
     <string name="stt_toast_extra_prompt">Изговори поруку</string>
     <string name="messages_text_share_file_error">Упс! Нешто није у реду приликом дељења</string>
+    <string name="no_app_found">Ниједна апликација на овом телефону то не може да уради</string>
 </resources>

@@ -87,6 +87,7 @@ import io.openmessages.common.util.extensions.applyInsetPadding
 import io.openmessages.common.util.extensions.dpToPx
 import io.openmessages.common.util.extensions.getColorCompat
 import io.openmessages.common.util.extensions.hideKeyboard
+import io.openmessages.common.util.extensions.launchOrTell
 import io.openmessages.common.util.extensions.makeToast
 import io.openmessages.common.util.extensions.resolveThemeAttribute
 import io.openmessages.common.util.extensions.resolveThemeColor
@@ -1014,7 +1015,7 @@ class ComposeActivity : ThemedActivity(), ComposeView {
             .addCategory(Intent.CATEGORY_OPENABLE)
             .putExtra(Intent.EXTRA_ALLOW_MULTIPLE, true)
             .setType("*/*")
-        gallery.launch(intent)
+        gallery.launchOrTell(this, intent)
     }
 
     override fun setDraft(draft: String) {

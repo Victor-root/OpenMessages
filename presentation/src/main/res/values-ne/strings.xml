@@ -314,6 +314,8 @@
     <string name="backup_select_location_rationale_title">ब्याकअपको स्थान छान्नुहोस्</string>
     <string name="backup_select_location_rationale_message">कृपया ब्याकअपहरू सुरक्षित गर्ने फोल्डर छान्नुहोस्</string>
     <string name="backup_details">%1$s\n%2$d सन्देशहरू</string>
+    <string name="backup_restore_incomplete_title">पुनर्स्थापना अपूर्ण</string>
+    <string name="backup_restore_incomplete_message">पुनर्स्थापना नभएका सन्देशहरू: %2$d मध्ये %1$d</string>
     <string name="backup_selected_backup_error_title">त्रुटि</string>
     <string name="backup_selected_backup_error_message">ब्याकअप फाइल पढ्न सकिएन</string>
     <string name="backup_selected_backup_details_title">ब्याकअपको विवरण</string>
@@ -659,4 +661,5 @@
     <string name="error_stt_toast">माफ गर्नुहोस्, बोलेर लेख्ने सेवा लोड गर्दा त्रुटि भयो।</string>
     <string name="stt_toast_extra_prompt">आफ्नो सन्देश बोल्नुहोस्</string>
     <string name="messages_text_share_file_error">ओहो! सेयर गर्दा केही गडबड भयो</string>
+    <string name="no_app_found">यस फोनको कुनै पनि एपले यो गर्न सक्दैन</string>
 </resources>

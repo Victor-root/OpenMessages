@@ -314,6 +314,8 @@
     <string name="backup_select_location_rationale_title">Valitse varmuuskopioiden sijainti</string>
     <string name="backup_select_location_rationale_message">Valitse kansio, johon varmuuskopiot tallennetaan</string>
     <string name="backup_details">%1$s\n%2$d viestiä</string>
+    <string name="backup_restore_incomplete_title">Palautus jäi kesken</string>
+    <string name="backup_restore_incomplete_message">Palauttamatta jääneet viestit: %1$d / %2$d</string>
     <string name="backup_selected_backup_error_title">Virhe</string>
     <string name="backup_selected_backup_error_message">Varmuuskopiotiedostoa ei voitu lukea</string>
     <string name="backup_selected_backup_details_title">Varmuuskopion tiedot</string>
@@ -659,4 +661,5 @@
     <string name="error_stt_toast">Valitettavasti puheentunnistuspalvelun lataamisessa tapahtui virhe.</string>
     <string name="stt_toast_extra_prompt">Sano viestisi</string>
     <string name="messages_text_share_file_error">Hups! Jakamisessa tapahtui virhe</string>
+    <string name="no_app_found">Mikään tämän puhelimen sovellus ei pysty tähän</string>
 </resources>

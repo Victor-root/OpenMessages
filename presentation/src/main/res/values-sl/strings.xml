@@ -330,6 +330,8 @@
     <string name="backup_select_location_rationale_title">Izberite mesto kopij</string>
     <string name="backup_select_location_rationale_message">Izberite mapo, v katero se bodo shranjevale varnostne kopije</string>
     <string name="backup_details">%1$s\nŠtevilo sporočil: %2$d</string>
+    <string name="backup_restore_incomplete_title">Obnovitev ni popolna</string>
+    <string name="backup_restore_incomplete_message">Neobnovljena sporočila: %1$d od %2$d</string>
     <string name="backup_selected_backup_error_title">Napaka</string>
     <string name="backup_selected_backup_error_message">Datoteke varnostne kopije ni bilo mogoče prebrati</string>
     <string name="backup_selected_backup_details_title">Podrobnosti kopije</string>
@@ -687,4 +689,5 @@
     <string name="error_stt_toast">Pri nalaganju storitve za pretvorbo govora v besedilo je prišlo do napake.</string>
     <string name="stt_toast_extra_prompt">Izgovorite sporočilo</string>
     <string name="messages_text_share_file_error">Ojoj! Pri deljenju je šlo nekaj narobe</string>
+    <string name="no_app_found">Nobena aplikacija v tem telefonu tega ne zmore</string>
 </resources>

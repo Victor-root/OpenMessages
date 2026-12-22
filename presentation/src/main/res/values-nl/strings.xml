@@ -256,6 +256,8 @@
     <string name="backup_select_location_rationale_title">Selecteer de back-up locatie</string>
     <string name="backup_select_location_rationale_message">Selecteer een map waar uw de back-ups wilt opslaan</string>
     <string name="backup_details">%1$s\n%2$d berichten</string>
+    <string name="backup_restore_incomplete_title">Herstel onvolledig</string>
+    <string name="backup_restore_incomplete_message">Niet herstelde berichten: %1$d van %2$d</string>
     <string name="backup_selected_backup_error_title">Fout</string>
     <string name="backup_selected_backup_error_message">Mislukt het back-up bestand te lezen</string>
     <string name="backup_selected_backup_details_title">Back-updetails</string>
@@ -659,4 +661,5 @@
     <string name="error_stt_toast">Sorry, er was een fout bij het laden van de spraak-naar-tekst provider.</string>
     <string name="stt_toast_extra_prompt">Spreek uw bericht</string>
     <string name="messages_text_share_file_error">Oeps! Iets ging er fout bij het delen</string>
+    <string name="no_app_found">Geen enkele app op deze telefoon kan dit doen</string>
 </resources>

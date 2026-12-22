@@ -244,6 +244,8 @@
     <string name="backup_select_location_rationale_title">बैकअप स्थान चुनें</string>
     <string name="backup_select_location_rationale_message">अपने बैकअप सहेजने के लिए कृपया एक फ़ोल्डर चुनें</string>
     <string name="backup_details">%1$s\n%2$d संदेश</string>
+    <string name="backup_restore_incomplete_title">पुनर्स्थापना अधूरी रही</string>
+    <string name="backup_restore_incomplete_message">पुनर्स्थापित न हुए संदेश: %2$d में से %1$d</string>
     <string name="backup_selected_backup_error_title">त्रुटि</string>
     <string name="backup_selected_backup_error_message">बैकअप फ़ाइल पढ़ी नहीं जा सकी</string>
     <string name="backup_selected_backup_details_title">बैकअप विवरण</string>
@@ -659,4 +661,5 @@
     <string name="error_stt_toast">माफ़ करें, स्पीच-टू-टेक्स्ट लोड करने में त्रुटि हुई।</string>
     <string name="stt_toast_extra_prompt">अपना संदेश बोलें</string>
     <string name="messages_text_share_file_error">ओह! साझा करते समय कुछ गड़बड़ हो गई</string>
+    <string name="no_app_found">इस फ़ोन पर कोई भी ऐप यह नहीं कर सकता</string>
 </resources>

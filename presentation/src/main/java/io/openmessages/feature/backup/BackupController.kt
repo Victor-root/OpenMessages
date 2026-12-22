@@ -36,10 +36,12 @@ import androidx.core.view.children
 import androidx.core.view.isVisible
 import com.jakewharton.rxbinding4.view.clicks
 import io.openmessages.R
+import io.openmessages.common.Navigator
 import io.openmessages.common.base.BaseController
 import io.openmessages.common.util.Colors
 import io.openmessages.common.util.LauncherIconManager
 import io.openmessages.common.util.extensions.getLabel
+import io.openmessages.common.util.extensions.launchOrTell
 import io.openmessages.common.util.extensions.setNegativeButton
 import io.openmessages.common.util.extensions.setPositiveButton
 import io.openmessages.common.util.extensions.setShowing
@@ -65,8 +67,10 @@ class BackupController : BaseController<BackupControllerBinding, BackupView, Bac
     @Inject override lateinit var presenter: BackupPresenter
     @Inject lateinit var colors: Colors
     @Inject lateinit var launcherIconManager: LauncherIconManager
+    @Inject lateinit var navigator: Navigator
 
     private val restoreErrorConfirmSubject: Subject<Unit> = PublishSubject.create()
+    private val restoreIncompleteConfirmSubject: Subject<Unit> = PublishSubject.create()
 
     private val iconChangeConfirmSubject: Subject<Unit> = PublishSubject.create()
     private val iconChangeDismissSubject: Subject<Unit> = PublishSubject.create()
@@ -116,6 +120,16 @@ class BackupController : BaseController<BackupControllerBinding, BackupView, Bac
                 .setTitle(R.string.backup_selected_backup_error_title)
                 .setMessage(R.string.backup_selected_backup_error_message)
                 .setPositiveButton(R.string.button_continue, restoreErrorConfirmSubject)
+                .setCancelable(false)
+                .create()
+                .themeButtons(colors.theme().theme)
+    }
+
+    private val restoreIncompleteDialog by lazy {
+        AlertDialog.Builder(activity!!)
+                .setTitle(R.string.backup_restore_incomplete_title)
+                .setMessage("")
+                .setPositiveButton(R.string.button_close, restoreIncompleteConfirmSubject)
                 .setCancelable(false)
                 .create()
                 .themeButtons(colors.theme().theme)
@@ -251,6 +265,12 @@ class BackupController : BaseController<BackupControllerBinding, BackupView, Bac
 
         selectedBackupErrorDialog.setShowing(state.showSelectedBackupError)
 
+        state.restoreIncomplete?.let { (failed, total) ->
+            restoreIncompleteDialog.setMessage(
+                activity!!.getString(R.string.backup_restore_incomplete_message, failed, total))
+        }
+        restoreIncompleteDialog.setShowing(state.restoreIncomplete != null)
+
         iconChangeDialog.setShowing(state.showIconChangeDialog)
 
         exactAlarmDialog.setShowing(state.showExactAlarmDialog)
@@ -275,6 +295,10 @@ class BackupController : BaseController<BackupControllerBinding, BackupView, Bac
     override fun restoreClicks(): Observable<*> = binding.restore.clicks()
 
     override fun selectedBackupErrorClicks(): Observable<*> = restoreErrorConfirmSubject
+
+    override fun restoreIncompleteClicks(): Observable<*> = restoreIncompleteConfirmSubject
+
+    override fun requestDefaultSms() = navigator.showDefaultSmsDialog(activity!!)
 
     override fun iconChangeConfirmClicks(): Observable<*> = iconChangeConfirmSubject
 
@@ -325,17 +349,17 @@ class BackupController : BaseController<BackupControllerBinding, BackupView, Bac
         restoreCategoriesSelectedSubject
 
     override fun selectFolder(initialUri: Uri) {
-        openDirectory.launch(initialUri)
+        openDirectory.launchOrTell(activity!!, initialUri)
     }
 
     override fun selectRestoreFolder(initialUri: Uri) {
-        openRestoreDirectory.launch(initialUri)
+        openRestoreDirectory.launchOrTell(activity!!, initialUri)
     }
 
     override fun selectRestoreZip() {
         // Accept any file: third-party file managers report .zip under inconsistent MIME types, so we
         // let the user pick freely and validate the archive when reading it.
-        openRestoreZip.launch(arrayOf("*/*"))
+        openRestoreZip.launchOrTell(activity!!, arrayOf("*/*"))
     }
 
     override fun showRestoreSourceChoice(initialUri: Uri) {

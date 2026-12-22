@@ -225,6 +225,8 @@
     <string name="backup_select_location_rationale_title">جای پشتیبان را برگزینید</string>
     <string name="backup_select_location_rationale_message">پوشه‌ای را برای ستنجانیدن پشتیبان‌هایتان برگزینید</string>
     <string name="backup_details">%1$s\n%2$d پیام</string>
+    <string name="backup_restore_incomplete_title">بازیابی ناقص</string>
+    <string name="backup_restore_incomplete_message">پیام‌های بازیابی‌نشده: %1$d از %2$d</string>
     <string name="backup_selected_backup_error_title">ایرنگ</string>
     <string name="backup_selected_backup_error_message">نمی‌توان پوشه‌ی پشتیبان را خواند</string>
     <string name="backup_selected_backup_details_title">گوکان پشتیبان</string>
@@ -659,4 +661,5 @@
     <string name="deduplicating_messages_finished">ستردن پیام‌های تکراری به پایان رسید!</string>
     <string name="deduplicating_messages_no_messages">پیام تکراری یافت نشد.</string>
     <string name="deduplicating_messages_failed">ستردن پیام‌های تکراری ناکام ماند، لطفا دوباره بیازمایید</string>
+    <string name="no_app_found">هیچ برنامه‌ای در این تلفن نمی‌تواند این کار را انجام دهد</string>
 </resources>

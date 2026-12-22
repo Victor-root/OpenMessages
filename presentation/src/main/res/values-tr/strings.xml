@@ -244,6 +244,8 @@
     <string name="backup_select_location_rationale_title">Yedekleme konumunu seçin</string>
     <string name="backup_select_location_rationale_message">Lütfen yedeklerinizin kaydedileceği bir klasör seçin</string>
     <string name="backup_details">%1$s\n%2$d ileti</string>
+    <string name="backup_restore_incomplete_title">Geri yükleme tamamlanamadı</string>
+    <string name="backup_restore_incomplete_message">Geri yüklenemeyen iletiler: %1$d / %2$d</string>
     <string name="backup_selected_backup_error_title">Hata</string>
     <string name="backup_selected_backup_error_message">Yedek dosyası okunamadı</string>
     <string name="backup_selected_backup_details_title">Yedek ayrıntıları</string>
@@ -660,4 +662,5 @@
     <string name="about_developer">Dünyanın dört bir yanından gelen harika insanlardan oluşan bir ekip!</string>
     <string name="notification_foreground_worker_channel_name">İleti alma işleyicisi bildirimi</string>
     <string name="notification_me">Ben</string>
+    <string name="no_app_found">Bu telefonda bunu yapabilecek bir uygulama yok</string>
 </resources>

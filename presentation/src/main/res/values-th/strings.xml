@@ -306,6 +306,8 @@
     <string name="backup_select_location_rationale_title">เลือกตำแหน่งข้อมูลสำรอง</string>
     <string name="backup_select_location_rationale_message">โปรดเลือกโฟลเดอร์สำหรับบันทึกข้อมูลสำรอง</string>
     <string name="backup_details">%1$s\n%2$d ข้อความ</string>
+    <string name="backup_restore_incomplete_title">การกู้คืนไม่สมบูรณ์</string>
+    <string name="backup_restore_incomplete_message">ข้อความที่กู้คืนไม่ได้: %1$d จาก %2$d</string>
     <string name="backup_selected_backup_error_title">ข้อผิดพลาด</string>
     <string name="backup_selected_backup_error_message">อ่านไฟล์ข้อมูลสำรองไม่ได้</string>
     <string name="backup_selected_backup_details_title">รายละเอียดข้อมูลสำรอง</string>
@@ -645,4 +647,5 @@
     <string name="error_stt_toast">ขออภัย เกิดข้อผิดพลาดในการโหลดบริการแปลงเสียงเป็นข้อความ</string>
     <string name="stt_toast_extra_prompt">พูดข้อความของคุณ</string>
     <string name="messages_text_share_file_error">อ๊ะ! เกิดข้อผิดพลาดขณะแชร์</string>
+    <string name="no_app_found">ไม่มีแอปในโทรศัพท์นี้ที่ทำสิ่งนี้ได้</string>
 </resources>

@@ -27,6 +27,7 @@ import android.content.SharedPreferences
 import android.net.Uri
 import android.os.Build
 import android.os.Environment
+import android.provider.DocumentsContract
 import android.provider.MediaStore
 import android.provider.Telephony
 import androidx.annotation.RequiresApi
@@ -34,6 +35,7 @@ import androidx.core.content.contentValuesOf
 import androidx.core.net.toUri
 import androidx.documentfile.provider.DocumentFile
 import com.google.android.mms.pdu_alt.PduHeaders
+import com.google.android.mms.pdu_alt.PduPersister
 import com.squareup.moshi.JsonAdapter
 import com.squareup.moshi.Moshi
 import io.openmessages.common.util.extensions.now
@@ -41,13 +43,15 @@ import io.openmessages.compat.TelephonyCompat
 import io.openmessages.data.BuildConfig
 import io.openmessages.database.AppDatabase
 import io.openmessages.database.ConversationWithRelations
-import io.openmessages.manager.AlarmManager
+import io.openmessages.extensions.resourceExists
+import io.openmessages.interactor.AddScheduledMessage
 import io.openmessages.model.BackupCategory
 import io.openmessages.model.BackupFolder
 import io.openmessages.model.BackupItem
 import io.openmessages.model.Message
 import io.openmessages.model.MessageContentFilterData
 import io.openmessages.model.MmsPart
+import io.openmessages.util.PhoneNumberUtils
 import io.openmessages.util.Preferences
 import io.reactivex.rxjava3.core.Observable
 import io.reactivex.rxjava3.subjects.BehaviorSubject
@@ -83,7 +87,8 @@ class BackupRepositoryImpl @Inject constructor(
     private val messageContentFilterRepo: MessageContentFilterRepository,
     private val conversationRepo: ConversationRepository,
     private val scheduledMessageRepo: ScheduledMessageRepository,
-    private val alarmManager: AlarmManager
+    private val addScheduledMessage: AddScheduledMessage,
+    private val phoneNumberUtils: PhoneNumberUtils
 ) : BackupRepository {
 
     companion object {
@@ -126,6 +131,19 @@ class BackupRepositoryImpl @Inject constructor(
         // alias from the package manager rather than from that preference, so the two can no longer
         // disagree in the meantime.
         private val SETTINGS_DENYLIST = setOf("backupDirectory", "hasAskedForNotificationPermission")
+
+        /**
+         * What the keys of a conversation's own settings start with, before its thread id. Ids are
+         * given anew on another phone, where these would fall on somebody else's conversation, so
+         * they travel with the conversation (see [ConversationBackup]) rather than with the settings.
+         */
+        private val CONVERSATION_SETTINGS =
+            listOf("notifications_", "notification_previews_", "wake_", "vibration", "ringtone_")
+
+        /** Same for a contact's colour, kept under its recipient id */
+        private const val RECIPIENT_COLOR = "theme_"
+
+        private val SETTINGS_BY_ID = Regex("(${(CONVERSATION_SETTINGS + RECIPIENT_COLOR).joinToString("|")})\\d+")
     }
 
     data class Backup(
@@ -146,7 +164,9 @@ class BackupRepositoryImpl @Inject constructor(
         val protocol: Int,
         val serviceCenter: String?,
         val locked: Boolean,
-        val subId: Int
+        val subId: Int,
+        /** Who it was sent to, for one sent separately to several people, which holds no address */
+        val recipients: List<String>? = null
     )
 
     /**
@@ -250,7 +270,11 @@ class BackupRepositoryImpl @Inject constructor(
         val blockingClient: Int? = null,
         val blockReason: String? = null,
         val flagged: Boolean = false,
-        val flagReason: String? = null
+        val flagReason: String? = null,
+        /** Its own settings, by [CONVERSATION_SETTINGS] */
+        val settings: SettingsBackup? = null,
+        /** The colours chosen for its recipients, by address */
+        val colors: Map<String, Int>? = null
     )
 
     /** Pending scheduled messages. Only future-dated ones are restored, then re-armed with an alarm. */
@@ -264,8 +288,12 @@ class BackupRepositoryImpl @Inject constructor(
         val recipients: List<String> = emptyList(),
         val sendAsGroup: Boolean = true,
         val body: String = "",
-        val attachments: List<String> = emptyList()
+        val attachments: List<String> = emptyList(),
+        /** The same attachments as saved in the attachments/ sub-folder */
+        val attachmentFiles: List<ScheduledAttachmentBackup>? = null
     )
+
+    data class ScheduledAttachmentBackup(val name: String = "", val dataFile: String = "")
 
     // Subjects to emit our progress events to
     private val backupProgress: Subject<BackupRepository.Progress> =
@@ -288,7 +316,8 @@ class BackupRepositoryImpl @Inject constructor(
 
     override fun getBackupPathUriForPicker(): Uri {
         return prefs.backupDirectory.get().takeIf { uri -> uri != Uri.EMPTY }
-                ?: getDefaultBackupPath().toUri()
+                ?: DocumentsContract.buildDocumentUri("com.android.externalstorage.documents",
+                        "primary:${Environment.DIRECTORY_DOCUMENTS}/$BACKUP_DIR")
     }
 
     override fun getBackupLocationLabel(): String {
@@ -340,7 +369,8 @@ class BackupRepositoryImpl @Inject constructor(
                     val total = smsCount + mmsCount
                     val sms = mapMessagesOfType(Message.TYPE_SMS) { index, message ->
                         backupProgress.onNext(BackupRepository.Progress.Running(total, index))
-                        messageToBackupMessage(message)
+                        messageToBackupMessage(message,
+                                if (message.address.isBlank()) recipientsOf(message.threadId) else null)
                     }
                     val mms = mapMessagesOfType(Message.TYPE_MMS) { index, message ->
                         backupProgress.onNext(BackupRepository.Progress.Running(total, smsCount + index))
@@ -375,16 +405,30 @@ class BackupRepositoryImpl @Inject constructor(
             }
 
             if (BackupCategory.CONVERSATIONS in categories) {
+                val storedSettings = sharedPrefs.all
                 val conversations = db.conversationDao().getAll()
                         .map(ConversationWithRelations::toModel)
-                        .filter { it.archived || it.pinned || it.blocked || it.flagged || it.name.isNotBlank() }
                         .mapNotNull { conversation ->
                             val addresses = conversation.recipients
                                     .mapNotNull { recipient -> recipient.address.takeIf { addr -> addr.isNotBlank() } }
-                            if (addresses.isEmpty()) null
+                            val settings = CONVERSATION_SETTINGS
+                                    .associateWith { key -> storedSettings["$key${conversation.id}"] }
+                                    .filterValues { value -> value != null }
+                            val colors = conversation.recipients
+                                    .associate { recipient ->
+                                        recipient.address to storedSettings["$RECIPIENT_COLOR${recipient.id}"] as? Int
+                                    }
+                                    .mapNotNull { (address, color) -> color?.let { address to it } }
+                                    .toMap()
+                            val isAsNew = !conversation.archived && !conversation.pinned && !conversation.blocked &&
+                                    !conversation.flagged && conversation.name.isBlank() &&
+                                    settings.isEmpty() && colors.isEmpty()
+                            if (addresses.isEmpty() || isAsNew) null
                             else ConversationBackup(addresses, conversation.archived, conversation.pinned,
                                     conversation.blocked, conversation.name, conversation.blockingClient,
-                                    conversation.blockReason, conversation.flagged, conversation.flagReason)
+                                    conversation.blockReason, conversation.flagged, conversation.flagReason,
+                                    settings.takeIf { it.isNotEmpty() }?.let(::toSettingsBackup),
+                                    colors.takeIf { it.isNotEmpty() })
                         }
                 val bytes = moshi.adapter(ConversationsBackup::class.java).indent("\t")
                         .toJson(ConversationsBackup(conversations)).toByteArray()
@@ -394,8 +438,14 @@ class BackupRepositoryImpl @Inject constructor(
 
             if (BackupCategory.SCHEDULED in categories) {
                 val scheduled = db.scheduledMessageDao().getAll().map { message ->
+                    val files = message.attachments.mapIndexedNotNull { index, attachment ->
+                        val uri = attachment.toUri()
+                        val dataFile = "scheduled_${message.id}_$index"
+                        if (!writeAttachment(uri, destination, dataFile)) null
+                        else ScheduledAttachmentBackup(uri.lastPathSegment ?: dataFile, dataFile)
+                    }
                     ScheduledMessageBackup(message.date, message.subId, message.recipients,
-                            message.sendAsGroup, message.body, message.attachments)
+                            message.sendAsGroup, message.body, message.attachments, files)
                 }
                 val bytes = moshi.adapter(ScheduledBackup::class.java).indent("\t")
                         .toJson(ScheduledBackup(scheduled)).toByteArray()
@@ -437,9 +487,14 @@ class BackupRepositoryImpl @Inject constructor(
         return true
     }
 
-    /** Snapshots every stored preference (minus the device-specific denylist) grouped by type. */
-    private fun buildSettingsBackup(): SettingsBackup {
-        val all = sharedPrefs.all.filterKeys { it !in SETTINGS_DENYLIST }
+    /** Whether the setting kept under [key] means the same thing on another phone */
+    private fun travelsAsSetting(key: String) = key !in SETTINGS_DENYLIST && !SETTINGS_BY_ID.matches(key)
+
+    /** Snapshots every stored preference that means the same thing on another phone. */
+    private fun buildSettingsBackup() = toSettingsBackup(sharedPrefs.all.filterKeys(::travelsAsSetting))
+
+    /** The settings in [all] grouped by type */
+    private fun toSettingsBackup(all: Map<String, *>): SettingsBackup {
         return SettingsBackup(
                 booleans = all.filterValues { it is Boolean }.mapValues { it.value as Boolean },
                 ints = all.filterValues { it is Int }.mapValues { it.value as Int },
@@ -640,7 +695,7 @@ class BackupRepositoryImpl @Inject constructor(
         return results
     }
 
-    private fun messageToBackupMessage(message: Message): BackupMessage = BackupMessage(
+    private fun messageToBackupMessage(message: Message, recipients: List<String>?) = BackupMessage(
             type = message.boxId,
             address = message.address,
             date = message.date,
@@ -651,7 +706,8 @@ class BackupRepositoryImpl @Inject constructor(
             protocol = 0,
             serviceCenter = null,
             locked = message.locked,
-            subId = message.subId
+            subId = message.subId,
+            recipients = recipients
     )
 
     /**
@@ -676,7 +732,7 @@ class BackupRepositoryImpl @Inject constructor(
                 BackupMmsPart(type = part.type, seq = part.seq, name = part.name, text = part.text)
             } else {
                 val fileName = attachmentFileName(part)
-                val written = writeAttachment(part, destination, fileName)
+                val written = writeAttachment(part.getUri(), destination, fileName)
                 BackupMmsPart(
                         type = part.type,
                         seq = part.seq,
@@ -735,14 +791,14 @@ class BackupRepositoryImpl @Inject constructor(
     }
 
     /**
-     * Streams one binary MMS part from the provider straight into its own file in the backup, without
+     * Streams one attachment straight into its own file in the backup, without
      * ever holding it all in memory. Returns true if it was written, so callers only reference files
      * that actually exist.
      */
     @SuppressLint("Recycle") // streams closed by use{}
-    private fun writeAttachment(part: MmsPart, destination: BackupDestination, fileName: String): Boolean {
+    private fun writeAttachment(uri: Uri, destination: BackupDestination, fileName: String): Boolean {
         return try {
-            context.contentResolver.openInputStream(part.getUri())?.use { input ->
+            context.contentResolver.openInputStream(uri)?.use { input ->
                 destination.openAttachment(fileName).use { output -> input.copyTo(output) }
                 true
             } ?: false
@@ -757,6 +813,10 @@ class BackupRepositoryImpl @Inject constructor(
     /** Where a picked .zip backup is unpacked so it can be read like a folder. */
     private val restoreTempDir: File
         get() = File(context.cacheDir, RESTORE_TEMP_DIR)
+
+    /** Where the attachments of a scheduled message are read before it is saved with its own copies */
+    private val restoreTempScheduledDir: File
+        get() = File(context.cacheDir, "$RESTORE_TEMP_DIR-scheduled")
 
     override fun clearRestoreCache() {
         runCatching { restoreTempDir.deleteRecursively() }
@@ -896,21 +956,23 @@ class BackupRepositoryImpl @Inject constructor(
 
         // Messages restore is synchronous end-to-end: restoreMessages now waits for the (otherwise
         // asynchronous) sync to finish, so the conversation overlay below matches real, synced threads.
+        var outcome = BackupRepository.Progress.Finished()
         if (BackupCategory.MESSAGES in categories) {
             val fileName = manifest.files[BackupCategory.MESSAGES.name]
             if (fileName != null) {
-                val completed = try {
+                val restored = try {
                     restoreMessages(backupDir, fileName)
                 } catch (e: Exception) {
                     Timber.w(e)
-                    true // a thrown failure still shouldn't abort the later categories
+                    outcome // a thrown failure still shouldn't abort the later categories
                 }
-                if (!completed) {
+                if (restored == null) {
                     // The user cancelled mid-restore: what was put back so far is still shown
                     syncRestoredMessages()
                     restoreProgress.onNext(BackupRepository.Progress.Idle())
                     return
                 }
+                outcome = restored
             }
         }
 
@@ -925,7 +987,7 @@ class BackupRepositoryImpl @Inject constructor(
         }
 
         // Mark the task finished, and set it as Idle a second later
-        restoreProgress.onNext(BackupRepository.Progress.Finished())
+        restoreProgress.onNext(outcome)
         Timer().schedule(1000) { restoreProgress.onNext(BackupRepository.Progress.Idle()) }
     }
 
@@ -955,13 +1017,18 @@ class BackupRepositoryImpl @Inject constructor(
         val settings = readJson(tree, fileName, moshi.adapter(SettingsBackup::class.java))
                 ?: return
 
+        putSettings(settings) { key -> key.takeIf(::travelsAsSetting) }
+    }
+
+    /** Stores [settings], each under what [storedKey] makes of its key, leaving out those it has none for */
+    private fun putSettings(settings: SettingsBackup, storedKey: (String) -> String?) {
         sharedPrefs.edit().apply {
-            settings.booleans.filterKeys { it !in SETTINGS_DENYLIST }.forEach { (key, value) -> putBoolean(key, value) }
-            settings.ints.filterKeys { it !in SETTINGS_DENYLIST }.forEach { (key, value) -> putInt(key, value) }
-            settings.longs.filterKeys { it !in SETTINGS_DENYLIST }.forEach { (key, value) -> putLong(key, value) }
-            settings.floats.filterKeys { it !in SETTINGS_DENYLIST }.forEach { (key, value) -> putFloat(key, value) }
-            settings.strings.filterKeys { it !in SETTINGS_DENYLIST }.forEach { (key, value) -> putString(key, value) }
-            settings.stringSets.filterKeys { it !in SETTINGS_DENYLIST }.forEach { (key, value) -> putStringSet(key, value.toSet()) }
+            settings.booleans.forEach { (key, value) -> storedKey(key)?.let { putBoolean(it, value) } }
+            settings.ints.forEach { (key, value) -> storedKey(key)?.let { putInt(it, value) } }
+            settings.longs.forEach { (key, value) -> storedKey(key)?.let { putLong(it, value) } }
+            settings.floats.forEach { (key, value) -> storedKey(key)?.let { putFloat(it, value) } }
+            settings.strings.forEach { (key, value) -> storedKey(key)?.let { putString(it, value) } }
+            settings.stringSets.forEach { (key, value) -> storedKey(key)?.let { putStringSet(it, value.toSet()) } }
         }.apply()
     }
 
@@ -982,7 +1049,7 @@ class BackupRepositoryImpl @Inject constructor(
     }
 
     /**
-     * Re-applies the per-conversation overlay (archived / pinned / blocked / name / flagged) by matching
+     * Re-applies the per-conversation overlay (archived / pinned / blocked / name / settings) by matching
      * each backed-up conversation to an existing one by recipient address. Conversations not present on
      * this device are skipped.
      */
@@ -990,7 +1057,8 @@ class BackupRepositoryImpl @Inject constructor(
         val backup = readJson(dir, fileName, moshi.adapter(ConversationsBackup::class.java)) ?: return
 
         backup.conversations.forEach { conversation ->
-            val threadId = conversationRepo.getConversation(conversation.addresses)?.id ?: return@forEach
+            val existing = conversationRepo.getConversation(conversation.addresses) ?: return@forEach
+            val threadId = existing.id
 
             if (conversation.archived) conversationRepo.markArchived(threadId)
             if (conversation.pinned) conversationRepo.markPinned(threadId)
@@ -1001,17 +1069,26 @@ class BackupRepositoryImpl @Inject constructor(
             if (conversation.name.isNotBlank()) {
                 conversationRepo.setConversationName(threadId, conversation.name).blockingAwait()
             }
+            conversation.settings?.let { settings ->
+                putSettings(settings) { key -> if (key in CONVERSATION_SETTINGS) "$key$threadId" else null }
+            }
+            conversation.colors?.forEach { (address, color) ->
+                existing.recipients
+                        .find { recipient -> phoneNumberUtils.compare(recipient.address, address) }
+                        ?.let { recipient -> prefs.theme(recipient.id).set(color) }
+            }
         }
     }
 
     /**
      * Restores pending scheduled messages. Only future-dated ones are kept (past ones are obsolete and
-     * would otherwise fire immediately). Each is saved and its alarm re-armed so it sends at its time;
-     * the conversation link is re-resolved by recipient address.
+     * would otherwise fire immediately). Each is saved with its attachments and its alarm re-armed so
+     * it sends at its time; the conversation link is re-resolved by recipient address.
      */
     private fun restoreScheduled(dir: DocumentFile, fileName: String) {
         val backup = readJson(dir, fileName, moshi.adapter(ScheduledBackup::class.java)) ?: return
 
+        val attachmentsDir = dir.findFile(ATTACHMENTS_DIR)
         val scheduled = scheduledMessageRepo.getScheduledMessagesSnapshot()
         backup.messages
                 .filter { message -> message.date > now() }
@@ -1024,11 +1101,36 @@ class BackupRepositoryImpl @Inject constructor(
                 }
                 .forEach { message ->
                     val conversationId = conversationRepo.getConversation(message.recipients)?.id ?: 0
-                    val saved = scheduledMessageRepo.saveScheduledMessage(
-                            message.date, message.subId, message.recipients, message.sendAsGroup,
-                            message.body, message.attachments, conversationId)
-                    alarmManager.setAlarm(saved.date, alarmManager.getScheduledMessageIntent(saved.id))
+                    val files = message.attachmentFiles.orEmpty().mapIndexedNotNull { index, attachment ->
+                        readScheduledAttachment(attachmentsDir, attachment, File(restoreTempScheduledDir, "$index"))
+                    }
+                    addScheduledMessage.buildObservable(AddScheduledMessage.Params(
+                            message.date, message.subId, message.recipients, message.sendAsGroup, message.body,
+                            // A backup that holds no copy only names files of the install it was made on
+                            files.ifEmpty { message.attachments.map(Uri::parse).filter { it.resourceExists(context) } },
+                            conversationId))
+                            .ignoreElements()
+                            .blockingAwait()
+                    restoreTempScheduledDir.deleteRecursively()
                 }
+    }
+
+    /** Copies a backed-up attachment into [folder] under the name it had, or null if it can't be read */
+    @SuppressLint("Recycle") // streams closed by use{}
+    private fun readScheduledAttachment(
+        attachmentsDir: DocumentFile?,
+        attachment: ScheduledAttachmentBackup,
+        folder: File
+    ): Uri? = try {
+        val copy = File(folder, File(attachment.name).name)
+        folder.mkdirs()
+        attachmentsDir?.findFile(attachment.dataFile)
+                ?.let { file -> context.contentResolver.openInputStream(file.uri) }
+                ?.use { input -> copy.outputStream().use { output -> input.copyTo(output) } }
+                ?.let { copy.toUri() }
+    } catch (e: Exception) {
+        Timber.w(e)
+        null
     }
 
     /**
@@ -1043,7 +1145,8 @@ class BackupRepositoryImpl @Inject constructor(
     /**
      * Same for an MMS, keyed on thread, timestamp (the provider stores seconds) and direction. The
      * thread matters: sending one MMS to several people individually produces messages sharing a
-     * second and a box, and they must not cancel each other out.
+     * second and a box, and they must not cancel each other out. Several may still share one, such as
+     * photos sent one right after the other, which is why these are counted.
      */
     private fun mmsKey(threadId: Long, dateSeconds: Long, boxId: Int) = "$threadId|$dateSeconds|$boxId"
 
@@ -1066,31 +1169,32 @@ class BackupRepositoryImpl @Inject constructor(
         }
     }
 
-    /** Keys of the MMS already on the device. */
-    private fun existingMmsKeys(): MutableSet<String> {
+    /** How many MMS already on the device have each key. */
+    private fun existingMmsKeys(): MutableMap<String, Int> {
         val projection = arrayOf(Telephony.Mms.THREAD_ID, Telephony.Mms.DATE, Telephony.Mms.MESSAGE_BOX)
         return try {
             context.contentResolver.query(Telephony.Mms.CONTENT_URI, projection, null, null, null)
                     ?.use { cursor ->
-                        val keys = HashSet<String>(cursor.count)
+                        val keys = HashMap<String, Int>(cursor.count)
                         while (cursor.moveToNext()) {
-                            keys.add(mmsKey(cursor.getLong(0), cursor.getLong(1), cursor.getInt(2)))
+                            val key = mmsKey(cursor.getLong(0), cursor.getLong(1), cursor.getInt(2))
+                            keys[key] = (keys[key] ?: 0) + 1
                         }
                         keys
-                    } ?: HashSet()
+                    } ?: HashMap()
         } catch (e: Exception) {
             Timber.w(e, "Could not list existing MMS, restoring without duplicate checks")
-            HashSet()
+            HashMap()
         }
     }
 
     /**
-     * Restores SMS and MMS messages into the system provider, then triggers a sync. Returns false if
+     * Restores SMS and MMS messages into the system provider, then triggers a sync. Returns null if
      * the user cancelled part-way through (so the caller can leave the progress at Idle).
      */
-    private fun restoreMessages(tree: DocumentFile, fileName: String): Boolean {
+    private fun restoreMessages(tree: DocumentFile, fileName: String): BackupRepository.Progress.Finished? {
         val backup = readJson(tree, fileName, moshi.adapter(Backup::class.java))
-                ?: return true
+                ?: return BackupRepository.Progress.Finished()
 
         // MMS attachment binaries live alongside messages.json in this sub-folder (absent if none)
         val attachmentsDir = tree.findFile(ATTACHMENTS_DIR)
@@ -1100,16 +1204,16 @@ class BackupRepositoryImpl @Inject constructor(
         var skippedCount = 0
 
         // What the device already holds, read once up front: restoring onto a phone that still has
-        // these messages used to insert a second copy of every one of them. Kept as sets so each
-        // check is immediate, and grown as we insert so a backup containing the same message twice
-        // does not reintroduce the problem on a clean device.
+        // these messages used to insert a second copy of every one of them. The SMS ones grow as we
+        // insert, so a backup containing the same message twice does not reintroduce the problem on a
+        // clean device; the MMS ones, less precise, only stand for what was there.
         val existingSms = existingSmsKeys()
         val existingMms = existingMmsKeys()
 
         backup.messages.forEachIndexed { index, message ->
             if (stopFlag) {
                 stopFlag = false
-                return false
+                return null
             }
 
             // Update the progress
@@ -1140,6 +1244,10 @@ class BackupRepositoryImpl @Inject constructor(
                     values.put(Telephony.Sms.SUBSCRIPTION_ID, message.subId)
                 }
 
+                message.recipients?.takeIf { it.isNotEmpty() }?.let { recipients ->
+                    values.put(Telephony.Sms.THREAD_ID, TelephonyCompat.getOrCreateThreadId(context, recipients))
+                }
+
                 if (context.contentResolver.insert(Telephony.Sms.CONTENT_URI, values) == null) {
                     errorCount++
                 }
@@ -1152,7 +1260,7 @@ class BackupRepositoryImpl @Inject constructor(
         backup.mms.forEachIndexed { index, mms ->
             if (stopFlag) {
                 stopFlag = false
-                return false
+                return null
             }
 
             restoreProgress.onNext(BackupRepository.Progress.Running(total, backup.messages.size + index))
@@ -1173,7 +1281,7 @@ class BackupRepositoryImpl @Inject constructor(
         }
 
         syncRestoredMessages()
-        return true
+        return BackupRepository.Progress.Finished(errorCount, total)
     }
 
     /**
@@ -1224,7 +1332,7 @@ class BackupRepositoryImpl @Inject constructor(
     private fun restoreMms(
         mms: BackupMmsMessage,
         attachmentsDir: DocumentFile?,
-        existingMms: MutableSet<String>
+        existingMms: MutableMap<String, Int>
     ): Boolean {
         val recipients = mms.recipients.ifEmpty { fallbackRecipients(mms) }
         if (recipients.isEmpty()) {
@@ -1240,7 +1348,12 @@ class BackupRepositoryImpl @Inject constructor(
 
         // The thread is only known here, so the already-present check happens now rather than in the
         // caller. Returning false says "this one was already on the device", nothing was written.
-        if (!existingMms.add(mmsKey(threadId, mms.date / 1000L, mms.boxId))) return false
+        val key = mmsKey(threadId, mms.date / 1000L, mms.boxId)
+        val present = existingMms[key] ?: 0
+        if (present > 0) {
+            existingMms[key] = present - 1
+            return false
+        }
 
         val values = ContentValues().apply {
             put(Telephony.Mms.THREAD_ID, threadId)
@@ -1255,7 +1368,8 @@ class BackupRepositoryImpl @Inject constructor(
             put(Telephony.Mms.MMS_VERSION, MMS_VERSION)
             put(Telephony.Mms.CONTENT_TYPE, "application/vnd.wap.multipart.related")
             if (mms.subject.isNotBlank()) {
-                put(Telephony.Mms.SUBJECT, mms.subject)
+                // The provider holds the bytes of the subject, one per character, next to their charset
+                put(Telephony.Mms.SUBJECT, PduPersister.toIsoString(mms.subject.toByteArray()))
                 put(Telephony.Mms.SUBJECT_CHARSET, 106)
             }
             if (prefs.canUseSubId.get()) {
@@ -1264,10 +1378,7 @@ class BackupRepositoryImpl @Inject constructor(
         }
 
         val mmsUri = context.contentResolver.insert(Telephony.Mms.CONTENT_URI, values)
-        if (mmsUri == null) {
-            Timber.w("MMS insert refused (box=${mms.boxId}, thread=$threadId, parts=${mms.parts.size})")
-            return true
-        }
+                ?: throw Exception("MMS insert refused (box=${mms.boxId}, thread=$threadId, parts=${mms.parts.size})")
         val mmsId = ContentUris.parseId(mmsUri)
 
         // Parts: text and SMIL keep their text in the TEXT column; binary parts get their bytes

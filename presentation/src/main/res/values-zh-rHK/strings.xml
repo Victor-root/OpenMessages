@@ -306,6 +306,8 @@
     <string name="backup_select_location_rationale_title">選擇備份位置</string>
     <string name="backup_select_location_rationale_message">請選擇用於儲存備份的資料夾</string>
     <string name="backup_details">%1$s\n%2$d 條訊息</string>
+    <string name="backup_restore_incomplete_title">還原不完整</string>
+    <string name="backup_restore_incomplete_message">未還原的訊息：%1$d/%2$d</string>
     <string name="backup_selected_backup_error_title">錯誤</string>
     <string name="backup_selected_backup_error_message">無法讀取備份檔案</string>
     <string name="backup_selected_backup_details_title">備份詳情</string>
@@ -645,4 +647,5 @@
     <string name="error_stt_toast">抱歉，載入語音轉文字服務時發生錯誤。</string>
     <string name="stt_toast_extra_prompt">說出您的訊息</string>
     <string name="messages_text_share_file_error">糟糕！分享時發生錯誤</string>
+    <string name="no_app_found">此手機上沒有應用程式可以執行此操作</string>
 </resources>

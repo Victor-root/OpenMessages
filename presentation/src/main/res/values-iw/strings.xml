@@ -329,6 +329,8 @@
     <string name="backup_select_location_rationale_title">בחירת מיקום לשמירת הגיבוי</string>
     <string name="backup_select_location_rationale_message">נא לבחור תיקייה אלייה יישמרו הגיבויים שלך</string>
     <string name="backup_details">%1$s\n%2$d הודעות</string>
+    <string name="backup_restore_incomplete_title">השחזור לא הושלם</string>
+    <string name="backup_restore_incomplete_message">הודעות שלא שוחזרו: %1$d מתוך %2$d</string>
     <string name="backup_selected_backup_error_title">שגיאה</string>
     <string name="backup_selected_backup_error_message">לא ניתן לקרוא את קובץ הגיבוי</string>
     <string name="backup_selected_backup_details_title">פרטי גיבוי</string>
@@ -686,4 +688,5 @@
     <string name="error_stt_toast">מצטערים, אירעה שגיאה בטעינת שירות ההכתבה.</string>
     <string name="stt_toast_extra_prompt">אמור את ההודעה שלך</string>
     <string name="messages_text_share_file_error">אופס! משהו השתבש בעת השיתוף</string>
+    <string name="no_app_found">אין בטלפון הזה אפליקציה שיכולה לבצע זאת</string>
 </resources>

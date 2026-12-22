@@ -45,6 +45,11 @@ interface BackupView : ControllerView<BackupState> {
 
     fun selectedBackupErrorClicks(): Observable<*>
 
+    fun restoreIncompleteClicks(): Observable<*>
+
+    /** Only the default SMS app can write messages: Android drops those of any other without a word. */
+    fun requestDefaultSms()
+
     /** Emits when the user accepts applying the launcher icon a restore brought back. */
     fun iconChangeConfirmClicks(): Observable<*>
 

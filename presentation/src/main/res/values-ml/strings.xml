@@ -296,6 +296,8 @@
     <string name="backup_select_location_rationale_title">ബാക്കപ്പ് സ്ഥാനം തിരഞ്ഞെടുക്കുക</string>
     <string name="backup_select_location_rationale_message">ബാക്കപ്പുകൾ സംരക്ഷിക്കാൻ ഒരു ഫോൾഡർ തിരഞ്ഞെടുക്കുക</string>
     <string name="backup_details">%1$s\n%2$d സന്ദേശങ്ങൾ</string>
+    <string name="backup_restore_incomplete_title">പുനഃസ്ഥാപനം അപൂർണ്ണമാണ്</string>
+    <string name="backup_restore_incomplete_message">പുനഃസ്ഥാപിക്കാത്ത സന്ദേശങ്ങൾ: %2$d-ൽ %1$d</string>
     <string name="backup_selected_backup_error_title">പിശക്</string>
     <string name="backup_selected_backup_error_message">ബാക്കപ്പ് ഫയൽ വായിക്കാനായില്ല</string>
     <string name="backup_selected_backup_details_title">ബാക്കപ്പ് വിശദാംശങ്ങൾ</string>
@@ -641,4 +643,5 @@
     <string name="error_stt_toast">ക്ഷമിക്കണം, സംസാരം-ടെക്സ്റ്റ് സേവനം ലോഡ് ചെയ്യുന്നതിൽ പിശക് സംഭവിച്ചു.</string>
     <string name="stt_toast_extra_prompt">നിങ്ങളുടെ സന്ദേശം പറയുക</string>
     <string name="messages_text_share_file_error">അയ്യോ! പങ്കിടുന്നതിനിടെ എന്തോ പിശക് സംഭവിച്ചു</string>
+    <string name="no_app_found">ഈ ഫോണിലെ ഒരു ആപ്പിനും ഇത് ചെയ്യാനാകില്ല</string>
 </resources>

@@ -314,6 +314,8 @@
     <string name="backup_select_location_rationale_title">Vælg placering af sikkerhedskopi</string>
     <string name="backup_select_location_rationale_message">Vælg en mappe til lagring af sikkerhedskopier</string>
     <string name="backup_details">%1$s\n%2$d beskeder</string>
+    <string name="backup_restore_incomplete_title">Gendannelsen er ufuldstændig</string>
+    <string name="backup_restore_incomplete_message">Beskeder, der ikke blev gendannet: %1$d af %2$d</string>
     <string name="backup_selected_backup_error_title">Fejl</string>
     <string name="backup_selected_backup_error_message">Kunne ikke læse sikkerhedskopifil</string>
     <string name="backup_selected_backup_details_title">Sikkerhedskopioplysninger</string>
@@ -659,4 +661,5 @@
     <string name="error_stt_toast">Der opstod desværre en fejl under indlæsning af tjenesten til tale-til-tekst.</string>
     <string name="stt_toast_extra_prompt">Indtal din besked</string>
     <string name="messages_text_share_file_error">Ups! Noget gik galt under delingen</string>
+    <string name="no_app_found">Ingen app på denne telefon kan gøre dette</string>
 </resources>

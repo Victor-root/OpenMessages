@@ -303,6 +303,8 @@
     <string name="backup_select_location_rationale_title">Изберете папка за резервни копия</string>
     <string name="backup_select_location_rationale_message">Изберете папка за запазване на резервните копия</string>
     <string name="backup_details">%1$s\n%2$d съобщения</string>
+    <string name="backup_restore_incomplete_title">Непълно възстановяване</string>
+    <string name="backup_restore_incomplete_message">Невъзстановени съобщения: %1$d от %2$d</string>
     <string name="backup_selected_backup_error_title">Грешка</string>
     <string name="backup_selected_backup_error_message">Файлът с резервно копие не може да бъде прочетен</string>
     <string name="backup_selected_backup_details_title">Подробности за резервното копие</string>
@@ -641,4 +643,5 @@
     <string name="about_developer">Група прекрасни хора от цял свят!</string>
     <string name="notification_foreground_worker_channel_name">Известия на нишката, получаваща съобщения</string>
     <string name="notification_me">Аз</string>
+    <string name="no_app_found">Никое приложение на този телефон не може да направи това</string>
 </resources>

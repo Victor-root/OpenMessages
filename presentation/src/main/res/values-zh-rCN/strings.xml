@@ -279,6 +279,8 @@
     <string name="backup_select_location_rationale_title">选择备份位置</string>
     <string name="backup_select_location_rationale_message">请选择用于保存备份的文件夹</string>
     <string name="backup_details">%1$s\n%2$d 条消息</string>
+    <string name="backup_restore_incomplete_title">恢复不完整</string>
+    <string name="backup_restore_incomplete_message">未恢复的消息：%1$d/%2$d</string>
     <string name="backup_selected_backup_error_title">错误</string>
     <string name="backup_selected_backup_error_message">无法读取备份文件</string>
     <string name="backup_selected_backup_details_title">备份详情</string>
@@ -645,4 +647,5 @@
     <string name="dialog_edit_scheduled_message_positive_button">是的，确定编辑</string>
     <string name="dialog_clear_compose_title">清除短信内容</string>
     <string name="dialog_clear_compose">确定清除短信内容吗？本操作不可撤回。</string>
+    <string name="no_app_found">此手机上没有应用可以执行此操作</string>
 </resources>

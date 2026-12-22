@@ -314,6 +314,8 @@
     <string name="backup_select_location_rationale_title">Pumili ng lokasyon ng backup</string>
     <string name="backup_select_location_rationale_message">Pumili ng folder kung saan ise-save ang iyong mga backup</string>
     <string name="backup_details">%1$s\n%2$d mensahe</string>
+    <string name="backup_restore_incomplete_title">Hindi kumpleto ang pag-restore</string>
+    <string name="backup_restore_incomplete_message">Mga mensaheng hindi na-restore: %1$d sa %2$d</string>
     <string name="backup_selected_backup_error_title">Error</string>
     <string name="backup_selected_backup_error_message">Hindi mabasa ang backup file</string>
     <string name="backup_selected_backup_details_title">Mga detalye ng backup</string>
@@ -659,4 +661,5 @@
     <string name="error_stt_toast">Paumanhin, nagkaroon ng error sa pag-load ng Speech-To-Text provider.</string>
     <string name="stt_toast_extra_prompt">Sabihin ang iyong mensahe</string>
     <string name="messages_text_share_file_error">Naku! May nangyaring mali habang nagbabahagi</string>
+    <string name="no_app_found">Walang app sa teleponong ito na makakagawa nito</string>
 </resources>

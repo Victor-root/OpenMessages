@@ -64,6 +64,13 @@ class BackupPresenter @Inject constructor(
                 .distinctUntilChanged()
                 .subscribe { progress -> newState { copy(restoreProgress = progress) } }
 
+        disposables += backupRepo.getRestoreProgress()
+                .ofType(BackupRepository.Progress.Finished::class.java)
+                .filter { progress -> progress.failed > 0 }
+                .subscribe { progress ->
+                    newState { copy(restoreIncomplete = progress.failed to progress.total) }
+                }
+
         // Once a restore is done, the settings it brought back may ask for a launcher icon this install
         // isn't showing. Offer to apply it here, where an activity is available to close the app; the
         // restore itself runs in a service and could not do it.
@@ -145,6 +152,7 @@ class BackupPresenter @Inject constructor(
 
         // Restore: refused while a backup or a restore is running, then pick the backup folder
         view.restoreClicks()
+                .filter { permissionManager.isDefaultSms().also { if (!it) view.requestDefaultSms() } }
                 .withLatestFrom(
                         backupRepo.getBackupProgress(),
                         backupRepo.getRestoreProgress())
@@ -220,6 +228,10 @@ class BackupPresenter @Inject constructor(
         view.selectedBackupErrorClicks()
                 .autoDispose(view.scope())
                 .subscribe { newState { copy(showSelectedBackupError = false) } }
+
+        view.restoreIncompleteClicks()
+                .autoDispose(view.scope())
+                .subscribe { newState { copy(restoreIncomplete = null) } }
 
         // A restore brings back the icon colour the user had, but it cannot enable the matching
         // launcher alias by itself: that swap has to close the app, so it is offered here once the

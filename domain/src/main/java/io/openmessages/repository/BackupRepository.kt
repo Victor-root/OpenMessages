@@ -33,7 +33,8 @@ interface BackupRepository {
         class Running(val max: Int, val count: Int) : Progress(true, false)
         class Saving : Progress(true)
         class Syncing : Progress(true)
-        class Finished : Progress(true, false)
+        /** [failed] is how many of the [total] messages could not be put back by a restore */
+        class Finished(val failed: Int = 0, val total: Int = 0) : Progress(true, false)
         /** The backup could not be written (no space, folder gone, permission revoked). */
         class Failed : Progress(true, false)
     }

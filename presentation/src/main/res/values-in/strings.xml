@@ -306,6 +306,8 @@
     <string name="backup_select_location_rationale_title">Pilih lokasi cadangan</string>
     <string name="backup_select_location_rationale_message">Pilih folder untuk menyimpan cadangan Anda</string>
     <string name="backup_details">%1$s\n%2$d pesan</string>
+    <string name="backup_restore_incomplete_title">Pemulihan tidak lengkap</string>
+    <string name="backup_restore_incomplete_message">Pesan yang tidak dipulihkan: %1$d dari %2$d</string>
     <string name="backup_selected_backup_error_title">Galat</string>
     <string name="backup_selected_backup_error_message">Tidak bisa membaca file cadangan</string>
     <string name="backup_selected_backup_details_title">Detail cadangan</string>
@@ -645,4 +647,5 @@
     <string name="error_stt_toast">Maaf, terjadi kesalahan saat memuat penyedia ucapan ke teks.</string>
     <string name="stt_toast_extra_prompt">Ucapkan pesan Anda</string>
     <string name="messages_text_share_file_error">Ups! Terjadi kesalahan saat berbagi</string>
+    <string name="no_app_found">Tidak ada aplikasi di ponsel ini yang dapat melakukannya</string>
 </resources>

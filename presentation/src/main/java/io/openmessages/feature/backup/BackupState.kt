@@ -25,6 +25,8 @@ data class BackupState(
     val restoreProgress: BackupRepository.Progress = BackupRepository.Progress.Idle(),
 
     val showSelectedBackupError: Boolean = false,
+    /** How many messages the last restore could not put back, out of how many, when there are any. */
+    val restoreIncomplete: Pair<Int, Int>? = null,
     val showStopRestoreDialog: Boolean = false,
     val showExactAlarmDialog: Boolean = false,
 

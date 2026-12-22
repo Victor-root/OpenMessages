@@ -314,6 +314,8 @@
     <string name="backup_select_location_rationale_title">ব্যাকআপের অবস্থান নির্বাচন করো</string>
     <string name="backup_select_location_rationale_message">তোমার ব্যাকআপ সংরক্ষণের জন্য একটি ফোল্ডার নির্বাচন করো</string>
     <string name="backup_details">%1$s\n%2$dটি বার্তা</string>
+    <string name="backup_restore_incomplete_title">পুনরুদ্ধার অসম্পূর্ণ</string>
+    <string name="backup_restore_incomplete_message">পুনরুদ্ধার হয়নি এমন বার্তা: %2$d-এর মধ্যে %1$d</string>
     <string name="backup_selected_backup_error_title">ত্রুটি</string>
     <string name="backup_selected_backup_error_message">ব্যাকআপ ফাইল পড়া যায়নি</string>
     <string name="backup_selected_backup_details_title">ব্যাকআপের বিবরণ</string>
@@ -659,4 +661,5 @@
     <string name="error_stt_toast">দুঃখিত, কথা থেকে লেখার পরিষেবা লোড করতে সমস্যা হয়েছে।</string>
     <string name="stt_toast_extra_prompt">তোমার বার্তা বলো</string>
     <string name="messages_text_share_file_error">ওহ! শেয়ার করার সময় কিছু ভুল হয়েছে</string>
+    <string name="no_app_found">এই ফোনের কোনো অ্যাপ এটি করতে পারে না</string>
 </resources>

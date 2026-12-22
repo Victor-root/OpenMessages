@@ -348,6 +348,8 @@
     <string name="backup_select_location_rationale_title">Select backup location</string>
     <string name="backup_select_location_rationale_message">Please select a folder to save your backups to</string>
     <string name="backup_details">%1$s\n%2$d messages</string>
+    <string name="backup_restore_incomplete_title">Restore incomplete</string>
+    <string name="backup_restore_incomplete_message">Messages not restored: %1$d of %2$d</string>
     <string name="backup_selected_backup_error_title">Error</string>
     <string name="backup_selected_backup_error_message">Couldn\'t read backup file</string>
     <string name="backup_selected_backup_details_title">Backup details</string>
@@ -769,4 +771,5 @@
     <string name="stt_toast_extra_prompt">Speak your message</string>
 
     <string name="messages_text_share_file_error">Oops! Something went wrong while sharing</string>
+    <string name="no_app_found">No app on this phone can do this</string>
 </resources>

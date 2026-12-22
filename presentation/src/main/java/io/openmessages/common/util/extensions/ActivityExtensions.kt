@@ -19,12 +19,15 @@
 package io.openmessages.common.util.extensions
 
 import android.app.Activity
+import android.content.ActivityNotFoundException
 import android.content.Context
 import android.os.Build
 import android.view.inputmethod.InputMethodManager
 import androidx.activity.ComponentActivity
 import androidx.activity.addCallback
+import androidx.activity.result.ActivityResultLauncher
 import com.bluelinelabs.conductor.Router
+import io.openmessages.R
 
 fun Activity.dismissKeyboard() {
     window.currentFocus?.let { focus ->
@@ -46,6 +49,18 @@ fun ComponentActivity.handleBackThrough(router: Router) {
             onBackPressedDispatcher.onBackPressed()
             isEnabled = true
         }
+    }
+}
+
+/**
+ * Launches with [input], or says so where no app answers: a file picker is a system app like any
+ * other, and some phones have it removed
+ */
+fun <I> ActivityResultLauncher<I>.launchOrTell(context: Context, input: I) {
+    try {
+        launch(input)
+    } catch (e: ActivityNotFoundException) {
+        context.makeToast(R.string.no_app_found)
     }
 }
 

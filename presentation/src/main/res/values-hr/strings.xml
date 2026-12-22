@@ -322,6 +322,8 @@
     <string name="backup_select_location_rationale_title">Odaberite lokaciju kopija</string>
     <string name="backup_select_location_rationale_message">Odaberite mapu u koju će se spremati sigurnosne kopije</string>
     <string name="backup_details">%1$s\nBroj poruka: %2$d</string>
+    <string name="backup_restore_incomplete_title">Vraćanje nije potpuno</string>
+    <string name="backup_restore_incomplete_message">Nevraćene poruke: %1$d od %2$d</string>
     <string name="backup_selected_backup_error_title">Pogreška</string>
     <string name="backup_selected_backup_error_message">Nije moguće pročitati datoteku sigurnosne kopije</string>
     <string name="backup_selected_backup_details_title">Pojedinosti kopije</string>
@@ -673,4 +675,5 @@
     <string name="error_stt_toast">Nažalost, došlo je do pogreške pri učitavanju usluge pretvaranja govora u tekst.</string>
     <string name="stt_toast_extra_prompt">Izgovorite poruku</string>
     <string name="messages_text_share_file_error">Ups! Nešto nije u redu prilikom dijeljenja</string>
+    <string name="no_app_found">Nijedna aplikacija na ovom telefonu to ne može učiniti</string>
 </resources>
