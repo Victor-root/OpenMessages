@@ -100,6 +100,9 @@ class Preferences @Inject constructor(
         const val BACKUP_FREQUENCY_NEVER = 0
         const val BACKUP_FREQUENCY_DAILY = 1
         const val BACKUP_FREQUENCY_WEEKLY = 7
+
+        /** For [backupKeep]: automatic backups are never deleted */
+        const val BACKUP_KEEP_ALL = 0
     }
 
     // Internal
@@ -111,6 +114,10 @@ class Preferences @Inject constructor(
     val backupDirectory = rxPrefs.getObject("backupDirectory", Uri.EMPTY, UriPreferenceConverter())
     // How many days between automatic background backups (0 = off); see BACKUP_FREQUENCY_* above
     val backupFrequency = rxPrefs.getInteger("backupFrequency", BACKUP_FREQUENCY_NEVER)
+    // How many automatic backups are kept, the oldest going first, or BACKUP_KEEP_ALL
+    val backupKeep = rxPrefs.getInteger("backupKeep", 5)
+    // The names of the backups made automatically, the only ones the limit above may delete
+    val automaticBackups = rxPrefs.getStringSet("automaticBackups")
     // Write each backup as a single .zip archive instead of a folder of files (easier to transfer)
     val backupZip = rxPrefs.getBoolean("backupZip", false)
 

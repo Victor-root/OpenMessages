@@ -268,6 +268,13 @@
         <item quantity="one">ഓരോ %d ദിവസത്തിലും</item>
         <item quantity="other">ഓരോ %d ദിവസത്തിലും</item>
     </plurals>
+    <string name="backup_keep_title">സൂക്ഷിക്കേണ്ട സ്വയമേവയുള്ള ബാക്കപ്പുകൾ</string>
+    <string name="backup_keep_all">എല്ലാം</string>
+    <string name="backup_keep_hint">ബാക്കപ്പുകളുടെ എണ്ണം</string>
+    <plurals name="backup_keep_latest">
+        <item quantity="one">ഏറ്റവും പുതിയത് മാത്രം</item>
+        <item quantity="other">ഏറ്റവും പുതിയ %d എണ്ണം</item>
+    </plurals>
     <string name="backup_zip_title">.zip ഫയലായി സംരക്ഷിക്കുക</string>
     <string name="backup_zip_summary">ഓരോ ബാക്കപ്പും ഒരൊറ്റ ആർക്കൈവായി സൂക്ഷിക്കുക, ഫോണുകൾക്കിടയിൽ നീക്കാൻ എളുപ്പം</string>
     <string name="backup_manage_title">ബാക്കപ്പുകൾ മാനേജ് ചെയ്യുക</string>

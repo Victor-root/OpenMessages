@@ -278,6 +278,12 @@
     <plurals name="backup_auto_every_days">
         <item quantity="other">ทุก %d วัน</item>
     </plurals>
+    <string name="backup_keep_title">ข้อมูลสำรองอัตโนมัติที่เก็บไว้</string>
+    <string name="backup_keep_all">ทั้งหมด</string>
+    <string name="backup_keep_hint">จำนวนข้อมูลสำรอง</string>
+    <plurals name="backup_keep_latest">
+        <item quantity="other">ล่าสุด %d รายการ</item>
+    </plurals>
     <string name="backup_zip_title">บันทึกเป็นไฟล์ .zip</string>
     <string name="backup_zip_summary">เก็บข้อมูลสำรองแต่ละชุดเป็นไฟล์เดียว ย้ายระหว่างโทรศัพท์ได้ง่ายกว่า</string>
     <string name="backup_manage_title">จัดการข้อมูลสำรอง</string>

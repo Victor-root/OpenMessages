@@ -286,6 +286,13 @@
         <item quantity="one">Tuwing %d araw</item>
         <item quantity="other">Tuwing %d araw</item>
     </plurals>
+    <string name="backup_keep_title">Mga awtomatikong backup na itatago</string>
+    <string name="backup_keep_all">Lahat</string>
+    <string name="backup_keep_hint">Bilang ng backup</string>
+    <plurals name="backup_keep_latest">
+        <item quantity="one">%d pinakabago</item>
+        <item quantity="other">%d pinakabago</item>
+    </plurals>
     <string name="backup_zip_title">I-save bilang .zip file</string>
     <string name="backup_zip_summary">I-store ang bawat backup bilang iisang archive, mas madaling ilipat sa ibang phone</string>
     <string name="backup_manage_title">Pamahalaan ang mga backup</string>

@@ -302,6 +302,15 @@
         <item quantity="many">Každých %d dňa</item>
         <item quantity="other">Každých %d dní</item>
     </plurals>
+    <string name="backup_keep_title">Uchovávané automatické zálohy</string>
+    <string name="backup_keep_all">Všetky</string>
+    <string name="backup_keep_hint">Počet záloh</string>
+    <plurals name="backup_keep_latest">
+        <item quantity="one">Iba posledná</item>
+        <item quantity="few">Posledné %d</item>
+        <item quantity="many">Posledných %d</item>
+        <item quantity="other">Posledných %d</item>
+    </plurals>
     <string name="backup_zip_title">Uložiť ako súbor .zip</string>
     <string name="backup_zip_summary">Ukladať každú zálohu ako jeden archív, ktorý sa ľahšie prenáša medzi telefónmi</string>
     <string name="backup_manage_title">Spravovať zálohy</string>

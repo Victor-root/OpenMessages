@@ -57,6 +57,12 @@ interface BackupRepository {
      */
     fun performBackup(categories: Set<BackupCategory>): Boolean
 
+    /**
+     * Backs up everything, then deletes the oldest automatic backups beyond the number to keep.
+     * Those made by hand, or renamed since, are never deleted. Returns false as [performBackup] does.
+     */
+    fun performAutomaticBackup(): Boolean
+
     fun getBackupProgress(): Observable<Progress>
 
     /** Lists the backup sets found in [folder] (picked as a document tree), most recent first. */

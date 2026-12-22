@@ -302,6 +302,15 @@
         <item quantity="few">Gach %d làithean</item>
         <item quantity="other">Gach %d latha</item>
     </plurals>
+    <string name="backup_keep_title">Lethbhreacan-glèidhidh fèin-obrachail ri chumail</string>
+    <string name="backup_keep_all">Na h-uile</string>
+    <string name="backup_keep_hint">Àireamh de lethbhreacan-glèidhidh</string>
+    <plurals name="backup_keep_latest">
+        <item quantity="one">An %d as ùire</item>
+        <item quantity="two">An %d as ùire</item>
+        <item quantity="few">Na %d as ùire</item>
+        <item quantity="other">Na %d as ùire</item>
+    </plurals>
     <string name="backup_zip_title">Sàbhail mar fhaidhle .zip</string>
     <string name="backup_zip_summary">Glèidh gach lethbhreac-glèidhidh mar aon tasglann, nas fhasa a ghluasad eadar fònaichean</string>
     <string name="backup_manage_title">Stiùir na lethbhreacan-glèidhidh</string>

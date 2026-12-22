@@ -232,6 +232,13 @@
         <item quantity="one">Elke %d dag</item>
         <item quantity="other">Elke %d dagen</item>
     </plurals>
+    <string name="backup_keep_title">Te bewaren automatische back-ups</string>
+    <string name="backup_keep_all">Alle</string>
+    <string name="backup_keep_hint">Aantal back-ups</string>
+    <plurals name="backup_keep_latest">
+        <item quantity="one">Alleen de nieuwste</item>
+        <item quantity="other">De %d nieuwste</item>
+    </plurals>
     <string name="backup_zip_title">Opslaan als .zip-bestand</string>
     <string name="backup_zip_summary">Elke back-up als één archief opslaan, makkelijker over te zetten naar een andere telefoon</string>
     <string name="backup_manage_title">Back-ups beheren</string>

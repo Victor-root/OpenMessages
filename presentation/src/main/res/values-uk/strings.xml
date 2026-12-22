@@ -230,6 +230,15 @@
         <item quantity="many">Кожні %d днів</item>
         <item quantity="other">Кожні %d дня</item>
     </plurals>
+    <string name="backup_keep_title">Автоматичні копії, що зберігаються</string>
+    <string name="backup_keep_all">Усі</string>
+    <string name="backup_keep_hint">Кількість копій</string>
+    <plurals name="backup_keep_latest">
+        <item quantity="one">%d остання</item>
+        <item quantity="few">%d останні</item>
+        <item quantity="many">%d останніх</item>
+        <item quantity="other">%d останніх</item>
+    </plurals>
     <string name="backup_zip_title">Зберігати як .zip</string>
     <string name="backup_zip_summary">Зберігати кожну копію в одному архіві, щоб її було легше перенести на інший телефон</string>
     <string name="backup_manage_title">Керування копіями</string>

@@ -264,6 +264,13 @@
         <item quantity="one">Varje dag</item>
         <item quantity="other">Med %d dagars intervall</item>
     </plurals>
+    <string name="backup_keep_title">Automatiska säkerhetskopior som behålls</string>
+    <string name="backup_keep_all">Alla</string>
+    <string name="backup_keep_hint">Antal säkerhetskopior</string>
+    <plurals name="backup_keep_latest">
+        <item quantity="one">Endast den senaste</item>
+        <item quantity="other">De %d senaste</item>
+    </plurals>
     <string name="backup_zip_title">Spara som .zip-fil</string>
     <string name="backup_zip_summary">Spara varje säkerhetskopia som ett enda arkiv, enklare att flytta mellan telefoner</string>
     <string name="backup_manage_title">Hantera säkerhetskopior</string>

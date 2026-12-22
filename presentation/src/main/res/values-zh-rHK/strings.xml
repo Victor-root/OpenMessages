@@ -278,6 +278,12 @@
     <plurals name="backup_auto_every_days">
         <item quantity="other">每 %d 天</item>
     </plurals>
+    <string name="backup_keep_title">保留的自動備份</string>
+    <string name="backup_keep_all">全部</string>
+    <string name="backup_keep_hint">備份數量</string>
+    <plurals name="backup_keep_latest">
+        <item quantity="other">最新的 %d 個</item>
+    </plurals>
     <string name="backup_zip_title">儲存為 .zip 檔案</string>
     <string name="backup_zip_summary">將每份備份存成單一壓縮檔，方便在手機之間移轉</string>
     <string name="backup_manage_title">管理備份</string>

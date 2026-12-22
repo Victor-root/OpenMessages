@@ -221,6 +221,14 @@
         <item quantity="one">Cada %d día</item>
         <item quantity="other">Cada %d días</item>
     </plurals>
+    <string name="backup_keep_title">Copias automáticas conservadas</string>
+    <string name="backup_keep_all">Todas</string>
+    <string name="backup_keep_hint">Número de copias</string>
+    <plurals name="backup_keep_latest">
+        <item quantity="one">Solo la más reciente</item>
+        <item quantity="many">Las %d más recientes</item>
+        <item quantity="other">Las %d más recientes</item>
+    </plurals>
     <string name="backup_zip_title">Guardar como archivo .zip</string>
     <string name="backup_zip_summary">Guarda cada copia en un único archivo, más fácil de pasar de un teléfono a otro</string>
     <string name="backup_manage_title">Gestionar copias</string>

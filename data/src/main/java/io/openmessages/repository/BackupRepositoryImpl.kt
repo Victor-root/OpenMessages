@@ -127,15 +127,17 @@ class BackupRepositoryImpl @Inject constructor(
          * restore (e.g. the SAF tree Uri of the backup folder, which is meaningless on another
          * device/install).
          */
-        // Device-local prefs that must not travel through a backup: the backup folder is per-device,
-        // and "have we asked for notification permission" tracks a prompt shown on this device only
-        // (restoring it as true makes a fresh install skip the system dialog and jump to settings).
+        // Device-local prefs that must not travel through a backup: the backup folder and the automatic
+        // backups it holds are per-device, and "have we asked for notification permission" tracks a
+        // prompt shown on this device only (restoring it as true makes a fresh install skip the system
+        // dialog and jump to settings).
         //
         // The launcher icon colour deliberately stays in the backup: it is the user's choice, and the
         // backup screen applies it once the restore is done. LauncherIconManager reads the enabled
         // alias from the package manager rather than from that preference, so the two can no longer
         // disagree in the meantime.
-        private val SETTINGS_DENYLIST = setOf("backupDirectory", "hasAskedForNotificationPermission")
+        private val SETTINGS_DENYLIST = setOf(
+                "backupDirectory", "automaticBackups", "hasAskedForNotificationPermission")
 
         /**
          * What the keys of a conversation's own settings start with, before its thread id. Ids are
@@ -336,9 +338,27 @@ class BackupRepositoryImpl @Inject constructor(
         Timber.v("Updated backup directory: $directory")
     }
 
-    override fun performBackup(categories: Set<BackupCategory>): Boolean {
+    override fun performBackup(categories: Set<BackupCategory>): Boolean = writeBackup(categories) != null
+
+    override fun performAutomaticBackup(): Boolean {
+        val name = writeBackup(BackupCategory.values().toSet()) ?: return false
+        prefs.automaticBackups.set(prefs.automaticBackups.get() + name)
+
+        val keep = prefs.backupKeep.get()
+        if (keep != Preferences.BACKUP_KEEP_ALL) {
+            val automatic = prefs.automaticBackups.get() - name
+            getManagedBackups()
+                    .filter { backup -> backup.name in automatic }
+                    .drop(keep - 1)
+                    .forEach(::deleteBackup)
+        }
+        return true
+    }
+
+    /** Writes a backup of [categories] and returns its name, or null when it could not be made */
+    private fun writeBackup(categories: Set<BackupCategory>): String? {
         // If a backup or restore is already running, or nothing was selected, don't do anything
-        if (isBackupOrRestoreRunning() || categories.isEmpty()) return false
+        if (isBackupOrRestoreRunning() || categories.isEmpty()) return null
 
         val createdAt = now()
         val folderName = SimpleDateFormat("yyyy-MM-dd_HH-mm-ss", Locale.getDefault()).format(createdAt)
@@ -481,13 +501,13 @@ class BackupRepositoryImpl @Inject constructor(
             Timber.w(e, "Backup failed")
             backupProgress.onNext(BackupRepository.Progress.Failed())
             Timer().schedule(FAILED_LINGER_MS) { backupProgress.onNext(BackupRepository.Progress.Idle()) }
-            return false
+            return null
         }
 
         // Mark the task finished, and set it as Idle a second later
         backupProgress.onNext(BackupRepository.Progress.Finished())
         Timer().schedule(1000) { backupProgress.onNext(BackupRepository.Progress.Idle()) }
-        return true
+        return folderName
     }
 
     /** Whether the setting kept under [key] means the same thing on another phone */
@@ -1499,7 +1519,7 @@ class BackupRepositoryImpl @Inject constructor(
                 tree != null -> renameSafBackup(tree, item, safeName)
                 Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q -> renameMediaStoreBackup(item, safeName)
                 else -> renameLegacyBackup(item, safeName)
-            }
+            }.also { renamed -> if (renamed) forgetAutomaticBackup(item) }
         } catch (e: Exception) {
             Timber.w(e)
             false
@@ -1513,12 +1533,16 @@ class BackupRepositoryImpl @Inject constructor(
                 tree != null -> deleteSafBackup(tree, item)
                 Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q -> deleteMediaStoreBackup(item)
                 else -> deleteLegacyBackup(item)
-            }
+            }.also { deleted -> if (deleted) forgetAutomaticBackup(item) }
         } catch (e: Exception) {
             Timber.w(e)
             false
         }
     }
+
+    /** A backup deleted or renamed no longer counts among those the automatic backup may delete */
+    private fun forgetAutomaticBackup(item: BackupItem) =
+            prefs.automaticBackups.set(prefs.automaticBackups.get() - item.name)
 
     /** Parses the default yyyy-MM-dd_HH-mm-ss backup name into a timestamp; 0 once it has been renamed. */
     private fun dateFromName(name: String): Long =

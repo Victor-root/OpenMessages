@@ -603,6 +603,13 @@
         <item quantity="one">هر %d روز</item>
         <item quantity="other">هر %d روز</item>
     </plurals>
+    <string name="backup_keep_title">پشتیبان‌های خودکار نگه‌داری‌شده</string>
+    <string name="backup_keep_all">همه</string>
+    <string name="backup_keep_hint">شمار پشتیبان‌ها</string>
+    <plurals name="backup_keep_latest">
+        <item quantity="one">%d پشتیبان آخر</item>
+        <item quantity="other">%d پشتیبان آخر</item>
+    </plurals>
     <string name="backup_zip_title">ذخیره به‌شکل پرونده ‎.zip</string>
     <string name="backup_zip_summary">هر پشتیبان را در یک بایگانی یکتا نگه دارید، برای جابه‌جایی میان گوشی‌ها آسان‌تر</string>
     <string name="backup_manage_title">راینیدن پشتیبان‌ها</string>

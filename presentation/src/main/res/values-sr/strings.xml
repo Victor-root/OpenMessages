@@ -294,6 +294,14 @@
         <item quantity="few">Свака %d дана</item>
         <item quantity="other">Сваких %d дана</item>
     </plurals>
+    <string name="backup_keep_title">Аутоматске копије које се чувају</string>
+    <string name="backup_keep_all">Све</string>
+    <string name="backup_keep_hint">Број копија</string>
+    <plurals name="backup_keep_latest">
+        <item quantity="one">%d најновија</item>
+        <item quantity="few">%d најновије</item>
+        <item quantity="other">%d најновијих</item>
+    </plurals>
     <string name="backup_zip_title">Сачувај као .zip датотеку</string>
     <string name="backup_zip_summary">Чувај сваку копију као једну архиву, лакшу за пренос између телефона</string>
     <string name="backup_manage_title">Управљај копијама</string>

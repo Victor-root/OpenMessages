@@ -220,6 +220,13 @@
         <item quantity="one">%d günde bir</item>
         <item quantity="other">%d günde bir</item>
     </plurals>
+    <string name="backup_keep_title">Saklanacak otomatik yedekler</string>
+    <string name="backup_keep_all">Tümü</string>
+    <string name="backup_keep_hint">Yedek sayısı</string>
+    <plurals name="backup_keep_latest">
+        <item quantity="one">Yalnızca en yenisi</item>
+        <item quantity="other">En yeni %d yedek</item>
+    </plurals>
     <string name="backup_zip_title">.zip dosyası olarak kaydet</string>
     <string name="backup_zip_summary">Her yedeği telefonlar arasında taşıması daha kolay tek bir arşiv olarak saklayın</string>
     <string name="backup_manage_title">Yedekleri yönet</string>

@@ -278,6 +278,12 @@
     <plurals name="backup_auto_every_days">
         <item quantity="other">Setiap %d hari</item>
     </plurals>
+    <string name="backup_keep_title">Cadangan otomatis yang disimpan</string>
+    <string name="backup_keep_all">Semua</string>
+    <string name="backup_keep_hint">Jumlah cadangan</string>
+    <plurals name="backup_keep_latest">
+        <item quantity="other">%d terbaru</item>
+    </plurals>
     <string name="backup_zip_title">Simpan sebagai file .zip</string>
     <string name="backup_zip_summary">Simpan setiap cadangan sebagai satu arsip, lebih mudah dipindahkan antar-ponsel</string>
     <string name="backup_manage_title">Kelola cadangan</string>

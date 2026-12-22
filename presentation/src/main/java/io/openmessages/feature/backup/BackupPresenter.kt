@@ -82,6 +82,9 @@ class BackupPresenter @Inject constructor(
         disposables += prefs.backupFrequency.asObservable()
                 .subscribe { frequency -> newState { copy(autoBackupFrequency = frequency) } }
 
+        disposables += prefs.backupKeep.asObservable()
+                .subscribe { keep -> newState { copy(backupKeep = keep) } }
+
         disposables += prefs.backupZip.asObservable()
                 .subscribe { enabled -> newState { copy(zipEnabled = enabled) } }
 
@@ -105,6 +108,14 @@ class BackupPresenter @Inject constructor(
         view.autoBackupFrequencySelected()
                 .autoDispose(view.scope())
                 .subscribe(prefs.backupFrequency::set)
+
+        view.backupKeepClicks()
+                .autoDispose(view.scope())
+                .subscribe { view.showBackupKeepPicker(prefs.backupKeep.get()) }
+
+        view.backupKeepSelected()
+                .autoDispose(view.scope())
+                .subscribe(prefs.backupKeep::set)
 
         // Toggle whether backups are written as a single .zip archive
         view.zipClicks()

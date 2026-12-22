@@ -28,6 +28,7 @@ import io.reactivex.rxjava3.core.Observable
 interface BackupView : ControllerView<BackupState> {
     fun setBackupLocationClicks(): Observable<*>
     fun autoBackupClicks(): Observable<*>
+    fun backupKeepClicks(): Observable<*>
     fun zipClicks(): Observable<*>
     fun manageBackupsClicks(): Observable<*>
     fun restoreClicks(): Observable<*>
@@ -42,6 +43,9 @@ interface BackupView : ControllerView<BackupState> {
 
     /** Emits the automatic-backup interval the user picked, in days (0 = off, or any custom count). */
     fun autoBackupFrequencySelected(): Observable<Int>
+
+    /** Emits how many automatic backups to keep, or BACKUP_KEEP_ALL. */
+    fun backupKeepSelected(): Observable<Int>
 
     fun selectedBackupErrorClicks(): Observable<*>
 
@@ -98,6 +102,7 @@ interface BackupView : ControllerView<BackupState> {
     fun showRestoreSourceChoice(initialUri: Uri)
 
     fun showAutoBackupFrequencyPicker(current: Int)
+    fun showBackupKeepPicker(current: Int)
     fun openExactAlarmSettings()
 
     /** Shows the backup manager: the list of existing backups with rename/delete actions. */

@@ -240,6 +240,17 @@
         <item quantity="many">كل %d يومًا</item>
         <item quantity="other">كل %d يوم</item>
     </plurals>
+    <string name="backup_keep_title">النسخ الاحتياطية التلقائية المحتفظ بها</string>
+    <string name="backup_keep_all">الكل</string>
+    <string name="backup_keep_hint">عدد النسخ الاحتياطية</string>
+    <plurals name="backup_keep_latest">
+        <item quantity="zero">أحدث %d نسخة</item>
+        <item quantity="one">أحدث نسخة فقط</item>
+        <item quantity="two">أحدث نسختين</item>
+        <item quantity="few">أحدث %d نسخ</item>
+        <item quantity="many">أحدث %d نسخة</item>
+        <item quantity="other">أحدث %d نسخة</item>
+    </plurals>
     <string name="backup_zip_title">الحفظ كملف ‎.zip</string>
     <string name="backup_zip_summary">حفظ كل نسخة احتياطية كأرشيف واحد، أسهل للنقل بين الهواتف</string>
     <string name="backup_manage_title">إدارة النسخ الاحتياطية</string>

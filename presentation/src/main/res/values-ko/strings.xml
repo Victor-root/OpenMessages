@@ -278,6 +278,12 @@
     <plurals name="backup_auto_every_days">
         <item quantity="other">%d일마다</item>
     </plurals>
+    <string name="backup_keep_title">보관할 자동 백업</string>
+    <string name="backup_keep_all">모두</string>
+    <string name="backup_keep_hint">백업 개수</string>
+    <plurals name="backup_keep_latest">
+        <item quantity="other">최근 %d개</item>
+    </plurals>
     <string name="backup_zip_title">.zip 파일로 저장</string>
     <string name="backup_zip_summary">각 백업을 하나의 압축 파일로 저장해 휴대전화 간에 옮기기 쉽게 합니다</string>
     <string name="backup_manage_title">백업 관리</string>

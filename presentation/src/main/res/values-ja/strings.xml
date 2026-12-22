@@ -275,6 +275,12 @@
     <plurals name="backup_auto_every_days">
         <item quantity="other">%d 日ごと</item>
     </plurals>
+    <string name="backup_keep_title">保持する自動バックアップ</string>
+    <string name="backup_keep_all">すべて</string>
+    <string name="backup_keep_hint">バックアップの数</string>
+    <plurals name="backup_keep_latest">
+        <item quantity="other">最新の %d 件</item>
+    </plurals>
     <string name="backup_zip_title">.zip ファイルとして保存</string>
     <string name="backup_zip_summary">各バックアップを 1 つのアーカイブにまとめて保存し、スマートフォン間で移しやすくします</string>
     <string name="backup_manage_title">バックアップを管理</string>

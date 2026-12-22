@@ -220,6 +220,13 @@
         <item quantity="one">Jeden Tag</item>
         <item quantity="other">Alle %d Tage</item>
     </plurals>
+    <string name="backup_keep_title">Aufbewahrte automatische Sicherungen</string>
+    <string name="backup_keep_all">Alle</string>
+    <string name="backup_keep_hint">Anzahl der Sicherungen</string>
+    <plurals name="backup_keep_latest">
+        <item quantity="one">Nur die neueste</item>
+        <item quantity="other">Die %d neuesten</item>
+    </plurals>
     <string name="backup_zip_title">Als .zip-Datei speichern</string>
     <string name="backup_zip_summary">Jede Sicherung als einzelnes Archiv speichern, einfacher zwischen Handys zu übertragen</string>
     <string name="backup_manage_title">Sicherungen verwalten</string>

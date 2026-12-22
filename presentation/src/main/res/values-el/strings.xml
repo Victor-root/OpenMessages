@@ -286,6 +286,13 @@
         <item quantity="one">Κάθε %d ημέρα</item>
         <item quantity="other">Κάθε %d ημέρες</item>
     </plurals>
+    <string name="backup_keep_title">Αυτόματα αντίγραφα που διατηρούνται</string>
+    <string name="backup_keep_all">Όλα</string>
+    <string name="backup_keep_hint">Αριθμός αντιγράφων</string>
+    <plurals name="backup_keep_latest">
+        <item quantity="one">Μόνο το πιο πρόσφατο</item>
+        <item quantity="other">Τα %d πιο πρόσφατα</item>
+    </plurals>
     <string name="backup_zip_title">Αποθήκευση ως αρχείο .zip</string>
     <string name="backup_zip_summary">Κάθε αντίγραφο αποθηκεύεται ως ένα αρχείο, πιο εύκολο στη μεταφορά μεταξύ τηλεφώνων</string>
     <string name="backup_manage_title">Διαχείριση αντιγράφων ασφαλείας</string>

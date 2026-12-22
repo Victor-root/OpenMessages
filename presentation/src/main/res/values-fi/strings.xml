@@ -286,6 +286,13 @@
         <item quantity="one">%d päivän välein</item>
         <item quantity="other">%d päivän välein</item>
     </plurals>
+    <string name="backup_keep_title">Säilytettävät automaattiset varmuuskopiot</string>
+    <string name="backup_keep_all">Kaikki</string>
+    <string name="backup_keep_hint">Varmuuskopioiden määrä</string>
+    <plurals name="backup_keep_latest">
+        <item quantity="one">Vain uusin</item>
+        <item quantity="other">%d uusinta</item>
+    </plurals>
     <string name="backup_zip_title">Tallenna .zip-tiedostona</string>
     <string name="backup_zip_summary">Tallenna jokainen varmuuskopio yhdeksi arkistoksi, jota on helpompi siirtää puhelimesta toiseen</string>
     <string name="backup_manage_title">Hallitse varmuuskopioita</string>

@@ -25,7 +25,6 @@ import androidx.work.PeriodicWorkRequest
 import androidx.work.WorkManager
 import androidx.work.Worker
 import androidx.work.WorkerParameters
-import io.openmessages.model.BackupCategory
 import io.openmessages.repository.BackupRepository
 import timber.log.Timber
 import java.util.concurrent.TimeUnit
@@ -34,7 +33,8 @@ import javax.inject.Inject
 /**
  * Runs a full backup automatically in the background at the frequency the user picked. It always
  * backs up every category, mirroring a manual "back up everything", and writes to the same
- * destination as a manual backup (Documents/OpenMessages by default, or the user's custom folder).
+ * destination as a manual backup (Documents/OpenMessages by default, or the user's custom folder),
+ * where only the latest ones it made are kept, as many as the user picked.
  */
 class AutoBackupWorker(appContext: Context, workerParams: WorkerParameters)
 : Worker(appContext, workerParams) {
@@ -75,7 +75,7 @@ class AutoBackupWorker(appContext: Context, workerParams: WorkerParameters)
         return try {
             // A failure here is usually transient (no space left, the backup folder temporarily
             // unavailable), so ask to be retried rather than recording a success that never happened.
-            if (backupRepo.performBackup(BackupCategory.values().toSet())) {
+            if (backupRepo.performAutomaticBackup()) {
                 Result.success()
             } else {
                 Timber.w("Automatic backup did not complete")

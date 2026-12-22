@@ -301,6 +301,15 @@
         <item quantity="many">כל %d ימים</item>
         <item quantity="other">כל %d ימים</item>
     </plurals>
+    <string name="backup_keep_title">גיבויים אוטומטיים שיישמרו</string>
+    <string name="backup_keep_all">הכול</string>
+    <string name="backup_keep_hint">מספר גיבויים</string>
+    <plurals name="backup_keep_latest">
+        <item quantity="one">רק האחרון</item>
+        <item quantity="two">%d האחרונים</item>
+        <item quantity="many">%d האחרונים</item>
+        <item quantity="other">%d האחרונים</item>
+    </plurals>
     <string name="backup_zip_title">שמור כקובץ ‎.zip</string>
     <string name="backup_zip_summary">שמור כל גיבוי כארכיון יחיד, קל יותר להעברה בין טלפונים</string>
     <string name="backup_manage_title">ניהול גיבויים</string>

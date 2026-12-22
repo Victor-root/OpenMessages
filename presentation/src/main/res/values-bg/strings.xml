@@ -273,6 +273,13 @@
         <item quantity="one">На всеки %d ден</item>
         <item quantity="other">На всеки %d дни</item>
     </plurals>
+    <string name="backup_keep_title">Автоматични копия за запазване</string>
+    <string name="backup_keep_all">Всички</string>
+    <string name="backup_keep_hint">Брой копия</string>
+    <plurals name="backup_keep_latest">
+        <item quantity="one">Само последното</item>
+        <item quantity="other">Последните %d</item>
+    </plurals>
     <string name="backup_zip_title">Запазване като .zip файл</string>
     <string name="backup_zip_summary">Всяко копие се пази в един архив, който по-лесно се пренася между телефони</string>
     <string name="backup_manage_title">Управление на копията</string>

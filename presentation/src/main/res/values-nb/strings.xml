@@ -220,6 +220,13 @@
         <item quantity="one">Hver dag</item>
         <item quantity="other">Hver %d. dag</item>
     </plurals>
+    <string name="backup_keep_title">Automatiske sikkerhetskopier som beholdes</string>
+    <string name="backup_keep_all">Alle</string>
+    <string name="backup_keep_hint">Antall sikkerhetskopier</string>
+    <plurals name="backup_keep_latest">
+        <item quantity="one">Bare den nyeste</item>
+        <item quantity="other">De %d nyeste</item>
+    </plurals>
     <string name="backup_zip_title">Lagre som .zip-fil</string>
     <string name="backup_zip_summary">Lagre hver sikkerhetskopi som ett arkiv, enklere å flytte mellom telefoner</string>
     <string name="backup_manage_title">Administrer sikkerhetskopier</string>

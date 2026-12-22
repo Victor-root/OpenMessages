@@ -286,6 +286,13 @@
         <item quantity="one">%d நாளுக்கு ஒருமுறை</item>
         <item quantity="other">%d நாட்களுக்கு ஒருமுறை</item>
     </plurals>
+    <string name="backup_keep_title">வைத்திருக்கப்படும் தானியங்கு காப்புப்பிரதிகள்</string>
+    <string name="backup_keep_all">அனைத்தும்</string>
+    <string name="backup_keep_hint">காப்புப்பிரதிகளின் எண்ணிக்கை</string>
+    <plurals name="backup_keep_latest">
+        <item quantity="one">சமீபத்தியது மட்டும்</item>
+        <item quantity="other">சமீபத்திய %d</item>
+    </plurals>
     <string name="backup_zip_title">.zip கோப்பாகச் சேமி</string>
     <string name="backup_zip_summary">ஒவ்வொரு காப்புப்பிரதியையும் ஒரே காப்பகமாகச் சேமி, ஃபோன்களுக்கு இடையே நகர்த்த எளிது</string>
     <string name="backup_manage_title">காப்புப்பிரதிகளை நிர்வகி</string>

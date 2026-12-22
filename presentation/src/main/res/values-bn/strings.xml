@@ -286,6 +286,13 @@
         <item quantity="one">প্রতি %d দিনে</item>
         <item quantity="other">প্রতি %d দিনে</item>
     </plurals>
+    <string name="backup_keep_title">যতগুলো স্বয়ংক্রিয় ব্যাকআপ রাখা হবে</string>
+    <string name="backup_keep_all">সবগুলো</string>
+    <string name="backup_keep_hint">ব্যাকআপের সংখ্যা</string>
+    <plurals name="backup_keep_latest">
+        <item quantity="one">সর্বশেষ %dটি</item>
+        <item quantity="other">সর্বশেষ %dটি</item>
+    </plurals>
     <string name="backup_zip_title">.zip ফাইল হিসেবে সংরক্ষণ করো</string>
     <string name="backup_zip_summary">প্রতিটি ব্যাকআপ একটি আর্কাইভে রাখো, এক ফোন থেকে আরেক ফোনে সরানো সহজ</string>
     <string name="backup_manage_title">ব্যাকআপ পরিচালনা</string>

@@ -33,6 +33,7 @@ import android.view.ViewGroup
 import androidx.activity.result.ActivityResultLauncher
 import androidx.activity.result.contract.ActivityResultContract
 import androidx.activity.result.contract.ActivityResultContracts
+import androidx.annotation.StringRes
 import androidx.appcompat.app.AlertDialog
 import androidx.core.view.children
 import androidx.core.view.isVisible
@@ -89,6 +90,7 @@ class BackupController : BaseController<BackupControllerBinding, BackupView, Bac
     private val restoreZipSelectedSubject: Subject<Uri> = PublishSubject.create()
 
     private val autoBackupFrequencySelectedSubject: Subject<Int> = PublishSubject.create()
+    private val backupKeepSelectedSubject: Subject<Int> = PublishSubject.create()
     private val renameBackupSelectedSubject: Subject<Pair<BackupItem, String>> = PublishSubject.create()
     private val deleteBackupSelectedSubject: Subject<BackupItem> = PublishSubject.create()
     private val backupCategoriesSelectedSubject: Subject<Set<BackupCategory>> = PublishSubject.create()
@@ -266,6 +268,9 @@ class BackupController : BaseController<BackupControllerBinding, BackupView, Bac
 
         binding.autoBackup.summary = autoBackupFrequencyLabel(state.autoBackupFrequency)
 
+        binding.backupKeep.isVisible = state.autoBackupFrequency != Preferences.BACKUP_FREQUENCY_NEVER
+        binding.backupKeep.summary = backupKeepLabel(state.backupKeep)
+
         binding.zip.checkbox?.setChecked(state.zipEnabled, false)
 
         selectedBackupErrorDialog.setShowing(state.showSelectedBackupError)
@@ -287,6 +292,10 @@ class BackupController : BaseController<BackupControllerBinding, BackupView, Bac
     override fun autoBackupClicks(): Observable<*> = binding.autoBackup.clicks()
 
     override fun autoBackupFrequencySelected(): Observable<Int> = autoBackupFrequencySelectedSubject
+
+    override fun backupKeepClicks(): Observable<*> = binding.backupKeep.clicks()
+
+    override fun backupKeepSelected(): Observable<Int> = backupKeepSelectedSubject
 
     override fun zipClicks(): Observable<*> = binding.zip.clicks()
 
@@ -427,30 +436,50 @@ class BackupController : BaseController<BackupControllerBinding, BackupView, Bac
     }
 
     override fun showAutoBackupFrequencyPicker(current: Int) {
-        val labels = arrayOf(
-                activity!!.getString(R.string.backup_auto_never),
-                activity!!.getString(R.string.backup_auto_daily),
-                activity!!.getString(R.string.backup_auto_weekly),
-                activity!!.getString(R.string.backup_auto_custom))
+        showNumberPicker(
+                title = R.string.backup_auto_title,
+                presets = listOf(
+                        Preferences.BACKUP_FREQUENCY_NEVER,
+                        Preferences.BACKUP_FREQUENCY_DAILY,
+                        Preferences.BACKUP_FREQUENCY_WEEKLY),
+                label = ::autoBackupFrequencyLabel,
+                current = current,
+                customTitle = R.string.backup_auto_custom_title,
+                customHint = R.string.backup_auto_custom_hint,
+                selected = autoBackupFrequencySelectedSubject)
+    }
 
-        // Pre-tick the preset that matches the stored day count, or "Custom" for any other value
-        val checked = when (current) {
-            Preferences.BACKUP_FREQUENCY_NEVER -> 0
-            Preferences.BACKUP_FREQUENCY_DAILY -> 1
-            Preferences.BACKUP_FREQUENCY_WEEKLY -> 2
-            else -> 3
-        }
+    override fun showBackupKeepPicker(current: Int) {
+        showNumberPicker(
+                title = R.string.backup_keep_title,
+                presets = listOf(3, 5, 10, Preferences.BACKUP_KEEP_ALL),
+                label = ::backupKeepLabel,
+                current = current,
+                customTitle = R.string.backup_keep_title,
+                customHint = R.string.backup_keep_hint,
+                selected = backupKeepSelectedSubject)
+    }
+
+    /** Lets the user pick a number among [presets], or type any other from 1 to 365 */
+    private fun showNumberPicker(
+        @StringRes title: Int,
+        presets: List<Int>,
+        label: (Int) -> String,
+        current: Int,
+        @StringRes customTitle: Int,
+        @StringRes customHint: Int,
+        selected: Subject<Int>
+    ) {
+        val labels = presets.map(label) + activity!!.getString(R.string.backup_auto_custom)
+        // "Custom" comes last, and is the one ticked for a number that isn't among the presets
+        val checked = presets.indexOf(current).takeIf { it >= 0 } ?: presets.size
 
         AlertDialog.Builder(activity!!)
-                .setTitle(R.string.backup_auto_title)
-                .setSingleChoiceItems(labels, checked) { dialog, which ->
+                .setTitle(title)
+                .setSingleChoiceItems(labels.toTypedArray(), checked) { dialog, which ->
                     dialog.dismiss()
-                    when (which) {
-                        0 -> autoBackupFrequencySelectedSubject.onNext(Preferences.BACKUP_FREQUENCY_NEVER)
-                        1 -> autoBackupFrequencySelectedSubject.onNext(Preferences.BACKUP_FREQUENCY_DAILY)
-                        2 -> autoBackupFrequencySelectedSubject.onNext(Preferences.BACKUP_FREQUENCY_WEEKLY)
-                        else -> showCustomFrequencyDialog(current)
-                    }
+                    presets.getOrNull(which)?.let(selected::onNext)
+                            ?: showCustomNumberDialog(customTitle, customHint, current, selected)
                 }
                 .setNegativeButton(R.string.button_cancel, null)
                 .create()
@@ -461,13 +490,17 @@ class BackupController : BaseController<BackupControllerBinding, BackupView, Bac
                 }
     }
 
-    /** Lets the user type any number of days between automatic backups. */
-    private fun showCustomFrequencyDialog(current: Int) {
+    private fun showCustomNumberDialog(
+        @StringRes title: Int,
+        @StringRes hint: Int,
+        current: Int,
+        selected: Subject<Int>
+    ) {
         TextInputDialog(activity!!, colors, colors.theme().theme,
-                activity!!.getString(R.string.backup_auto_custom_title), clearable = false) { text ->
-            text.toIntOrNull()?.coerceIn(1, 365)?.let(autoBackupFrequencySelectedSubject::onNext)
+                activity!!.getString(title), clearable = false) { text ->
+            text.toIntOrNull()?.coerceIn(1, 365)?.let(selected::onNext)
         }
-                .setInput(InputType.TYPE_CLASS_NUMBER, R.string.backup_auto_custom_hint)
+                .setInput(InputType.TYPE_CLASS_NUMBER, hint)
                 .setText(current.takeIf { it > 1 }?.toString().orEmpty())
                 .show()
     }
@@ -536,6 +569,12 @@ class BackupController : BaseController<BackupControllerBinding, BackupView, Bac
         Preferences.BACKUP_FREQUENCY_DAILY -> activity!!.getString(R.string.backup_auto_daily)
         Preferences.BACKUP_FREQUENCY_WEEKLY -> activity!!.getString(R.string.backup_auto_weekly)
         else -> activity!!.resources.getQuantityString(R.plurals.backup_auto_every_days, days, days)
+    }
+
+    /** Maps the number of automatic backups to keep to its localized label. */
+    private fun backupKeepLabel(count: Int): String = when (count) {
+        Preferences.BACKUP_KEEP_ALL -> activity!!.getString(R.string.backup_keep_all)
+        else -> activity!!.resources.getQuantityString(R.plurals.backup_keep_latest, count, count)
     }
 
     /** Maps each backup category to its localized checkbox label. */

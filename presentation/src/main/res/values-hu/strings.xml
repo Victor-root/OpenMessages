@@ -220,6 +220,13 @@
         <item quantity="one">%d naponta</item>
         <item quantity="other">%d naponta</item>
     </plurals>
+    <string name="backup_keep_title">Megőrzött automatikus mentések</string>
+    <string name="backup_keep_all">Mind</string>
+    <string name="backup_keep_hint">Mentések száma</string>
+    <plurals name="backup_keep_latest">
+        <item quantity="one">Csak a legutóbbi</item>
+        <item quantity="other">A legutóbbi %d</item>
+    </plurals>
     <string name="backup_zip_title">Mentés .zip fájlként</string>
     <string name="backup_zip_summary">Minden mentés egyetlen archívumként tárolódik, így könnyebb telefonok között mozgatni</string>
     <string name="backup_manage_title">Mentések kezelése</string>

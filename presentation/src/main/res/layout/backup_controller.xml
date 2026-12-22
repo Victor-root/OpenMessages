@@ -138,6 +138,16 @@
                     tools:summary="@string/backup_auto_never" />
 
                 <io.openmessages.common.widget.PreferenceView
+                    android:id="@+id/backupKeep"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:visibility="gone"
+                    app:icon="@drawable/ic_tabler_history"
+                    app:title="@string/backup_keep_title"
+                    tools:summary="@string/backup_keep_all"
+                    tools:visibility="visible" />
+
+                <io.openmessages.common.widget.PreferenceView
                     android:id="@+id/zip"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"

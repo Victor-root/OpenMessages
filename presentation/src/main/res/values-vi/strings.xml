@@ -215,6 +215,12 @@
     <plurals name="backup_auto_every_days">
         <item quantity="other">Mỗi %d ngày</item>
     </plurals>
+    <string name="backup_keep_title">Số bản sao lưu tự động được giữ lại</string>
+    <string name="backup_keep_all">Tất cả</string>
+    <string name="backup_keep_hint">Số bản sao lưu</string>
+    <plurals name="backup_keep_latest">
+        <item quantity="other">%d bản mới nhất</item>
+    </plurals>
     <string name="backup_zip_title">Lưu dưới dạng tệp .zip</string>
     <string name="backup_zip_summary">Lưu mỗi bản sao lưu thành một tệp nén duy nhất, dễ chuyển giữa các điện thoại hơn</string>
     <string name="backup_manage_title">Quản lý bản sao lưu</string>

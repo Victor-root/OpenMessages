@@ -268,6 +268,13 @@
         <item quantity="one">هەموو %d ڕۆژێک</item>
         <item quantity="other">هەموو %d ڕۆژێک</item>
     </plurals>
+    <string name="backup_keep_title">باکئەپە خۆکارە هەڵگیراوەکان</string>
+    <string name="backup_keep_all">هەموو</string>
+    <string name="backup_keep_hint">ژمارەی باکئەپەکان</string>
+    <plurals name="backup_keep_latest">
+        <item quantity="one">تەنها دوایین</item>
+        <item quantity="other">دوایین %d</item>
+    </plurals>
     <string name="backup_zip_title">پاشەکەوت وەک فایلی .zip</string>
     <string name="backup_zip_summary">هەر باکئەپێک وەک یەک ئەرشیف هەڵبگرە، گواستنەوەی لە نێوان مۆبایلەکاندا ئاسانترە</string>
     <string name="backup_manage_title">بەڕێوەبردنی باکئەپەکان</string>

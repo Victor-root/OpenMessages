@@ -294,6 +294,14 @@
         <item quantity="few">La fiecare %d zile</item>
         <item quantity="other">La fiecare %d de zile</item>
     </plurals>
+    <string name="backup_keep_title">Copii de rezervă automate păstrate</string>
+    <string name="backup_keep_all">Toate</string>
+    <string name="backup_keep_hint">Număr de copii</string>
+    <plurals name="backup_keep_latest">
+        <item quantity="one">Doar cea mai recentă</item>
+        <item quantity="few">Cele mai recente %d</item>
+        <item quantity="other">Cele mai recente %d</item>
+    </plurals>
     <string name="backup_zip_title">Salvează ca fișier .zip</string>
     <string name="backup_zip_summary">Păstrează fiecare copie de rezervă într-o singură arhivă, mai ușor de mutat pe alt telefon</string>
     <string name="backup_manage_title">Gestionează copiile de rezervă</string>

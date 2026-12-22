@@ -279,6 +279,14 @@
         <item quantity="one">Tous les %d jour</item>
         <item quantity="other">Tous les %d jours</item>
     </plurals>
+    <string name="backup_keep_title">Sauvegardes automatiques conservées</string>
+    <string name="backup_keep_all">Toutes</string>
+    <string name="backup_keep_hint">Nombre de sauvegardes</string>
+    <plurals name="backup_keep_latest" tools:ignore="ImpliedQuantity">
+        <item quantity="one">Seulement la plus récente</item>
+        <item quantity="many">Les %d plus récentes</item>
+        <item quantity="other">Les %d plus récentes</item>
+    </plurals>
     <string name="backup_zip_title">Enregistrer en fichier .zip</string>
     <string name="backup_zip_summary">Regroupe chaque sauvegarde dans une seule archive, plus simple à transférer entre téléphones</string>
     <string name="backup_manage_title">Gérer les sauvegardes</string>

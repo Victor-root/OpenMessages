@@ -302,6 +302,15 @@
         <item quantity="many">Kas %d dienų</item>
         <item quantity="other">Kas %d dienų</item>
     </plurals>
+    <string name="backup_keep_title">Saugomos automatinės kopijos</string>
+    <string name="backup_keep_all">Visos</string>
+    <string name="backup_keep_hint">Kopijų skaičius</string>
+    <plurals name="backup_keep_latest">
+        <item quantity="one">%d naujausia</item>
+        <item quantity="few">%d naujausios</item>
+        <item quantity="many">%d naujausių</item>
+        <item quantity="other">%d naujausių</item>
+    </plurals>
     <string name="backup_zip_title">Išsaugoti kaip .zip failą</string>
     <string name="backup_zip_summary">Kiekvieną kopiją laikyti kaip vieną archyvą, kurį lengviau perkelti tarp telefonų</string>
     <string name="backup_manage_title">Tvarkyti atsargines kopijas</string>

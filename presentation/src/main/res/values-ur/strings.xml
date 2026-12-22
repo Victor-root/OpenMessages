@@ -286,6 +286,13 @@
         <item quantity="one">ہر %d دن</item>
         <item quantity="other">ہر %d دن</item>
     </plurals>
+    <string name="backup_keep_title">محفوظ رکھے جانے والے خودکار بیک اپ</string>
+    <string name="backup_keep_all">سبھی</string>
+    <string name="backup_keep_hint">بیک اپس کی تعداد</string>
+    <plurals name="backup_keep_latest">
+        <item quantity="one">صرف تازہ ترین</item>
+        <item quantity="other">تازہ ترین %d</item>
+    </plurals>
     <string name="backup_zip_title">‎.zip فائل کے طور پر محفوظ کریں</string>
     <string name="backup_zip_summary">ہر بیک اپ کو ایک آرکائیو میں رکھیں، فونز کے درمیان منتقل کرنا آسان</string>
     <string name="backup_manage_title">بیک اپس کا انتظام</string>

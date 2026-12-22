@@ -220,6 +220,13 @@
         <item quantity="one">हर %d दिन</item>
         <item quantity="other">हर %d दिन</item>
     </plurals>
+    <string name="backup_keep_title">रखे जाने वाले स्वचालित बैकअप</string>
+    <string name="backup_keep_all">सभी</string>
+    <string name="backup_keep_hint">बैकअप की संख्या</string>
+    <plurals name="backup_keep_latest">
+        <item quantity="one">नवीनतम %d</item>
+        <item quantity="other">नवीनतम %d</item>
+    </plurals>
     <string name="backup_zip_title">.zip फ़ाइल के रूप में सहेजें</string>
     <string name="backup_zip_summary">हर बैकअप को एक ही आर्काइव में रखें, फ़ोन बदलते समय ले जाना आसान</string>
     <string name="backup_manage_title">बैकअप प्रबंधित करें</string>

@@ -286,6 +286,13 @@
         <item quantity="one">हरेक %d दिनमा</item>
         <item quantity="other">हरेक %d दिनमा</item>
     </plurals>
+    <string name="backup_keep_title">राखिने स्वचालित ब्याकअपहरू</string>
+    <string name="backup_keep_all">सबै</string>
+    <string name="backup_keep_hint">ब्याकअपको सङ्ख्या</string>
+    <plurals name="backup_keep_latest">
+        <item quantity="one">पछिल्लो मात्र</item>
+        <item quantity="other">पछिल्ला %d</item>
+    </plurals>
     <string name="backup_zip_title">.zip फाइलको रूपमा सुरक्षित गर्नुहोस्</string>
     <string name="backup_zip_summary">हरेक ब्याकअपलाई एउटै आर्काइभमा राख्नुहोस्, फोनहरूबीच सार्न सजिलो</string>
     <string name="backup_manage_title">ब्याकअपहरू व्यवस्थापन गर्नुहोस्</string>

@@ -320,6 +320,13 @@
         <item quantity="one">Every %d day</item>
         <item quantity="other">Every %d days</item>
     </plurals>
+    <string name="backup_keep_title">Automatic backups to keep</string>
+    <string name="backup_keep_all">All</string>
+    <string name="backup_keep_hint">Number of backups</string>
+    <plurals name="backup_keep_latest">
+        <item quantity="one">Only the latest</item>
+        <item quantity="other">The %d latest</item>
+    </plurals>
     <string name="backup_zip_title">Save as a .zip file</string>
     <string name="backup_zip_summary">Store each backup as a single archive, easier to move between phones</string>
     <string name="backup_manage_title">Manage backups</string>
