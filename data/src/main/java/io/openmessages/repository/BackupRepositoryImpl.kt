@@ -63,6 +63,7 @@ import java.io.BufferedInputStream
 import java.io.BufferedOutputStream
 import java.io.File
 import java.io.OutputStream
+import java.text.ParsePosition
 import java.text.SimpleDateFormat
 import java.util.zip.ZipEntry
 import java.util.zip.ZipInputStream
@@ -1545,12 +1546,12 @@ class BackupRepositoryImpl @Inject constructor(
             prefs.automaticBackups.set(prefs.automaticBackups.get() - item.name)
 
     /** Parses the default yyyy-MM-dd_HH-mm-ss backup name into a timestamp; 0 once it has been renamed. */
-    private fun dateFromName(name: String): Long =
-            try {
-                SimpleDateFormat("yyyy-MM-dd_HH-mm-ss", Locale.getDefault()).parse(name)?.time ?: 0
-            } catch (e: Exception) {
-                0
-            }
+    private fun dateFromName(name: String): Long {
+        val position = ParsePosition(0)
+        val date = SimpleDateFormat("yyyy-MM-dd_HH-mm-ss", Locale.getDefault()).parse(name, position)
+        // A name typed after the date is a renamed backup too, and shows as such
+        return date?.time?.takeIf { position.index == name.length } ?: 0
+    }
 
     private fun childName(item: BackupItem): String = if (item.isZip) "${item.name}.zip" else item.name
 
