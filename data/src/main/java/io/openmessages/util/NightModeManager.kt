@@ -22,6 +22,7 @@ import android.app.AlarmManager
 import android.app.PendingIntent
 import android.content.Context
 import android.content.Intent
+import android.content.res.Configuration
 import androidx.appcompat.app.AppCompatDelegate
 import io.openmessages.manager.WidgetManager
 import io.openmessages.receiver.NightModeReceiver
@@ -39,94 +40,74 @@ class NightModeManager @Inject constructor(
     private val widgetManager: WidgetManager
 ) {
 
+    /** Applies the chosen theme, and in automatic mode the one of this time of day */
     fun updateCurrentTheme() {
-        when (prefs.nightMode.get()) {
-            Preferences.NIGHT_MODE_SYSTEM -> {
-                AppCompatDelegate.setDefaultNightMode(AppCompatDelegate.MODE_NIGHT_FOLLOW_SYSTEM)
-            }
-
-            Preferences.NIGHT_MODE_OFF -> {
-                AppCompatDelegate.setDefaultNightMode(AppCompatDelegate.MODE_NIGHT_NO)
-            }
-
-            Preferences.NIGHT_MODE_ON -> {
-                AppCompatDelegate.setDefaultNightMode(AppCompatDelegate.MODE_NIGHT_YES)
-            }
-
-            Preferences.NIGHT_MODE_AUTO -> {
-                val nightStartTime = getPreviousInstanceOfTime(prefs.nightStart.get())
-                val nightEndTime = getPreviousInstanceOfTime(prefs.nightEnd.get())
-
-                // If the last nightStart was more recent than the last nightEnd, then it's night time
-                val night = nightStartTime > nightEndTime
-                prefs.night.set(night)
-                AppCompatDelegate.setDefaultNightMode(when (night) {
-                    true -> AppCompatDelegate.MODE_NIGHT_YES
-                    false -> AppCompatDelegate.MODE_NIGHT_NO
-                })
-                widgetManager.updateTheme()
-            }
+        val automatic = prefs.nightMode.get() == Preferences.NIGHT_MODE_AUTO
+        if (automatic) {
+            // If the last nightStart was more recent than the last nightEnd, then it's night time
+            prefs.night.set(getPreviousInstanceOfTime(prefs.nightStart.get()) > getPreviousInstanceOfTime(prefs.nightEnd.get()))
         }
+
+        AppCompatDelegate.setDefaultNightMode(when (prefs.nightMode.get()) {
+            Preferences.NIGHT_MODE_SYSTEM -> AppCompatDelegate.MODE_NIGHT_FOLLOW_SYSTEM
+            Preferences.NIGHT_MODE_ON -> AppCompatDelegate.MODE_NIGHT_YES
+            Preferences.NIGHT_MODE_AUTO -> if (prefs.night.get()) AppCompatDelegate.MODE_NIGHT_YES else AppCompatDelegate.MODE_NIGHT_NO
+            else -> AppCompatDelegate.MODE_NIGHT_NO
+        })
+        widgetManager.updateTheme()
+
+        scheduleNextSwitch(automatic)
+    }
+
+    /** Whether what the app draws outside of its own screens is dark */
+    fun isNight(): Boolean = when (prefs.nightMode.get()) {
+        Preferences.NIGHT_MODE_SYSTEM ->
+            context.resources.configuration.uiMode and Configuration.UI_MODE_NIGHT_MASK == Configuration.UI_MODE_NIGHT_YES
+        Preferences.NIGHT_MODE_ON -> true
+        Preferences.NIGHT_MODE_AUTO -> prefs.night.get()
+        else -> false
     }
 
     fun updateNightMode(mode: Int) {
         prefs.nightMode.set(mode)
+        if (mode != Preferences.NIGHT_MODE_AUTO) prefs.night.set(mode == Preferences.NIGHT_MODE_ON)
+        updateCurrentTheme()
+    }
 
-        // If it's not on auto mode, set the appropriate night mode
-        if (mode != Preferences.NIGHT_MODE_AUTO) {
-            prefs.night.set(mode == Preferences.NIGHT_MODE_ON)
-            AppCompatDelegate.setDefaultNightMode(when (mode) {
-                Preferences.NIGHT_MODE_OFF -> AppCompatDelegate.MODE_NIGHT_NO
-                Preferences.NIGHT_MODE_ON -> AppCompatDelegate.MODE_NIGHT_YES
-                Preferences.NIGHT_MODE_SYSTEM -> AppCompatDelegate.MODE_NIGHT_FOLLOW_SYSTEM
-                else -> AppCompatDelegate.MODE_NIGHT_NO
-            })
-            widgetManager.updateTheme()
-        }
-
-        updateAlarms()
+    fun updateBlack(black: Boolean) {
+        prefs.black.set(black)
+        widgetManager.updateTheme()
     }
 
     fun setNightStart(hour: Int, minute: Int) {
         prefs.nightStart.set("$hour:$minute")
-        updateAlarms()
+        updateCurrentTheme()
     }
 
     fun setNightEnd(hour: Int, minute: Int) {
         prefs.nightEnd.set("$hour:$minute")
-        updateAlarms()
+        updateCurrentTheme()
     }
 
-    private fun updateAlarms() {
-        val dayCalendar = createCalendar(prefs.nightEnd.get())
-        val day = Intent(context, NightModeReceiver::class.java)
-        val dayIntent = PendingIntent.getBroadcast(context, 0, day, PendingIntent.FLAG_IMMUTABLE)
-
-        val nightCalendar = createCalendar(prefs.nightStart.get())
-        val night = Intent(context, NightModeReceiver::class.java)
-        val nightIntent = PendingIntent.getBroadcast(context, 1, night, PendingIntent.FLAG_IMMUTABLE)
-
-        context.sendBroadcast(day)
-        context.sendBroadcast(night)
-
+    /**
+     * Has the theme applied again when the night next starts or ends. A single alarm at a time, set
+     * again by each start of the app: a repeating one is lost when the phone restarts, and may come
+     * up to a day late.
+     */
+    private fun scheduleNextSwitch(automatic: Boolean) {
         val alarmManager = context.getSystemService(Context.ALARM_SERVICE) as AlarmManager
-        if (prefs.nightMode.get() == Preferences.NIGHT_MODE_AUTO) {
-            alarmManager.setInexactRepeating(
-                    AlarmManager.RTC_WAKEUP,
-                    dayCalendar.timeInMillis,
-                    AlarmManager.INTERVAL_DAY,
-                    dayIntent
-            )
-            alarmManager.setInexactRepeating(
-                    AlarmManager.RTC_WAKEUP,
-                    nightCalendar.timeInMillis,
-                    AlarmManager.INTERVAL_DAY,
-                    nightIntent
-            )
-        } else {
-            alarmManager.cancel(dayIntent)
-            alarmManager.cancel(nightIntent)
+        val intent = PendingIntent.getBroadcast(
+            context, 0, Intent(context, NightModeReceiver::class.java), PendingIntent.FLAG_IMMUTABLE)
+
+        if (!automatic) {
+            alarmManager.cancel(intent)
+            return
         }
+
+        val next = listOf(prefs.nightStart.get(), prefs.nightEnd.get()).minOf { time ->
+            getPreviousInstanceOfTime(time).apply { add(Calendar.DAY_OF_YEAR, 1) }.timeInMillis
+        }
+        alarmManager.setWindow(AlarmManager.RTC, next, TimeUnit.MINUTES.toMillis(10), intent)
     }
 
     private fun createCalendar(time: String): Calendar {
@@ -135,6 +116,8 @@ class NightModeManager @Inject constructor(
         return Calendar.getInstance().apply {
             set(Calendar.HOUR_OF_DAY, calendar.get(Calendar.HOUR_OF_DAY))
             set(Calendar.MINUTE, calendar.get(Calendar.MINUTE))
+            set(Calendar.SECOND, 0)
+            set(Calendar.MILLISECOND, 0)
         }
     }
 
@@ -156,7 +139,7 @@ class NightModeManager @Inject constructor(
      * Returns a Calendar set to the most recent occurrence of this time
      */
     private fun getPreviousInstanceOfTime(time: String): Calendar {
-        val currentTime = System.currentTimeMillis() + TimeUnit.MINUTES.toMillis(10)
+        val currentTime = System.currentTimeMillis()
         val calendar = createCalendar(time)
 
         while (calendar.timeInMillis > currentTime) {

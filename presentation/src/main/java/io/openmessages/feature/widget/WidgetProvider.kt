@@ -25,13 +25,12 @@ import android.appwidget.AppWidgetProvider
 import android.content.ComponentName
 import android.content.Context
 import android.content.Intent
-import android.content.res.Configuration
+import android.os.Build
 import android.os.Bundle
 import android.widget.RemoteViews
 import dagger.android.AndroidInjection
 import io.openmessages.R
 import io.openmessages.common.util.Colors
-import io.openmessages.common.util.extensions.getColorCompat
 import io.openmessages.feature.compose.ComposeActivity
 import io.openmessages.feature.main.MainActivity
 import io.openmessages.manager.WidgetManager
@@ -45,12 +44,16 @@ class WidgetProvider : AppWidgetProvider() {
 
     @Inject lateinit var colors: Colors
     @Inject lateinit var prefs: Preferences
+    @Inject lateinit var widgetColors: WidgetColors
 
     override fun onReceive(context: Context, intent: Intent) {
         AndroidInjection.inject(this, context)
 
         when (intent.action) {
-            "${context.packageName}.${WidgetManager.ACTION_NOTIFY_DATASET_CHANGED}" -> updateData(context)
+            "${context.packageName}.${WidgetManager.ACTION_NOTIFY_DATASET_CHANGED}" ->
+                // Before Android 12 the frame is coloured by the app, which goes with the rows' colours
+                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) updateData(context)
+                else AppWidgetManager.getInstance(context).let { manager -> onUpdate(context, manager, widgetIds(context, manager)) }
             else -> super.onReceive(context, intent)
         }
     }
@@ -75,11 +78,13 @@ class WidgetProvider : AppWidgetProvider() {
     @Suppress("DEPRECATION")
     private fun updateData(context: Context) {
         val appWidgetManager = AppWidgetManager.getInstance(context)
-        val appWidgetIds = appWidgetManager.getAppWidgetIds(ComponentName(context, WidgetProvider::class.java))
 
         // We need to update all Mms appwidgets on the home screen.
-        appWidgetManager.notifyAppWidgetViewDataChanged(appWidgetIds, R.id.conversations)
+        appWidgetManager.notifyAppWidgetViewDataChanged(widgetIds(context, appWidgetManager), R.id.conversations)
     }
+
+    private fun widgetIds(context: Context, appWidgetManager: AppWidgetManager): IntArray =
+        appWidgetManager.getAppWidgetIds(ComponentName(context, WidgetProvider::class.java))
 
     /**
      * Update widget when widget size changes
@@ -113,29 +118,10 @@ class WidgetProvider : AppWidgetProvider() {
         Timber.v("updateWidget appWidgetId: $appWidgetId")
         val remoteViews = RemoteViews(context.packageName, R.layout.widget)
 
-        val nightModeFlags = context.resources.configuration.uiMode and Configuration.UI_MODE_NIGHT_MASK
-        val isNightMode = nightModeFlags == Configuration.UI_MODE_NIGHT_YES
-
-        // Apply colors from theme
-        val night = prefs.night.get() || isNightMode
-        val black = prefs.black.get()
-
-        remoteViews.setInt(R.id.background, "setColorFilter", context.getColorCompat(when {
-            night && black -> R.color.black
-            night && !black -> R.color.backgroundDark
-            else -> R.color.white
-        }))
-
-        remoteViews.setInt(R.id.toolbar, "setColorFilter", context.getColorCompat(when {
-            night && black -> R.color.black
-            night && !black -> R.color.backgroundDark
-            else -> R.color.backgroundLight
-        }))
-
-        remoteViews.setTextColor(R.id.title, context.getColorCompat(when (night) {
-            true -> R.color.textPrimaryDark
-            false -> R.color.textPrimary
-        }))
+        val background = if (prefs.black.get()) R.color.black else R.color.backgroundDark
+        widgetColors.setTint(remoteViews, R.id.background, R.color.white, background)
+        widgetColors.setTint(remoteViews, R.id.toolbar, R.color.backgroundLight, background)
+        widgetColors.setText(remoteViews, R.id.title, R.color.textPrimary, R.color.textPrimaryDark)
 
         // Set adapter for conversations
         val intent = Intent(context, WidgetService::class.java)

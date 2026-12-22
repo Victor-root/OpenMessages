@@ -25,6 +25,7 @@ import android.text.SpannableStringBuilder
 import android.view.View
 import android.widget.RemoteViews
 import android.widget.RemoteViewsService
+import androidx.annotation.IdRes
 import androidx.core.text.bold
 import androidx.core.text.buildSpannedString
 import androidx.core.text.italic
@@ -35,7 +36,6 @@ import io.openmessages.R
 import io.openmessages.common.util.Colors
 import io.openmessages.common.util.DateFormatter
 import io.openmessages.common.util.extensions.dpToPx
-import io.openmessages.common.util.extensions.getColorCompat
 import io.openmessages.common.util.extensions.localiseSnippet
 import io.openmessages.common.widget.initialsOf
 import io.openmessages.injection.appComponent
@@ -59,20 +59,13 @@ class WidgetAdapter(intent: Intent) : RemoteViewsService.RemoteViewsFactory {
     @Inject lateinit var conversationRepo: ConversationRepository
     @Inject lateinit var dateFormatter: DateFormatter
     @Inject lateinit var prefs: Preferences
+    @Inject lateinit var widgetColors: WidgetColors
 
     private val appWidgetId = intent.getIntExtra(AppWidgetManager.EXTRA_APPWIDGET_ID,
             AppWidgetManager.INVALID_APPWIDGET_ID)
     private val smallWidget = intent.getBooleanExtra("small_widget", false)
     private var conversations: List<Conversation> = listOf()
     private val appWidgetManager by lazy { AppWidgetManager.getInstance(context) }
-
-    private val night get() = prefs.night.get()
-    private val textPrimary
-        get() = context.getColorCompat(if (night) R.color.textPrimaryDark else R.color.textPrimary)
-    private val textSecondary
-        get() = context.getColorCompat(if (night) R.color.textSecondaryDark else R.color.textSecondary)
-    private val textTertiary
-        get() = context.getColorCompat(if (night) R.color.textTertiaryDark else R.color.textTertiary)
 
     override fun onCreate() {
         appComponent.inject(this)
@@ -130,14 +123,14 @@ class WidgetAdapter(intent: Intent) : RemoteViewsService.RemoteViewsFactory {
         }
 
         // Name
-        remoteViews.setTextColor(R.id.name, textPrimary)
+        widgetColors.setText(remoteViews, R.id.name, R.color.textPrimary, R.color.textPrimaryDark)
         remoteViews.setTextViewText(R.id.name, boldText(buildSpannedString {
             append(displayNames.of(conversation))
         }, conversation.unread))
 
         // Date
         val timestamp = conversation.date.takeIf { it > 0 }?.let(dateFormatter::getConversationTimestamp)
-        remoteViews.setTextColor(R.id.date, if (conversation.unread) textPrimary else textTertiary)
+        setDetailColor(remoteViews, R.id.date, conversation.unread)
         remoteViews.setTextViewText(R.id.date, boldText(timestamp, conversation.unread))
 
         // Snippet
@@ -151,9 +144,9 @@ class WidgetAdapter(intent: Intent) : RemoteViewsService.RemoteViewsFactory {
             conversation.me -> context.getString(R.string.main_sender_you, localSnippet)
             else -> localSnippet
         }
-        remoteViews.setTextColor(R.id.snippet, if (conversation.unread) textPrimary else textTertiary)
-        remoteViews.setTextViewText(R.id.snippet, boldText(snippet, conversation.unread))
-        remoteViews.setTextViewText(R.id.snippet, italicText(snippet, conversation.draft.isNotEmpty()))
+        setDetailColor(remoteViews, R.id.snippet, conversation.unread)
+        remoteViews.setTextViewText(R.id.snippet,
+            italicText(boldText(snippet, conversation.unread), conversation.draft.isNotEmpty()))
 
         // set fill-in intent to be used for current item
         remoteViews.setOnClickFillInIntent(
@@ -166,9 +159,13 @@ class WidgetAdapter(intent: Intent) : RemoteViewsService.RemoteViewsFactory {
         return remoteViews
     }
 
+    private fun setDetailColor(remoteViews: RemoteViews, @IdRes viewId: Int, unread: Boolean) =
+        if (unread) widgetColors.setText(remoteViews, viewId, R.color.textPrimary, R.color.textPrimaryDark)
+        else widgetColors.setText(remoteViews, viewId, R.color.textTertiary, R.color.textTertiaryDark)
+
     private fun getOverflowView(): RemoteViews {
         val view = RemoteViews(context.packageName, R.layout.widget_loading)
-        view.setTextColor(R.id.loadingText, textSecondary)
+        widgetColors.setText(view, R.id.loadingText, R.color.textSecondary, R.color.textSecondaryDark)
         view.setTextViewText(R.id.loadingText, context.getString(R.string.widget_more))
         view.setOnClickFillInIntent(
             R.id.loadingText,
@@ -184,8 +181,8 @@ class WidgetAdapter(intent: Intent) : RemoteViewsService.RemoteViewsFactory {
         else -> text
     }
 
-    private fun italicText(text: CharSequence?, shouldBold: Boolean): CharSequence? = when {
-        shouldBold -> SpannableStringBuilder()
+    private fun italicText(text: CharSequence?, shouldItalicise: Boolean): CharSequence? = when {
+        shouldItalicise -> SpannableStringBuilder()
         .italic { append(text) }
         else -> text
     }

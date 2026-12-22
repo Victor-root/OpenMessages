@@ -65,6 +65,8 @@ class WidgetManagerImpl @Inject constructor(private val context: Context, prefs:
                 )
             )
 
+        if (ids.isEmpty()) return
+
         val intent = Intent().putExtra(AppWidgetManager.EXTRA_APPWIDGET_IDS, ids)
 
         BroadcastUtils.sendExplicitBroadcast(context, intent, AppWidgetManager.ACTION_APPWIDGET_UPDATE)
