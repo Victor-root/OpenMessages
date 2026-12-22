@@ -323,7 +323,15 @@ open class MessageRepositoryImpl @Inject constructor(
 
         dao.markLastMessagesUnread(threadIds)
 
-        return telephonyMarkSeenRead(null, false, threadIds)
+        // Only the last message, as above: marking the whole conversation unread in the system's
+        // messages would have the next sync count every one of them
+        return dao.getLastMessages(threadIds).sumOf { message ->
+            tryOrNull(true) {
+                context.contentResolver.update(
+                    message.getUri(), contentValuesOf(Sms.READ to 0), null, null
+                )
+            } ?: 0
+        }
     }
 
     private fun syncProviderMessage(uri: Uri, sendAsGroup: Boolean): Message? {

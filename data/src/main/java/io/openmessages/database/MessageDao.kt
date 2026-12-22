@@ -272,6 +272,13 @@ abstract class MessageDao {
         threadIds.chunked(MAX_IN_LIST).forEach(::markLastMessagesUnreadIn)
     }
 
+    @Query("SELECT * FROM message WHERE id IN (SELECT lastMessageId FROM conversation WHERE id IN (:threadIds))")
+    protected abstract fun getLastMessagesIn(threadIds: List<Long>): List<Message>
+
+    /** The last message of each of these conversations */
+    open fun getLastMessages(threadIds: Collection<Long>): List<Message> =
+        threadIds.chunked(MAX_IN_LIST).flatMap(::getLastMessagesIn)
+
     @Query("UPDATE message SET date = :date WHERE id = :id")
     abstract fun setDate(id: Long, date: Long)
 
