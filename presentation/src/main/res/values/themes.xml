@@ -91,10 +91,18 @@
         <item name="buttonBarButtonStyle">@style/AlertDialogButton</item>
     </style>
 
-    <!-- Buttons in sentence case, as the app's own dialogs and Material 3 -->
+    <!-- Added to a screen's theme unless the system font is preferred: gives what the app does not
+         draw itself, such as alert dialogs and menus, the font of everything else -->
+    <style name="ThemeOverlay.OpenMessages.Lato" parent="">
+        <item name="android:fontFamily">@font/lato</item>
+        <item name="fontFamily">@font/lato</item>
+    </style>
+
+    <!-- Buttons in sentence case and bold, as the app's own dialogs and Material 3 -->
     <style name="AlertDialogButton" parent="Widget.AppCompat.Button.ButtonBar.AlertDialog">
         <item name="textAllCaps">false</item>
         <item name="android:textAllCaps">false</item>
+        <item name="android:textStyle">bold</item>
     </style>
 
     <style name="PopupTheme" parent="ThemeOverlay.AppCompat.Light">

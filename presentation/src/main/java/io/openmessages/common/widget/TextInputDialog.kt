@@ -26,6 +26,7 @@ import androidx.annotation.StringRes
 import androidx.appcompat.app.AlertDialog
 import androidx.core.view.isVisible
 import io.openmessages.common.util.Colors
+import io.openmessages.common.util.extensions.hideKeyboard
 import io.openmessages.common.util.extensions.keepAboveKeyboard
 import io.openmessages.common.util.extensions.outlinedFieldBackground
 import io.openmessages.common.util.extensions.styleDialogActions
@@ -71,6 +72,12 @@ class TextInputDialog(
         layout.field.setSelection(layout.field.length())
         window?.setSoftInputMode(WindowManager.LayoutParams.SOFT_INPUT_STATE_ALWAYS_VISIBLE)
         keepAboveKeyboard()
+    }
+
+    override fun dismiss() {
+        // Over another dialog, the keyboard would stay up with nothing left to type in
+        layout.field.hideKeyboard()
+        super.dismiss()
     }
 
     /** The field typed in, for what watches it as it changes */

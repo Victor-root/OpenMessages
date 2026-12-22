@@ -19,6 +19,7 @@
 package io.openmessages.common.base
 
 import android.app.ActivityManager
+import android.content.Context
 import android.graphics.Bitmap
 import android.graphics.drawable.ColorDrawable
 import android.os.Build
@@ -124,6 +125,10 @@ abstract class ThemedActivity : BaseActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         setTheme(getActivityThemeRes(prefs.black.get()))
         super.onCreate(savedInstanceState)
+
+        if (!prefs.systemFont.get()) {
+            (this as Context).theme.applyStyle(R.style.ThemeOverlay_OpenMessages_Lato, true)
+        }
 
         // When certain preferences change, we need to recreate the activity. Screens that want to
         // rebuild on a theme-color change (e.g. settings, whose AppSwitch thumbs and themed category
