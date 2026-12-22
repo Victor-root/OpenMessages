@@ -274,10 +274,12 @@ class Navigator @Inject constructor(
         startActivityExternal(intent)
     }
 
-    fun showInvite() {
+    fun showInvite() = shareText("https://github.com/victor-root/openmessages/releases/latest")
+
+    fun shareText(text: String) {
         Intent(Intent.ACTION_SEND)
                 .setType("text/plain")
-                .putExtra(Intent.EXTRA_TEXT, "https://github.com/victor-root/openmessages/releases/latest")
+                .putExtra(Intent.EXTRA_TEXT, text)
                 .let { Intent.createChooser(it, null) }
                 .let(::startActivityExternal)
     }

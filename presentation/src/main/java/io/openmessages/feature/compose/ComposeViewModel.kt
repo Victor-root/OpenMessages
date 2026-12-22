@@ -621,53 +621,8 @@ class ComposeViewModel @Inject constructor(
             .withLatestFrom(view.messagesSelectedIntent, messages) { _, messageIds, messages ->
                 messages.withIds(messageIds)
             }
-            .mapNotNull { selectedMessages ->
-                val filename = "$SAVED_MESSAGE_TEXT_FILE_PREFIX${
-                    SimpleDateFormat(
-                        "yyyy-MM-dd-HH-mm-ss",
-                        Locale.getDefault()
-                    ).format(System.currentTimeMillis())}.txt"
-
-                val mimeType = ContentType.TEXT_PLAIN
-
-                // save all messages text to a file in cache
-                val (uri, e) = FileUtils.createAndWrite(
-                        context,
-                        FileUtils.Location.Cache,
-                        filename,
-                        mimeType,
-                        selectedMessages.getText().toByteArray()
-                    )
-
-                if (e is Exception)
-                    Pair(filename, e)
-                else {
-                    // share file from cache
-                    navigator.viewFile(
-                        FileProvider.getUriForFile(
-                            context,
-                            "${context.packageName}.messagesText",
-                            uri.toFile()
-                        ),
-                        mimeType
-                    )
-
-                    Pair(filename, null)
-                }
-            }
+            .doOnNext { selectedMessages -> shareText(selectedMessages.getText()) }
             .observeOn(AndroidSchedulers.mainThread())
-            .map { (filename, e) ->
-                if (e is Exception)
-                    Toast.makeText(
-                        context,
-                        context.getString(R.string.messages_text_share_file_error),
-                        Toast.LENGTH_LONG
-                    ).show().also {
-                        Timber.e(e, "Error writing to messages text cache file")
-                    }
-                else
-                    Timber.d("Created and shared messages text file: $filename")
-            }
             .autoDispose(view.scope())
             .subscribe { view.clearSelection() }
 
@@ -1579,6 +1534,35 @@ class ComposeViewModel @Inject constructor(
     }
 
     /**
+     * Shares [text] as it is, or as a file when it is too long for one app to hand to another
+     */
+    private fun shareText(text: String) {
+        if (text.length <= MAX_SHARED_TEXT_LENGTH) {
+            navigator.shareText(text)
+            return
+        }
+
+        val date = SimpleDateFormat("yyyy-MM-dd-HH-mm-ss", Locale.getDefault()).format(System.currentTimeMillis())
+        val (uri, e) = FileUtils.createAndWrite(
+            context,
+            FileUtils.Location.Cache,
+            "$SAVED_MESSAGE_TEXT_FILE_PREFIX$date.txt",
+            ContentType.TEXT_PLAIN,
+            text.toByteArray()
+        )
+
+        if (e is Exception) {
+            Timber.e(e, "Error writing to messages text cache file")
+            context.makeToast(R.string.messages_text_share_file_error, Toast.LENGTH_LONG)
+        } else {
+            navigator.shareFile(
+                FileProvider.getUriForFile(context, "${context.packageName}.messagesText", uri.toFile()),
+                ContentType.TEXT_PLAIN
+            )
+        }
+    }
+
+    /**
      * The messages with these ids, in the order of the conversation
      */
     private fun List<Message>.withIds(ids: Collection<Long>): List<Message> {
@@ -1594,6 +1578,9 @@ class ComposeViewModel @Inject constructor(
     companion object {
         /** Messages loaded at a time: several screens of them, and cheap to read again on every change */
         private const val MESSAGE_PAGE = 200
+
+        /** Well under the megabyte Android lets one app hand to another at once */
+        private const val MAX_SHARED_TEXT_LENGTH = 100_000
     }
 
 }

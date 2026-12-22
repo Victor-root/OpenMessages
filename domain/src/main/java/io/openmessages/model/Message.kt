@@ -132,16 +132,8 @@ data class Message(
         return getCleansedSubject().joinTo(messageText, "\n")
     }
 
-    // returns a boolean indicating if message has any text parts that are not whitespace only
-    fun hasNonWhitespaceText(): Boolean {
-        return when {
-            isSms() -> body.isNotBlank()
-            else -> parts
-                .filter { it.type.lowercase() == "text/plain" }
-                .mapNotNull { it.text }
-                .any { it.isNotBlank() }
-        }
-    }
+    /** Whether the message has any text to copy or share, its subject included */
+    fun hasNonWhitespaceText(): Boolean = getText().isNotBlank()
 
     /**
      * Returns the text that should be displayed when a preview of the message
