@@ -273,6 +273,7 @@
     <string name="info_delete">Șterge conversația</string>
     <string name="gallery_error">Nu s-a putut încărca fișierul media</string>
     <string name="gallery_toast_saved">Salvat în galerie</string>
+    <string name="save_toast_downloads">Salvat în Descărcări</string>
     <string name="backup_title">Copie de rezervă și restaurare</string>
     <string name="backup_backing_up">Se creează copie de rezervă pentru mesaje</string>
     <string name="backup_failed_title">Copia de rezervă a eșuat</string>

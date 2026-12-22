@@ -266,6 +266,7 @@
     <string name="info_delete">আলাপ মুছে ফেলো</string>
     <string name="gallery_error">মিডিয়া লোড করা যায়নি</string>
     <string name="gallery_toast_saved">গ্যালারীতে সেভ করুন</string>
+    <string name="save_toast_downloads">ডাউনলোডে সেভ করা হয়েছে</string>
     <string name="backup_title">ব্যাকআপ ও পুনরুদ্ধার</string>
     <string name="backup_backing_up">মেসেজ ব্যাকআপ হচ্ছে </string>
     <string name="backup_failed_title">ব্যাকআপ ব্যর্থ হয়েছে</string>

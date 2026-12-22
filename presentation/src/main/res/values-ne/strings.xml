@@ -266,6 +266,7 @@
     <string name="info_delete">कुराकानी मेटाउनुहोस्</string>
     <string name="gallery_error">मिडिया लोड गर्न सकिएन</string>
     <string name="gallery_toast_saved">ग्यालेरीमा सुरक्षित भयो</string>
+    <string name="save_toast_downloads">डाउनलोडमा सुरक्षित भयो</string>
     <string name="backup_title">ब्याकअप र पुनर्स्थापना</string>
     <string name="backup_backing_up">सन्देशहरूको ब्याकअप हुँदै</string>
     <string name="backup_failed_title">ब्याकअप असफल भयो</string>

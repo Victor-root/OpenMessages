@@ -280,6 +280,7 @@
     <string name="info_delete">Ištrinti pokalbį</string>
     <string name="gallery_error">Nepavyko įkelti medijos</string>
     <string name="gallery_toast_saved">Išsaugota galerijoje</string>
+    <string name="save_toast_downloads">Išsaugota atsisiuntimuose</string>
     <string name="backup_title">Atsarginė kopija ir atkūrimas</string>
     <string name="backup_backing_up">Kuriama žinučių atsarginė kopija</string>
     <string name="backup_failed_title">Atsarginė kopija nepavyko</string>

@@ -196,6 +196,7 @@
     <string name="info_delete">Unterhaltung löschen</string>
     <string name="gallery_error">Mediendatei konnte nicht geladen werden</string>
     <string name="gallery_toast_saved">In der Galerie gespeichert</string>
+    <string name="save_toast_downloads">In Downloads gespeichert</string>
     <string name="backup_title">Sichern und Wiederherstellen</string>
     <string name="backup_backing_up">Sichere Nachrichten</string>
     <string name="backup_failed_title">Sicherung fehlgeschlagen</string>

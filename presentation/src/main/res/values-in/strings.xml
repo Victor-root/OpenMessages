@@ -259,6 +259,7 @@
     <string name="info_delete">Hapus percakapan</string>
     <string name="gallery_error">Tidak bisa memuat media</string>
     <string name="gallery_toast_saved">Disimpan ke galeri</string>
+    <string name="save_toast_downloads">Disimpan ke Download</string>
     <string name="backup_title">Cadangan dan pemulihan</string>
     <string name="backup_backing_up">Mencadangankan pesan</string>
     <string name="backup_failed_title">Pencadangan gagal</string>

@@ -204,6 +204,7 @@
     <string name="info_delete">Smazat konverzaci</string>
     <string name="gallery_error">Soubor nelze načíst</string>
     <string name="gallery_toast_saved">Uloženo do galerie</string>
+    <string name="save_toast_downloads">Uloženo do stažených souborů</string>
     <string name="backup_title">Záloha a obnovení</string>
     <string name="backup_backing_up">Zálohování zpráv</string>
     <string name="backup_failed_title">Zálohování se nezdařilo</string>

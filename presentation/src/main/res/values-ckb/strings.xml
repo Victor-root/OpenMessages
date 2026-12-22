@@ -248,6 +248,7 @@
     <string name="info_delete">سڕینەوەی گفتوگۆ</string>
     <string name="gallery_error">نەتوانرا میدیا باربکرێت</string>
     <string name="gallery_toast_saved">لە گەلەری پاشەکەوت کرا</string>
+    <string name="save_toast_downloads">لە داگرتنەکان پاشەکەوت کرا</string>
     <string name="backup_title">باکئەپ و گەڕاندنەوە</string>
     <string name="backup_backing_up">باکئەپکردنی نامەکان</string>
     <string name="backup_failed_title">باکئەپ سەرکەوتوو نەبوو</string>

@@ -256,6 +256,7 @@
     <string name="info_delete">会話を削除</string>
     <string name="gallery_error">メディアを読み込めませんでした</string>
     <string name="gallery_toast_saved">ギャラリーに保存</string>
+    <string name="save_toast_downloads">ダウンロードに保存しました</string>
     <string name="backup_title">バックアップと復元</string>
     <string name="backup_backing_up">メッセージをバックアップしています</string>
     <string name="backup_failed_title">バックアップに失敗しました</string>

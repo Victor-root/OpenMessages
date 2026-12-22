@@ -74,6 +74,7 @@ import io.reactivex.rxjava3.core.Observable
 import io.reactivex.rxjava3.subjects.BehaviorSubject
 import io.reactivex.rxjava3.subjects.Subject
 import timber.log.Timber
+import java.io.File
 import java.security.MessageDigest
 import java.util.concurrent.TimeUnit
 import javax.inject.Inject
@@ -169,12 +170,16 @@ open class MessageRepositoryImpl @Inject constructor(
     override fun savePart(id: Long): Uri? {
         val part = getPart(id) ?: return null
 
-        val extension = MimeTypeMap.getSingleton().getExtensionFromMimeType(part.type)
-            ?: return null
-        // fileDateAndTime is divided by 1000 in order to remove the extra 0's after date and time
-        // This way the file name isn't so long.
-        val fileDateAndTime = part.messages.firstOrNull()?.date?.div(1000)
-        val fileName = "OpenMessages_${part.type.split("/").last()}_$fileDateAndTime.$extension"
+        val fileName = if (part.isImage() || part.isVideo()) {
+            val subtype = part.type.substringAfterLast('/')
+            val extension = MimeTypeMap.getSingleton().getExtensionFromMimeType(part.type) ?: subtype
+            // fileDateAndTime is divided by 1000 in order to remove the extra 0's after date and time
+            // This way the file name isn't so long.
+            val fileDateAndTime = part.messages.firstOrNull()?.date?.div(1000)
+            "OpenMessages_${subtype}_$fileDateAndTime.$extension"
+        } else {
+            File(part.getBestFilename()).name
+        }
 
         val values = contentValuesOf(
             MediaStore.MediaColumns.DISPLAY_NAME to fileName,

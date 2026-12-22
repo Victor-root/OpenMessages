@@ -96,11 +96,14 @@ import io.openmessages.common.util.extensions.setTint
 import io.openmessages.common.util.extensions.setVisible
 import io.openmessages.common.util.extensions.showKeyboard
 import io.openmessages.common.util.extensions.themeButtons
+import io.openmessages.common.widget.ContextMenuRecyclerView
 import io.openmessages.common.widget.MicInputCloudView
 import io.openmessages.common.widget.TextInputDialog
 import io.openmessages.databinding.ConversationMenuBinding
 import io.openmessages.databinding.ConversationRecipientListItemBinding
 import io.openmessages.extensions.mapNotNull
+import io.openmessages.extensions.isImage
+import io.openmessages.extensions.isVideo
 import io.openmessages.feature.blocking.BlockingDialog
 import io.openmessages.feature.compose.editing.ChipsAdapter
 import io.openmessages.feature.contacts.ContactsActivity
@@ -109,6 +112,7 @@ import io.openmessages.feature.templates.TemplatesActivity
 import io.openmessages.manager.MediaRecorderManager
 import io.openmessages.model.Attachment
 import io.openmessages.model.Conversation
+import io.openmessages.model.MmsPart
 import io.openmessages.model.Recipient
 import io.openmessages.databinding.ComposeActivityBinding
 import io.openmessages.databinding.ComposeAttachSheetBinding
@@ -1221,6 +1225,12 @@ class ComposeActivity : ThemedActivity(), ComposeView {
     ) {
         super.onCreateContextMenu(menu, v, menuInfo)
         menuInflater.inflate(R.menu.mms_part_menu, menu)
+
+        // Only pictures and videos go to the gallery
+        val part = (menuInfo as? ContextMenuRecyclerView.ContextMenuInfo<*, *>)?.viewHolderValue as? MmsPart
+        if (part != null && !part.isImage() && !part.isVideo()) {
+            menu?.findItem(R.id.save)?.setTitle(R.string.button_save)
+        }
     }
 
     override fun onContextItemSelected(item: MenuItem): Boolean {

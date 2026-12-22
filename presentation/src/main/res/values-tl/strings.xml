@@ -266,6 +266,7 @@
     <string name="info_delete">Burahin ang usapan</string>
     <string name="gallery_error">Hindi ma-load ang media</string>
     <string name="gallery_toast_saved">Na-save sa gallery</string>
+    <string name="save_toast_downloads">Na-save sa Downloads</string>
     <string name="backup_title">Backup at restore</string>
     <string name="backup_backing_up">Bina-backup ang mga mensahe</string>
     <string name="backup_failed_title">Nabigo ang backup</string>

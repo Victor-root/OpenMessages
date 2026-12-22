@@ -252,6 +252,7 @@
     <string name="blocking_unblock_title">Премахване на забраната</string>
     <string name="info_delete">Премахване на разговора</string>
     <string name="gallery_toast_saved">Запазено в галерията</string>
+    <string name="save_toast_downloads">Запазено в „Изтегляния“</string>
     <string name="backup_title">Резервно копие и възстановяване</string>
     <string name="backup_backing_up">Резервно копие на съобщенията</string>
     <string name="backup_failed_title">Неуспешно резервно копие</string>

@@ -718,7 +718,10 @@ class ComposeViewModel @Inject constructor(
             .subscribe { item ->
                 item.mmsPart?.let { part ->
                     saveImage.execute(part.id) {
-                        context.makeToast(R.string.gallery_toast_saved)
+                        context.makeToast(
+                            if (part.isImage() || part.isVideo()) R.string.gallery_toast_saved
+                            else R.string.save_toast_downloads
+                        )
                     }
                 }
             }

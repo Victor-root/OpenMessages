@@ -196,6 +196,7 @@
     <string name="info_delete">Yazışmayı sil</string>
     <string name="gallery_error">Medya yüklenemedi</string>
     <string name="gallery_toast_saved">Galeriye kaydedildi</string>
+    <string name="save_toast_downloads">İndirilenler klasörüne kaydedildi</string>
     <string name="backup_title">Yedekleme ve geri yükleme</string>
     <string name="backup_backing_up">İletileri yedekleme</string>
     <string name="backup_failed_title">Yedekleme başarısız</string>

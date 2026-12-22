@@ -279,6 +279,7 @@
     <string name="info_delete">מחק התכתבות</string>
     <string name="gallery_error">לא ניתן לטעון מדיה</string>
     <string name="gallery_toast_saved">נשמר לגלריה</string>
+    <string name="save_toast_downloads">נשמר בהורדות</string>
     <string name="backup_title">גיבוי ושחזור</string>
     <string name="backup_backing_up">מגבה הודעות</string>
     <string name="backup_failed_title">הגיבוי נכשל</string>

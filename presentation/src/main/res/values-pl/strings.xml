@@ -247,6 +247,7 @@
     <string name="info_delete">Usuń rozmowę</string>
     <string name="gallery_error">Nie można wczytać multimediów</string>
     <string name="gallery_toast_saved">Zapisano w galerii</string>
+    <string name="save_toast_downloads">Zapisano w pobranych</string>
     <string name="backup_title">Kopia zapasowa i przywracanie</string>
     <string name="backup_backing_up">Tworzenie kopii zapasowej wiadomości</string>
     <string name="backup_failed_title">Kopia zapasowa nie powiodła się</string>

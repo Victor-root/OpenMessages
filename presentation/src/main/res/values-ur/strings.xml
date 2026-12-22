@@ -266,6 +266,7 @@
     <string name="info_delete">گفتگو حذف کریں</string>
     <string name="gallery_error">میڈیا لوڈ نہیں ہو سکا</string>
     <string name="gallery_toast_saved">گیلری میں محفوظ ہو گیا</string>
+    <string name="save_toast_downloads">ڈاؤن لوڈز میں محفوظ ہو گیا</string>
     <string name="backup_title">بیک اپ اور بحالی</string>
     <string name="backup_backing_up">پیغامات کا بیک اپ ہو رہا ہے</string>
     <string name="backup_failed_title">بیک اپ ناکام</string>

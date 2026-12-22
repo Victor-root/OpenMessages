@@ -198,6 +198,7 @@
     <string name="info_delete">Eliminar conversa</string>
     <string name="gallery_error">Não foi possível carregar os dados</string>
     <string name="gallery_toast_saved">Guardada na galeria</string>
+    <string name="save_toast_downloads">Guardado em Transferências</string>
     <string name="backup_title">Backup e restauro</string>
     <string name="backup_backing_up">A criar backup</string>
     <string name="backup_failed_title">Falha no backup</string>

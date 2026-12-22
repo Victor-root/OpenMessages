@@ -207,6 +207,7 @@
     <string name="info_delete">Elimina la conversazione</string>
     <string name="gallery_error">Impossibile caricare il supporto</string>
     <string name="gallery_toast_saved">Salvato nella galleria</string>
+    <string name="save_toast_downloads">Salvato nei download</string>
     <string name="backup_title">Backup e ripristino</string>
     <string name="backup_backing_up">Backup dei messaggi</string>
     <string name="backup_failed_title">Backup non riuscito</string>

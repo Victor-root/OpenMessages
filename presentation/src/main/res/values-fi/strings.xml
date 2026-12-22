@@ -266,6 +266,7 @@
     <string name="info_delete">Poista keskustelu</string>
     <string name="gallery_error">Mediaa ei voitu ladata</string>
     <string name="gallery_toast_saved">Tallennettu galleriaan</string>
+    <string name="save_toast_downloads">Tallennettu latauksiin</string>
     <string name="backup_title">Varmuuskopioi ja palauta</string>
     <string name="backup_backing_up">Viestejä varmuuskopioidaan</string>
     <string name="backup_failed_title">Varmuuskopiointi epäonnistui</string>

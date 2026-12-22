@@ -212,6 +212,7 @@
     <string name="info_delete">حذف المحادثة</string>
     <string name="gallery_error">تعذر تحميل الوسائط</string>
     <string name="gallery_toast_saved">تم الحفظ في المعرض</string>
+    <string name="save_toast_downloads">تم الحفظ في التنزيلات</string>
     <string name="backup_title">النسخ الاحتياطي والاستعادة</string>
     <string name="backup_backing_up">النسخ الاحتياطي للرسائل</string>
     <string name="backup_failed_title">فشل النسخ الاحتياطي</string>

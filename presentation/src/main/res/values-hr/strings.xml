@@ -273,6 +273,7 @@
     <string name="info_delete">Izbriši razgovor</string>
     <string name="gallery_error">Nije moguće učitati medijske datoteke</string>
     <string name="gallery_toast_saved">Spremljeno u galeriju</string>
+    <string name="save_toast_downloads">Spremljeno u preuzimanja</string>
     <string name="backup_title">Sigurnosno kopiranje i vraćanje</string>
     <string name="backup_backing_up">Sigurnosno kopiranje poruka</string>
     <string name="backup_failed_title">Sigurnosno kopiranje nije uspjelo</string>

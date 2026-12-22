@@ -232,6 +232,7 @@
     <string name="info_delete">删除对话</string>
     <string name="gallery_error">无法加载媒体</string>
     <string name="gallery_toast_saved">保存到图库</string>
+    <string name="save_toast_downloads">已保存到下载</string>
     <string name="backup_title">备份和还原</string>
     <string name="backup_backing_up">正在备份消息</string>
     <string name="backup_failed_title">备份失败</string>

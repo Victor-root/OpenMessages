@@ -259,6 +259,7 @@
     <string name="info_delete">Supprimer la conversation</string>
     <string name="gallery_error">Impossible de charger le média</string>
     <string name="gallery_toast_saved">Enregistré dans la galerie</string>
+    <string name="save_toast_downloads">Enregistré dans Téléchargements</string>
     <string name="backup_title">Sauvegarde et restauration</string>
     <string name="backup_backing_up">Sauvegarde des messages</string>
     <string name="backup_failed_title">Échec de la sauvegarde</string>

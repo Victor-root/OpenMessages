@@ -266,6 +266,7 @@
     <string name="info_delete">Διαγραφή συζήτησης</string>
     <string name="gallery_error">Αδυναμία φόρτωσης μέσων</string>
     <string name="gallery_toast_saved">Αποθηκεύτηκε στη συλλογή</string>
+    <string name="save_toast_downloads">Αποθηκεύτηκε στις λήψεις</string>
     <string name="backup_title">Αντίγραφα ασφαλείας και επαναφορά</string>
     <string name="backup_backing_up">Δημιουργία αντιγράφου ασφαλείας μηνυμάτων</string>
     <string name="backup_failed_title">Η δημιουργία αντιγράφου ασφαλείας απέτυχε</string>

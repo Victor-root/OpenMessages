@@ -196,6 +196,7 @@
     <string name="info_delete">Slett samtale</string>
     <string name="gallery_error">Media kunne ikke lastes</string>
     <string name="gallery_toast_saved">Lagret i galleriet</string>
+    <string name="save_toast_downloads">Lagret i nedlastinger</string>
     <string name="backup_title">Sikret</string>
     <string name="backup_backing_up">Sikkerhetskopierer meldinger</string>
     <string name="backup_failed_title">Sikkerhetskopieringen mislyktes</string>

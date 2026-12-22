@@ -204,6 +204,7 @@
     <string name="info_delete">ستُردن گفتگو</string>
     <string name="gallery_error">نمی‌توان رسانه را بارگذاری کرد</string>
     <string name="gallery_toast_saved">در نگارستان سِتَنجیده شد</string>
+    <string name="save_toast_downloads">در بارگیری‌ها ذخیره شد</string>
     <string name="backup_title">پشتیبان‌گیری و بازیابی</string>
     <string name="backup_backing_up">پشتیبان‌گیری از پیام‌ها</string>
     <string name="backup_failed_title">پشتیبان‌گیری ناکام ماند</string>

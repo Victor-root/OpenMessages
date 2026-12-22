@@ -259,6 +259,7 @@
     <string name="info_delete">刪除對話</string>
     <string name="gallery_error">無法載入媒體</string>
     <string name="gallery_toast_saved">保存到圖庫</string>
+    <string name="save_toast_downloads">已儲存至下載項目</string>
     <string name="backup_title">備份和還原</string>
     <string name="backup_backing_up">正在備份訊息</string>
     <string name="backup_failed_title">備份失敗</string>

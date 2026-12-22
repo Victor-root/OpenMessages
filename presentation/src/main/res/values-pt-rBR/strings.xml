@@ -272,6 +272,7 @@
     <string name="info_delete">Excluir conversa</string>
     <string name="gallery_error">Não foi possível carregar a mídia</string>
     <string name="gallery_toast_saved">Salvo na galeria</string>
+    <string name="save_toast_downloads">Salvo em Downloads</string>
     <string name="backup_title">Backup e recuperação</string>
     <string name="backup_backing_up">Fazendo backup de mensagens</string>
     <string name="backup_failed_title">Falha no backup</string>

@@ -280,6 +280,7 @@
     <string name="info_delete">Sguab às an còmhradh</string>
     <string name="gallery_error">Cha b’ urrainn dhuinn am meadhan a luchdadh</string>
     <string name="gallery_toast_saved">Chaidh a shàbhaladh sa ghailearaidh</string>
+    <string name="save_toast_downloads">Chaidh a shàbhaladh sna luchdaidhean a-nuas</string>
     <string name="backup_title">Lethbhreac-glèidhidh is aiseag</string>
     <string name="backup_backing_up">A’ dèanamh lethbhreac-glèidhidh de na teachdaireachdan</string>
     <string name="backup_failed_title">Dh’fhàillig an lethbhreac-glèidhidh</string>

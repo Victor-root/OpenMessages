@@ -273,6 +273,7 @@
     <string name="info_delete">Обриши разговор</string>
     <string name="gallery_error">Неуспешно учитавање</string>
     <string name="gallery_toast_saved">Сачувано у галерију</string>
+    <string name="save_toast_downloads">Сачувано у преузимањима</string>
     <string name="backup_title">Резервнe копијe</string>
     <string name="backup_backing_up">Правим копију</string>
     <string name="backup_failed_title">Резервна копија није успела</string>

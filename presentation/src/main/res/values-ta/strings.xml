@@ -266,6 +266,7 @@
     <string name="info_delete">உரையாடலை அழி</string>
     <string name="gallery_error">ஊடகத்தை ஏற்ற முடியவில்லை</string>
     <string name="gallery_toast_saved">காட்சி கூடத்தில் சேமிக்கப்பட்டது</string>
+    <string name="save_toast_downloads">பதிவிறக்கங்களில் சேமிக்கப்பட்டது</string>
     <string name="backup_title">காப்பு மற்றும் மீட்பு</string>
     <string name="backup_backing_up">செய்திகளைக் காப்புப் பிரதி எடுக்கிறது</string>
     <string name="backup_failed_title">காப்புப்பிரதி தோல்வியடைந்தது</string>

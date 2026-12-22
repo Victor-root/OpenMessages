@@ -197,6 +197,7 @@
     <string name="info_delete">Borrar conversación</string>
     <string name="gallery_error">No se pudo cargar el medio</string>
     <string name="gallery_toast_saved">Guardado en Galería</string>
+    <string name="save_toast_downloads">Guardado en Descargas</string>
     <string name="backup_title">Copia de seguridad y restauración</string>
     <string name="backup_backing_up">Respaldando mensajes</string>
     <string name="backup_failed_title">Error en la copia de seguridad</string>

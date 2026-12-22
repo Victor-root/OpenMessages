@@ -259,6 +259,7 @@
     <string name="info_delete">ลบการสนทนา</string>
     <string name="gallery_error">โหลดสื่อไม่ได้</string>
     <string name="gallery_toast_saved">บันทึกรูปภาพแล้ว</string>
+    <string name="save_toast_downloads">บันทึกไว้ในดาวน์โหลดแล้ว</string>
     <string name="backup_title">สำรองและกู้คืนข้อมูล</string>
     <string name="backup_backing_up">กำลังสำรองข้อความ</string>
     <string name="backup_failed_title">สำรองข้อมูลไม่สำเร็จ</string>

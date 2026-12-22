@@ -266,6 +266,7 @@
     <string name="info_delete">Slet samtale</string>
     <string name="gallery_error">Kunne ikke indlæse medier</string>
     <string name="gallery_toast_saved">Gemt til galleri</string>
+    <string name="save_toast_downloads">Gemt i Downloads</string>
     <string name="backup_title">Sikkerhedskopiering og gendannelse</string>
     <string name="backup_backing_up">Sikkerhedskopierer beskeder</string>
     <string name="backup_failed_title">Sikkerhedskopiering mislykkedes</string>

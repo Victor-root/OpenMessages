@@ -196,6 +196,7 @@
     <string name="info_delete">Beszélgetés törlése</string>
     <string name="gallery_error">A média nem érhető el</string>
     <string name="gallery_toast_saved">Mentve a galériába</string>
+    <string name="save_toast_downloads">Mentve a letöltések közé</string>
     <string name="backup_title">Biztonsági mentés és visszaállítás</string>
     <string name="backup_backing_up">Üzenetek mentése</string>
     <string name="backup_failed_title">A biztonsági mentés sikertelen</string>

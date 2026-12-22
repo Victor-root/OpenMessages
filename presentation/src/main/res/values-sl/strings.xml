@@ -280,6 +280,7 @@
     <string name="info_delete">Izbriši pogovor</string>
     <string name="gallery_error">Napaka pri nalaganju večpredstavnosti</string>
     <string name="gallery_toast_saved">Shranjeno v galerijo</string>
+    <string name="save_toast_downloads">Shranjeno v prenose</string>
     <string name="backup_title">Varnostna kopija in obnovitev</string>
     <string name="backup_backing_up">Ustvarjanje varnostne kopije sporočil</string>
     <string name="backup_failed_title">Varnostno kopiranje ni uspelo</string>

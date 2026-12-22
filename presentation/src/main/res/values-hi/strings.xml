@@ -196,6 +196,7 @@
     <string name="info_delete">वार्तालाप मिटाऐं</string>
     <string name="gallery_error">मीडिया लोड नहीं हो सका</string>
     <string name="gallery_toast_saved">गैलरी मैं सेव किया गया है</string>
+    <string name="save_toast_downloads">डाउनलोड में सेव किया गया</string>
     <string name="backup_title">बैकअप और पुनर्स्थापना</string>
     <string name="backup_backing_up">संदेशों का बैकअप लेना</string>
     <string name="backup_failed_title">बैकअप विफल रहा</string>

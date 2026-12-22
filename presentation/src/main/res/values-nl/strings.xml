@@ -208,6 +208,7 @@
     <string name="info_delete">Conversatie verwijderen</string>
     <string name="gallery_error">Kan media niet laden</string>
     <string name="gallery_toast_saved">Opgeslagen in galerij</string>
+    <string name="save_toast_downloads">Opgeslagen in Downloads</string>
     <string name="backup_title">Back-up en herstel</string>
     <string name="backup_backing_up">Back-up van berichten aan het maken</string>
     <string name="backup_failed_title">Back-up mislukt</string>

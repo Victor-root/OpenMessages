@@ -204,6 +204,7 @@
     <string name="info_delete">Видалити бесіду</string>
     <string name="gallery_error">Не вдалося завантажити медіа</string>
     <string name="gallery_toast_saved">Збережено в галереї</string>
+    <string name="save_toast_downloads">Збережено в завантаженнях</string>
     <string name="backup_title">Резервне копіювання</string>
     <string name="backup_backing_up">Резервне копіювання повідомлень</string>
     <string name="backup_failed_title">Помилка резервного копіювання</string>

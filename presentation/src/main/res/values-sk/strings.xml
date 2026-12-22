@@ -280,6 +280,7 @@
     <string name="info_delete">Odstrániť konverzáciu</string>
     <string name="gallery_error">Súbor sa nepodarilo načítať</string>
     <string name="gallery_toast_saved">Uložené do galérie</string>
+    <string name="save_toast_downloads">Uložené do stiahnutých súborov</string>
     <string name="backup_title">Záloha a obnovenie</string>
     <string name="backup_backing_up">Zálohovanie správ</string>
     <string name="backup_failed_title">Zálohovanie zlyhalo</string>

@@ -244,6 +244,7 @@
     <string name="info_delete">Radera konversation</string>
     <string name="gallery_error">Kunde inte ladda mediet</string>
     <string name="gallery_toast_saved">Spara till galleri</string>
+    <string name="save_toast_downloads">Sparat i Hämtade filer</string>
     <string name="backup_title">Säkerhetskopiera och återställ</string>
     <string name="backup_backing_up">Säkerhetskopierar meddelandena</string>
     <string name="backup_failed_title">Säkerhetskopieringen misslyckades</string>
