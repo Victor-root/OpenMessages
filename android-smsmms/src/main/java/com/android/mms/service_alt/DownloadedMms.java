@@ -77,6 +77,11 @@ public final class DownloadedMms {
                 return null;
             }
             final RetrieveConf retrieveConf = (RetrieveConf) pdu;
+            // The carrier may answer that it can't hand the message over, in a message without content
+            if (retrieveConf.getRetrieveStatus() >= PduHeaders.RETRIEVE_STATUS_ERROR_TRANSIENT_FAILURE) {
+                Timber.e("DownloadedMms.persist: refused with status %d", retrieveConf.getRetrieveStatus());
+                return null;
+            }
             // Store the downloaded message
             final PduPersister persister = PduPersister.getPduPersister(context);
             final Uri messageUri = persister.persist(

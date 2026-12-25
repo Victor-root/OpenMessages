@@ -286,11 +286,11 @@ class ReceiveMmsWorker(appContext: Context, workerParams: WorkerParameters)
                         Timber.v("update badge and widget")
                         updateBadge.execute(Unit)
                     }
+                } else {
+                    tryAgainLater(extraUri, subscriptionId)
                 }
-            }
-            else {
-                Timber.e("no mms in the response")
-                RetryMmsDownloadWorker.schedule(applicationContext, extraUri.toUri(), subscriptionId)
+            } else {
+                tryAgainLater(extraUri, subscriptionId)
             }
         } catch (e: IOException) {
             Timber.e(e, "could not read the downloaded mms")
@@ -305,6 +305,11 @@ class ReceiveMmsWorker(appContext: Context, workerParams: WorkerParameters)
         Timber.v("finished")
 
         return Result.success()
+    }
+
+    private fun tryAgainLater(notificationUri: String, subscriptionId: Int) {
+        Timber.e("no mms in the response")
+        RetryMmsDownloadWorker.schedule(applicationContext, notificationUri.toUri(), subscriptionId)
     }
 
     private fun handleHttpError(context: Context, mmsHttpStatus: Int, locationUrl: String) {
