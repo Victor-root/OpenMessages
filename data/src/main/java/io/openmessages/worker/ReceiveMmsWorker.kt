@@ -254,9 +254,9 @@ class ReceiveMmsWorker(appContext: Context, workerParams: WorkerParameters)
                 RetryMmsDownloadWorker.schedule(applicationContext, extraUri.toUri(), subscriptionId)
             }
         } catch (e: IOException) {
-            Timber.e("io exception: ${e.message}")
+            Timber.e(e, "could not read the downloaded mms")
         } catch (e: Exception) {
-            Timber.e("mms receive worker exception: ${e.message}")
+            Timber.e(e, "could not take in the downloaded mms")
         } finally {
             downloadFile.delete()
             // Done with, received or not: a download left marked as running could never be tried again

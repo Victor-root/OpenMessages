@@ -56,10 +56,14 @@ import io.openmessages.worker.ReceiveMmsWorker.Companion.INPUT_DATA_EXTRA_MMS_HT
 import io.openmessages.worker.ReceiveMmsWorker.Companion.INPUT_DATA_EXTRA_URI
 import io.openmessages.worker.ReceiveMmsWorker.Companion.INPUT_DATA_SUBSCRIPTION_ID
 import timber.log.Timber
+import java.io.File
 
 class MmsReceivedReceiver : BroadcastReceiver() {
     override fun onReceive(context: Context, intent: Intent) {
-        Timber.v("mms downloaded, result $resultCode. create worker to process")
+        val size = intent.getStringExtra(EXTRA_FILE_PATH)?.let { path -> File(path).length() }
+        Timber.v("mms download answered: ${describeSmsResult(resultCode, true)}, " +
+                "http status ${intent.getIntExtra(SmsManager.EXTRA_MMS_HTTP_STATUS, 0)}, " +
+                "$size bytes written. create worker to process")
 
         // start worker with message id as param
         WorkManager.getInstance(context).enqueue(

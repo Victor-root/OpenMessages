@@ -31,6 +31,11 @@ android {
     lint {
         abortOnError = false
     }
+
+    // For BuildConfig.DEBUG, which keeps the diagnostic logging out of release builds
+    buildFeatures {
+        buildConfig = true
+    }
 }
 
 dependencies {

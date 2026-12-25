@@ -41,6 +41,7 @@ import com.google.android.mms.pdu_alt.PduParser;
 import com.google.android.mms.pdu_alt.PduPersister;
 import com.google.android.mms.pdu_alt.ReadOrigInd;
 import com.google.android.mms.util_alt.SqliteWrapper;
+import com.klinker.android.send_message.BuildConfig;
 import com.klinker.android.send_message.Settings;
 import com.klinker.android.send_message.SmsManagerFactory;
 import timber.log.Timber;
@@ -132,6 +133,8 @@ public class PushReceiver extends BroadcastReceiver {
                 }
                 case MESSAGE_TYPE_NOTIFICATION_IND: {
                     NotificationInd nInd = (NotificationInd) pdu;
+                    if (BuildConfig.DEBUG) Timber.v("mms announced: %d bytes on subscription %d, given by Android: %b",
+                            nInd.getMessageSize(), subId, intent.hasExtra("subscription"));
 
                     Bundle configOverrides = SmsManagerFactory.createSmsManager(context, subId).getCarrierConfigValues();
                     boolean appendTransactionId = configOverrides.getBoolean(SmsManager.MMS_CONFIG_APPEND_TRANSACTION_ID);
@@ -159,6 +162,7 @@ public class PushReceiver extends BroadcastReceiver {
                     // because it causes UI jank.
                     Uri uri = p.persist(pdu, Inbox.CONTENT_URI, isDataSuspended(context), GROUP_MMS,
                             null, subId);
+                    if (BuildConfig.DEBUG) Timber.v("mms announcement kept as %s", uri);
 
                     String location;
                     try {

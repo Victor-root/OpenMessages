@@ -32,6 +32,7 @@ import com.android.mms.MmsConfig
 import com.android.mms.transaction.DownloadManager
 import com.android.mms.transaction.PushReceiver
 import com.google.android.mms.pdu_alt.MmsException
+import io.openmessages.data.BuildConfig
 import timber.log.Timber
 import java.util.concurrent.TimeUnit
 
@@ -84,6 +85,7 @@ class RetryMmsDownloadWorker(appContext: Context, workerParams: WorkerParameters
             return Result.failure()
         }
 
+        if (BuildConfig.DEBUG) Timber.v("downloading the mms again, attempt ${runAttemptCount + 1}")
         try {
             MmsConfig.init(applicationContext)
             DownloadManager.getInstance().downloadMultimediaMessage(

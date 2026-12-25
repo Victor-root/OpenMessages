@@ -15,6 +15,7 @@ import android.text.TextUtils;
 import com.android.mms.MmsConfig;
 import timber.log.Timber;
 
+import com.klinker.android.send_message.BuildConfig;
 import com.klinker.android.send_message.BroadcastUtils;
 import com.klinker.android.send_message.MmsIntents;
 import com.klinker.android.send_message.SmsManagerFactory;
@@ -49,10 +50,13 @@ public class DownloadManager {
     @TargetApi(Build.VERSION_CODES.LOLLIPOP)
     public void downloadMultimediaMessage(final Context context, final String location, Uri uri, int subscriptionId) {
         if (location == null || !downloading.add(location)) {
+            if (BuildConfig.DEBUG) Timber.w("mms not downloaded: %s",
+                    location == null ? "it names no place" : "it already is");
             return;
         }
 
-        Timber.v("receiving with system method");
+        if (BuildConfig.DEBUG) Timber.v("asking Android to download the mms from %s on subscription %d",
+                Uri.parse(location).getHost(), subscriptionId);
         final String fileName = "download." + Math.abs(new Random().nextLong()) + ".dat";
         File mDownloadFile = new File(context.getCacheDir(), fileName);
         Uri contentUri = (new Uri.Builder())
