@@ -55,6 +55,7 @@ import java.util.HashMap;
 import java.util.HashSet;
 import java.util.Map.Entry;
 import java.util.Set;
+import java.util.concurrent.atomic.AtomicLong;
 
 /**
  * This class is the high-level manager of PDU storage.
@@ -63,6 +64,9 @@ public class PduPersister {
     private static final boolean LOCAL_LOGV = false;
 
     private static final long DUMMY_THREAD_ID = Long.MAX_VALUE;
+    // The parts of a message are stored under one of these until the message is. Never the same for
+    // two of them, or two messages stored at once would take parts of each other
+    private static final AtomicLong DUMMY_IDS = new AtomicLong(System.currentTimeMillis());
     private static final int DEFAULT_SUBSCRIPTION = 0;
     private static final int MAX_TEXT_BODY_SIZE = 300 * 1024;
 
@@ -1296,7 +1300,7 @@ public class PduPersister {
 
         // Save parts first to avoid inconsistent message is loaded
         // while saving the parts.
-        long dummyId = System.currentTimeMillis(); // Dummy ID of the msg.
+        long dummyId = DUMMY_IDS.incrementAndGet(); // Dummy ID of the msg.
 
         // Figure out if this PDU is a text-only message
         boolean textOnly = true;
