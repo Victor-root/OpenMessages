@@ -55,11 +55,12 @@ class WatchMmsDownloadWorker(appContext: Context, workerParams: WorkerParameters
 
         private const val NETWORK_PATIENCE_MS = 30_000L
 
-        // A download takes a second or two, unless the mobile network is poor
-        private const val WIFI_PATIENCE_MS = 5_000L
+        // A download takes well under a second, unless the mobile network is poor. Over Wi-Fi, one too
+        // many costs nothing, so that there is no need to wait until Android is known to be stuck
+        private const val WIFI_PATIENCE_MS = 500L
         private const val MOBILE_PATIENCE_MS = 25_000L
 
-        private const val LOOK_EVERY_MS = 250L
+        private const val LOOK_EVERY_MS = 100L
 
         /** The notification is the one that announced the MMS at [location] */
         fun start(context: Context, notificationUri: Uri, location: String, subscriptionId: Int) {
