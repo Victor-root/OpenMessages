@@ -104,6 +104,8 @@
     <string name="conversations_group_today">Tänään</string>
     <string name="conversations_group_yesterday">Eilen</string>
     <string name="drawer_archived">Arkistoidut</string>
+    <string name="drawer_journal">Kopioi vianetsintäloki</string>
+    <string name="journal_copied">Loki kopioitu</string>
     <plurals name="drawer_unread_count">
         <item quantity="one">%d lukematon</item>
         <item quantity="other">%d lukematonta</item>

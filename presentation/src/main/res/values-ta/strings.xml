@@ -104,6 +104,8 @@
     <string name="conversations_group_today">இன்று</string>
     <string name="conversations_group_yesterday">நேற்று</string>
     <string name="drawer_archived">காப்பகப்படுத்தப்பட்டது</string>
+    <string name="drawer_journal">பிழைத்திருத்தப் பதிவை நகலெடுக்கவும்</string>
+    <string name="journal_copied">பதிவு நகலெடுக்கப்பட்டது</string>
     <plurals name="drawer_unread_count">
         <item quantity="one">%d படிக்காதது</item>
         <item quantity="other">%d படிக்காதவை</item>

@@ -64,10 +64,13 @@ import com.jakewharton.rxbinding4.drawerlayout.drawerOpen
 import com.jakewharton.rxbinding4.view.clicks
 import com.jakewharton.rxbinding4.widget.textChanges
 import dagger.android.AndroidInjection
+import io.openmessages.BuildConfig
 import io.openmessages.R
 import io.openmessages.common.Navigator
 import io.openmessages.common.ViewModelFactory
 import io.openmessages.common.base.ThemedActivity
+import io.openmessages.common.journal.Journal
+import io.openmessages.common.util.ClipboardUtils
 import io.openmessages.common.util.Colors
 import io.openmessages.common.util.DialogHost
 import io.openmessages.common.util.extensions.applyInsetBottomMargin
@@ -77,6 +80,7 @@ import io.openmessages.common.util.extensions.applyInsetTop
 import io.openmessages.common.util.extensions.autoScrollToStart
 import io.openmessages.common.util.extensions.dismissKeyboard
 import io.openmessages.common.util.extensions.dpToPx
+import io.openmessages.common.util.extensions.makeToast
 import io.openmessages.common.util.extensions.resolveThemeColor
 import io.openmessages.common.util.extensions.scrapViews
 import io.openmessages.common.util.extensions.setTint
@@ -92,8 +96,11 @@ import io.openmessages.databinding.MainSyncingBinding
 import io.openmessages.feature.conversations.ConversationItemTouchCallback
 import io.openmessages.feature.conversations.ConversationsAdapter
 import io.openmessages.repository.SyncRepository
+import io.reactivex.rxjava3.android.schedulers.AndroidSchedulers
 import io.reactivex.rxjava3.core.Observable
+import io.reactivex.rxjava3.core.Single
 import io.reactivex.rxjava3.disposables.CompositeDisposable
+import io.reactivex.rxjava3.schedulers.Schedulers
 import io.reactivex.rxjava3.subjects.PublishSubject
 import io.reactivex.rxjava3.subjects.Subject
 import javax.inject.Inject
@@ -153,7 +160,8 @@ class MainActivity : ThemedActivity(), MainView {
                 binding.drawer.settings.clicks().map { NavItem.SETTINGS },
                 binding.drawer.about.clicks().map { NavItem.ABOUT },
 //                help.clicks().map { NavItem.HELP },
-                binding.drawer.invite.clicks().map { NavItem.INVITE }))
+                binding.drawer.invite.clicks().map { NavItem.INVITE },
+                binding.drawer.journal.clicks().map { NavItem.JOURNAL }))
     }
     override val optionsItemIntent: Subject<Int> = PublishSubject.create()
     override val dismissRatingIntent by lazy { binding.drawer.rateDismiss.clicks() }
@@ -312,6 +320,7 @@ class MainActivity : ThemedActivity(), MainView {
 
         // Don't allow clicks to pass through the drawer layout
         binding.drawer.root.clicks().autoDispose(scope()).subscribe()
+        binding.drawer.journal.isVisible = BuildConfig.DEBUG
 
         // Apply the theme color to all dynamic UI elements
         theme
@@ -415,7 +424,7 @@ class MainActivity : ThemedActivity(), MainView {
                         resolveThemeColor(android.R.attr.colorControlHighlight))
                     with(binding.drawer) {
                         listOf(inbox, archived, backup, scheduled, blocking, messageUtils, templates,
-                            settings, invite, about)
+                            settings, invite, about, journal)
                     }.forEach { row ->
                         val states = StateListDrawable().apply {
                             addState(activated, pill(theme.theme))
@@ -922,6 +931,18 @@ class MainActivity : ThemedActivity(), MainView {
                 flashTarget()
             }
         }
+    }
+
+    override fun copyJournal() {
+        Single.fromCallable { Journal.forPaste(applicationContext) }
+            .subscribeOn(Schedulers.io())
+            .observeOn(AndroidSchedulers.mainThread())
+            .autoDispose(scope())
+            .subscribe { journal ->
+                ClipboardUtils.copy(this, journal)
+                // Android says so itself from 13 on
+                if (Build.VERSION.SDK_INT < Build.VERSION_CODES.TIRAMISU) makeToast(R.string.journal_copied)
+            }
     }
 
     override fun showArchivedSnackbar(countConversationsArchived: Int, isArchiving: Boolean) =

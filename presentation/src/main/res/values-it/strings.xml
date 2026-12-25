@@ -90,6 +90,8 @@
     <string name="conversations_group_today">Oggi</string>
     <string name="conversations_group_yesterday">Ieri</string>
     <string name="drawer_archived">Archiviati</string>
+    <string name="drawer_journal">Copia il registro di debug</string>
+    <string name="journal_copied">Registro copiato</string>
     <plurals name="drawer_unread_count">
         <item quantity="one">%d non letto</item>
         <item quantity="other">%d non letti</item>

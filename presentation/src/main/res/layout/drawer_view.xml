@@ -262,6 +262,23 @@
 
         </LinearLayout>
 
+        <LinearLayout
+            android:id="@+id/journal"
+            style="@style/DrawerRow"
+            android:visibility="gone"
+            tools:visibility="visible">
+
+            <ImageView
+                style="@style/DrawerIcon"
+                android:src="@drawable/ic_bug"
+                app:tint="@color/drawerIconJournal" />
+
+            <io.openmessages.common.widget.AppTextView
+                style="@style/DrawerText"
+                android:text="@string/drawer_journal" />
+
+        </LinearLayout>
+
         <androidx.constraintlayout.widget.ConstraintLayout
             android:id="@+id/rateLayout"
             android:visibility="gone"

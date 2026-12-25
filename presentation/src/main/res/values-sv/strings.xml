@@ -95,6 +95,8 @@
     <string name="conversations_group_today">I dag</string>
     <string name="conversations_group_yesterday">I går</string>
     <string name="drawer_archived">Arkiverat</string>
+    <string name="drawer_journal">Kopiera felsökningsloggen</string>
+    <string name="journal_copied">Loggen har kopierats</string>
     <plurals name="drawer_unread_count">
         <item quantity="one">%d oläst</item>
         <item quantity="other">%d olästa</item>

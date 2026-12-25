@@ -103,6 +103,8 @@
     <string name="conversations_group_today">Hari ini</string>
     <string name="conversations_group_yesterday">Kemarin</string>
     <string name="drawer_archived">Diarsipkan</string>
+    <string name="drawer_journal">Salin log debug</string>
+    <string name="journal_copied">Log disalin</string>
     <plurals name="drawer_unread_count">
         <item quantity="other">%d belum dibaca</item>
     </plurals>

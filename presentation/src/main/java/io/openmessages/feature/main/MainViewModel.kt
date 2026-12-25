@@ -324,6 +324,7 @@ class MainViewModel @Inject constructor(
                         NavItem.ABOUT -> navigator.showAbout()
 //                        NavItem.HELP -> navigator.showSupport()
                         NavItem.INVITE -> navigator.showInvite()
+                        NavItem.JOURNAL -> view.copyJournal()
                         else -> Unit
                     }
                     drawerItem

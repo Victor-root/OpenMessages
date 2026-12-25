@@ -105,6 +105,8 @@
     <string name="conversations_group_today">Danas</string>
     <string name="conversations_group_yesterday">Jučer</string>
     <string name="drawer_archived">Arhivirano</string>
+    <string name="drawer_journal">Kopiraj dnevnik otklanjanja grešaka</string>
+    <string name="journal_copied">Dnevnik je kopiran</string>
     <plurals name="drawer_unread_count">
         <item quantity="one">%d nepročitana</item>
         <item quantity="few">%d nepročitane</item>

@@ -88,6 +88,8 @@
     <string name="conversations_group_today">امروز</string>
     <string name="conversations_group_yesterday">دیروز</string>
     <string name="drawer_archived">بایگانی شده</string>
+    <string name="drawer_journal">رونوشت از گزارش اشکال‌زدایی</string>
+    <string name="journal_copied">گزارش رونوشت شد</string>
     <plurals name="drawer_unread_count">
         <item quantity="one">%d خوانده‌نشده</item>
         <item quantity="other">%d خوانده‌نشده</item>

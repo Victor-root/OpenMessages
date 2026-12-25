@@ -106,6 +106,8 @@
     <string name="conversations_group_today">Dnes</string>
     <string name="conversations_group_yesterday">Včera</string>
     <string name="drawer_archived">Archivované</string>
+    <string name="drawer_journal">Kopírovať ladiaci denník</string>
+    <string name="journal_copied">Denník skopírovaný</string>
     <plurals name="drawer_unread_count">
         <item quantity="one">%d neprečítaná</item>
         <item quantity="few">%d neprečítané</item>

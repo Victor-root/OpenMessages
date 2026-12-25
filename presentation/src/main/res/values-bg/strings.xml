@@ -99,6 +99,8 @@
     <string name="conversations_group_today">Днес</string>
     <string name="conversations_group_yesterday">Вчера</string>
     <string name="drawer_archived">Архив</string>
+    <string name="drawer_journal">Копиране на дневника за диагностика</string>
+    <string name="journal_copied">Дневникът е копиран</string>
     <plurals name="drawer_unread_count">
         <item quantity="one">%d непрочетено</item>
         <item quantity="other">%d непрочетени</item>

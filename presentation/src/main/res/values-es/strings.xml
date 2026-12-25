@@ -89,6 +89,8 @@
     <string name="conversations_group_today">Hoy</string>
     <string name="conversations_group_yesterday">Ayer</string>
     <string name="drawer_archived">Archivar</string>
+    <string name="drawer_journal">Copiar el registro de diagnóstico</string>
+    <string name="journal_copied">Registro copiado</string>
     <plurals name="drawer_unread_count">
         <item quantity="one">%d sin leer</item>
         <item quantity="other">%d sin leer</item>

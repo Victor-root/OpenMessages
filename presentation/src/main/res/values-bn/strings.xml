@@ -104,6 +104,8 @@
     <string name="conversations_group_today">আজ</string>
     <string name="conversations_group_yesterday">গতকাল</string>
     <string name="drawer_archived">আর্কাইভকৃত</string>
+    <string name="drawer_journal">ডিবাগ লগ কপি করুন</string>
+    <string name="journal_copied">লগ কপি করা হয়েছে</string>
     <plurals name="drawer_unread_count">
         <item quantity="one">%dটি অপঠিত</item>
         <item quantity="other">%dটি অপঠিত</item>

@@ -106,6 +106,8 @@
     <string name="conversations_group_today">Šiandien</string>
     <string name="conversations_group_yesterday">Vakar</string>
     <string name="drawer_archived">Archyvas</string>
+    <string name="drawer_journal">Kopijuoti derinimo žurnalą</string>
+    <string name="journal_copied">Žurnalas nukopijuotas</string>
     <plurals name="drawer_unread_count">
         <item quantity="one">%d neperskaityta</item>
         <item quantity="few">%d neperskaitytos</item>

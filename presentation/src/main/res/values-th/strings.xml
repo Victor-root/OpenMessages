@@ -103,6 +103,8 @@
     <string name="conversations_group_today">วันนี้</string>
     <string name="conversations_group_yesterday">เมื่อวาน</string>
     <string name="drawer_archived">จัดเก็บ</string>
+    <string name="drawer_journal">คัดลอกบันทึกการดีบัก</string>
+    <string name="journal_copied">คัดลอกบันทึกแล้ว</string>
     <plurals name="drawer_unread_count">
         <item quantity="other">ยังไม่อ่าน %d</item>
     </plurals>

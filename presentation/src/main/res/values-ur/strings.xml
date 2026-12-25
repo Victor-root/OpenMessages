@@ -104,6 +104,8 @@
     <string name="conversations_group_today">آج</string>
     <string name="conversations_group_yesterday">کل</string>
     <string name="drawer_archived">آرکائیو شدہ</string>
+    <string name="drawer_journal">ڈیبگ لاگ کاپی کریں</string>
+    <string name="journal_copied">لاگ کاپی ہو گیا</string>
     <plurals name="drawer_unread_count">
         <item quantity="one">%d غیر پڑھا</item>
         <item quantity="other">%d غیر پڑھے</item>

@@ -103,6 +103,8 @@
     <string name="conversations_group_today">오늘</string>
     <string name="conversations_group_yesterday">어제</string>
     <string name="drawer_archived">보관됨</string>
+    <string name="drawer_journal">디버그 로그 복사</string>
+    <string name="journal_copied">로그를 복사했습니다</string>
     <plurals name="drawer_unread_count">
         <item quantity="other">읽지 않음 %d개</item>
     </plurals>

@@ -55,6 +55,7 @@ interface MainView : BaseView<MainState> {
     fun blockConversations(conversations: List<Long>)
     fun showArchivedSnackbar(countConversationsArchived: Int, isArchiving: Boolean)
     fun drawerToggled(opened: Boolean)
+    fun copyJournal()
 }
 
-enum class NavItem { BACK, INBOX, ARCHIVED, BACKUP, SCHEDULED, BLOCKING, MESSAGE_UTILS, TEMPLATES, SETTINGS, ABOUT, HELP, INVITE }
+enum class NavItem { BACK, INBOX, ARCHIVED, BACKUP, SCHEDULED, BLOCKING, MESSAGE_UTILS, TEMPLATES, SETTINGS, ABOUT, HELP, INVITE, JOURNAL }

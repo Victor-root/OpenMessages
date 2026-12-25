@@ -104,6 +104,8 @@
     <string name="conversations_group_today">आज</string>
     <string name="conversations_group_yesterday">हिजो</string>
     <string name="drawer_archived">आर्काइभ गरिएका</string>
+    <string name="drawer_journal">डिबग लग प्रतिलिपि गर्नुहोस्</string>
+    <string name="journal_copied">लग प्रतिलिपि गरियो</string>
     <plurals name="drawer_unread_count">
         <item quantity="one">%d नपढिएको</item>
         <item quantity="other">%d नपढिएका</item>

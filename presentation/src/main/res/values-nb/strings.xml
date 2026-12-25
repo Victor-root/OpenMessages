@@ -88,6 +88,8 @@
     <string name="conversations_group_today">I dag</string>
     <string name="conversations_group_yesterday">I går</string>
     <string name="drawer_archived">Arkivert</string>
+    <string name="drawer_journal">Kopier feilsøkingsloggen</string>
+    <string name="journal_copied">Loggen er kopiert</string>
     <plurals name="drawer_unread_count">
         <item quantity="one">%d ulest</item>
         <item quantity="other">%d uleste</item>

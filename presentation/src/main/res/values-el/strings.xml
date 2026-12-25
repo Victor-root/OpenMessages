@@ -104,6 +104,8 @@
     <string name="conversations_group_today">Σήμερα</string>
     <string name="conversations_group_yesterday">Χθες</string>
     <string name="drawer_archived">Αρχείο</string>
+    <string name="drawer_journal">Αντιγραφή αρχείου διάγνωσης</string>
+    <string name="journal_copied">Το αρχείο αντιγράφηκε</string>
     <plurals name="drawer_unread_count">
         <item quantity="one">%d μη αναγνωσμένο</item>
         <item quantity="other">%d μη αναγνωσμένα</item>

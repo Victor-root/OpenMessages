@@ -92,6 +92,8 @@
     <string name="conversations_group_today">اليوم</string>
     <string name="conversations_group_yesterday">أمس</string>
     <string name="drawer_archived">المؤرشفة</string>
+    <string name="drawer_journal">نسخ سجل التشخيص</string>
+    <string name="journal_copied">تم نسخ السجل</string>
     <plurals name="drawer_unread_count">
         <item quantity="zero">%d غير مقروءة</item>
         <item quantity="one">%d غير مقروءة</item>

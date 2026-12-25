@@ -361,6 +361,7 @@
     <color name="drawerIconSettings">#6B7A88</color>
     <color name="drawerIconInvite">#D2508C</color>
     <color name="drawerIconAbout">#4E74E0</color>
+    <color name="drawerIconJournal">#1F9A9A</color>
 
     <!-- Actions that destroy something, such as deleting a conversation -->
     <color name="destructive">#D32F2F</color>

@@ -88,6 +88,8 @@
     <string name="conversations_group_today">Bugün</string>
     <string name="conversations_group_yesterday">Dün</string>
     <string name="drawer_archived">Arşivle</string>
+    <string name="drawer_journal">Hata ayıklama günlüğünü kopyala</string>
+    <string name="journal_copied">Günlük kopyalandı</string>
     <plurals name="drawer_unread_count">
         <item quantity="one">%d okunmamış</item>
         <item quantity="other">%d okunmamış</item>

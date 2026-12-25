@@ -104,6 +104,8 @@
     <string name="conversations_group_today">Astăzi</string>
     <string name="conversations_group_yesterday">Ieri</string>
     <string name="drawer_archived">Arhivate</string>
+    <string name="drawer_journal">Copiază jurnalul de depanare</string>
+    <string name="journal_copied">Jurnal copiat</string>
     <plurals name="drawer_unread_count">
         <item quantity="one">%d necitită</item>
         <item quantity="few">%d necitite</item>

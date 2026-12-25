@@ -105,6 +105,8 @@
     <string name="conversations_group_today">היום</string>
     <string name="conversations_group_yesterday">אתמול</string>
     <string name="drawer_archived">בארכיון</string>
+    <string name="drawer_journal">העתקת יומן ניפוי הבאגים</string>
+    <string name="journal_copied">היומן הועתק</string>
     <plurals name="drawer_unread_count">
         <item quantity="one">הודעה אחת שלא נקראה</item>
         <item quantity="two">%d שלא נקראו</item>

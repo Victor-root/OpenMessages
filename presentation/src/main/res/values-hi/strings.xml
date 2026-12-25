@@ -88,6 +88,8 @@
     <string name="conversations_group_today">आज</string>
     <string name="conversations_group_yesterday">कल</string>
     <string name="drawer_archived">संग्रहीत</string>
+    <string name="drawer_journal">डीबग लॉग कॉपी करें</string>
+    <string name="journal_copied">लॉग कॉपी किया गया</string>
     <plurals name="drawer_unread_count">
         <item quantity="one">%d अपठित</item>
         <item quantity="other">%d अपठित</item>

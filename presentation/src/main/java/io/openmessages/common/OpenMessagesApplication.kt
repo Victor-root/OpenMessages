@@ -31,6 +31,7 @@ import dagger.android.AndroidInjector
 import dagger.android.DispatchingAndroidInjector
 import dagger.android.HasAndroidInjector
 import io.openmessages.R
+import io.openmessages.common.journal.Journal
 import io.openmessages.common.util.FileLoggingTree
 import io.openmessages.injection.AppComponentManager
 import io.openmessages.injection.appComponent
@@ -78,6 +79,7 @@ class OpenMessagesApplication : Application(), HasAndroidInjector {
 
         // configure timber logging
         Timber.plant(Timber.DebugTree(), fileLoggingTree)
+        Journal.start(this)
 
         // configure emoji compatibility with bundled package
         // (bundled library works with no play-services/gsm os versions)
@@ -103,7 +105,12 @@ class OpenMessagesApplication : Application(), HasAndroidInjector {
         // init work manager with custom factory supporting dagger/injection capability
         WorkManager.initialize(
             this,
-            Configuration.Builder().setWorkerFactory(workerFactory).build()
+            Configuration.Builder()
+                .setWorkerFactory(workerFactory)
+                .setWorkerExecutionExceptionHandler { failure ->
+                    Timber.e(failure.throwable, "${failure.workerClassName.substringAfterLast('.')} stopped short")
+                }
+                .build()
         )
 
         // register, or re-register, housekeeping work manager

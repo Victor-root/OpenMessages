@@ -87,6 +87,8 @@
     <string name="conversations_group_today">Hôm nay</string>
     <string name="conversations_group_yesterday">Hôm qua</string>
     <string name="drawer_archived">Lưu trữ</string>
+    <string name="drawer_journal">Sao chép nhật ký gỡ lỗi</string>
+    <string name="journal_copied">Đã sao chép nhật ký</string>
     <plurals name="drawer_unread_count">
         <item quantity="other">%d chưa đọc</item>
     </plurals>

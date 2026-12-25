@@ -90,6 +90,8 @@
     <string name="conversations_group_today">Dnes</string>
     <string name="conversations_group_yesterday">Včera</string>
     <string name="drawer_archived">Archivováno</string>
+    <string name="drawer_journal">Kopírovat ladicí protokol</string>
+    <string name="journal_copied">Protokol zkopírován</string>
     <plurals name="drawer_unread_count">
         <item quantity="one">%d nepřečtená</item>
         <item quantity="few">%d nepřečtené</item>

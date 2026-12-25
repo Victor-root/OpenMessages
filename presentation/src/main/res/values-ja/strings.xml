@@ -100,6 +100,8 @@
     <string name="conversations_group_today">今日</string>
     <string name="conversations_group_yesterday">昨日</string>
     <string name="drawer_archived">アーカイブ済み</string>
+    <string name="drawer_journal">デバッグログをコピー</string>
+    <string name="journal_copied">ログをコピーしました</string>
     <plurals name="drawer_unread_count">
         <item quantity="other">未読 %d 件</item>
     </plurals>

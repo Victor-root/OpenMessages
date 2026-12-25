@@ -104,6 +104,8 @@
     <string name="conversations_group_today">Ngayong araw</string>
     <string name="conversations_group_yesterday">Kahapon</string>
     <string name="drawer_archived">Nakatabi</string>
+    <string name="drawer_journal">Kopyahin ang debug log</string>
+    <string name="journal_copied">Nakopya ang log</string>
     <plurals name="drawer_unread_count">
         <item quantity="one">%d hindi pa nababasa</item>
         <item quantity="other">%d hindi pa nababasa</item>

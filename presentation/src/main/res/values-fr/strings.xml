@@ -102,6 +102,8 @@
     <string name="conversations_group_today">Aujourd’hui</string>
     <string name="conversations_group_yesterday">Hier</string>
     <string name="drawer_archived">Archivées</string>
+    <string name="drawer_journal">Copier le journal de debug</string>
+    <string name="journal_copied">Journal copié</string>
     <plurals name="drawer_unread_count">
         <item quantity="one">%d non lue</item>
         <item quantity="many">%d non lues</item>

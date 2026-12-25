@@ -103,6 +103,8 @@
     <string name="conversations_group_today">今天</string>
     <string name="conversations_group_yesterday">昨天</string>
     <string name="drawer_archived">已存檔</string>
+    <string name="drawer_journal">複製偵錯記錄</string>
+    <string name="journal_copied">已複製記錄</string>
     <plurals name="drawer_unread_count">
         <item quantity="other">%d 則未讀</item>
     </plurals>

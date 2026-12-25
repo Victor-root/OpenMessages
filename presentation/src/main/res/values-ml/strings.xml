@@ -86,6 +86,8 @@
     <string name="conversations_group_today">ഇന്ന്</string>
     <string name="conversations_group_yesterday">ഇന്നലെ</string>
     <string name="drawer_archived">ആർക്കൈവ് ചെയ്തവ</string>
+    <string name="drawer_journal">ഡീബഗ് ലോഗ് പകർത്തുക</string>
+    <string name="journal_copied">ലോഗ് പകർത്തി</string>
     <plurals name="drawer_unread_count">
         <item quantity="one">%d വായിക്കാത്തത്</item>
         <item quantity="other">%d വായിക്കാത്തവ</item>

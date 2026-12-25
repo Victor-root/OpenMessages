@@ -90,6 +90,8 @@
     <string name="conversations_group_today">Сьогодні</string>
     <string name="conversations_group_yesterday">Учора</string>
     <string name="drawer_archived">Архівні</string>
+    <string name="drawer_journal">Скопіювати журнал налагодження</string>
+    <string name="journal_copied">Журнал скопійовано</string>
     <plurals name="drawer_unread_count">
         <item quantity="one">%d непрочитане</item>
         <item quantity="few">%d непрочитані</item>
