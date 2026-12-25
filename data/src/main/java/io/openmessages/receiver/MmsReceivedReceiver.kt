@@ -40,21 +40,12 @@ import android.content.Intent
 import android.net.Uri
 import android.telephony.SmsManager
 import androidx.core.content.IntentCompat
-import androidx.work.OneTimeWorkRequestBuilder
-import androidx.work.OutOfQuotaPolicy
-import androidx.work.WorkManager
-import androidx.work.workDataOf
 import com.klinker.android.send_message.MmsIntents.EXTRA_FILE_PATH
 import com.klinker.android.send_message.MmsIntents.EXTRA_LOCATION_URL
 import com.klinker.android.send_message.MmsIntents.EXTRA_SUBSCRIPTION_ID
 import com.klinker.android.send_message.MmsIntents.EXTRA_URI
 import com.klinker.android.send_message.Utils
 import io.openmessages.worker.ReceiveMmsWorker
-import io.openmessages.worker.ReceiveMmsWorker.Companion.INPUT_DATA_EXTRA_FILE_PATH
-import io.openmessages.worker.ReceiveMmsWorker.Companion.INPUT_DATA_EXTRA_LOCATION_URL
-import io.openmessages.worker.ReceiveMmsWorker.Companion.INPUT_DATA_EXTRA_MMS_HTTP_STATUS
-import io.openmessages.worker.ReceiveMmsWorker.Companion.INPUT_DATA_EXTRA_URI
-import io.openmessages.worker.ReceiveMmsWorker.Companion.INPUT_DATA_SUBSCRIPTION_ID
 import timber.log.Timber
 import java.io.File
 
@@ -65,27 +56,13 @@ class MmsReceivedReceiver : BroadcastReceiver() {
                 "http status ${intent.getIntExtra(SmsManager.EXTRA_MMS_HTTP_STATUS, 0)}, " +
                 "$size bytes written. create worker to process")
 
-        // start worker with message id as param
-        WorkManager.getInstance(context).enqueue(
-            OneTimeWorkRequestBuilder<ReceiveMmsWorker>()
-                .setInputData(
-                    workDataOf(
-                        INPUT_DATA_SUBSCRIPTION_ID to intent.getIntExtra(
-                            EXTRA_SUBSCRIPTION_ID,
-                            Utils.getDefaultSubscriptionId()
-                        ),
-                        INPUT_DATA_EXTRA_FILE_PATH to intent.getStringExtra(EXTRA_FILE_PATH),
-                        INPUT_DATA_EXTRA_LOCATION_URL to intent.getStringExtra(EXTRA_LOCATION_URL),
-                        INPUT_DATA_EXTRA_MMS_HTTP_STATUS to intent.getIntExtra(
-                            SmsManager.EXTRA_MMS_HTTP_STATUS,
-                            0
-                        ),
-                        INPUT_DATA_EXTRA_URI to
-                                IntentCompat.getParcelableExtra(intent, EXTRA_URI, Uri::class.java)?.toString()
-                    )
-                )
-                .setExpedited(OutOfQuotaPolicy.RUN_AS_NON_EXPEDITED_WORK_REQUEST)
-                .build()
+        ReceiveMmsWorker.start(
+            context,
+            IntentCompat.getParcelableExtra(intent, EXTRA_URI, Uri::class.java),
+            intent.getStringExtra(EXTRA_LOCATION_URL),
+            intent.getStringExtra(EXTRA_FILE_PATH),
+            intent.getIntExtra(EXTRA_SUBSCRIPTION_ID, Utils.getDefaultSubscriptionId()),
+            intent.getIntExtra(SmsManager.EXTRA_MMS_HTTP_STATUS, 0)
         )
     }
 

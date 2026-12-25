@@ -93,7 +93,11 @@ public class PushReceiver extends BroadcastReceiver {
         }
     }
 
-    private static void receivePush(Context context, Intent intent) {
+    /** Called once Android has been asked for the MMS at this location */
+    protected void onDownloadAsked(Context context, Uri notificationUri, String location, int subId) {
+    }
+
+    private void receivePush(Context context, Intent intent) {
         Timber.v("receiving a new mms message");
 
         // Get raw PDU push-data from the message and parse it
@@ -181,6 +185,7 @@ public class PushReceiver extends BroadcastReceiver {
                     }
 
                     DownloadManager.getInstance().downloadMultimediaMessage(context, location, uri, subId);
+                    onDownloadAsked(context, uri, location, subId);
                     break;
                 }
                 default:

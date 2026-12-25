@@ -20,7 +20,6 @@ package io.openmessages.worker
 
 import android.content.Context
 import androidx.work.ListenableWorker
-import androidx.work.Worker
 import androidx.work.WorkerFactory
 import androidx.work.WorkerParameters
 import io.openmessages.blocking.BlockingClient
@@ -65,7 +64,7 @@ class InjectionWorkerFactory @Inject constructor(
     ): ListenableWorker? {
         val instance = Class
             .forName(workerClassName)
-            .asSubclass(Worker::class.java)
+            .asSubclass(ListenableWorker::class.java)
             .getDeclaredConstructor(Context::class.java, WorkerParameters::class.java)
             .newInstance(appContext, workerParameters)
 
@@ -91,6 +90,8 @@ class InjectionWorkerFactory @Inject constructor(
                 instance.contactsRepo = contactRepo
                 instance.linkSpamFilter = linkSpamFilter
             }
+            is WatchMmsDownloadWorker ->
+                instance.notificationManager = notificationManager
             is ReceiveMmsWorker -> {
                 instance.syncRepo = syncRepo
                 instance.activeConversationManager = activeConversationManager

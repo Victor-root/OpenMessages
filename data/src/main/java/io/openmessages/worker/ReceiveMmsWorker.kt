@@ -25,9 +25,14 @@ import android.content.Intent
 import android.net.Uri
 import android.provider.Telephony
 import androidx.core.net.toUri
+import androidx.work.ExistingWorkPolicy
 import androidx.work.ForegroundInfo
+import androidx.work.OneTimeWorkRequestBuilder
+import androidx.work.OutOfQuotaPolicy
+import androidx.work.WorkManager
 import androidx.work.Worker
 import androidx.work.WorkerParameters
+import androidx.work.workDataOf
 import com.android.mms.MmsConfig
 import com.android.mms.service_alt.DownloadedMms
 import com.android.mms.transaction.DownloadManager
@@ -48,6 +53,7 @@ import io.openmessages.interactor.UpdateBadge
 import io.openmessages.manager.ActiveConversationManager
 import io.openmessages.manager.NotificationManager
 import io.openmessages.manager.ShortcutManager
+import io.openmessages.mms.isMms
 import io.openmessages.receiver.MessageSentReceiver
 import io.openmessages.repository.ContactRepository
 import io.openmessages.repository.ConversationRepository
@@ -65,14 +71,40 @@ import javax.inject.Inject
 class ReceiveMmsWorker(appContext: Context, workerParams: WorkerParameters)
     : Worker(appContext, workerParams) {
     companion object {
-        const val INPUT_DATA_SUBSCRIPTION_ID = "subscriptionId"
-        const val INPUT_DATA_EXTRA_FILE_PATH = "filePath"
-        const val INPUT_DATA_EXTRA_LOCATION_URL = "locationUrl"
-        const val INPUT_DATA_EXTRA_MMS_HTTP_STATUS = "mmsHttpStatus"
-        const val INPUT_DATA_EXTRA_URI = "extraUri"
+        private const val INPUT_DATA_SUBSCRIPTION_ID = "subscriptionId"
+        private const val INPUT_DATA_EXTRA_FILE_PATH = "filePath"
+        private const val INPUT_DATA_EXTRA_LOCATION_URL = "locationUrl"
+        private const val INPUT_DATA_EXTRA_MMS_HTTP_STATUS = "mmsHttpStatus"
+        private const val INPUT_DATA_EXTRA_URI = "extraUri"
 
         private const val LOCATION_SELECTION =
             Telephony.Mms.MESSAGE_TYPE + "=? AND " + Telephony.Mms.CONTENT_LOCATION + " =?"
+
+        /**
+         * Takes in what the download of the MMS at [location] left in the file at [filePath], once
+         * what an earlier one left is dealt with: Android and the app may both have fetched it.
+         */
+        fun start(
+            context: Context, notificationUri: Uri?, location: String?, filePath: String?, subscriptionId: Int,
+            httpStatus: Int = 0
+        ) {
+            WorkManager.getInstance(context).enqueueUniqueWork(
+                "receive $location",
+                ExistingWorkPolicy.APPEND_OR_REPLACE,
+                OneTimeWorkRequestBuilder<ReceiveMmsWorker>()
+                    .setInputData(
+                        workDataOf(
+                            INPUT_DATA_SUBSCRIPTION_ID to subscriptionId,
+                            INPUT_DATA_EXTRA_FILE_PATH to filePath,
+                            INPUT_DATA_EXTRA_LOCATION_URL to location,
+                            INPUT_DATA_EXTRA_MMS_HTTP_STATUS to httpStatus,
+                            INPUT_DATA_EXTRA_URI to notificationUri?.toString()
+                        )
+                    )
+                    .setExpedited(OutOfQuotaPolicy.RUN_AS_NON_EXPEDITED_WORK_REQUEST)
+                    .build()
+            )
+        }
     }
 
     @Inject lateinit var activeConversationManager: ActiveConversationManager
@@ -114,13 +146,20 @@ class ReceiveMmsWorker(appContext: Context, workerParams: WorkerParameters)
         Timber.v(filePath)
 
         val downloadFile = File(filePath)
+        if (DownloadManager.isDownloaded(locationUrl)) {
+            Timber.v("already received")
+            downloadFile.delete()
+            DownloadManager.finishDownload(locationUrl)
+            return Result.success()
+        }
+
         try {
             // empty or absent when it could not be downloaded
             val mmsData = if (downloadFile.exists()) downloadFile.readBytes() else ByteArray(0)
 
             Timber.v("response buffered length: ${mmsData.size}")
 
-            if (mmsData.isNotEmpty()) {
+            if (mmsData.isMms()) {
                 // build notification ind (beware this must be done prior to DownloadedMms.persist)
                 val notificationInd =
                     PduPersister.getPduPersister(applicationContext).load(extraUri.toUri())
@@ -250,7 +289,7 @@ class ReceiveMmsWorker(appContext: Context, workerParams: WorkerParameters)
                 }
             }
             else {
-                Timber.e("empty mms data")
+                Timber.e("no mms in the response")
                 RetryMmsDownloadWorker.schedule(applicationContext, extraUri.toUri(), subscriptionId)
             }
         } catch (e: IOException) {

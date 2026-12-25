@@ -107,6 +107,10 @@ public class DownloadManager {
         }
     }
 
+    public static boolean isDownloading(String location) {
+        return downloading.contains(location);
+    }
+
     public static void setDownloaded(String location) {
         downloaded.add(location);
     }

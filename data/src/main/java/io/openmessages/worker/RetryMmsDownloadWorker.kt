@@ -24,10 +24,10 @@ import android.net.Uri
 import android.provider.Telephony.Mms
 import androidx.core.net.toUri
 import androidx.work.BackoffPolicy
+import androidx.work.CoroutineWorker
 import androidx.work.ExistingWorkPolicy
 import androidx.work.OneTimeWorkRequestBuilder
 import androidx.work.WorkManager
-import androidx.work.Worker
 import androidx.work.WorkerParameters
 import androidx.work.workDataOf
 import com.android.mms.MmsConfig
@@ -36,6 +36,7 @@ import com.android.mms.transaction.PushReceiver
 import com.google.android.mms.pdu_alt.MmsException
 import com.google.android.mms.pdu_alt.PduHeaders
 import io.openmessages.data.BuildConfig
+import io.openmessages.mms.DirectMmsDownload
 import timber.log.Timber
 import java.util.concurrent.TimeUnit
 
@@ -44,7 +45,7 @@ import java.util.concurrent.TimeUnit
  * where there was no data, further and further apart until it is there.
  */
 class RetryMmsDownloadWorker(appContext: Context, workerParams: WorkerParameters)
-    : Worker(appContext, workerParams) {
+    : CoroutineWorker(appContext, workerParams) {
     companion object {
         private const val INPUT_DATA_NOTIFICATION_URI = "notificationUri"
         private const val INPUT_DATA_SUBSCRIPTION_ID = "subscriptionId"
@@ -95,7 +96,7 @@ class RetryMmsDownloadWorker(appContext: Context, workerParams: WorkerParameters
         }
     }
 
-    override fun doWork(): Result {
+    override suspend fun doWork(): Result {
         val notificationUri = inputData.getString(INPUT_DATA_NOTIFICATION_URI)?.toUri() ?: return Result.failure()
 
         val location = try {
@@ -115,11 +116,16 @@ class RetryMmsDownloadWorker(appContext: Context, workerParams: WorkerParameters
         }
 
         if (BuildConfig.DEBUG) Timber.v("downloading the mms again, attempt ${runAttemptCount + 1}")
+        val subscriptionId = inputData.getInt(INPUT_DATA_SUBSCRIPTION_ID, -1)
+        // Android has failed at it already
+        if (DirectMmsDownload(applicationContext, notificationUri, location, subscriptionId).run()) return Result.retry()
+
         try {
             MmsConfig.init(applicationContext)
             DownloadManager.getInstance().downloadMultimediaMessage(
-                applicationContext, location, notificationUri, inputData.getInt(INPUT_DATA_SUBSCRIPTION_ID, -1)
+                applicationContext, location, notificationUri, subscriptionId
             )
+            WatchMmsDownloadWorker.start(applicationContext, notificationUri, location, subscriptionId)
         } catch (e: RuntimeException) {
             Timber.w(e, "could not download the mms again")
         }

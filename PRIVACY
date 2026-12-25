@@ -5,6 +5,10 @@ Open Messages collects nothing. No analytics, no crash reporting, no accounts, n
 Your messages, contacts and settings stay on your device. Backups are written where you choose them
 and are never uploaded anywhere.
 
-The app makes no network connection on its own. The single exception is the optional anti-phishing
-list, downloaded from The Block List Project when you enable that source in Blocking settings, then
-refreshed every week over Wi-Fi; every message is matched against it on your device.
+The app makes no network connection on its own, with two exceptions:
+
+- An MMS that Android cannot download is fetched by the app from your carrier, at the address the
+  carrier announced it with, as Android would have done.
+- The optional anti-phishing list is downloaded from The Block List Project when you enable that source
+  in Blocking settings, then refreshed every week over Wi-Fi; every message is matched against it on
+  your device.

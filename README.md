@@ -40,9 +40,10 @@ highlights:
 * On-device blocking in two clear sections: **Integrated** (no third-party app) and **External apps**
   (optionally delegate to Call Control, Should I Answer? or Call Blocker).
 * Opt-in **anti-phishing** source: messages whose links point to known phishing sites.
-* **Offline-first**: no network connection unless you enable the phishing list, which is downloaded
-  from [The Block List Project](https://github.com/blocklistproject/Lists), then refreshed every week
-  over Wi-Fi. All matching happens on your device.
+* **Offline-first**: apart from MMS, which come from your carrier, no network connection unless you
+  enable the phishing list, which is downloaded from
+  [The Block List Project](https://github.com/blocklistproject/Lists), then refreshed every week over
+  Wi-Fi. All matching happens on your device.
 
 ### 🎨 Theming & appearance
 * Tabbed theme picker with **live in-app updates**: theme, dark mode and text size crossfade instead

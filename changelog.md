@@ -30,6 +30,7 @@ A major update: this is a rewrite of the app's foundations more than a redesign.
 - **Messages arriving during a synchronisation** were stored twice, the oldest went missing, and the app could stop responding while it waited.
 - **Removing duplicates deleted different pictures** received from one person at the same moment.
 - **An MMS that could not be downloaded was lost:** it is now tried again until it comes through. A blocked or filtered one is no longer pushed again by the carrier.
+- **An MMS Android could not download,** as happens on some phones with Wi-Fi calling, is now fetched by the app itself.
 - **A long SMS one of whose parts failed** showed as sent, and an SMS received without text was lost.
 - **A message the carrier could not deliver** showed as delivered: it now says so.
 - **The automatic clean-up emptied the app's cache,** and automatic deletion and backups stopped after settings were restored.

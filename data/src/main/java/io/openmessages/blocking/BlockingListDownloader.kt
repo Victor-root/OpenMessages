@@ -30,7 +30,7 @@ import javax.inject.Singleton
 /**
  * Downloads the opt-in blocking lists and hands them to their stores.
  *
- * This is the ONLY part of the app that touches the network: nothing here runs unless the user
+ * MMS aside, this is the only part of the app that touches the network: nothing here runs unless the user
  * enables an integrated source, which is then refreshed every week. The lists are stored locally and
  * matched offline.
  */

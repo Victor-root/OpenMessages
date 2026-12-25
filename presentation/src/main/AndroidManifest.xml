@@ -26,10 +26,13 @@
 
     <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
     <uses-permission android:name="android.permission.CALL_PHONE" />
+    <!-- Lets an MMS be fetched over the mobile network while the phone is on Wi-Fi -->
+    <uses-permission android:name="android.permission.CHANGE_NETWORK_STATE" />
     <!-- Used for starting foreground service for backup/restore on Android P+ -->
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE_DATA_SYNC" />
-    <!-- Only used when the user opts in to updating the integrated phishing blocking list -->
+    <!-- Used to fetch an MMS from the carrier when Android fails to, and for the integrated phishing
+         blocking list when the user opts in to it -->
     <uses-permission android:name="android.permission.INTERNET" />
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS"/>
     <uses-permission android:name="android.permission.READ_CONTACTS" />
@@ -47,6 +50,7 @@
     <uses-permission android:name="android.permission.READ_MEDIA_AUDIO" />
     <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE" />
 
+    <!-- Carriers only hand over MMS in the clear: that is what cleartext traffic is allowed for -->
     <application
         android:name=".common.OpenMessagesApplication"
         android:allowBackup="false"
@@ -55,6 +59,7 @@
         android:requestLegacyExternalStorage="true"
         android:supportsRtl="true"
         android:theme="@style/AppLaunchTheme"
+        android:usesCleartextTraffic="true"
         tools:replace="android:label">
 
         <activity
