@@ -28,6 +28,7 @@ import android.content.Intent
 import android.content.IntentFilter
 import android.content.SharedPreferences
 import android.net.ConnectivityManager
+import android.net.LinkProperties
 import android.net.Network
 import android.net.NetworkCapabilities
 import android.net.NetworkRequest
@@ -49,6 +50,8 @@ import androidx.core.content.edit
 import androidx.core.content.getSystemService
 import androidx.core.view.children
 import io.openmessages.BuildConfig
+import java.net.Inet4Address
+import java.net.Inet6Address
 import java.util.Locale
 import kotlin.math.hypot
 
@@ -69,6 +72,7 @@ internal object PhoneWatch {
         handler.post {
             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) noteEarlierEnds()
             Journal.write("phone: network ${PhoneReport.network(app)}")
+            noteAllowed()
         }
         app.registerActivityLifecycleCallbacks(Activities)
         PhoneReport.settings(app).registerOnSharedPreferenceChangeListener(Settings)
@@ -77,13 +81,11 @@ internal object PhoneWatch {
             NetworkRequest.Builder().addCapability(NetworkCapabilities.NET_CAPABILITY_NOT_RESTRICTED).build(), Networks)
     }
 
-    /** What was given or taken back since the app was last seen */
+    /** What the app is given, then what of it changed since it was last seen */
     private fun noteAllowed() {
         val now = PhoneReport.rights(app)
-        lastAllowed?.let { before ->
-            now.filter { (what, given) -> before[what] != given }
-                .forEach { (what, given) -> Journal.write("phone: $what is now ${yes(given)}") }
-        }
+        now.filter { (what, given) -> lastAllowed?.get(what) != given }
+            .forEach { (what, given) -> Journal.write("phone: $what ${yes(given)}") }
         lastAllowed = now
     }
 
@@ -98,12 +100,19 @@ internal object PhoneWatch {
         override fun onAvailable(network: Network) = Journal.write("phone: network $network available, ${kind(network)}")
         override fun onLost(network: Network) = Journal.write("phone: network $network gone")
 
+        override fun onLinkPropertiesChanged(network: Network, link: LinkProperties) {
+            val mtu = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) ", packets of ${link.mtu}" else ""
+            Journal.write("phone: network $network through ${link.interfaceName}, " +
+                    "IPv4 ${yes(link.linkAddresses.any { it.address is Inet4Address })}, " +
+                    "IPv6 ${yes(link.linkAddresses.any { it.address is Inet6Address && !it.address.isLinkLocalAddress })}, " +
+                    "${link.dnsServers.size} DNS, proxy ${onOff(link.httpProxy != null)}$mtu")
+        }
+
         private fun kind(network: Network): String {
             val capabilities = app.getSystemService<ConnectivityManager>()?.getNetworkCapabilities(network)
                 ?: return "unknown"
-            val through = if (capabilities.hasTransport(NetworkCapabilities.TRANSPORT_CELLULAR)) "mobile" else "not mobile"
             val mms = if (capabilities.hasCapability(NetworkCapabilities.NET_CAPABILITY_MMS)) ", carries MMS" else ""
-            return through + mms
+            return PhoneReport.through(capabilities) + mms
         }
     }
 

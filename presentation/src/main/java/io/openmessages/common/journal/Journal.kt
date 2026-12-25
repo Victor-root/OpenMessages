@@ -76,8 +76,8 @@ object Journal {
 
     /** What the app already logs goes in the journal, named after the class it comes from */
     private object Tree : Timber.DebugTree() {
-        // They say the same dozen lines at every message
-        private val chatty = setOf("MmsConfig", "ShortcutManagerImpl")
+        // They say the same lines at every message, thousands of them in a sync
+        private val chatty = setOf("MmsConfig", "ShortcutManagerImpl", "EmojiReactionRepositoryImpl")
 
         override fun log(priority: Int, tag: String?, message: String, t: Throwable?) {
             if (tag in chatty && priority < Log.WARN) return

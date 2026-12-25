@@ -137,20 +137,21 @@ internal object PhoneReport {
     fun network(context: Context): String {
         val connectivity = context.getSystemService<ConnectivityManager>() ?: return "not told"
         val capabilities = connectivity.getNetworkCapabilities(connectivity.activeNetwork)
-        val through = when {
-            capabilities == null -> "none"
-            else -> listOf(
-                NetworkCapabilities.TRANSPORT_CELLULAR to "mobile data",
-                NetworkCapabilities.TRANSPORT_WIFI to "Wi-Fi",
-                NetworkCapabilities.TRANSPORT_VPN to "VPN"
-            ).filter { (transport, _) -> capabilities.hasTransport(transport) }.joinToString(" + ") { it.second }.ifEmpty { "other" }
-        }
         val background = when (connectivity.restrictBackgroundStatus) {
             ConnectivityManager.RESTRICT_BACKGROUND_STATUS_ENABLED -> "BLOCKED by the data saver"
             else -> "allowed"
         }
         val airplane = Settings.Global.getInt(context.contentResolver, Settings.Global.AIRPLANE_MODE_ON, 0) != 0
-        return "$through, data in the background $background, airplane mode ${onOff(airplane)}"
+        return "${through(capabilities)}, data in the background $background, airplane mode ${onOff(airplane)}"
+    }
+
+    fun through(capabilities: NetworkCapabilities?): String = when (capabilities) {
+        null -> "none"
+        else -> listOf(
+            NetworkCapabilities.TRANSPORT_CELLULAR to "mobile data",
+            NetworkCapabilities.TRANSPORT_WIFI to "Wi-Fi",
+            NetworkCapabilities.TRANSPORT_VPN to "VPN"
+        ).filter { (transport, _) -> capabilities.hasTransport(transport) }.joinToString(" + ") { it.second }.ifEmpty { "other" }
     }
 
     /** The SIMs by their place in the phone and the code of their carrier, never by a name or a number */
