@@ -6,5 +6,5 @@ Your messages, contacts and settings stay on your device. Backups are written wh
 and are never uploaded anywhere.
 
 The app makes no network connection on its own. The single exception is the optional anti-phishing
-list, downloaded once from The Block List Project when you enable that source in Blocking settings;
-every message is matched against it on your device afterwards.
+list, downloaded from The Block List Project when you enable that source in Blocking settings, then
+refreshed every week over Wi-Fi; every message is matched against it on your device.
