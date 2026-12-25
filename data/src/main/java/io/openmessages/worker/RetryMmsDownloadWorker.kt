@@ -18,8 +18,10 @@
  */
 package io.openmessages.worker
 
+import android.content.ContentUris
 import android.content.Context
 import android.net.Uri
+import android.provider.Telephony.Mms
 import androidx.core.net.toUri
 import androidx.work.BackoffPolicy
 import androidx.work.ExistingWorkPolicy
@@ -32,6 +34,7 @@ import com.android.mms.MmsConfig
 import com.android.mms.transaction.DownloadManager
 import com.android.mms.transaction.PushReceiver
 import com.google.android.mms.pdu_alt.MmsException
+import com.google.android.mms.pdu_alt.PduHeaders
 import io.openmessages.data.BuildConfig
 import timber.log.Timber
 import java.util.concurrent.TimeUnit
@@ -68,6 +71,28 @@ class RetryMmsDownloadWorker(appContext: Context, workerParams: WorkerParameters
                     .build()
             )
         }
+
+        /**
+         * Schedules every MMS announced and still kept by the carrier: one that was given up on, or
+         * announced while another app was in charge of the messages. Blocking.
+         */
+        fun scheduleWaiting(context: Context) {
+            val now = System.currentTimeMillis() / 1000
+            try {
+                context.contentResolver.query(
+                    Mms.Inbox.CONTENT_URI,
+                    arrayOf(Mms._ID, Mms.SUBSCRIPTION_ID),
+                    "${Mms.MESSAGE_TYPE} = ${PduHeaders.MESSAGE_TYPE_NOTIFICATION_IND} AND ${Mms.EXPIRY} > $now",
+                    null, null
+                )?.use { cursor ->
+                    while (cursor.moveToNext()) {
+                        schedule(context, ContentUris.withAppendedId(Mms.Inbox.CONTENT_URI, cursor.getLong(0)), cursor.getInt(1))
+                    }
+                }
+            } catch (e: RuntimeException) {
+                Timber.w(e, "could not look for the mms still to download")
+            }
+        }
     }
 
     override fun doWork(): Result {
@@ -78,6 +103,10 @@ class RetryMmsDownloadWorker(appContext: Context, workerParams: WorkerParameters
         } catch (e: MmsException) {
             Timber.v("mms downloaded since, or deleted")
             return Result.success()
+        } catch (e: SecurityException) {
+            // Not the default SMS app for now: failing here would drop the message for good
+            Timber.w(e, "the mms can't be read")
+            return Result.retry()
         }
 
         if (runAttemptCount >= MAX_ATTEMPTS) {

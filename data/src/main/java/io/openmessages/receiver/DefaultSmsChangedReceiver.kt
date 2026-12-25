@@ -27,6 +27,8 @@ import androidx.annotation.RequiresApi
 import dagger.android.AndroidInjection
 import io.openmessages.interactor.SyncMessages
 import io.openmessages.util.Preferences
+import io.openmessages.worker.RetryMmsDownloadWorker
+import io.reactivex.rxjava3.schedulers.Schedulers
 import javax.inject.Inject
 
 class DefaultSmsChangedReceiver : BroadcastReceiver() {
@@ -40,6 +42,7 @@ class DefaultSmsChangedReceiver : BroadcastReceiver() {
 
         if (intent.getBooleanExtra(Telephony.Sms.Intents.EXTRA_IS_DEFAULT_SMS_APP, false)) {
             val pendingResult = goAsync()
+            Schedulers.io().scheduleDirect { RetryMmsDownloadWorker.scheduleWaiting(context) }
             syncMessages.execute(Unit) { pendingResult.finish() }
         }
     }

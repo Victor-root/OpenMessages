@@ -45,6 +45,7 @@ import io.openmessages.util.Preferences
 import io.openmessages.worker.AutoBackupWorker
 import io.openmessages.worker.HousekeepingWorker
 import io.openmessages.worker.PhishingListWorker
+import io.openmessages.worker.RetryMmsDownloadWorker
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.asExecutor
 import rxdogtag2.RxDogTag
@@ -112,6 +113,11 @@ class OpenMessagesApplication : Application(), HasAndroidInjector {
                 }
                 .build()
         )
+
+        // An MMS left waiting by an earlier run, or by the app that had the messages before this one
+        Dispatchers.IO.asExecutor().execute {
+            if (permissionManager.isDefaultSms()) RetryMmsDownloadWorker.scheduleWaiting(this)
+        }
 
         // register, or re-register, housekeeping work manager
         HousekeepingWorker.register(applicationContext)
