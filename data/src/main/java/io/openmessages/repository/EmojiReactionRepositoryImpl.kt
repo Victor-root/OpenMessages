@@ -142,7 +142,7 @@ class EmojiReactionRepositoryImpl @Inject constructor(
             val match = pattern.find(body) ?: continue
             val result = parser(match) ?: continue
 
-            Timber.d("Reaction found with ${result.emoji}")
+            Timber.d("Reaction found")
             return result
         }
 
@@ -154,7 +154,7 @@ class EmojiReactionRepositoryImpl @Inject constructor(
             val match = pattern.find(body) ?: continue
             val result = parser(match) ?: continue
 
-            Timber.d("Removal found with ${result.emoji}")
+            Timber.d("Removal found")
             return result
         }
 
@@ -201,7 +201,7 @@ class EmojiReactionRepositoryImpl @Inject constructor(
             return match
         }
 
-        Timber.w("No target message found for reaction text: '$originalMessageText'")
+        Timber.w("No target message found for a reaction")
         return null
     }
 
@@ -216,7 +216,7 @@ class EmojiReactionRepositoryImpl @Inject constructor(
         targetMessage: Message?,
     ) {
         if (targetMessage == null) {
-            Timber.w("Cannot remove emoji reaction '${reaction.emoji}': no target message found")
+            Timber.w("Cannot remove emoji reaction: no target message found")
             return
         }
 
@@ -226,9 +226,9 @@ class EmojiReactionRepositoryImpl @Inject constructor(
 
         if (existingReaction != null) {
             reactionDao.delete(listOf(existingReaction.id))
-            Timber.d("Removed emoji reaction: ${reaction.emoji} to message ${targetMessage.id}")
+            Timber.d("Removed emoji reaction to message ${targetMessage.id}")
         } else {
-            Timber.w("No existing emoji reaction found to remove: ${reaction.emoji} to message ${targetMessage.id}")
+            Timber.w("No existing emoji reaction found to remove from message ${targetMessage.id}")
         }
 
         markEmojiReaction(reactionMessage)
@@ -264,9 +264,9 @@ class EmojiReactionRepositoryImpl @Inject constructor(
             markEmojiReaction(reactionMessage)
             reactionDao.delete(priorFromSender.map { it.id })
 
-            Timber.i("Saved emoji reaction: ${reaction.emoji} to message ${targetMessage.id}")
+            Timber.i("Saved emoji reaction to message ${targetMessage.id}")
         } else {
-            Timber.w("No target message, cannot save emoji reaction: ${reaction.emoji}")
+            Timber.w("No target message, cannot save emoji reaction")
         }
     }
 

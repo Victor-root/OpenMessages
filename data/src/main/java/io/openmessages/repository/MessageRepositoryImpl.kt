@@ -207,7 +207,7 @@ open class MessageRepositoryImpl @Inject constructor(
         }
 
         val uri = context.contentResolver.insert(contentUri, values)
-        Timber.v("Saving $fileName (${part.type}) to $uri")
+        Timber.v("Saving a part (${part.type}) to $uri")
 
         uri?.let {
             context.contentResolver.openOutputStream(uri)?.use { outputStream ->
@@ -215,7 +215,7 @@ open class MessageRepositoryImpl @Inject constructor(
                     inputStream.copyTo(outputStream, 1024)
                 }
             }
-            Timber.v("Saved $fileName (${part.type}) to $uri")
+            Timber.v("Saved a part (${part.type}) to $uri")
 
             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
                 context.contentResolver.update(

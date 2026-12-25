@@ -912,7 +912,7 @@ class BackupRepositoryImpl @Inject constructor(
                         val name = dir.name ?: return@mapNotNull null
                         val manifest = dir.findFile("manifest.json")
                         if (manifest == null) {
-                            Timber.w("listBackups: no manifest.json in $name")
+                            Timber.w("listBackups: a folder without manifest.json")
                             return@mapNotNull null
                         }
                         toBackupFolder(manifest, folderName = name, adapter)
@@ -1389,7 +1389,7 @@ class BackupRepositoryImpl @Inject constructor(
 
         val threadId = TelephonyCompat.getOrCreateThreadId(context, recipients)
         if (threadId <= 0L) {
-            Timber.w("MMS skipped: couldn't resolve a thread for $recipients")
+            Timber.w("MMS skipped: couldn't resolve a thread for ${recipients.size} recipient(s)")
             return true
         }
 
@@ -1635,7 +1635,7 @@ class BackupRepositoryImpl @Inject constructor(
         val folder = File(Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_DOCUMENTS), "$BACKUP_DIR/$name")
         // Attachments sit a level down; a folder still holding anything is kept
         folder.listFiles()?.filter(File::isDirectory)?.forEach(File::delete)
-        if (!folder.delete() && BuildConfig.DEBUG) Timber.d("backup folder $name left in place")
+        if (!folder.delete() && BuildConfig.DEBUG) Timber.d("backup folder left in place")
     }
 
     @RequiresApi(Build.VERSION_CODES.Q)

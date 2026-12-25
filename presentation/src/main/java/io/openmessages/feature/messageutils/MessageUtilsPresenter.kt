@@ -58,7 +58,7 @@ class MessageUtilsPresenter @Inject constructor(
 
                             is MessageRepository.DeduplicationResult.Failure -> {
                                 view.handleDeduplicationResult(R.string.deduplicating_messages_failed)
-                                Timber.e("Error while deduplicating messages: ${result.error}")
+                                Timber.e(result.error, "Error while deduplicating messages")
                             }
                         }
                     }
