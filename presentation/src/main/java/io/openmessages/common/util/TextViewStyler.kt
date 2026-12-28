@@ -129,7 +129,7 @@ class TextViewStyler @Inject constructor(
 
         when (colorAttr) {
             COLOR_THEME -> {
-                textView.setTextColor(colors.theme().theme)
+                textView.setTextColor(colors.readableOnBackground(textView.context, colors.theme().theme))
                 (textView as? AppTextView)?.themeColorAttr = COLOR_THEME
             }
             COLOR_PRIMARY_ON_THEME -> textView.setTextColor(colors.theme().textPrimary)
@@ -140,7 +140,8 @@ class TextViewStyler @Inject constructor(
         setTextSize(textView, textSizeAttr)
 
         if (textView is EditText) {
-            val drawable = ContextCompat.getDrawable(textView.context, R.drawable.cursor)!!.apply { setTint(colors.theme().theme) }
+            val drawable = ContextCompat.getDrawable(textView.context, R.drawable.cursor)!!
+                .apply { setTint(colors.readableOnBackground(textView.context, colors.theme().theme)) }
             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
                 textView.textCursorDrawable = drawable
             }

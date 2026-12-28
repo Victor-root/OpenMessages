@@ -294,9 +294,10 @@ class ThemePickerDialog : DialogFragment() {
 
     /** Tints the tab indicator and selected-tab label with the current color. */
     private fun updateTabColors(color: Int) {
-        binding.tabLayout.setSelectedTabIndicatorColor(color)
+        val readable = colors.readableOnBackground(requireContext(), color)
+        binding.tabLayout.setSelectedTabIndicatorColor(readable)
         binding.tabLayout.setTabTextColors(
-            requireContext().resolveThemeColor(android.R.attr.textColorSecondary), color
+            requireContext().resolveThemeColor(android.R.attr.textColorSecondary), readable
         )
     }
 
@@ -357,12 +358,9 @@ class ThemePickerDialog : DialogFragment() {
     }
 
     private fun updateButtonColors(color: Int) {
-        (dialog as? AlertDialog)?.apply {
-            getButton(AlertDialog.BUTTON_POSITIVE)?.setTextColor(color)
-            getButton(AlertDialog.BUTTON_NEGATIVE)?.setTextColor(color)
-            getButton(AlertDialog.BUTTON_NEUTRAL)?.setTextColor(color)
-        }
-        binding.iconFollowTheme.buttonTintList = ColorStateList.valueOf(color)
+        (dialog as? AlertDialog)?.themeButtons(color)
+        binding.iconFollowTheme.buttonTintList =
+            ColorStateList.valueOf(colors.readableOnBackground(requireContext(), color))
     }
 
     /** Builds a circular color swatch with a centered check overlay and adds it to [container]. */

@@ -113,10 +113,11 @@ class AppSwitch @JvmOverloads constructor(
             colors.contentColorOnTheme(themeColor),
             outline))
 
-        // The track outline ring shows only when unchecked; the filled (checked) track has none.
+        // The track outline ring shows when unchecked; the filled (checked) track only has one in a
+        // colour lost on the background, such as black in the dark.
         trackDecorationTintList = ColorStateList(states, intArrayOf(
             outline.withAlpha(disabledAlpha),
-            Color.TRANSPARENT,
+            if (Colors.isLostOnBackground(context, themeColor)) outline else Color.TRANSPARENT,
             outline))
     }
 

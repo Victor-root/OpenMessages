@@ -67,7 +67,7 @@ fun AlertDialog.themeButtons(@ColorInt color: Int): AlertDialog {
  * tinted while scrolling.
  */
 fun AlertDialog.themeChoiceItems(@ColorInt color: Int): AlertDialog {
-    val tint = ColorStateList.valueOf(color)
+    val tint = ColorStateList.valueOf(Colors.readableOnBackground(context, color))
     val list = listView ?: return this
 
     list.viewTreeObserver.addOnGlobalLayoutListener {

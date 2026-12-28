@@ -32,10 +32,11 @@ abstract class BlockAdapter<T, VHT : RecyclerView.ViewHolder>(context: Context) 
     override val rowGroups = RowGroups(context)
 
     /** The tint of a row while it is selected, if rows can be */
-    protected open val selectedTint: Int? get() = null
+    protected open fun selectedTint(context: Context): Int? = null
 
     protected fun joinBlock(holder: VHT, position: Int) {
-        holder.itemView.background = rowGroups.background(holder.itemView.context, position, selectedTint)
+        val context = holder.itemView.context
+        holder.itemView.background = rowGroups.background(context, position, selectedTint(context))
     }
 
     override fun onBindViewHolder(holder: VHT, position: Int, payloads: MutableList<Any>) {

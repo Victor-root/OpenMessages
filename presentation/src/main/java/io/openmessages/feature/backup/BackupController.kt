@@ -20,7 +20,6 @@ package io.openmessages.feature.backup
 
 import android.content.Context
 import android.content.Intent
-import android.content.res.ColorStateList
 import android.graphics.Typeface
 import android.net.Uri
 import android.os.Build
@@ -48,6 +47,7 @@ import io.openmessages.common.util.extensions.launchOrTell
 import io.openmessages.common.util.extensions.setNegativeButton
 import io.openmessages.common.util.extensions.setPositiveButton
 import io.openmessages.common.util.extensions.setShowing
+import io.openmessages.common.util.extensions.setTint
 import io.openmessages.common.util.extensions.themeButtons
 import io.openmessages.common.util.extensions.themeChoiceItems
 import io.openmessages.common.widget.PreferenceView
@@ -199,10 +199,7 @@ class BackupController : BaseController<BackupControllerBinding, BackupView, Bac
     override fun onViewCreated() {
         super.onViewCreated()
 
-        themedActivity?.colors?.theme()?.let { theme ->
-            binding.progressBar.indeterminateTintList = ColorStateList.valueOf(theme.theme)
-            binding.progressBar.progressTintList = ColorStateList.valueOf(theme.theme)
-        }
+        binding.progressBar.setTint(colors.readableOnBackground(activity!!, colors.theme().theme))
 
         // Make the list titles bold
         binding.linearLayout.children

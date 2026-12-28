@@ -66,7 +66,7 @@ open class AppTextView @JvmOverloads constructor(
         if (!isInEditMode && themeColorAttr == TextViewStyler.COLOR_THEME) {
             themeDisposable = colors.themeObservable()
                 .observeOn(AndroidSchedulers.mainThread())
-                .subscribe { theme -> setTextColor(theme.theme) }
+                .subscribe { theme -> setTextColor(colors.readableOnBackground(context, theme.theme)) }
         }
     }
 

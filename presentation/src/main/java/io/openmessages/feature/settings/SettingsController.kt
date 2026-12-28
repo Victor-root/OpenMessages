@@ -105,7 +105,8 @@ class SettingsController : BaseController<SettingsControllerBinding, SettingsVie
                     .drop(1)
         }
         // The sync bar takes colorAccent otherwise, which is the static brand violet.
-        binding.syncingProgress.setTint(colors.theme().theme)
+        val accent = colors.readableOnBackground(activity!!, colors.theme().theme)
+        binding.syncingProgress.setTint(accent)
 
         textSizeDialog.adapter.setData(R.array.text_sizes)
         sendDelayDialog.adapter.setData(R.array.delayed_sending_labels)
@@ -114,7 +115,7 @@ class SettingsController : BaseController<SettingsControllerBinding, SettingsVie
         sendSoundDialog.setTitle(R.string.settings_send_sound_title)
         sendSoundDialog.extraView = sendSoundVolumeBinding.root
         sendSoundVolumeBinding.volume.apply {
-            val themeColor = ColorStateList.valueOf(colors.theme().theme)
+            val themeColor = ColorStateList.valueOf(accent)
             progressTintList = themeColor
             thumbTintList = themeColor
             setOnSeekBarChangeListener(object : SeekBar.OnSeekBarChangeListener {

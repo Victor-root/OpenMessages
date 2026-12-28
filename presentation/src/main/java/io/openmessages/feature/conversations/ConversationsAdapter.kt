@@ -25,7 +25,6 @@ import android.graphics.drawable.StateListDrawable
 import android.view.LayoutInflater
 import android.view.ViewGroup
 import androidx.core.content.ContextCompat
-import androidx.core.graphics.ColorUtils
 import androidx.core.text.buildSpannedString
 import androidx.core.text.color
 import androidx.core.view.isVisible
@@ -106,7 +105,7 @@ class ConversationsAdapter @Inject constructor(
         // The row runs edge to edge, tinted across its whole width while it is selected
         binding.root.background = StateListDrawable().apply {
             addState(intArrayOf(android.R.attr.state_activated),
-                ColorDrawable(ColorUtils.setAlphaComponent(colors.theme().theme, 0x29)))
+                ColorDrawable(colors.selectionTint(parent.context, colors.theme().theme)))
         }
         binding.root.foreground = ContextCompat.getDrawable(parent.context,
             parent.context.resolveThemeAttribute(android.R.attr.selectableItemBackground))

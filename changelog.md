@@ -44,7 +44,7 @@ A major update: this is a rewrite of the app's foundations more than a redesign.
 - **Forwarding** keeps the pictures, and a shared text, a cancelled delayed message and a draft no longer lose what was typed.
 - **Replying from a notification** dismisses it, and the home screen widget opens the conversation tapped on Android 16 and is readable in the dark.
 - **The automatic night theme** could come hours late, or not at all after a restart.
-- **Videos in a conversation** show their picture again, and a light theme colour such as yellow stays readable.
+- **Videos in a conversation** show their picture again, and very light or very dark theme colours, such as yellow or black, stay readable.
 - **Various fixes.**
 
 ### 🗑️ Removed

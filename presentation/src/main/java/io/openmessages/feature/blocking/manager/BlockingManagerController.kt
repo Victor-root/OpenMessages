@@ -48,7 +48,8 @@ class BlockingManagerController : BaseController<BlockingManagerControllerBindin
                 intArrayOf(-android.R.attr.state_activated))
 
         val textTertiary = view.context.resolveThemeColor(android.R.attr.textColorTertiary)
-        val imageTintList = ColorStateList(states, intArrayOf(colors.theme().theme, textTertiary))
+        val imageTintList = ColorStateList(states,
+            intArrayOf(colors.readableOnBackground(view.context, colors.theme().theme), textTertiary))
 
         binding.builtIn.actionView.imageTintList = imageTintList
         binding.callBlocker.actionView.imageTintList = imageTintList

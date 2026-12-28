@@ -22,7 +22,6 @@ import android.content.Context
 import android.graphics.Typeface
 import android.view.LayoutInflater
 import android.view.ViewGroup
-import androidx.core.graphics.ColorUtils
 import androidx.core.view.isVisible
 import io.openmessages.R
 import io.openmessages.common.base.BindingViewHolder
@@ -45,7 +44,7 @@ class BlockedMessagesAdapter @Inject constructor(
     private val colors: Colors
 ) : BlockAdapter<Conversation, BindingViewHolder<BlockedListItemBinding>>(context) {
 
-    override val selectedTint: Int get() = ColorUtils.setAlphaComponent(colors.theme().theme, 0x29)
+    override fun selectedTint(context: Context) = colors.selectionTint(context, colors.theme().theme)
 
     val clicks: PublishSubject<Long> = PublishSubject.create()
 

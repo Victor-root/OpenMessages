@@ -49,7 +49,7 @@ class MessageUtilsController : BaseController<MessageUtilsControllerBinding, Mes
     override fun onViewCreated() {
         super.onViewCreated()
         // The deduplication bar takes colorAccent otherwise, which is the static brand violet.
-        binding.deduplicationProgress.setTint(colors.theme().theme)
+        binding.deduplicationProgress.setTint(colors.readableOnBackground(activity!!, colors.theme().theme))
         binding.root.postDelayed({
             binding.parent.animateLayoutChanges = true
         }, 100)

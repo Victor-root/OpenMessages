@@ -54,15 +54,16 @@ class Colors @Inject constructor(
         /** How far a colour must stand out from a light background to read as text */
         private const val MIN_CONTRAST_ON_LIGHT = 3.0
 
+        /** Below this, a colour is taken for the background it is on */
+        private const val MIN_CONTRAST_TO_SHOW = 1.3
+
         /**
          * [color] as text or an icon on the screen's background in [themed]'s mode: lightened on a
          * dark background, where a deep colour would hardly show, and on a light one darkened only
          * as far as a light colour, yellow or lime, needs to read
          */
         fun readableOnBackground(themed: Context, color: Int): Int {
-            val night = themed.resources.configuration.uiMode and Configuration.UI_MODE_NIGHT_MASK ==
-                    Configuration.UI_MODE_NIGHT_YES
-            if (night) return readableOnDark(color)
+            if (isNight(themed)) return readableOnDark(color)
 
             var readable = color
             var black = 0f
@@ -73,8 +74,22 @@ class Colors @Inject constructor(
             return readable
         }
 
-        /** [color] as text or an icon on a surface that is dark in either mode */
-        fun readableOnDark(color: Int): Int = ColorUtils.blendARGB(color, Color.WHITE, 0.45f)
+        /** [color] as text or an icon on a surface that is dark in either mode: white for a black */
+        fun readableOnDark(color: Int): Int = when {
+            isLostOn(Color.BLACK, color) -> Color.WHITE
+            else -> ColorUtils.blendARGB(color, Color.WHITE, 0.45f)
+        }
+
+        /** Whether a surface in [color] can't be told from the screen's background in [themed]'s mode */
+        fun isLostOnBackground(themed: Context, color: Int): Boolean =
+            isLostOn(if (isNight(themed)) Color.BLACK else Color.WHITE, color)
+
+        private fun isLostOn(background: Int, color: Int) =
+            ColorUtils.calculateContrast(color, background) < MIN_CONTRAST_TO_SHOW
+
+        private fun isNight(themed: Context) =
+            themed.resources.configuration.uiMode and Configuration.UI_MODE_NIGHT_MASK ==
+                    Configuration.UI_MODE_NIGHT_YES
     }
 
     /**
@@ -157,6 +172,10 @@ class Colors @Inject constructor(
 
     /** See [Companion.readableOnBackground] */
     fun readableOnBackground(themed: Context, color: Int): Int = Companion.readableOnBackground(themed, color)
+
+    /** The tint of a selected row in [color], see [readableOnBackground] */
+    fun selectionTint(themed: Context, color: Int): Int =
+        ColorUtils.setAlphaComponent(readableOnBackground(themed, color), 0x29)
 
     /**
      * The colour Android gives [subscription]'s SIM, as an icon reads on the screen's background in

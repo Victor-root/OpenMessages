@@ -22,7 +22,6 @@ import android.content.Context
 import android.net.Uri
 import android.view.LayoutInflater
 import android.view.ViewGroup
-import androidx.core.graphics.ColorUtils
 import androidx.core.view.isVisible
 import androidx.recyclerview.widget.RecyclerView
 import io.openmessages.common.base.BlockAdapter
@@ -50,7 +49,7 @@ class ScheduledMessageAdapter @Inject constructor(
     /** The colour selected rows are tinted in */
     var accent: Int = colors.theme().theme
 
-    override val selectedTint: Int get() = ColorUtils.setAlphaComponent(accent, 0x29)
+    override fun selectedTint(context: Context) = colors.selectionTint(context, accent)
 
     /**
      * The contacts the recipients are named after
