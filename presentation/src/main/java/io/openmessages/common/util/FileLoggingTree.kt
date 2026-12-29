@@ -21,6 +21,9 @@ package io.openmessages.common.util
 import android.content.Context
 import android.net.Uri
 import android.util.Log
+import io.openmessages.common.journal.describe
+import io.openmessages.common.journal.masked
+import io.openmessages.common.journal.said
 import io.openmessages.util.FileUtils
 import io.openmessages.util.Preferences
 import io.reactivex.rxjava3.schedulers.Schedulers
@@ -41,6 +44,7 @@ class FileLoggingTree @Inject constructor(
 ) : Timber.DebugTree() {
     companion object {
         val TAG: String? = FileLoggingTree::class.simpleName
+        private const val FRAMES = 30
     }
 
     private var logFileUri: Uri? = null
@@ -68,9 +72,9 @@ class FileLoggingTree @Inject constructor(
                     }/${    // tag
                         tag
                     }: ${    // message
-                        message
-                    }${    // stack trace
-                        Log.getStackTraceString(t)
+                        masked(said(message, t))
+                    }${    // the error, without its own words, which may name a file or a person
+                        t?.let { " ${describe(it, FRAMES)}" }.orEmpty()
                     }\n"
 
                 // if uri of log file not yet determined, get one now
