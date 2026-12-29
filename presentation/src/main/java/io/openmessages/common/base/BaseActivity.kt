@@ -18,6 +18,7 @@
  */
 package io.openmessages.common.base
 
+import android.content.Intent
 import android.graphics.Canvas
 import android.graphics.Color
 import android.graphics.ColorFilter
@@ -57,6 +58,7 @@ import io.openmessages.common.glass.GlassSource
 import io.openmessages.common.glass.glassLook
 import io.openmessages.common.glass.isGlassPossible
 import io.openmessages.common.glass.tintGlass
+import io.openmessages.common.hidden.HiddenAccess
 import io.openmessages.common.util.Colors
 import io.openmessages.common.util.extensions.applyHeaderInset
 import io.openmessages.common.util.extensions.applyInsetBottomMargin
@@ -64,7 +66,8 @@ import io.openmessages.common.util.extensions.applyInsetPadding
 import io.openmessages.common.util.extensions.applyInsetTop
 import io.openmessages.common.util.extensions.resolveThemeColor
 import io.openmessages.util.Preferences
-import io.reactivex.rxjava3.disposables.Disposable
+import io.reactivex.rxjava3.disposables.CompositeDisposable
+import io.reactivex.rxjava3.kotlin.plusAssign
 import io.reactivex.rxjava3.subjects.BehaviorSubject
 import io.reactivex.rxjava3.subjects.Subject
 import javax.inject.Inject
@@ -72,6 +75,7 @@ import javax.inject.Inject
 abstract class BaseActivity : AppCompatActivity() {
     @Inject lateinit var prefs: Preferences
     @Inject lateinit var colors: Colors
+    @Inject lateinit var hiddenAccess: HiddenAccess
 
     protected val menu: Subject<Menu> = BehaviorSubject.create()
 
@@ -189,7 +193,15 @@ abstract class BaseActivity : AppCompatActivity() {
     /** What the navigation bar is painted where it isn't the usual, see [setNavigationBarBackdrop] */
     private var navigationBarBackdrop: Int? = null
 
-    private var screenshotsSetting: Disposable? = null
+    private val followed = CompositeDisposable()
+
+    /** Whether this screen shows something of the hidden conversations: it then closes along with them */
+    protected var showsHidden = false
+        set(value) {
+            if (field == value) return
+            field = value
+            protectContent()
+        }
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -200,13 +212,29 @@ abstract class BaseActivity : AppCompatActivity() {
         applySystemBars(barColorOf(prefs.theme().get()))
         onNewIntent(intent)
         // Followed while the screen lives, so the setting also covers the screen it is changed on
-        screenshotsSetting = prefs.disableScreenshots.asObservable().subscribe(::disableScreenshots)
+        followed += prefs.disableScreenshots.asObservable().subscribe { protectContent() }
+        showsHidden = hiddenAccess.isOpen
+        followed += hiddenAccess.closed.subscribe { if (showsHidden) onHiddenClosed() }
     }
 
     override fun onDestroy() {
-        screenshotsSetting?.dispose()
+        followed.dispose()
         super.onDestroy()
     }
+
+    override fun onResume() {
+        super.onResume()
+        hiddenAccess.onScreenResumed()
+    }
+
+    /** What every way to wait for another screen's answer comes down to */
+    @Suppress("DEPRECATION")
+    override fun startActivityForResult(intent: Intent, requestCode: Int, options: Bundle?) {
+        if (requestCode >= 0) hiddenAccess.onAwaitingResult()
+        super.startActivityForResult(intent, requestCode, options)
+    }
+
+    protected open fun onHiddenClosed() = finish()
 
     /**
      * Single source of truth for the system bars. [barColor] is drawn behind the status bar (the
@@ -553,12 +581,15 @@ abstract class BaseActivity : AppCompatActivity() {
         toolbar?.navigationIcon?.setTint(toolbarContentColor)
     }
 
-    private fun disableScreenshots(disableScreenshots: Boolean) {
-        if (disableScreenshots) {
-            window.setFlags(WindowManager.LayoutParams.FLAG_SECURE, WindowManager.LayoutParams.FLAG_SECURE)
-        } else {
-            window.clearFlags(WindowManager.LayoutParams.FLAG_SECURE)
-        }
+    /**
+     * Keeps a screen of the hidden conversations out of the picture of the app in the recent ones,
+     * along with screenshots before Android 13, and any screen out of both when the setting says so
+     */
+    private fun protectContent() {
+        val recentsAlone = Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU
+        if (recentsAlone) setRecentsScreenshotEnabled(!showsHidden)
+        val secure = prefs.disableScreenshots.get() || (showsHidden && !recentsAlone)
+        window.setFlags(if (secure) WindowManager.LayoutParams.FLAG_SECURE else 0, WindowManager.LayoutParams.FLAG_SECURE)
     }
 
 }

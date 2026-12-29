@@ -43,14 +43,16 @@ import io.openmessages.model.ScheduledMessage
 import io.openmessages.model.SyncLog
 
 @Database(
-    version = 4,
+    version = 5,
     autoMigrations = [
         // Contacts' companies
         AutoMigration(from = 1, to = 2),
         // The message each separately sent copy comes from
         AutoMigration(from = 2, to = 3),
         // The "suspected spam" label and the senders approved despite it
-        AutoMigration(from = 3, to = 4, spec = AppDatabase.WithoutSpamLabel::class)
+        AutoMigration(from = 3, to = 4, spec = AppDatabase.WithoutSpamLabel::class),
+        // Hidden conversations
+        AutoMigration(from = 4, to = 5)
     ],
     entities = [
         Conversation::class,

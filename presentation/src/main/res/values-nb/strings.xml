@@ -676,4 +676,15 @@
     <string name="speak_unseen_messages">Snakk usette meldinger</string>
     <string name="compose_attach_file_cd">Legg til fil</string>
     <string name="no_app_found">Ingen app på denne telefonen kan gjøre dette</string>
+
+    <string name="hidden_hide">Skjul</string>
+    <string name="hidden_unhide">Vis igjen</string>
+    <string name="hidden_title">Skjulte samtaler</string>
+    <string name="hidden_empty_text">Skjulte samtaler vises her</string>
+    <string name="hidden_unlock">Lås opp for å fortsette</string>
+    <string name="hidden_dialog_message">Skjulte samtaler vises ikke lenger i listene, søket, widgeten eller snarveiene, og sender ingen varsler. De er ikke kryptert: en annen app med tillatelse til å lese SMS kan fortsatt vise dem (for eksempel Android Auto).</string>
+    <string name="hidden_dialog_access">Finn dem igjen ved å holde inne tittelen «%s» øverst i listen og deretter låse opp med telefonens lås.</string>
+    <string name="hidden_dialog_no_lock">Denne telefonen har ingen skjermlås: hvem som helst kan åpne dem på denne måten.</string>
+    <string name="hidden_notifications_none">Ingen varsel</string>
+    <string name="hidden_notifications_neutral">«Ny melding» uten navn eller tekst</string>
 </resources>

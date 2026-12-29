@@ -675,4 +675,15 @@
     <string name="message_content_filters_dialog_contacts_switch">Inkludera kontakter</string>
     <string name="message_content_filters_dialog_create">Skapa</string>
     <string name="no_app_found">Ingen app på den här telefonen kan göra detta</string>
+
+    <string name="hidden_hide">Dölj</string>
+    <string name="hidden_unhide">Sluta dölja</string>
+    <string name="hidden_title">Dolda konversationer</string>
+    <string name="hidden_empty_text">Dina dolda konversationer visas här</string>
+    <string name="hidden_unlock">Lås upp för att fortsätta</string>
+    <string name="hidden_dialog_message">Dolda konversationer visas inte längre i listorna, sökningen, widgeten eller genvägarna och skickar inga aviseringar. De är inte krypterade: en annan app som får läsa sms kan fortfarande visa dem (till exempel Android Auto).</string>
+    <string name="hidden_dialog_access">Hitta dem igen genom att hålla ned rubriken ”%s” överst i listan och sedan låsa upp med telefonens lås.</string>
+    <string name="hidden_dialog_no_lock">Den här telefonen har inget skärmlås: vem som helst kan öppna dem på det här sättet.</string>
+    <string name="hidden_notifications_none">Ingen avisering</string>
+    <string name="hidden_notifications_neutral">”Nytt meddelande” utan namn eller text</string>
 </resources>

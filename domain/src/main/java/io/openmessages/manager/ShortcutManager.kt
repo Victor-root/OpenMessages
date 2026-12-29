@@ -26,6 +26,9 @@ interface ShortcutManager {
 
     fun updateShortcuts()
 
+    /** The shortcut of the conversation, or none for a hidden one */
     fun getOrCreateShortcut(threadId: Long): ShortcutInfoCompat?
+
+    fun removeShortcuts(threadIds: Collection<Long>)
 
 }

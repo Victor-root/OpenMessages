@@ -106,7 +106,7 @@ class SyncRepositoryImpl @Inject constructor(
                 val persistedData = conversationDao.getAll()
                     .map(ConversationWithRelations::toModel)
                     .filter { conversation ->
-                        conversation.archived || conversation.blocked || conversation.pinned ||
+                        conversation.archived || conversation.blocked || conversation.pinned || conversation.hidden ||
                                 conversation.name.isNotEmpty() || conversation.blockingClient != null ||
                                 !conversation.blockReason.isNullOrEmpty() || conversation.draft.isNotEmpty() ||
                                 !conversation.sendAsGroup
@@ -220,6 +220,7 @@ class SyncRepositoryImpl @Inject constructor(
                                     archived = persistedConversation.archived
                                     blocked = persistedConversation.blocked
                                     pinned = persistedConversation.pinned
+                                    hidden = persistedConversation.hidden
                                     name = persistedConversation.name
                                     blockingClient = persistedConversation.blockingClient
                                     blockReason = persistedConversation.blockReason
@@ -271,6 +272,15 @@ class SyncRepositoryImpl @Inject constructor(
                     }
                     conversationDao.upsertRecipients(recipients)
                 }
+
+                // One hidden then emptied goes on hidden if its contact has written since, under another id
+                conversationDao.getEmpty()
+                    .map(ConversationWithRelations::toModel)
+                    .filter { emptied -> emptied.hidden }
+                    .mapNotNull { emptied ->
+                        conversationRepo.getConversation(emptied.recipients.map { recipient -> recipient.address })
+                    }
+                    .forEach { conversation -> conversationDao.setHidden(listOf(conversation.id), true) }
 
                 syncProgress.onNext(SyncRepository.SyncProgress.ParsingEmojis(0, 0, true))
 

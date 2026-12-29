@@ -61,6 +61,11 @@ class ConversationRepositoryImpl @Inject constructor(
             .toObservable()
             .map { conversations -> conversations.map(ConversationWithRelations::toModel) }
 
+    override fun getHiddenConversations(unreadAtTop: Boolean): Observable<List<Conversation>> =
+        dao.observeHidden(unreadAtTop)
+            .toObservable()
+            .map { conversations -> conversations.map(ConversationWithRelations::toModel) }
+
     override fun getConversationsSnapshot(unreadAtTop: Boolean): List<Conversation> =
         (if (unreadAtTop) dao.getListedUnreadFirst(false) else dao.getListed(false))
             .map(ConversationWithRelations::toModel)
@@ -227,13 +232,15 @@ class ConversationRepositoryImpl @Inject constructor(
 
     override fun markUnpinned(vararg threadIds: Long) = dao.setPinned(threadIds.toList(), false)
 
+    override fun setHidden(threadIds: Collection<Long>, hidden: Boolean) = dao.setHidden(threadIds, hidden)
+
     override fun markBlocked(threadIds: Collection<Long>, blockingClient: Int, blockReason: String?) =
         dao.markBlocked(threadIds, blockingClient, blockReason)
 
     override fun markUnblocked(vararg threadIds: Long) = dao.markUnblocked(threadIds.toList())
 
     override fun deleteConversations(vararg threadIds: Long) {
-        dao.delete(threadIds.toList(), messageDao)
+        dao.delete(threadIds.toList(), messageDao, keepHidden = true)
 
         threadIds.forEach {
             context.contentResolver.delete(
@@ -367,9 +374,10 @@ class ConversationRepositoryImpl @Inject constructor(
             conversation.draftDate = previous.draftDate
             conversation.sendAsGroup = previous.sendAsGroup
         }
+        conversation.hidden = emptied.any { empty -> empty.hidden }
 
         dao.upsert(conversation)
-        dao.delete(emptied.map { empty -> empty.id }, messageDao)
+        dao.delete(emptied.map { empty -> empty.id }, messageDao, keepHidden = false)
     }
 
 }

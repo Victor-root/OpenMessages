@@ -29,6 +29,9 @@ interface ConversationRepository {
 
     fun getConversations(unreadAtTop: Boolean, archived: Boolean = false): Observable<List<Conversation>>
 
+    /** The hidden conversations, archived and blocked ones included. None of the other lists has them. */
+    fun getHiddenConversations(unreadAtTop: Boolean): Observable<List<Conversation>>
+
     fun getConversationsSnapshot(unreadAtTop: Boolean): List<Conversation>
 
     fun getTopConversations(): List<Conversation>
@@ -107,10 +110,16 @@ interface ConversationRepository {
 
     fun markUnpinned(vararg threadIds: Long)
 
+    fun setHidden(threadIds: Collection<Long>, hidden: Boolean)
+
     fun markBlocked(threadIds: Collection<Long>, blockingClient: Int, blockReason: String?)
 
     fun markUnblocked(vararg threadIds: Long)
 
+    /**
+     * Deletes the conversations. A hidden one is only emptied, so that its contact stays hidden when
+     * writing again.
+     */
     fun deleteConversations(vararg threadIds: Long)
 
 }

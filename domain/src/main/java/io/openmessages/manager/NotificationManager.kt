@@ -36,6 +36,12 @@ interface NotificationManager {
     /** Removes the notification channel of [threadId], a conversation that no longer exists */
     fun deleteNotificationChannel(threadId: Long)
 
+    /** Removes every notification of [threadId], and its channel, which carries its name in the system's settings */
+    fun removeAll(threadId: Long)
+
+    /** Removes the notification that tells of messages in hidden conversations */
+    fun cancelHidden()
+
     fun getNotificationForBackup(): NotificationCompat.Builder
 
     /** Removes the notification of a message of [threadId] that failed */

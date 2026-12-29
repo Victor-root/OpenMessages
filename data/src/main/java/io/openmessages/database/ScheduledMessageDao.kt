@@ -27,8 +27,17 @@ import io.reactivex.rxjava3.core.Flowable
 @Dao
 interface ScheduledMessageDao {
 
-    @Query("SELECT * FROM scheduled_message ORDER BY date")
-    fun observeAll(): Flowable<List<ScheduledMessage>>
+    /** All but those of the hidden conversations */
+    @Query("""
+        SELECT * FROM scheduled_message
+        WHERE conversationId NOT IN (SELECT id FROM conversation WHERE hidden = 1)
+        ORDER BY date
+    """)
+    fun observeListed(): Flowable<List<ScheduledMessage>>
+
+    /** The ids of the conversations with a scheduled message */
+    @Query("SELECT DISTINCT conversationId FROM scheduled_message")
+    fun observeConversationIds(): Flowable<List<Long>>
 
     @Query("SELECT * FROM scheduled_message ORDER BY date")
     fun getAll(): List<ScheduledMessage>

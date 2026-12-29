@@ -28,18 +28,19 @@ import io.openmessages.model.Conversation
 import io.openmessages.model.Recipient
 import io.reactivex.rxjava3.core.Flowable
 
-/**
- * The conversations the inbox shows: a conversation with an id, recipients and either a message or
- * a draft, which is neither blocked nor in the other of the inbox and the archive
- */
-private const val LISTED = """
+/** The conversations a list can show: those with an id, recipients and either a message or a draft */
+private const val LISTABLE = """
     FROM conversation
     LEFT JOIN message AS lastMessage ON lastMessage.id = conversation.lastMessageId
     WHERE conversation.id != 0
-    AND conversation.archived = :archived
-    AND conversation.blocked = 0
     AND EXISTS (SELECT 1 FROM conversation_recipient WHERE conversationId = conversation.id)
     AND (lastMessage.id IS NOT NULL OR conversation.draft != '')
+"""
+
+/** The conversations of the inbox or of the archive, neither blocked nor hidden */
+private const val LISTED = """
+    $LISTABLE
+    AND conversation.archived = :archived AND conversation.blocked = 0 AND conversation.hidden = 0
 """
 
 /**
@@ -52,11 +53,11 @@ private const val LISTED_ORDER = "conversation.pinned DESC, conversation.draft !
 /** Those with an unread last message first; one holding nothing but a draft has none, and is read */
 private const val UNREAD_FIRST = "COALESCE(lastMessage.read, 1) ASC"
 
-/** The conversations that have recipients and a last message, blocked or archived or not */
+/** The conversations that have recipients and a last message, blocked or archived or not, unless hidden */
 private const val WITH_MESSAGE = """
     FROM conversation
     INNER JOIN message AS lastMessage ON lastMessage.id = conversation.lastMessageId
-    WHERE conversation.id != 0
+    WHERE conversation.id != 0 AND conversation.hidden = 0
     AND EXISTS (SELECT 1 FROM conversation_recipient WHERE conversationId = conversation.id)
 """
 
@@ -78,6 +79,14 @@ abstract class ConversationDao {
     @Transaction
     @Query("SELECT conversation.* $LISTED ORDER BY $UNREAD_FIRST, $LISTED_ORDER")
     abstract fun getListedUnreadFirst(archived: Boolean): List<ConversationWithRelations>
+
+    /** The hidden conversations, archived and blocked ones included, as no other list has them */
+    @Transaction
+    @Query("""
+        SELECT conversation.* $LISTABLE AND conversation.hidden = 1
+        ORDER BY CASE WHEN :unreadFirst THEN COALESCE(lastMessage.read, 1) END, $LISTED_ORDER
+    """)
+    abstract fun observeHidden(unreadFirst: Boolean): Flowable<List<ConversationWithRelations>>
 
     /** The conversations that are pinned or had a message since [since], outside the archive */
     @Transaction
@@ -120,7 +129,7 @@ abstract class ConversationDao {
     @Query("""
         SELECT conversation.* FROM conversation
         LEFT JOIN message AS lastMessage ON lastMessage.id = conversation.lastMessageId
-        WHERE conversation.blocked = 1
+        WHERE conversation.blocked = 1 AND conversation.hidden = 0
         ORDER BY lastMessage.date DESC
     """)
     abstract fun observeBlocked(): Flowable<List<ConversationWithRelations>>
@@ -156,6 +165,7 @@ abstract class ConversationDao {
         SELECT conversation.id FROM conversation
         INNER JOIN message AS lastMessage ON lastMessage.id = conversation.lastMessageId
         WHERE conversation.id != 0 AND conversation.archived = :archived AND conversation.blocked = 0
+        AND conversation.hidden = 0
         AND lastMessage.seen = 0
         ORDER BY lastMessage.date DESC
     """)
@@ -166,6 +176,7 @@ abstract class ConversationDao {
         SELECT conversation.id FROM conversation
         INNER JOIN message AS lastMessage ON lastMessage.id = conversation.lastMessageId
         WHERE conversation.id != 0 AND conversation.archived = :archived AND conversation.blocked = 0
+        AND conversation.hidden = 0
         AND lastMessage.read = 0
         ORDER BY lastMessage.date DESC
     """)
@@ -175,7 +186,8 @@ abstract class ConversationDao {
     @Query("""
         SELECT COUNT(*) FROM conversation
         INNER JOIN message AS lastMessage ON lastMessage.id = conversation.lastMessageId
-        WHERE conversation.archived = 0 AND conversation.blocked = 0 AND lastMessage.read = 0
+        WHERE conversation.archived = 0 AND conversation.blocked = 0 AND conversation.hidden = 0
+        AND lastMessage.read = 0
     """)
     abstract fun getUnreadCount(): Long
 
@@ -236,6 +248,14 @@ abstract class ConversationDao {
         ids.chunked(MAX_IN_LIST).forEach { chunk -> setPinnedIn(chunk, pinned) }
     }
 
+    @Query("UPDATE conversation SET hidden = :hidden WHERE id IN (:ids)")
+    protected abstract fun setHiddenIn(ids: List<Long>, hidden: Boolean)
+
+    @Transaction
+    open fun setHidden(ids: Collection<Long>, hidden: Boolean) {
+        ids.chunked(MAX_IN_LIST).forEach { chunk -> setHiddenIn(chunk, hidden) }
+    }
+
     @Query("""
         UPDATE conversation
         SET blocked = 1, blockingClient = :blockingClient, blockReason = :blockReason
@@ -271,6 +291,13 @@ abstract class ConversationDao {
     @Query("DELETE FROM conversation WHERE id IN (:ids)")
     protected abstract fun deleteConversationRows(ids: List<Long>)
 
+    @Query("SELECT id FROM conversation WHERE hidden = 1 AND id IN (:ids)")
+    protected abstract fun getHiddenIds(ids: List<Long>): List<Long>
+
+    /** Leaves nothing of these conversations but who they are with, and that they are hidden or blocked */
+    @Query("UPDATE conversation SET name = '', draft = '', pinned = 0, archived = 0 WHERE id IN (:ids)")
+    protected abstract fun resetConversationRows(ids: List<Long>)
+
     @Query("SELECT id FROM message WHERE threadId IN (:threadIds)")
     protected abstract fun getMessageIds(threadIds: List<Long>): List<Long>
 
@@ -305,14 +332,17 @@ abstract class ConversationDao {
     }
 
     /**
-     * Deletes the conversations with their messages
+     * Deletes the conversations with their messages. With [keepHidden], a hidden one stays, emptied:
+     * the next message from its contact goes on in it, hidden too, rather than in a new conversation
      */
     @Transaction
-    open fun delete(ids: Collection<Long>, messages: MessageDao) {
+    open fun delete(ids: Collection<Long>, messages: MessageDao, keepHidden: Boolean) {
         ids.chunked(MAX_IN_LIST).forEach { chunk ->
             messages.delete(getMessageIds(chunk))
-            deleteConversationRecipients(chunk)
-            deleteConversationRows(chunk)
+            val kept = if (keepHidden) getHiddenIds(chunk) else emptyList()
+            resetConversationRows(kept)
+            deleteConversationRecipients(chunk - kept.toSet())
+            deleteConversationRows(chunk - kept.toSet())
         }
     }
 

@@ -659,4 +659,15 @@
     <string name="dialog_clear_compose_title">清除短信内容</string>
     <string name="dialog_clear_compose">确定清除短信内容吗？本操作不可撤回。</string>
     <string name="no_app_found">此手机上没有应用可以执行此操作</string>
+
+    <string name="hidden_hide">隐藏</string>
+    <string name="hidden_unhide">取消隐藏</string>
+    <string name="hidden_title">隐藏的对话</string>
+    <string name="hidden_empty_text">您隐藏的对话会出现在这里</string>
+    <string name="hidden_unlock">请解锁以继续</string>
+    <string name="hidden_dialog_message">隐藏的对话不再出现在列表、搜索、小部件和快捷方式中，也不会发送通知。这些对话并未加密：其他有权读取短信的应用仍可显示它们（例如 Android Auto）。</string>
+    <string name="hidden_dialog_access">如需再次查看，请长按列表顶部的标题“%s”，然后使用手机的锁屏方式解锁。</string>
+    <string name="hidden_dialog_no_lock">此手机未设置屏幕锁定：任何人都可以这样打开它们。</string>
+    <string name="hidden_notifications_none">不通知</string>
+    <string name="hidden_notifications_neutral">“新消息”，不显示姓名和内容</string>
 </resources>

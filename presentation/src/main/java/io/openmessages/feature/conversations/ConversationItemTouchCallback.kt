@@ -30,6 +30,7 @@ import androidx.recyclerview.widget.RecyclerView
 import io.openmessages.R
 import io.openmessages.common.util.Colors
 import io.openmessages.common.util.extensions.dpToPx
+import io.openmessages.feature.main.ConversationList
 import io.openmessages.util.Preferences
 import io.reactivex.rxjava3.core.Observable
 import io.reactivex.rxjava3.disposables.CompositeDisposable
@@ -55,8 +56,8 @@ class ConversationItemTouchCallback @Inject constructor(
      */
     var adapter: RecyclerView.Adapter<*>? = null
 
-    /** Whether the list swiped is the archive, where archiving puts a conversation back instead */
-    var archive = false
+    /** The list swiped: in the archive, archiving puts a conversation back instead */
+    var list = ConversationList.INBOX
 
     private val backgroundPaint = Paint(Paint.ANTI_ALIAS_FLAG)
     private var swipeColor = ContextCompat.getColor(context, R.color.colorBrand)
@@ -91,6 +92,15 @@ class ConversationItemTouchCallback @Inject constructor(
                 }
                 .subscribeOn(Schedulers.io())
                 .subscribe()
+    }
+
+    /** A hidden conversation is not swiped into the archive: it would show no difference */
+    override fun getSwipeDirs(recyclerView: RecyclerView, viewHolder: RecyclerView.ViewHolder): Int {
+        val directions = super.getSwipeDirs(recyclerView, viewHolder)
+        if (list != ConversationList.HIDDEN) return directions
+        val archiving = (if (rightAction == Preferences.SWIPE_ACTION_ARCHIVE) ItemTouchHelper.RIGHT else 0) or
+                (if (leftAction == Preferences.SWIPE_ACTION_ARCHIVE) ItemTouchHelper.LEFT else 0)
+        return directions and archiving.inv()
     }
 
     override fun onMove(
@@ -193,7 +203,7 @@ class ConversationItemTouchCallback @Inject constructor(
      */
     private fun resolveIcon(action: Int, baseIcon: Bitmap?, position: Int): Bitmap? = when {
         action == Preferences.SWIPE_ACTION_TOGGLE_READ -> if (isUnreadAt(position)) mailOpenIcon else mailClosedIcon
-        action == Preferences.SWIPE_ACTION_ARCHIVE && archive -> unarchiveIcon
+        action == Preferences.SWIPE_ACTION_ARCHIVE && list == ConversationList.ARCHIVED -> unarchiveIcon
         else -> baseIcon
     }
 

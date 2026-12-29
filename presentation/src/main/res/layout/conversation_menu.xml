@@ -77,6 +77,12 @@
             android:text="@string/info_archive" />
 
         <io.openmessages.common.widget.AppTextView
+            android:id="@+id/hide"
+            style="@style/ConversationMenuItem"
+            android:drawableStart="@drawable/ic_eye_off_24dp"
+            android:text="@string/hidden_hide" />
+
+        <io.openmessages.common.widget.AppTextView
             android:id="@+id/block"
             style="@style/ConversationMenuItem"
             android:drawableStart="@drawable/ic_block_white_24dp"

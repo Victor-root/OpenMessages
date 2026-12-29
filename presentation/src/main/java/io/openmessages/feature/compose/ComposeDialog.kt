@@ -38,6 +38,8 @@ sealed class ComposeDialog {
 
     data class DeleteConversation(val threadId: Long) : ComposeDialog()
 
+    data class HideConversation(val threadId: Long) : ComposeDialog()
+
     /** The conversation's title, being edited from [name] */
     data class RenameConversation(val name: String) : ComposeDialog()
 

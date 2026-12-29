@@ -723,4 +723,15 @@
     <string name="notification_foreground_worker_channel_name">Powiadomienie dla modułu obsługującego odbiór wiadomości</string>
     <string name="notification_me">Ja</string>
     <string name="no_app_found">Żadna aplikacja na tym telefonie nie może tego zrobić</string>
+
+    <string name="hidden_hide">Ukryj</string>
+    <string name="hidden_unhide">Przestań ukrywać</string>
+    <string name="hidden_title">Ukryte rozmowy</string>
+    <string name="hidden_empty_text">Tutaj pojawią się ukryte rozmowy</string>
+    <string name="hidden_unlock">Odblokuj, aby kontynuować</string>
+    <string name="hidden_dialog_message">Ukryte rozmowy nie pojawiają się już na listach, w wyszukiwaniu, widżecie ani skrótach i nie wysyłają powiadomień. Nie są szyfrowane: inna aplikacja z dostępem do SMS-ów nadal może je pokazać (na przykład Android Auto).</string>
+    <string name="hidden_dialog_access">Aby je odnaleźć, należy przytrzymać tytuł „%s” u góry listy, a następnie odblokować blokadą telefonu.</string>
+    <string name="hidden_dialog_no_lock">Ten telefon nie ma blokady ekranu: każdy może je w ten sposób otworzyć.</string>
+    <string name="hidden_notifications_none">Brak powiadomienia</string>
+    <string name="hidden_notifications_neutral">„Nowa wiadomość” bez nazwy i treści</string>
 </resources>

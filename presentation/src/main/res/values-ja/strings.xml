@@ -659,4 +659,15 @@
     <string name="menu_mms_part_forward">転送</string>
     <string name="menu_mms_part_open">外部アプリで開く</string>
     <string name="no_app_found">この端末にはこの操作に対応するアプリがありません</string>
+
+    <string name="hidden_hide">非表示にする</string>
+    <string name="hidden_unhide">再表示する</string>
+    <string name="hidden_title">非表示の会話</string>
+    <string name="hidden_empty_text">非表示にした会話がここに表示されます</string>
+    <string name="hidden_unlock">続行するにはロックを解除してください</string>
+    <string name="hidden_dialog_message">非表示の会話は、一覧、検索、ウィジェット、ショートカットに表示されなくなり、通知も送信しません。暗号化はされないため、SMS の読み取りを許可された他のアプリでは引き続き表示される場合があります（Android Auto など）。</string>
+    <string name="hidden_dialog_access">もう一度表示するには、一覧の上部にあるタイトル「%s」を長押しし、端末のロックを解除してください。</string>
+    <string name="hidden_dialog_no_lock">この端末には画面ロックがないため、誰でもこの方法で開くことができます。</string>
+    <string name="hidden_notifications_none">通知しない</string>
+    <string name="hidden_notifications_neutral">「新着メッセージ」（名前と本文なし）</string>
 </resources>

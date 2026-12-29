@@ -675,4 +675,15 @@
     <string name="stt_toast_extra_prompt">Sano viestisi</string>
     <string name="messages_text_share_file_error">Hups! Jakamisessa tapahtui virhe</string>
     <string name="no_app_found">Mikään tämän puhelimen sovellus ei pysty tähän</string>
+
+    <string name="hidden_hide">Piilota</string>
+    <string name="hidden_unhide">Lopeta piilotus</string>
+    <string name="hidden_title">Piilotetut keskustelut</string>
+    <string name="hidden_empty_text">Piilotetut keskustelut näkyvät tässä</string>
+    <string name="hidden_unlock">Jatka avaamalla lukitus</string>
+    <string name="hidden_dialog_message">Piilotetut keskustelut eivät enää näy luetteloissa, haussa, widgetissä tai pikakuvakkeissa eivätkä lähetä ilmoituksia. Niitä ei ole salattu: toinen sovellus, jolla on lupa lukea tekstiviestejä, voi yhä näyttää ne (esimerkiksi Android Auto).</string>
+    <string name="hidden_dialog_access">Löydät ne uudelleen painamalla pitkään otsikkoa ”%s” luettelon yläreunassa ja avaamalla puhelimen lukituksen.</string>
+    <string name="hidden_dialog_no_lock">Tässä puhelimessa ei ole näytön lukitusta: kuka tahansa voi avata ne näin.</string>
+    <string name="hidden_notifications_none">Ei ilmoitusta</string>
+    <string name="hidden_notifications_neutral">”Uusi viesti” ilman nimeä tai tekstiä</string>
 </resources>

@@ -66,6 +66,7 @@ import com.google.android.material.appbar.AppBarLayout
 import com.google.android.material.snackbar.Snackbar
 import com.jakewharton.rxbinding4.drawerlayout.drawerOpen
 import com.jakewharton.rxbinding4.view.clicks
+import com.jakewharton.rxbinding4.view.longClicks
 import com.jakewharton.rxbinding4.widget.textChanges
 import dagger.android.AndroidInjection
 import io.openmessages.BuildConfig
@@ -107,6 +108,8 @@ import io.openmessages.common.util.extensions.setTint
 import io.openmessages.common.util.extensions.setVisible
 import io.openmessages.common.util.extensions.showKeyboard
 import io.openmessages.common.util.extensions.themeButtons
+import io.openmessages.common.hidden.DeviceUnlock
+import io.openmessages.common.hidden.hideDialog
 import io.openmessages.common.widget.GroupHeadingDecoration
 import io.openmessages.common.widget.TextInputDialog
 import io.openmessages.feature.blocking.BlockingDialog
@@ -199,6 +202,10 @@ class MainActivity : ThemedActivity(), MainView {
     override val rateIntent by lazy { binding.drawer.rateOkay.clicks() }
     override val conversationsSelectedIntent by lazy { conversationsAdapter.selectionChanges }
     override val confirmDeleteIntent: Subject<List<Long>> = PublishSubject.create()
+    override val confirmHideIntent: Subject<List<Long>> = PublishSubject.create()
+    override val titleLongClickIntent by lazy { binding.toolbarLogoGroup.longClicks() }
+    override val hiddenUnlockedIntent: Subject<Unit> = PublishSubject.create()
+    override val hiddenNotificationsIntent: Subject<Boolean> = PublishSubject.create()
     override val dialogDismissedIntent: Subject<MainDialog> = PublishSubject.create()
     override val renameConversationIntent: Subject<Pair<Long, String>> = PublishSubject.create()
     override val swipeConversationIntent by lazy { itemTouchCallback.swipes }
@@ -226,6 +233,8 @@ class MainActivity : ThemedActivity(), MainView {
     private val dialogHost = DialogHost<MainDialog>(
         build = { spec -> buildDialog(spec).themeButtons(colors.theme().theme) },
         onClosed = dialogDismissedIntent::onNext)
+
+    private val hiddenUnlock = DeviceUnlock(this) { unlocked -> if (unlocked) hiddenUnlockedIntent.onNext(Unit) }
 
     private val backPressedSubject: Subject<NavItem> = PublishSubject.create()
 
@@ -597,10 +606,10 @@ class MainActivity : ThemedActivity(), MainView {
 
     /**
      * Swiping in from the edge opens the menu only when the setting is on; once open, it can always
-     * be swiped closed
+     * be swiped closed. The hidden conversations have a way back in place of the menu.
      */
     private fun updateDrawerSwipe() {
-        val swipe = prefs.drawerSwipe.get() || binding.drawerLayout.isDrawerOpen(GravityCompat.START)
+        val swipe = (prefs.drawerSwipe.get() && !showsHidden) || binding.drawerLayout.isDrawerOpen(GravityCompat.START)
         binding.drawerLayout.setDrawerLockMode(
             if (swipe) DrawerLayout.LOCK_MODE_UNLOCKED else DrawerLayout.LOCK_MODE_LOCKED_CLOSED)
     }
@@ -643,28 +652,12 @@ class MainActivity : ThemedActivity(), MainView {
         conversationsAdapter.hasScheduledConversation = state.scheduledConversationIds
         conversationsAdapter.unreadCounts = state.unreadCounts
 
-        val addContact = when (state.page) {
-            is Inbox -> state.page.addContact
-            is Archived -> state.page.addContact
-            else -> false
-        }
-
-        val markPinned = when (state.page) {
-            is Inbox -> state.page.markPinned
-            is Archived -> state.page.markPinned
-            else -> true
-        }
-
-        val markRead = when (state.page) {
-            is Inbox -> state.page.markRead
-            is Archived -> state.page.markRead
-            else -> true
-        }
-
-        val selectedConversations = when (state.page) {
-            is Inbox -> state.page.selected
-            is Archived -> state.page.selected
-            else -> 0
+        val listing = state.page as? Listing
+        val selectedConversations = listing?.selected ?: 0
+        val hidden = listing?.list == ConversationList.HIDDEN
+        if (hidden != showsHidden) {
+            showsHidden = hidden
+            updateDrawerSwipe()
         }
 
         lastState = state
@@ -674,16 +667,19 @@ class MainActivity : ThemedActivity(), MainView {
             findItem(R.id.select_all)?.isVisible =
                 (conversationsAdapter.itemCount > 1) && selectedConversations != 0
             findItem(R.id.archive)?.isVisible =
-                state.page is Inbox && selectedConversations != 0
+                listing?.list == ConversationList.INBOX && selectedConversations != 0
             findItem(R.id.unarchive)?.isVisible =
-                state.page is Archived && selectedConversations != 0
+                listing?.list == ConversationList.ARCHIVED && selectedConversations != 0
+            findItem(R.id.hide)?.isVisible = !hidden && selectedConversations != 0
+            findItem(R.id.unhide)?.isVisible = hidden && selectedConversations != 0
+            findItem(R.id.hidden_notifications)?.isVisible = hidden && selectedConversations == 0
             findItem(R.id.delete)?.isVisible = selectedConversations != 0
-            findItem(R.id.add)?.isVisible = addContact && selectedConversations != 0
-            findItem(R.id.pin)?.isVisible = markPinned && selectedConversations != 0
-            findItem(R.id.unpin)?.isVisible = !markPinned && selectedConversations != 0
-            findItem(R.id.read)?.isVisible = ( markRead && selectedConversations != 0 ) ||
+            findItem(R.id.add)?.isVisible = listing?.addContact == true && selectedConversations != 0
+            findItem(R.id.pin)?.isVisible = listing?.markPinned == true && selectedConversations != 0
+            findItem(R.id.unpin)?.isVisible = listing?.markPinned == false && selectedConversations != 0
+            findItem(R.id.read)?.isVisible = (listing?.markRead == true && selectedConversations != 0) ||
                     selectedConversations > 1
-            findItem(R.id.unread)?.isVisible = ( !markRead && selectedConversations != 0 ) ||
+            findItem(R.id.unread)?.isVisible = (listing?.markRead == false && selectedConversations != 0) ||
                     selectedConversations > 1
             findItem(R.id.block)?.isVisible = selectedConversations != 0
             findItem(R.id.rename)?.isVisible = selectedConversations == 1
@@ -691,23 +687,33 @@ class MainActivity : ThemedActivity(), MainView {
 
         // rate dialog permanently hidden
 
-        binding.compose.setVisible(state.page is Inbox || state.page is Archived)
-        conversationsAdapter.emptyView = binding.empty.takeIf {
-            state.page is Inbox || state.page is Archived
-        }
+        binding.compose.setVisible(listing != null && !hidden)
+        conversationsAdapter.emptyView = binding.empty.takeIf { listing != null }
         searchAdapter.emptyView = binding.empty.takeIf { state.page is Searching }
 
         when (state.page) {
-            is Inbox -> {
-                showBackButton(state.page.selected > 0)
-                title = if (state.page.selected == 0) getString(R.string.launcher_name)
-                        else resources.getQuantityString(R.plurals.main_title_selected, state.page.selected, state.page.selected)
+            is Listing -> {
+                val list = state.page.list
+                showBackButton(selectedConversations > 0 || hidden)
+                title = when {
+                    selectedConversations > 0 -> resources.getQuantityString(
+                        R.plurals.main_title_selected, selectedConversations, selectedConversations)
+                    else -> getString(when (list) {
+                        ConversationList.INBOX -> R.string.launcher_name
+                        ConversationList.ARCHIVED -> R.string.title_archived
+                        ConversationList.HIDDEN -> R.string.hidden_title
+                    })
+                }
                 if (binding.recyclerView.adapter !== conversationsAdapter)
                     binding.recyclerView.adapter = conversationsAdapter
                 state.page.data?.let { conversationsAdapter.data = it }
-                itemTouchCallback.archive = false
+                itemTouchCallback.list = list
                 itemTouchHelper.attachToRecyclerView(binding.recyclerView)
-                binding.empty.setText(R.string.inbox_empty_text)
+                binding.empty.setText(when (list) {
+                    ConversationList.INBOX -> R.string.inbox_empty_text
+                    ConversationList.ARCHIVED -> R.string.archived_empty_text
+                    ConversationList.HIDDEN -> R.string.hidden_empty_text
+                })
             }
 
             is Searching -> {
@@ -717,21 +723,6 @@ class MainActivity : ThemedActivity(), MainView {
                 itemTouchHelper.attachToRecyclerView(null)
                 binding.empty.setText(R.string.inbox_search_empty_text)
             }
-
-            is Archived -> {
-                showBackButton(state.page.selected > 0)
-                title = when (state.page.selected != 0) {
-                    true -> resources.getQuantityString(R.plurals.main_title_selected, state.page.selected, state.page.selected)
-                    false -> getString(R.string.title_archived)
-                }
-                if (binding.recyclerView.adapter !== conversationsAdapter)
-                    binding.recyclerView.adapter = conversationsAdapter
-                state.page.data?.let { conversationsAdapter.data = it }
-                itemTouchCallback.archive = true
-                itemTouchHelper.attachToRecyclerView(binding.recyclerView)
-                binding.empty.setText(R.string.archived_empty_text)
-            }
-
         }
 
         // The conversations run edge to edge, as Google Messages lists them; search results keep
@@ -763,11 +754,11 @@ class MainActivity : ThemedActivity(), MainView {
             binding.toolbarFrame.layoutParams = toolbarParams
         }
 
-        binding.drawer.inbox.isActivated = state.page is Inbox
-        binding.drawer.archived.isActivated = state.page is Archived
+        binding.drawer.inbox.isActivated = listing?.list == ConversationList.INBOX
+        binding.drawer.archived.isActivated = listing?.list == ConversationList.ARCHIVED
         // Only the inbox knows how many are unread, so the count stays as it was on other pages
-        if (state.page is Inbox) {
-            val unread = state.page.data?.count { conversation -> conversation.unread } ?: 0
+        if (listing?.list == ConversationList.INBOX) {
+            val unread = listing.data?.count { conversation -> conversation.unread } ?: 0
             binding.drawer.inboxSummary.setVisible(unread > 0)
             binding.drawer.inboxSummary.text =
                 resources.getQuantityString(R.plurals.drawer_unread_count, unread, unread)
@@ -981,6 +972,20 @@ class MainActivity : ThemedActivity(), MainView {
                 .create()
         }
 
+        is MainDialog.HideConversations -> hideDialog(this) { confirmHideIntent.onNext(spec.conversationIds) }
+
+        is MainDialog.HiddenNotifications -> AlertDialog.Builder(this)
+            .setTitle(R.string.info_notifications)
+            .setSingleChoiceItems(
+                arrayOf(getString(R.string.hidden_notifications_none), getString(R.string.hidden_notifications_neutral)),
+                if (spec.enabled) 1 else 0
+            ) { dialog, choice ->
+                hiddenNotificationsIntent.onNext(choice == 1)
+                dialog.dismiss()
+            }
+            .setNegativeButton(R.string.button_cancel, null)
+            .create()
+
         is MainDialog.RenameConversation -> TextInputDialog(
             this,
             colors,
@@ -992,7 +997,8 @@ class MainActivity : ThemedActivity(), MainView {
 
     private fun updateSearchVisibility(state: MainState? = lastState) {
         if (state == null) return
-        val isInbox = state.page is Inbox && state.page.selected == 0
+        val listing = state.page as? Listing
+        val isInbox = listing?.list == ConversationList.INBOX && listing.selected == 0
         val isSearching = state.page is Searching
         // The toolbar keeps its title and icons under the search row, which uncovers them as it
         // rolls back
@@ -1001,7 +1007,7 @@ class MainActivity : ThemedActivity(), MainView {
         binding.toolbarSearchIcon.setVisible(showInboxIcons)
         binding.toolbarLogoGroup.setVisible(!isSearching)
         val unreadCount = if (showInboxIcons) {
-            state.page.data?.count { conversation -> conversation.unread } ?: 0
+            listing?.data?.count { conversation -> conversation.unread } ?: 0
         } else 0
         if (showInboxIcons) {
             binding.toolbarUnreadCount.text = "$unreadCount"
@@ -1110,7 +1116,7 @@ class MainActivity : ThemedActivity(), MainView {
         optionsItemIntent.onNext(item.itemId).let { true }
 
     override fun dispatchTouchEvent(ev: MotionEvent?): Boolean {
-        if (searchExpanded && lastState?.page is Inbox && ev?.action == MotionEvent.ACTION_DOWN) {
+        if (searchExpanded && lastState?.page is Listing && ev?.action == MotionEvent.ACTION_DOWN) {
             val toolbarBounds = Rect()
             binding.toolbar.getGlobalVisibleRect(toolbarBounds)
             if (!toolbarBounds.contains(ev.rawX.toInt(), ev.rawY.toInt())) {
@@ -1120,6 +1126,11 @@ class MainActivity : ThemedActivity(), MainView {
         }
         return super.dispatchTouchEvent(ev)
     }
+
+    override fun unlockHidden() = hiddenUnlock.ask()
+
+    /** The hidden conversations are a page here, which gives way to the inbox */
+    override fun onHiddenClosed() = Unit
 
     override fun drawerToggled(opened: Boolean) {
         if (opened) {

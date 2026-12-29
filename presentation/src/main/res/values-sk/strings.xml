@@ -707,4 +707,15 @@
     <string name="stt_toast_extra_prompt">Vyslovte svoju správu</string>
     <string name="messages_text_share_file_error">Ups! Pri zdieľaní sa niečo pokazilo</string>
     <string name="no_app_found">Žiadna aplikácia v tomto telefóne to nedokáže</string>
+
+    <string name="hidden_hide">Skryť</string>
+    <string name="hidden_unhide">Zrušiť skrytie</string>
+    <string name="hidden_title">Skryté konverzácie</string>
+    <string name="hidden_empty_text">Tu sa zobrazia vaše skryté konverzácie</string>
+    <string name="hidden_unlock">Pokračujte odomknutím</string>
+    <string name="hidden_dialog_message">Skryté konverzácie sa už nezobrazujú v zoznamoch, vo vyhľadávaní, v miniaplikácii ani v skratkách a neposielajú upozornenia. Nie sú šifrované: iná aplikácia s povolením čítať SMS ich môže naďalej zobraziť (napríklad Android Auto).</string>
+    <string name="hidden_dialog_access">Znova ich nájdete podržaním nadpisu „%s“ hore v zozname a odomknutím zámkou telefónu.</string>
+    <string name="hidden_dialog_no_lock">Tento telefón nemá zámku obrazovky: takto ich môže otvoriť ktokoľvek.</string>
+    <string name="hidden_notifications_none">Žiadne upozornenie</string>
+    <string name="hidden_notifications_neutral">„Nová správa“ bez mena a textu</string>
 </resources>

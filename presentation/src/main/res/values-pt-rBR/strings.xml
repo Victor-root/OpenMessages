@@ -686,4 +686,15 @@
     <string name="stt_toast_extra_prompt">Fale sua mensagem</string>
     <string name="messages_text_share_file_error">Ops! Algo deu errado ao compartilhar</string>
     <string name="no_app_found">Nenhum aplicativo neste telefone permite fazer isso</string>
+
+    <string name="hidden_hide">Ocultar</string>
+    <string name="hidden_unhide">Deixar de ocultar</string>
+    <string name="hidden_title">Conversas ocultas</string>
+    <string name="hidden_empty_text">Suas conversas ocultas aparecerão aqui</string>
+    <string name="hidden_unlock">Desbloqueie para continuar</string>
+    <string name="hidden_dialog_message">As conversas ocultas não aparecem mais nas listas, na busca, no widget nem nos atalhos, e não enviam notificações. Elas não são criptografadas: outro aplicativo autorizado a ler SMS ainda pode exibi-las (por exemplo, o Android Auto).</string>
+    <string name="hidden_dialog_access">Para encontrá-las novamente, mantenha pressionado o título “%s” no topo da lista e desbloqueie com o bloqueio do telefone.</string>
+    <string name="hidden_dialog_no_lock">Este telefone não tem bloqueio de tela: qualquer pessoa pode abri-las dessa forma.</string>
+    <string name="hidden_notifications_none">Nenhuma notificação</string>
+    <string name="hidden_notifications_neutral">“Nova mensagem”, sem nome nem texto</string>
 </resources>

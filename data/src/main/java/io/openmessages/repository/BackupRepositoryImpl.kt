@@ -260,7 +260,7 @@ class BackupRepositoryImpl @Inject constructor(
     )
 
     /**
-     * Per-conversation overlay (archived / pinned / blocked / custom name) that isn't stored
+     * Per-conversation overlay (archived / pinned / blocked / hidden / custom name) that isn't stored
      * in the SMS provider. Keyed by recipient [addresses] rather than thread id, since thread ids are
      * re-assigned on restore; the addresses are matched fuzzily against the synced conversations.
      */
@@ -279,7 +279,8 @@ class BackupRepositoryImpl @Inject constructor(
         /** Its own settings, by [CONVERSATION_SETTINGS] */
         val settings: SettingsBackup? = null,
         /** The colours chosen for its recipients, by address */
-        val colors: Map<String, Int>? = null
+        val colors: Map<String, Int>? = null,
+        val hidden: Boolean = false
     )
 
     /** Pending scheduled messages. Only future-dated ones are restored, then re-armed with an alarm. */
@@ -445,14 +446,15 @@ class BackupRepositoryImpl @Inject constructor(
                                     .mapNotNull { (address, color) -> color?.let { address to it } }
                                     .toMap()
                             val isAsNew = !conversation.archived && !conversation.pinned && !conversation.blocked &&
-                                    conversation.name.isBlank() &&
+                                    !conversation.hidden && conversation.name.isBlank() &&
                                     settings.isEmpty() && colors.isEmpty()
                             if (addresses.isEmpty() || isAsNew) null
                             else ConversationBackup(addresses, conversation.archived, conversation.pinned,
                                     conversation.blocked, conversation.name, conversation.blockingClient,
                                     conversation.blockReason,
                                     settings.takeIf { it.isNotEmpty() }?.let(::toSettingsBackup),
-                                    colors.takeIf { it.isNotEmpty() })
+                                    colors.takeIf { it.isNotEmpty() },
+                                    conversation.hidden)
                         }
                 val bytes = moshi.adapter(ConversationsBackup::class.java).indent("\t")
                         .toJson(ConversationsBackup(conversations)).toByteArray()
@@ -1070,7 +1072,7 @@ class BackupRepositoryImpl @Inject constructor(
     }
 
     /**
-     * Re-applies the per-conversation overlay (archived / pinned / blocked / name / settings) by matching
+     * Re-applies the per-conversation overlay (archived / pinned / blocked / hidden / name / settings) by matching
      * each backed-up conversation to an existing one by recipient address. Conversations not present on
      * this device are skipped.
      */
@@ -1083,6 +1085,7 @@ class BackupRepositoryImpl @Inject constructor(
 
             if (conversation.archived) conversationRepo.markArchived(threadId)
             if (conversation.pinned) conversationRepo.markPinned(threadId)
+            if (conversation.hidden) conversationRepo.setHidden(listOf(threadId), true)
             if (conversation.blocked) {
                 conversationRepo.markBlocked(listOf(threadId), conversation.blockingClient ?: 0, conversation.blockReason)
             }

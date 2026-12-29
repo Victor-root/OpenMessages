@@ -708,4 +708,15 @@
     <string name="notification_foreground_worker_channel_name">Oznámení pro pracovníka o přijetí zprávy</string>
     <string name="notification_me">Já</string>
     <string name="no_app_found">Žádná aplikace v tomto telefonu to neumí</string>
+
+    <string name="hidden_hide">Skrýt</string>
+    <string name="hidden_unhide">Zrušit skrytí</string>
+    <string name="hidden_title">Skryté konverzace</string>
+    <string name="hidden_empty_text">Zde se objeví vaše skryté konverzace</string>
+    <string name="hidden_unlock">Pro pokračování odemkněte</string>
+    <string name="hidden_dialog_message">Skryté konverzace se už nezobrazují v seznamech, ve vyhledávání, ve widgetu ani ve zkratkách a neposílají oznámení. Nejsou šifrované: jiná aplikace s oprávněním číst SMS je může dál zobrazit (například Android Auto).</string>
+    <string name="hidden_dialog_access">Znovu je najdete podržením nadpisu „%s“ nahoře v seznamu a odemknutím zámkem telefonu.</string>
+    <string name="hidden_dialog_no_lock">Tento telefon nemá zámek obrazovky: takto je může otevřít kdokoli.</string>
+    <string name="hidden_notifications_none">Žádné oznámení</string>
+    <string name="hidden_notifications_neutral">„Nová zpráva“ bez jména a textu</string>
 </resources>

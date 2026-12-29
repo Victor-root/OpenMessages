@@ -675,4 +675,15 @@
     <string name="stt_toast_extra_prompt">अपना संदेश बोलें</string>
     <string name="messages_text_share_file_error">ओह! साझा करते समय कुछ गड़बड़ हो गई</string>
     <string name="no_app_found">इस फ़ोन पर कोई भी ऐप यह नहीं कर सकता</string>
+
+    <string name="hidden_hide">छिपाएँ</string>
+    <string name="hidden_unhide">फिर दिखाएँ</string>
+    <string name="hidden_title">छिपे हुए वार्तालाप</string>
+    <string name="hidden_empty_text">आपके छिपे हुए वार्तालाप यहाँ दिखाई देंगे</string>
+    <string name="hidden_unlock">जारी रखने के लिए अनलॉक करें</string>
+    <string name="hidden_dialog_message">छिपे हुए वार्तालाप अब सूचियों, खोज, विजेट या शॉर्टकट में नहीं दिखते और कोई अधिसूचना नहीं भेजते। वे एन्क्रिप्टेड नहीं हैं: SMS पढ़ने की अनुमति वाला कोई दूसरा ऐप उन्हें अब भी दिखा सकता है (जैसे Android Auto)।</string>
+    <string name="hidden_dialog_access">उन्हें फिर से पाने के लिए, सूची के ऊपर शीर्षक “%s” को दबाकर रखें, फिर फ़ोन के लॉक से अनलॉक करें।</string>
+    <string name="hidden_dialog_no_lock">इस फ़ोन में स्क्रीन लॉक नहीं है: कोई भी उन्हें इस तरह खोल सकता है।</string>
+    <string name="hidden_notifications_none">कोई अधिसूचना नहीं</string>
+    <string name="hidden_notifications_neutral">“नया संदेश”, बिना नाम या टेक्स्ट के</string>
 </resources>

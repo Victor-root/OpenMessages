@@ -745,4 +745,15 @@
     <string name="deduplicating_messages_failed">La déduplication des messages a échoué, veuillez réessayer</string>
     <string name="auto_deduplicate_messages_summary">La déduplication sera réalisée pendant la synchronisation. Notez que cela supprimera automatiquement des messages, et bien que les chances de détection d’un duplicata erroné sont faibles, une erreur n’est pas impossible.\nFaites preuve de prudence.</string>
     <string name="no_app_found">Aucune application de ce téléphone ne permet cette action</string>
+
+    <string name="hidden_hide">Masquer</string>
+    <string name="hidden_unhide">Ne plus masquer</string>
+    <string name="hidden_title">Conversations masquées</string>
+    <string name="hidden_empty_text">Vos conversations masquées apparaîtront ici</string>
+    <string name="hidden_unlock">Déverrouiller pour continuer</string>
+    <string name="hidden_dialog_message">Les conversations masquées n’apparaissent plus dans les listes, la recherche, le widget ni les raccourcis, et n’envoient aucune notification. Elles ne sont pas chiffrées : une autre application autorisée à lire les SMS peut toujours les afficher (par exemple Android Auto).</string>
+    <string name="hidden_dialog_access">Pour les retrouver, faites un appui long sur le titre « %s » en haut de la liste, puis utilisez le verrouillage du téléphone.</string>
+    <string name="hidden_dialog_no_lock">Ce téléphone n’a pas de verrouillage : n’importe qui pourra les ouvrir ainsi.</string>
+    <string name="hidden_notifications_none">Aucune notification</string>
+    <string name="hidden_notifications_neutral">« Nouveau message », sans nom ni texte</string>
 </resources>

@@ -739,4 +739,15 @@
     <string name="messages_text_share_file_error">عذراً! حدث خطأ ما أثناء المشاركة</string>
     <string name="message_content_filters_dialog_case_switch">حساس لحالة الأحرف</string>
     <string name="no_app_found">لا يوجد تطبيق على هذا الهاتف يمكنه تنفيذ ذلك</string>
+
+    <string name="hidden_hide">إخفاء</string>
+    <string name="hidden_unhide">إلغاء الإخفاء</string>
+    <string name="hidden_title">المحادثات المخفية</string>
+    <string name="hidden_empty_text">ستظهر المحادثات المخفية هنا</string>
+    <string name="hidden_unlock">افتح القفل للمتابعة</string>
+    <string name="hidden_dialog_message">لا تظهر المحادثات المخفية في القوائم أو البحث أو الأداة أو الاختصارات، ولا ترسل أي إشعارات. وهي غير مشفرة: لا يزال بإمكان أي تطبيق آخر مسموح له بقراءة الرسائل القصيرة عرضها (مثل Android Auto).</string>
+    <string name="hidden_dialog_access">للعثور عليها مجددًا، اضغط مطولًا على العنوان «%s» أعلى القائمة، ثم افتح القفل بقفل الهاتف.</string>
+    <string name="hidden_dialog_no_lock">لا يوجد قفل شاشة على هذا الهاتف: يمكن لأي شخص فتحها بهذه الطريقة.</string>
+    <string name="hidden_notifications_none">بدون إشعار</string>
+    <string name="hidden_notifications_neutral">«رسالة جديدة»، بدون اسم أو نص</string>
 </resources>

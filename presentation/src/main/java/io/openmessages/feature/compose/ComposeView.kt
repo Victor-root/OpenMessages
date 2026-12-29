@@ -70,6 +70,9 @@ interface ComposeView : BaseView<ComposeState> {
     val backPressedIntent: Observable<Unit>
     val confirmDeleteIntent: Observable<List<Long>>
     val confirmDeleteConversationIntent: Observable<Long>
+    val confirmHideConversationIntent: Observable<Long>
+    /** Whether the user gave the phone's lock [unlockHidden] asked for */
+    val hiddenUnlockedIntent: Observable<Boolean>
     val clearCurrentMessageIntent: Subject<Boolean>
     val messageLinkAskIntent: Observable<Uri>
     val reactionClickIntent: Subject<Long>
@@ -112,11 +115,12 @@ interface ComposeView : BaseView<ComposeState> {
     fun scrollToMessage(id: Long)
     fun startSpeechRecognition()
     fun focusMessage()
+    fun unlockHidden()
     fun showBlockingDialog(threadIds: List<Long>, block: Boolean)
 
     /**
      * The conversation's options, in a menu floating under its ⋮: who is in it, its media, its title,
-     * notifications, and marking it unread, archiving, blocking or deleting it
+     * notifications, and marking it unread, archiving, hiding, blocking or deleting it
      */
     fun showConversationMenu(conversation: Conversation)
 }

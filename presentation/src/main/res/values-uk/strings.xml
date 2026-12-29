@@ -708,4 +708,15 @@
     <string name="stt_toast_extra_prompt">Проговорити ваше повідомлення</string>
     <string name="messages_text_share_file_error">Ой! Щось пішло не так під час обміну</string>
     <string name="no_app_found">На цьому телефоні немає застосунку для цієї дії</string>
+
+    <string name="hidden_hide">Приховати</string>
+    <string name="hidden_unhide">Більше не приховувати</string>
+    <string name="hidden_title">Приховані бесіди</string>
+    <string name="hidden_empty_text">Приховані бесіди з’являтимуться тут</string>
+    <string name="hidden_unlock">Розблокуйте, щоб продовжити</string>
+    <string name="hidden_dialog_message">Приховані бесіди більше не з’являються у списках, пошуку, віджеті та ярликах і не надсилають сповіщень. Вони не зашифровані: інший застосунок із дозволом читати SMS усе ще може їх показати (наприклад Android Auto).</string>
+    <string name="hidden_dialog_access">Щоб знову їх знайти, натисніть і утримуйте заголовок «%s» угорі списку, а потім розблокуйте блокуванням телефону.</string>
+    <string name="hidden_dialog_no_lock">На цьому телефоні немає блокування екрана: так їх зможе відкрити будь-хто.</string>
+    <string name="hidden_notifications_none">Без сповіщення</string>
+    <string name="hidden_notifications_neutral">«Нове повідомлення» без імені й тексту</string>
 </resources>

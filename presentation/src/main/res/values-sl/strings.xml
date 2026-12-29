@@ -707,4 +707,15 @@
     <string name="stt_toast_extra_prompt">Izgovorite sporočilo</string>
     <string name="messages_text_share_file_error">Ojoj! Pri deljenju je šlo nekaj narobe</string>
     <string name="no_app_found">Nobena aplikacija v tem telefonu tega ne zmore</string>
+
+    <string name="hidden_hide">Skrij</string>
+    <string name="hidden_unhide">Prenehaj skrivati</string>
+    <string name="hidden_title">Skriti pogovori</string>
+    <string name="hidden_empty_text">Vaši skriti pogovori se bodo pojavili tukaj</string>
+    <string name="hidden_unlock">Odklenite za nadaljevanje</string>
+    <string name="hidden_dialog_message">Skriti pogovori niso več prikazani na seznamih, v iskanju, pripomočku in bližnjicah ter ne pošiljajo obvestil. Niso šifrirani: druga aplikacija z dovoljenjem za branje SMS-ov jih lahko še vedno prikaže (na primer Android Auto).</string>
+    <string name="hidden_dialog_access">Če jih želite znova najti, pridržite naslov »%s« na vrhu seznama in nato odklenite s ključavnico telefona.</string>
+    <string name="hidden_dialog_no_lock">Ta telefon nima zaklepanja zaslona: tako jih lahko odpre kdor koli.</string>
+    <string name="hidden_notifications_none">Brez obvestila</string>
+    <string name="hidden_notifications_neutral">»Novo sporočilo« brez imena in besedila</string>
 </resources>

@@ -675,4 +675,15 @@
     <string name="stt_toast_extra_prompt">Indtal din besked</string>
     <string name="messages_text_share_file_error">Ups! Noget gik galt under delingen</string>
     <string name="no_app_found">Ingen app på denne telefon kan gøre dette</string>
+
+    <string name="hidden_hide">Skjul</string>
+    <string name="hidden_unhide">Vis igen</string>
+    <string name="hidden_title">Skjulte samtaler</string>
+    <string name="hidden_empty_text">Dine skjulte samtaler vises her</string>
+    <string name="hidden_unlock">Lås op for at fortsætte</string>
+    <string name="hidden_dialog_message">Skjulte samtaler vises ikke længere i listerne, søgningen, widgetten eller genvejene og sender ingen notifikationer. De er ikke krypterede: en anden app med tilladelse til at læse sms’er kan stadig vise dem (f.eks. Android Auto).</string>
+    <string name="hidden_dialog_access">Find dem igen ved at holde titlen “%s” øverst på listen nede og derefter låse op med telefonens lås.</string>
+    <string name="hidden_dialog_no_lock">Denne telefon har ingen skærmlås: alle kan åbne dem på denne måde.</string>
+    <string name="hidden_notifications_none">Ingen notifikation</string>
+    <string name="hidden_notifications_neutral">“Ny besked” uden navn eller tekst</string>
 </resources>

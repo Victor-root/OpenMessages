@@ -682,4 +682,15 @@
     <string name="deduplicating_messages_no_messages">No se encontraron mensajes duplicados.</string>
     <string name="deduplicating_messages_failed">La desduplición de mensajes falló, por favor inténtalo de nuevo</string>
     <string name="no_app_found">Ninguna aplicación de este teléfono permite hacerlo</string>
+
+    <string name="hidden_hide">Ocultar</string>
+    <string name="hidden_unhide">Dejar de ocultar</string>
+    <string name="hidden_title">Conversaciones ocultas</string>
+    <string name="hidden_empty_text">Sus conversaciones ocultas aparecerán aquí</string>
+    <string name="hidden_unlock">Desbloquee para continuar</string>
+    <string name="hidden_dialog_message">Las conversaciones ocultas ya no aparecen en las listas, la búsqueda, el widget ni los accesos directos, y no envían notificaciones. No están cifradas: otra aplicación autorizada a leer SMS puede seguir mostrándolas (por ejemplo, Android Auto).</string>
+    <string name="hidden_dialog_access">Para volver a encontrarlas, mantenga pulsado el título «%s» en la parte superior de la lista y desbloquee con el bloqueo del teléfono.</string>
+    <string name="hidden_dialog_no_lock">Este teléfono no tiene bloqueo de pantalla: cualquiera podrá abrirlas así.</string>
+    <string name="hidden_notifications_none">Ninguna notificación</string>
+    <string name="hidden_notifications_neutral">«Mensaje nuevo», sin nombre ni texto</string>
 </resources>

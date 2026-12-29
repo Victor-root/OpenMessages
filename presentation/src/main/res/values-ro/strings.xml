@@ -691,4 +691,15 @@
     <string name="stt_toast_extra_prompt">Vorbește mesajul</string>
     <string name="messages_text_share_file_error">Hopa! Ceva n-a mers bine la distribuire</string>
     <string name="no_app_found">Nicio aplicație de pe acest telefon nu poate face acest lucru</string>
+
+    <string name="hidden_hide">Ascunde</string>
+    <string name="hidden_unhide">Nu mai ascunde</string>
+    <string name="hidden_title">Conversații ascunse</string>
+    <string name="hidden_empty_text">Conversațiile ascunse vor apărea aici</string>
+    <string name="hidden_unlock">Deblocați pentru a continua</string>
+    <string name="hidden_dialog_message">Conversațiile ascunse nu mai apar în liste, în căutare, în widget sau în comenzile rapide și nu trimit notificări. Nu sunt criptate: o altă aplicație autorizată să citească SMS-uri le poate afișa în continuare (de exemplu Android Auto).</string>
+    <string name="hidden_dialog_access">Pentru a le regăsi, apăsați lung titlul „%s” din partea de sus a listei, apoi deblocați cu blocarea telefonului.</string>
+    <string name="hidden_dialog_no_lock">Acest telefon nu are blocarea ecranului: oricine le poate deschide astfel.</string>
+    <string name="hidden_notifications_none">Nicio notificare</string>
+    <string name="hidden_notifications_neutral">„Mesaj nou”, fără nume sau text</string>
 </resources>

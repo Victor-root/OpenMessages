@@ -659,4 +659,15 @@
     <string name="stt_toast_extra_prompt">พูดข้อความของคุณ</string>
     <string name="messages_text_share_file_error">อ๊ะ! เกิดข้อผิดพลาดขณะแชร์</string>
     <string name="no_app_found">ไม่มีแอปในโทรศัพท์นี้ที่ทำสิ่งนี้ได้</string>
+
+    <string name="hidden_hide">ซ่อน</string>
+    <string name="hidden_unhide">เลิกซ่อน</string>
+    <string name="hidden_title">บทสนทนาที่ซ่อนไว้</string>
+    <string name="hidden_empty_text">บทสนทนาที่คุณซ่อนไว้จะปรากฏที่นี่</string>
+    <string name="hidden_unlock">ปลดล็อกเพื่อดำเนินการต่อ</string>
+    <string name="hidden_dialog_message">บทสนทนาที่ซ่อนไว้จะไม่แสดงในรายการ การค้นหา วิดเจ็ต หรือทางลัดอีกต่อไป และจะไม่ส่งการแจ้งเตือน บทสนทนาเหล่านี้ไม่ได้เข้ารหัส แอปอื่นที่ได้รับอนุญาตให้อ่าน SMS ยังคงแสดงได้ (เช่น Android Auto)</string>
+    <string name="hidden_dialog_access">หากต้องการดูอีกครั้ง ให้กดชื่อ “%s” ที่ด้านบนของรายการค้างไว้ แล้วปลดล็อกด้วยการล็อกของโทรศัพท์</string>
+    <string name="hidden_dialog_no_lock">โทรศัพท์นี้ไม่มีการล็อกหน้าจอ ใครก็เปิดได้ด้วยวิธีนี้</string>
+    <string name="hidden_notifications_none">ไม่แจ้งเตือน</string>
+    <string name="hidden_notifications_neutral">“ข้อความใหม่” โดยไม่มีชื่อหรือข้อความ</string>
 </resources>

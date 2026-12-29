@@ -707,4 +707,15 @@
     <string name="deduplicating_messages_no_messages">Дубликатов сообщений не обнаружено.</string>
     <string name="deduplicating_messages_failed">Не удалось выполнить дедупликацию сообщений, повторите попытку</string>
     <string name="no_app_found">На этом телефоне нет приложения для этого действия</string>
+
+    <string name="hidden_hide">Скрыть</string>
+    <string name="hidden_unhide">Больше не скрывать</string>
+    <string name="hidden_title">Скрытые беседы</string>
+    <string name="hidden_empty_text">Скрытые беседы будут появляться здесь</string>
+    <string name="hidden_unlock">Разблокируйте, чтобы продолжить</string>
+    <string name="hidden_dialog_message">Скрытые беседы больше не видны в списках, поиске, виджете и ярлыках и не присылают уведомлений. Они не шифруются: другое приложение с доступом к SMS по-прежнему может их показать (например Android Auto).</string>
+    <string name="hidden_dialog_access">Чтобы снова найти их, нажмите и удерживайте заголовок «%s» вверху списка, затем снимите блокировку телефона.</string>
+    <string name="hidden_dialog_no_lock">На этом телефоне нет блокировки экрана: так их сможет открыть кто угодно.</string>
+    <string name="hidden_notifications_none">Без уведомления</string>
+    <string name="hidden_notifications_neutral">«Новое сообщение» без имени и текста</string>
 </resources>

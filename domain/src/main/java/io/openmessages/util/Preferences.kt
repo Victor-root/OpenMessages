@@ -158,6 +158,9 @@ class Preferences @Inject constructor(
 
     /** How much of the theme colour a glass header takes, from none to [GLASS_COLOR_MAX]. */
     val glassColor = rxPrefs.getInteger("glassColor", 0)
+
+    /** Whether a hidden conversation says a message came in, without a name or a text, rather than nothing. */
+    val hiddenNotifications = rxPrefs.getBoolean("hiddenNotifications", false)
     val showStt = rxPrefs.getBoolean("showStt", false)
     val drawerSwipe = rxPrefs.getBoolean("drawerSwipe", false)
     val showSttOffsetX = rxPrefs.getFloat("showSttOffsetX", Float.MIN_VALUE)

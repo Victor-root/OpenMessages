@@ -675,4 +675,15 @@
     <string name="stt_toast_extra_prompt">Πείτε το μήνυμά σας</string>
     <string name="messages_text_share_file_error">Ωχ! Κάτι πήγε στραβά κατά την κοινή χρήση</string>
     <string name="no_app_found">Καμία εφαρμογή σε αυτό το τηλέφωνο δεν μπορεί να το κάνει</string>
+
+    <string name="hidden_hide">Απόκρυψη</string>
+    <string name="hidden_unhide">Επανεμφάνιση</string>
+    <string name="hidden_title">Κρυφές συζητήσεις</string>
+    <string name="hidden_empty_text">Οι κρυφές συζητήσεις σας θα εμφανίζονται εδώ</string>
+    <string name="hidden_unlock">Ξεκλειδώστε για να συνεχίσετε</string>
+    <string name="hidden_dialog_message">Οι κρυφές συζητήσεις δεν εμφανίζονται πλέον στις λίστες, στην αναζήτηση, στο γραφικό στοιχείο ή στις συντομεύσεις και δεν στέλνουν ειδοποιήσεις. Δεν είναι κρυπτογραφημένες: μια άλλη εφαρμογή με άδεια ανάγνωσης SMS μπορεί ακόμα να τις εμφανίσει (για παράδειγμα το Android Auto).</string>
+    <string name="hidden_dialog_access">Για να τις βρείτε ξανά, πατήστε παρατεταμένα τον τίτλο «%s» στο πάνω μέρος της λίστας και ξεκλειδώστε με το κλείδωμα του τηλεφώνου.</string>
+    <string name="hidden_dialog_no_lock">Αυτό το τηλέφωνο δεν έχει κλείδωμα οθόνης: οποιοσδήποτε μπορεί να τις ανοίξει έτσι.</string>
+    <string name="hidden_notifications_none">Καμία ειδοποίηση</string>
+    <string name="hidden_notifications_neutral">«Νέο μήνυμα», χωρίς όνομα ή κείμενο</string>
 </resources>

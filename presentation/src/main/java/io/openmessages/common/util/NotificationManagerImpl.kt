@@ -30,6 +30,7 @@ import android.media.AudioAttributes
 import android.net.Uri
 import android.os.Build
 import android.os.PowerManager
+import androidx.annotation.DrawableRes
 import androidx.core.app.NotificationCompat
 import androidx.core.app.NotificationManagerCompat
 import androidx.core.app.Person
@@ -44,6 +45,7 @@ import io.openmessages.common.util.extensions.localiseSummary
 import io.openmessages.common.util.extensions.toPerson
 import io.openmessages.extensions.isImage
 import io.openmessages.feature.compose.ComposeActivity
+import io.openmessages.feature.main.MainActivity
 import io.openmessages.feature.quickreply.QuickReplyActivity
 import io.openmessages.manager.ActiveConversationManager
 import io.openmessages.manager.PermissionManager
@@ -92,6 +94,9 @@ class NotificationManagerImpl @Inject constructor(
 
         /** Sets the notification of a failed message apart from the one of its conversation */
         private const val FAILED_NOTIFICATION_OFFSET = 100000
+
+        /** The one notification of all the hidden conversations, away from the ids of the others */
+        private const val HIDDEN_NOTIFICATION_ID = -1
 
         val MARK_TYPE_COUNT = MessageMarkReceiver.MarkType.values().size
 
@@ -154,6 +159,11 @@ class NotificationManagerImpl @Inject constructor(
         }
 
         val conversation = conversationRepo.getConversation(threadId) ?: return
+        if (conversation.hidden) {
+            notifyHidden(R.drawable.ic_notification, newMessagesText(messages.size))
+            return
+        }
+
         val lastRecipient = conversation.lastMessage?.let { lastMessage ->
             conversation.recipients.find { recipient ->
                 phoneNumberUtils.compare(recipient.address, lastMessage.address)
@@ -272,15 +282,13 @@ class NotificationManagerImpl @Inject constructor(
                 notification
                         .setLargeIcon(avatar)
                         .setContentTitle(displayNames.of(conversation))
-                        .setContentText(context.resources.getQuantityString(
-                                R.plurals.notification_new_messages, messages.size, messages.size))
+                        .setContentText(newMessagesText(messages.size))
             }
 
             Preferences.NOTIFICATION_PREVIEWS_NONE -> {
                 notification
                         .setContentTitle(context.getString(R.string.app_name))
-                        .setContentText(context.resources.getQuantityString(
-                                R.plurals.notification_new_messages, messages.size, messages.size))
+                        .setContentText(newMessagesText(messages.size))
             }
         }
 
@@ -433,6 +441,38 @@ class NotificationManagerImpl @Inject constructor(
         }
     }
 
+    private fun newMessagesText(count: Int): String =
+        context.resources.getQuantityString(R.plurals.notification_new_messages, count, count)
+
+    /**
+     * Says something happened in a hidden conversation, if the user wants to be told at all, without
+     * anything that gives away which. It is no messaging notification either, or a car or a watch
+     * would offer to read it out and answer it.
+     */
+    private fun notifyHidden(@DrawableRes icon: Int, text: String) {
+        if (!prefs.hiddenNotifications.get() || !permissions.hasNotifications()) return
+
+        val contentIntent = Intent(context, MainActivity::class.java)
+            .putExtra("screen", "hidden")
+            .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK)
+        val contentPI = PendingIntent.getActivity(context, HIDDEN_NOTIFICATION_ID, contentIntent,
+            PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE)
+
+        notificationManager.notify(HIDDEN_NOTIFICATION_ID, NotificationCompat.Builder(context, DEFAULT_CHANNEL_ID)
+            .setContentTitle(context.getString(R.string.app_name))
+            .setContentText(text)
+            .setColor(colors.theme().theme)
+            .setPriority(NotificationCompat.PRIORITY_MAX)
+            .setSmallIcon(icon)
+            .setAutoCancel(true)
+            .setOnlyAlertOnce(true)
+            .setContentIntent(contentPI)
+            .setSound(ringtone(0))
+            .setLights(Color.WHITE, 500, 2000)
+            .setVibrate(if (prefs.vibration(0).get()) VIBRATE_PATTERN else longArrayOf(0))
+            .build())
+    }
+
     override fun notifyFailed(messageId: Long) {
         val message = messageRepo.getMessage(messageId)
 
@@ -446,6 +486,11 @@ class NotificationManagerImpl @Inject constructor(
         }
 
         val conversation = conversationRepo.getConversation(message.threadId) ?: return
+        if (conversation.hidden) {
+            notifyHidden(R.drawable.ic_notification_failed, context.getString(R.string.notification_message_failed_title))
+            return
+        }
+
         val lastRecipient = conversation.lastMessage?.let { lastMessage ->
             conversation.recipients.find { recipient ->
                 phoneNumberUtils.compare(recipient.address, lastMessage.address)
@@ -645,6 +690,14 @@ class NotificationManagerImpl @Inject constructor(
     override fun cancelFailed(threadId: Long) {
         notificationManager.cancel(failedNotificationId(threadId))
     }
+
+    override fun removeAll(threadId: Long) {
+        notificationManager.cancel(threadId.toInt())
+        cancelFailed(threadId)
+        deleteNotificationChannel(threadId)
+    }
+
+    override fun cancelHidden() = notificationManager.cancel(HIDDEN_NOTIFICATION_ID)
 
     private fun failedNotificationId(threadId: Long) = threadId.toInt() + FAILED_NOTIFICATION_OFFSET
 

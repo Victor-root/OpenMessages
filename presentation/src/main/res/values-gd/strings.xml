@@ -707,4 +707,15 @@
     <string name="stt_toast_extra_prompt">Can do theachdaireachd</string>
     <string name="messages_text_share_file_error">Obh obh! Chaidh rudeigin ceàrr leis a’ cho-roinneadh</string>
     <string name="no_app_found">Chan urrainn do dh’aplacaid sam bith air an fhòn seo seo a dhèanamh</string>
+
+    <string name="hidden_hide">Falaich</string>
+    <string name="hidden_unhide">Seall a-rithist</string>
+    <string name="hidden_title">Còmhraidhean falaichte</string>
+    <string name="hidden_empty_text">Nochdaidh na còmhraidhean falaichte agaibh an-seo</string>
+    <string name="hidden_unlock">Thoiribh a’ ghlas dheth airson leantainn air adhart</string>
+    <string name="hidden_dialog_message">Cha nochd còmhraidhean falaichte sna liostaichean, san lorg, san widget no sna h-ath-ghoiridean tuilleadh, is cha chuir iad brathan. Chan eil iad air an crioptachadh: faodaidh aplacaid eile aig a bheil cead SMS a leughadh an sealltainn fhathast (mar eisimpleir Android Auto).</string>
+    <string name="hidden_dialog_access">Airson an lorg a-rithist, cumaibh sìos an tiotal “%s” aig barr na liosta is thoiribh a’ ghlas dheth le glas an fhòn.</string>
+    <string name="hidden_dialog_no_lock">Chan eil glas-sgrìn air an fhòn seo: faodaidh duine sam bith am fosgladh mar seo.</string>
+    <string name="hidden_notifications_none">Gun bhrath</string>
+    <string name="hidden_notifications_neutral">“Teachdaireachd ùr”, gun ainm no teacsa</string>
 </resources>

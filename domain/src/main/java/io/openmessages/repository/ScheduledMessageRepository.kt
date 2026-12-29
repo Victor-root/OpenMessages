@@ -42,9 +42,14 @@ interface ScheduledMessageRepository {
     fun updateScheduledMessage(scheduledMessage: ScheduledMessage)
 
     /**
-     * Returns all of the scheduled messages, sorted chronologically
+     * Returns the scheduled messages, except those of hidden conversations, sorted chronologically
      */
     fun getScheduledMessages(): Observable<List<ScheduledMessage>>
+
+    /**
+     * Returns the ids of the conversations with a scheduled message, hidden ones included
+     */
+    fun getScheduledConversationIds(): Observable<Set<Long>>
 
     /**
      * Get a list of all scheduled messages (in scheduled date order)

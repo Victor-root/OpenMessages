@@ -10,6 +10,7 @@ A major update: this is a rewrite of the app's foundations more than a redesign.
 - **Time and sending state inside each bubble**, with day headings only when the day changes.
 - **Contacts grouped by initial**, with a letter rail to jump through them.
 - **Voice recorder as a bottom sheet**, any file attachable, and videos shrunk to fit an MMS.
+- **Hidden conversations:** out of every list, the search, the widget, the shortcuts and the recent apps, without notifications, or with a bare "New message" if you prefer. A long press on the title of the inbox opens them, behind the phone's own lock. Android Auto, which reads SMS by itself, still shows them.
 - **Glass effect**, an option in the appearance settings, off by default: headers, message bar, side menu, dialogs and buttons float over the content like frosted glass, neutral or tinted with the theme color. Android 12 and later.
 - **A limit on automatic backups:** only the latest are kept, five by default. Those made by hand are never deleted.
 - **An undo bar after blocking** a conversation from the list.

@@ -675,4 +675,15 @@
     <string name="stt_toast_extra_prompt">তোমার বার্তা বলো</string>
     <string name="messages_text_share_file_error">ওহ! শেয়ার করার সময় কিছু ভুল হয়েছে</string>
     <string name="no_app_found">এই ফোনের কোনো অ্যাপ এটি করতে পারে না</string>
+
+    <string name="hidden_hide">লুকান</string>
+    <string name="hidden_unhide">আবার দেখান</string>
+    <string name="hidden_title">লুকানো আলাপ</string>
+    <string name="hidden_empty_text">আপনার লুকানো আলাপ এখানে দেখা যাবে</string>
+    <string name="hidden_unlock">চালিয়ে যেতে আনলক করুন</string>
+    <string name="hidden_dialog_message">লুকানো আলাপ আর তালিকা, অনুসন্ধান, উইজেট বা শর্টকাটে দেখা যায় না এবং কোনো নোটিফিকেশন পাঠায় না। এগুলো এনক্রিপ্ট করা নয়: SMS পড়ার অনুমতি আছে এমন অন্য অ্যাপ এখনও এগুলো দেখাতে পারে (যেমন Android Auto)।</string>
+    <string name="hidden_dialog_access">আবার খুঁজে পেতে তালিকার উপরে “%s” শিরোনামটি চেপে ধরে রাখুন, তারপর ফোনের লক দিয়ে আনলক করুন।</string>
+    <string name="hidden_dialog_no_lock">এই ফোনে স্ক্রিন লক নেই: যে কেউ এভাবে এগুলো খুলতে পারবে।</string>
+    <string name="hidden_notifications_none">কোনো নোটিফিকেশন নয়</string>
+    <string name="hidden_notifications_neutral">“নতুন মেসেজ”, নাম বা লেখা ছাড়া</string>
 </resources>

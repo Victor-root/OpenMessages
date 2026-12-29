@@ -785,4 +785,15 @@
 
     <string name="messages_text_share_file_error">Oops! Something went wrong while sharing</string>
     <string name="no_app_found">No app on this phone can do this</string>
+
+    <string name="hidden_hide">Hide</string>
+    <string name="hidden_unhide">Unhide</string>
+    <string name="hidden_title">Hidden conversations</string>
+    <string name="hidden_empty_text">Your hidden conversations will appear here</string>
+    <string name="hidden_unlock">Unlock to continue</string>
+    <string name="hidden_dialog_message">Hidden conversations no longer show in the lists, the search, the widget or the shortcuts, and send no notifications. They are not encrypted: another app allowed to read SMS can still show them (for example Android Auto).</string>
+    <string name="hidden_dialog_access">To find them again, press and hold the title “%s” at the top of the inbox, then unlock with the phone’s own lock.</string>
+    <string name="hidden_dialog_no_lock">This phone has no screen lock: anyone can open them this way.</string>
+    <string name="hidden_notifications_none">No notification</string>
+    <string name="hidden_notifications_neutral">“New message”, without a name or text</string>
 </resources>

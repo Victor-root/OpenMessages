@@ -80,12 +80,16 @@ class ShortcutManagerImpl @Inject constructor(
     override fun getOrCreateShortcut(threadId: Long): ShortcutInfoCompat? {
         if (Build.VERSION.SDK_INT < Build.VERSION_CODES.N_MR1) return null
 
-        val conv = conversationRepo.getConversation(threadId) ?: return null
+        val conv = conversationRepo.getConversation(threadId)?.takeUnless { it.hidden } ?: return null
         val sc = createShortcutForConversation(conv)
         pushShortcut(sc, conv)
 
         return sc
     }
+
+    /** From the system's memory too, which offers them as share targets and in its conversation settings */
+    override fun removeShortcuts(threadIds: Collection<Long>) =
+        ShortcutManagerCompat.removeLongLivedShortcuts(context, threadIds.map { threadId -> "$threadId" })
 
     private fun createShortcutForConversation(conversation: Conversation): ShortcutInfoCompat {
         Timber.v("creating shortcut for conversation ${conversation.id}")

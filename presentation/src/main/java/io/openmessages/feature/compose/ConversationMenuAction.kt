@@ -37,6 +37,8 @@ sealed class ConversationMenuAction {
 
     object Archive : ConversationMenuAction()
 
+    object Hide : ConversationMenuAction()
+
     object Block : ConversationMenuAction()
 
     object Delete : ConversationMenuAction()

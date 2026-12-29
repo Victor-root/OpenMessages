@@ -675,4 +675,15 @@
     <string name="stt_toast_extra_prompt">Sabihin ang iyong mensahe</string>
     <string name="messages_text_share_file_error">Naku! May nangyaring mali habang nagbabahagi</string>
     <string name="no_app_found">Walang app sa teleponong ito na makakagawa nito</string>
+
+    <string name="hidden_hide">Itago</string>
+    <string name="hidden_unhide">Huwag nang itago</string>
+    <string name="hidden_title">Mga nakatagong pakikipag-usap</string>
+    <string name="hidden_empty_text">Makikita rito ang iyong mga nakatagong pakikipag-usap</string>
+    <string name="hidden_unlock">I-unlock para magpatuloy</string>
+    <string name="hidden_dialog_message">Hindi na lumalabas ang mga nakatagong pakikipag-usap sa mga listahan, paghahanap, widget, o shortcut, at hindi na nagpapadala ng notification. Hindi naka-encrypt ang mga ito: maaari pa ring ipakita ng ibang app na pinapayagang magbasa ng SMS (halimbawa, Android Auto).</string>
+    <string name="hidden_dialog_access">Para mahanap muli ang mga ito, pindutin nang matagal ang pamagat na “%s” sa itaas ng listahan, pagkatapos ay i-unlock gamit ang lock ng telepono.</string>
+    <string name="hidden_dialog_no_lock">Walang screen lock ang teleponong ito: kahit sino ay maaaring magbukas ng mga ito sa ganitong paraan.</string>
+    <string name="hidden_notifications_none">Walang notification</string>
+    <string name="hidden_notifications_neutral">“Bagong mensahe”, walang pangalan o text</string>
 </resources>

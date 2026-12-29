@@ -684,4 +684,15 @@
     <string name="notification_foreground_worker_title">Ricezione messaggio</string>
     <string name="compose_reactions_title">Reazioni</string>
     <string name="no_app_found">Nessuna app su questo telefono può eseguire l’operazione</string>
+
+    <string name="hidden_hide">Nascondi</string>
+    <string name="hidden_unhide">Non nascondere più</string>
+    <string name="hidden_title">Conversazioni nascoste</string>
+    <string name="hidden_empty_text">Le conversazioni nascoste appariranno qui</string>
+    <string name="hidden_unlock">Sbloccare per continuare</string>
+    <string name="hidden_dialog_message">Le conversazioni nascoste non appaiono più negli elenchi, nella ricerca, nel widget e nelle scorciatoie, e non inviano notifiche. Non sono crittografate: un’altra app autorizzata a leggere gli SMS può ancora mostrarle (per esempio Android Auto).</string>
+    <string name="hidden_dialog_access">Per ritrovarle, tenere premuto il titolo “%s” in cima all’elenco, poi sbloccare con il blocco del telefono.</string>
+    <string name="hidden_dialog_no_lock">Questo telefono non ha un blocco schermo: chiunque potrà aprirle in questo modo.</string>
+    <string name="hidden_notifications_none">Nessuna notifica</string>
+    <string name="hidden_notifications_neutral">“Nuovo messaggio”, senza nome né testo</string>
 </resources>

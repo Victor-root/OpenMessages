@@ -656,4 +656,15 @@
     <string name="stt_toast_extra_prompt">نامەکەت بڵێ</string>
     <string name="messages_text_share_file_error">ئۆپس! هەڵەیەک ڕوویدا لە کاتی هاوبەشکردندا</string>
     <string name="no_app_found">هیچ ئەپێک لەم مۆبایلەدا ناتوانێت ئەمە بکات</string>
+
+    <string name="hidden_hide">شاردنەوە</string>
+    <string name="hidden_unhide">نیشاندانەوە</string>
+    <string name="hidden_title">گفتوگۆ شاراوەکان</string>
+    <string name="hidden_empty_text">گفتوگۆ شاراوەکانت لێرە دەردەکەون</string>
+    <string name="hidden_unlock">بۆ بەردەوامبوون قوفڵەکە بکەرەوە</string>
+    <string name="hidden_dialog_message">گفتوگۆ شاراوەکان چیتر لە لیستەکان، گەڕان، ویجێت و کورتەڕێکاندا دەرناکەون و هیچ ئاگادارکردنەوەیەک نانێرن. کۆد نەکراون: ئەپێکی تر کە مۆڵەتی خوێندنەوەی SMSی هەبێت هێشتا دەتوانێت پیشانیان بدات (بۆ نموونە Android Auto).</string>
+    <string name="hidden_dialog_access">بۆ دۆزینەوەیان، پەنجە لەسەر ناونیشانی «%s» لە سەرەوەی لیستەکە ڕابگرە، پاشان بە قوفڵی مۆبایلەکە بیکەرەوە.</string>
+    <string name="hidden_dialog_no_lock">ئەم مۆبایلە قوفڵی شاشەی نییە: هەر کەسێک دەتوانێت بەم شێوەیە بیانکاتەوە.</string>
+    <string name="hidden_notifications_none">بێ ئاگادارکردنەوە</string>
+    <string name="hidden_notifications_neutral">«نامەی نوێ»، بەبێ ناو و دەق</string>
 </resources>

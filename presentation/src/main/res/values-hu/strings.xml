@@ -676,4 +676,15 @@
     <string name="notification_foreground_worker_channel_name">Üzenetfogadás értesítés</string>
     <string name="notification_me">Én</string>
     <string name="no_app_found">Ezen a telefonon egyetlen alkalmazás sem képes erre</string>
+
+    <string name="hidden_hide">Elrejtés</string>
+    <string name="hidden_unhide">Elrejtés megszüntetése</string>
+    <string name="hidden_title">Rejtett beszélgetések</string>
+    <string name="hidden_empty_text">A rejtett beszélgetései itt jelennek meg</string>
+    <string name="hidden_unlock">A folytatáshoz oldja fel a zárat</string>
+    <string name="hidden_dialog_message">A rejtett beszélgetések nem jelennek meg többé a listákban, a keresésben, a widgetben és a parancsikonok között, és nem küldenek értesítést. Nincsenek titkosítva: egy másik, SMS-olvasásra jogosult alkalmazás továbbra is megjelenítheti őket (például az Android Auto).</string>
+    <string name="hidden_dialog_access">Ha újra meg szeretné találni őket, tartsa lenyomva a(z) „%s” címet a lista tetején, majd oldja fel a telefon zárával.</string>
+    <string name="hidden_dialog_no_lock">Ezen a telefonon nincs képernyőzár: így bárki megnyithatja őket.</string>
+    <string name="hidden_notifications_none">Nincs értesítés</string>
+    <string name="hidden_notifications_neutral">„Új üzenet”, név és szöveg nélkül</string>
 </resources>

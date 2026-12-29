@@ -676,4 +676,15 @@
     <string name="compose_reactions_title">Reaktionen</string>
     <string name="about_developer">Ein Team aus wunderbaren Menschen aus aller Welt!</string>
     <string name="no_app_found">Keine App auf diesem Telefon kann dies ausführen</string>
+
+    <string name="hidden_hide">Ausblenden</string>
+    <string name="hidden_unhide">Wieder einblenden</string>
+    <string name="hidden_title">Ausgeblendete Unterhaltungen</string>
+    <string name="hidden_empty_text">Ausgeblendete Unterhaltungen werden hier angezeigt</string>
+    <string name="hidden_unlock">Zum Fortfahren entsperren</string>
+    <string name="hidden_dialog_message">Ausgeblendete Unterhaltungen erscheinen nicht mehr in den Listen, der Suche, dem Widget und den Verknüpfungen und senden keine Benachrichtigungen. Sie sind nicht verschlüsselt: Eine andere App, die SMS lesen darf, kann sie weiterhin anzeigen (zum Beispiel Android Auto).</string>
+    <string name="hidden_dialog_access">Um sie wiederzufinden, halten Sie den Titel „%s“ oben in der Liste gedrückt und entsperren Sie dann mit der Displaysperre des Telefons.</string>
+    <string name="hidden_dialog_no_lock">Dieses Telefon hat keine Displaysperre: Jeder kann sie auf diesem Weg öffnen.</string>
+    <string name="hidden_notifications_none">Keine Benachrichtigung</string>
+    <string name="hidden_notifications_neutral">„Neue Nachricht“ ohne Namen und Text</string>
 </resources>

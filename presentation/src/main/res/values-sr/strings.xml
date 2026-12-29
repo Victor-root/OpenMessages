@@ -691,4 +691,15 @@
     <string name="stt_toast_extra_prompt">Изговори поруку</string>
     <string name="messages_text_share_file_error">Упс! Нешто није у реду приликом дељења</string>
     <string name="no_app_found">Ниједна апликација на овом телефону то не може да уради</string>
+
+    <string name="hidden_hide">Сакриј</string>
+    <string name="hidden_unhide">Престани да сакриваш</string>
+    <string name="hidden_title">Скривени разговори</string>
+    <string name="hidden_empty_text">Овде ће се појавити ваши скривени разговори</string>
+    <string name="hidden_unlock">Откључајте да бисте наставили</string>
+    <string name="hidden_dialog_message">Скривени разговори се више не приказују на списковима, у претрази, виџету и пречицама и не шаљу обавештења. Нису шифровани: друга апликација којој је дозвољено читање SMS порука и даље може да их прикаже (на пример Android Auto).</string>
+    <string name="hidden_dialog_access">Да бисте их поново пронашли, дуго притисните наслов „%s“ на врху списка, а затим откључајте закључавањем телефона.</string>
+    <string name="hidden_dialog_no_lock">Овај телефон нема закључавање екрана: свако може да их отвори на овај начин.</string>
+    <string name="hidden_notifications_none">Без обавештења</string>
+    <string name="hidden_notifications_neutral">„Нова порука“, без имена и текста</string>
 </resources>

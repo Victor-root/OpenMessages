@@ -25,6 +25,7 @@ import io.openmessages.BuildConfig
 import io.openmessages.R
 import io.openmessages.common.Navigator
 import io.openmessages.common.base.BaseViewModel
+import io.openmessages.common.hidden.HiddenAccess
 import io.openmessages.extensions.mapNotNull
 import io.openmessages.interactor.DeleteConversations
 import io.openmessages.interactor.MarkAllSeen
@@ -35,6 +36,7 @@ import io.openmessages.interactor.MarkUnarchived
 import io.openmessages.interactor.MarkUnpinned
 import io.openmessages.interactor.MarkUnread
 import io.openmessages.interactor.MigratePreferences
+import io.openmessages.interactor.SetHidden
 import io.openmessages.interactor.SpeakThreads
 import io.openmessages.interactor.SyncContacts
 import io.openmessages.interactor.SyncMessages
@@ -62,6 +64,7 @@ import timber.log.Timber
 
 class MainViewModel @Inject constructor(
     contactAddedListener: ContactAddedListener,
+    private val hiddenAccess: HiddenAccess,
     markAllSeen: MarkAllSeen,
     migratePreferences: MigratePreferences,
     syncRepository: SyncRepository,
@@ -75,6 +78,7 @@ class MainViewModel @Inject constructor(
     private val markUnpinned: MarkUnpinned,
     private val markUnread: MarkUnread,
     private val scheduledMessageRepo: ScheduledMessageRepository,
+    private val setHidden: SetHidden,
     private val speakThreads: SpeakThreads,
     private val navigator: Navigator,
     private val permissionManager: PermissionManager,
@@ -87,10 +91,10 @@ class MainViewModel @Inject constructor(
     private var lastArchiving = emptyList<Long>() to true
 
     /**
-     * Whether the conversation list shows the archived conversations rather than the inbox. Every
-     * value starts the list over, so that a page shown again is filled again.
+     * The conversations listed. Every value starts the list over, so that a page shown again is
+     * filled again.
      */
-    private val archivedShown: Subject<Boolean> = BehaviorSubject.createDefault(false)
+    private val shownList: Subject<ConversationList> = BehaviorSubject.createDefault(ConversationList.INBOX)
 
     init {
         disposables += deleteConversations
@@ -98,6 +102,7 @@ class MainViewModel @Inject constructor(
         disposables += markArchived
         disposables += markUnarchived
         disposables += migratePreferences
+        disposables += setHidden
         disposables += syncContacts
         disposables += syncMessages
 
@@ -111,28 +116,29 @@ class MainViewModel @Inject constructor(
         disposables += ratingManager.shouldShowRating
                 .subscribe { show -> newState { copy(showRating = show) } }
 
-        // Fill the inbox or the archive, whichever is shown, and keep it up to date
+        // Fill the list shown, and keep it up to date
         disposables += Observables
-            .combineLatest(archivedShown, prefs.unreadAtTop.asObservable().distinctUntilChanged())
-            .switchMap { (archived, unreadAtTop) ->
-                conversationRepo.getConversations(unreadAtTop, archived)
-                    .map { conversations -> archived to conversations }
+            .combineLatest(shownList, prefs.unreadAtTop.asObservable().distinctUntilChanged())
+            .switchMap { (list, unreadAtTop) ->
+                when (list) {
+                    ConversationList.HIDDEN -> conversationRepo.getHiddenConversations(unreadAtTop)
+                    else -> conversationRepo.getConversations(unreadAtTop, list == ConversationList.ARCHIVED)
+                }.map { conversations -> list to conversations }
             }
-            .subscribe { (archived, conversations) ->
+            .subscribe { (list, conversations) ->
                 newState {
-                    when {
-                        !archived && page is Inbox -> copy(page = page.copy(data = conversations))
-                        archived && page is Archived -> copy(page = page.copy(data = conversations))
-                        else -> this
-                    }
+                    if (page is Listing && page.list == list) copy(page = page.copy(data = conversations)) else this
                 }
             }
 
+        // The hidden conversations closed with the app: it comes back on the inbox
+        disposables += hiddenAccess.closed
+            .withLatestFrom(state) { _, state -> state }
+            .filter { state -> state.shows(ConversationList.HIDDEN) }
+            .subscribe { showConversations(ConversationList.INBOX) }
+
         // Fetch scheduled messages and assign it to hasScheduledMessage
-        disposables += scheduledMessageRepo.getScheduledMessages()
-            .map { messages ->
-                messages.map { it.conversationId }.toSet()
-            }
+        disposables += scheduledMessageRepo.getScheduledConversationIds()
             .subscribe { ids ->
                 newState { copy(scheduledConversationIds = ids) }
             }
@@ -239,6 +245,11 @@ class MainViewModel @Inject constructor(
                     when (intent.getStringExtra("screen")) {
                         "compose" -> navigator.showConversation(intent.getLongExtra("threadId", 0))
                         "blocking" -> navigator.showBlockedConversations()
+                        "hidden" -> {
+                            // Once only, not again on every rotation
+                            intent.removeExtra("screen")
+                            view.unlockHidden()
+                        }
                     }
                 }
 
@@ -249,7 +260,7 @@ class MainViewModel @Inject constructor(
                 .distinctUntilChanged()
                 .withLatestFrom(state) { query, state ->
                     if (query.isEmpty() && state.page is Searching) {
-                        showConversations(archived = false)
+                        showConversations(ConversationList.INBOX)
                     }
                     query
                 }
@@ -287,8 +298,8 @@ class MainViewModel @Inject constructor(
                 .withLatestFrom(state) { _, state ->
                     when {
                         state.page is Searching -> view.clearSearch()
-                        state.page is Inbox && state.page.selected > 0 -> view.clearSelection()
-                        state.page is Archived && state.page.selected > 0 -> view.clearSelection()
+                        state.page is Listing && state.page.selected > 0 -> view.clearSelection()
+                        state.shows(ConversationList.HIDDEN) -> showConversations(ConversationList.INBOX)
 
                         else -> newState { copy(drawerOpen = true) }
                     }
@@ -310,9 +321,8 @@ class MainViewModel @Inject constructor(
                         NavItem.BACK -> when {
                             state.drawerOpen -> Unit
                             state.page is Searching -> view.clearSearch()
-                            state.page is Inbox && state.page.selected > 0 -> view.clearSelection()
-                            state.page is Archived && state.page.selected > 0 -> view.clearSelection()
-                            state.page !is Inbox -> showConversations(archived = false)
+                            state.page is Listing && state.page.selected > 0 -> view.clearSelection()
+                            !state.shows(ConversationList.INBOX) -> showConversations(ConversationList.INBOX)
                             else -> newState { copy(hasError = true) }
                         }
                         NavItem.BACKUP -> navigator.showBackup()
@@ -332,8 +342,8 @@ class MainViewModel @Inject constructor(
                 .distinctUntilChanged()
                 .doOnNext { drawerItem ->
                     when (drawerItem) {
-                        NavItem.INBOX -> showConversations(archived = false)
-                        NavItem.ARCHIVED -> showConversations(archived = true)
+                        NavItem.INBOX -> showConversations(ConversationList.INBOX)
+                        NavItem.ARCHIVED -> showConversations(ConversationList.ARCHIVED)
                         else -> Unit
                     }
                 }
@@ -366,6 +376,54 @@ class MainViewModel @Inject constructor(
                 }
                 .autoDispose(view.scope())
                 .subscribe()
+
+        view.titleLongClickIntent
+                .withLatestFrom(state) { _, state -> state.page }
+                .filter { page -> page is Listing && page.list == ConversationList.INBOX && page.selected == 0 }
+                .autoDispose(view.scope())
+                .subscribe { view.unlockHidden() }
+
+        view.hiddenUnlockedIntent
+                .autoDispose(view.scope())
+                .subscribe {
+                    hiddenAccess.open()
+                    showConversations(ConversationList.HIDDEN)
+                }
+
+        view.optionsItemIntent
+                .filter { itemId -> itemId == R.id.hide }
+                .withLatestFrom(view.conversationsSelectedIntent) { _, conversations ->
+                    newState { copy(dialog = MainDialog.HideConversations(conversations)) }
+                }
+                .autoDispose(view.scope())
+                .subscribe()
+
+        view.confirmHideIntent
+                .autoDispose(view.scope())
+                .subscribe { conversations ->
+                    setHidden.execute(SetHidden.Params(conversations, true))
+                    view.clearSelection()
+                }
+
+        view.optionsItemIntent
+                .filter { itemId -> itemId == R.id.unhide }
+                .withLatestFrom(view.conversationsSelectedIntent) { _, conversations ->
+                    setHidden.execute(SetHidden.Params(conversations, false))
+                    view.clearSelection()
+                }
+                .autoDispose(view.scope())
+                .subscribe()
+
+        view.optionsItemIntent
+                .filter { itemId -> itemId == R.id.hidden_notifications }
+                .autoDispose(view.scope())
+                .subscribe {
+                    newState { copy(dialog = MainDialog.HiddenNotifications(prefs.hiddenNotifications.get())) }
+                }
+
+        view.hiddenNotificationsIntent
+                .autoDispose(view.scope())
+                .subscribe(prefs.hiddenNotifications::set)
 
         view.optionsItemIntent
                 .filter { itemId -> itemId == R.id.delete }
@@ -477,8 +535,7 @@ class MainViewModel @Inject constructor(
                     // The page is copied as it stands by then, so that a list arriving meanwhile is kept
                     newState {
                         when (page) {
-                            is Inbox -> copy(page = page.copy(addContact = add, markPinned = pin, markRead = read, selected = selected))
-                            is Archived -> copy(page = page.copy(addContact = add, markPinned = pin, markRead = read, selected = selected))
+                            is Listing -> copy(page = page.copy(addContact = add, markPinned = pin, markRead = read, selected = selected))
                             is Searching -> this
                         }
                     }
@@ -524,12 +581,12 @@ class MainViewModel @Inject constructor(
                         else prefs.swipeLeft.get()
                     when (action) {
                         // Swiped in the archive, it goes back to the inbox
-                        Preferences.SWIPE_ACTION_ARCHIVE -> when (state.page) {
-                            is Archived -> markUnarchived.execute(listOf(threadId)) {
+                        Preferences.SWIPE_ACTION_ARCHIVE -> when (state.shows(ConversationList.ARCHIVED)) {
+                            true -> markUnarchived.execute(listOf(threadId)) {
                                 lastArchiving = listOf(threadId) to false
                                 view.showArchivedSnackbar(1, false)
                             }
-                            else -> markArchived.execute(listOf(threadId)) {
+                            false -> markArchived.execute(listOf(threadId)) {
                                 lastArchiving = listOf(threadId) to true
                                 view.showArchivedSnackbar(1, true)
                             }
@@ -590,20 +647,19 @@ class MainViewModel @Inject constructor(
                 .subscribe()
     }
 
-    private fun showConversations(archived: Boolean) {
-        newState { copy(page = if (archived) Archived() else Inbox()) }
-        archivedShown.onNext(archived)
+    private fun showConversations(list: ConversationList) {
+        newState { copy(page = Listing(list)) }
+        shownList.onNext(list)
+        if (list != ConversationList.HIDDEN) hiddenAccess.close()
     }
+
+    private fun MainState.shows(list: ConversationList) = page is Listing && page.list == list
 
     /**
      * The conversations of the list on screen with these ids, which are the ones it can select
      */
     private fun MainState.conversations(ids: Collection<Long>): List<Conversation> {
-        val conversations = when (page) {
-            is Inbox -> page.data
-            is Archived -> page.data
-            is Searching -> null
-        }
+        val conversations = (page as? Listing)?.data
         return conversations.orEmpty().filter { conversation -> conversation.id in ids }
     }
 

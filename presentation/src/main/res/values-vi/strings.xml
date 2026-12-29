@@ -660,4 +660,15 @@
     <string name="notification_foreground_worker_channel_name">Nhận thông báo về tin nhắn</string>
     <string name="notification_me">Tôi</string>
     <string name="no_app_found">Không có ứng dụng nào trên điện thoại này làm được việc này</string>
+
+    <string name="hidden_hide">Ẩn</string>
+    <string name="hidden_unhide">Bỏ ẩn</string>
+    <string name="hidden_title">Cuộc trò chuyện đã ẩn</string>
+    <string name="hidden_empty_text">Các cuộc trò chuyện đã ẩn của bạn sẽ xuất hiện ở đây</string>
+    <string name="hidden_unlock">Mở khóa để tiếp tục</string>
+    <string name="hidden_dialog_message">Các cuộc trò chuyện đã ẩn không còn xuất hiện trong danh sách, tìm kiếm, tiện ích hoặc lối tắt và không gửi thông báo. Chúng không được mã hóa: ứng dụng khác được phép đọc SMS vẫn có thể hiển thị chúng (ví dụ Android Auto).</string>
+    <string name="hidden_dialog_access">Để tìm lại, hãy nhấn giữ tiêu đề “%s” ở đầu danh sách, sau đó mở khóa bằng khóa của điện thoại.</string>
+    <string name="hidden_dialog_no_lock">Điện thoại này không có khóa màn hình: bất kỳ ai cũng có thể mở chúng theo cách này.</string>
+    <string name="hidden_notifications_none">Không thông báo</string>
+    <string name="hidden_notifications_neutral">“Tin nhắn mới”, không có tên hoặc nội dung</string>
 </resources>

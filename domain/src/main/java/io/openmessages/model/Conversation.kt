@@ -18,6 +18,7 @@
  */
 package io.openmessages.model
 
+import androidx.room.ColumnInfo
 import androidx.room.Entity
 import androidx.room.Ignore
 import androidx.room.Index
@@ -32,6 +33,8 @@ data class Conversation(
     var archived: Boolean = false,
     var blocked: Boolean = false,
     var pinned: Boolean = false,
+    /** Whether it only shows among the hidden conversations, behind the phone's lock */
+    @ColumnInfo(defaultValue = "0") var hidden: Boolean = false,
     /** The [Message.id] of the latest message in the conversation */
     var lastMessageId: Long? = null,
     var draft: String = "",

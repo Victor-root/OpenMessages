@@ -675,4 +675,15 @@
     <string name="stt_toast_extra_prompt">आफ्नो सन्देश बोल्नुहोस्</string>
     <string name="messages_text_share_file_error">ओहो! सेयर गर्दा केही गडबड भयो</string>
     <string name="no_app_found">यस फोनको कुनै पनि एपले यो गर्न सक्दैन</string>
+
+    <string name="hidden_hide">लुकाउनुहोस्</string>
+    <string name="hidden_unhide">फेरि देखाउनुहोस्</string>
+    <string name="hidden_title">लुकाइएका कुराकानीहरू</string>
+    <string name="hidden_empty_text">तपाईंका लुकाइएका कुराकानीहरू यहाँ देखिनेछन्</string>
+    <string name="hidden_unlock">जारी राख्न अनलक गर्नुहोस्</string>
+    <string name="hidden_dialog_message">लुकाइएका कुराकानीहरू सूची, खोजी, विजेट वा सर्टकटमा देखिँदैनन् र कुनै सूचना पठाउँदैनन्। ती इन्क्रिप्ट गरिएका छैनन्: SMS पढ्ने अनुमति भएको अर्को एपले अझै तिनलाई देखाउन सक्छ (जस्तै Android Auto)।</string>
+    <string name="hidden_dialog_access">तिनलाई फेरि भेट्टाउन, सूचीको माथिको शीर्षक “%s” थिचिराख्नुहोस्, त्यसपछि फोनको लकले अनलक गर्नुहोस्।</string>
+    <string name="hidden_dialog_no_lock">यो फोनमा स्क्रिन लक छैन: जोसुकैले यसरी तिनलाई खोल्न सक्छ।</string>
+    <string name="hidden_notifications_none">कुनै सूचना छैन</string>
+    <string name="hidden_notifications_neutral">“नयाँ सन्देश”, नाम वा पाठ बिना</string>
 </resources>

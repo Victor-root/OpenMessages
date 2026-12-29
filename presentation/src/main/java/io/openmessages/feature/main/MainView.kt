@@ -36,6 +36,11 @@ interface MainView : BaseView<MainState> {
     val rateIntent: Observable<*>
     val conversationsSelectedIntent: Observable<List<Long>>
     val confirmDeleteIntent: Observable<List<Long>>
+    val confirmHideIntent: Observable<List<Long>>
+    /** A long press on the title of the inbox, the way in to the hidden conversations */
+    val titleLongClickIntent: Observable<Unit>
+    val hiddenUnlockedIntent: Observable<Unit>
+    val hiddenNotificationsIntent: Observable<Boolean>
     /** The dialog the user closed, so a dialog opened in its place is not closed along with it. */
     val dialogDismissedIntent: Observable<MainDialog>
     /** The conversation to rename and the name typed for it. */
@@ -54,6 +59,8 @@ interface MainView : BaseView<MainState> {
     /** Blocks the conversations, then offers to undo it */
     fun blockConversations(conversations: List<Long>)
     fun showArchivedSnackbar(countConversationsArchived: Int, isArchiving: Boolean)
+    /** Asks for the phone's lock before showing the hidden conversations */
+    fun unlockHidden()
     fun drawerToggled(opened: Boolean)
     fun copyJournal()
 }

@@ -675,4 +675,15 @@
     <string name="stt_toast_extra_prompt">Spreek uw bericht</string>
     <string name="messages_text_share_file_error">Oeps! Iets ging er fout bij het delen</string>
     <string name="no_app_found">Geen enkele app op deze telefoon kan dit doen</string>
+
+    <string name="hidden_hide">Verbergen</string>
+    <string name="hidden_unhide">Niet meer verbergen</string>
+    <string name="hidden_title">Verborgen conversaties</string>
+    <string name="hidden_empty_text">Uw verborgen conversaties verschijnen hier</string>
+    <string name="hidden_unlock">Ontgrendel om door te gaan</string>
+    <string name="hidden_dialog_message">Verborgen conversaties staan niet meer in de lijsten, de zoekresultaten, de widget of de snelkoppelingen en sturen geen notificaties. Ze zijn niet versleuteld: een andere app die sms’en mag lezen, kan ze nog steeds tonen (bijvoorbeeld Android Auto).</string>
+    <string name="hidden_dialog_access">Om ze terug te vinden, houdt u de titel ‘%s’ boven aan de lijst ingedrukt en ontgrendelt u met de vergrendeling van de telefoon.</string>
+    <string name="hidden_dialog_no_lock">Deze telefoon heeft geen schermvergrendeling: iedereen kan ze zo openen.</string>
+    <string name="hidden_notifications_none">Geen notificatie</string>
+    <string name="hidden_notifications_neutral">‘Nieuw bericht’, zonder naam of tekst</string>
 </resources>

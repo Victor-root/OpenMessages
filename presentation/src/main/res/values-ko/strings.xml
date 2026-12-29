@@ -661,4 +661,15 @@
     <string name="stt_toast_extra_prompt">메시지를 말하세요</string>
     <string name="messages_text_share_file_error">공유하는 중 문제가 발생했습니다</string>
     <string name="no_app_found">이 휴대전화에는 이 작업을 수행할 수 있는 앱이 없습니다</string>
+
+    <string name="hidden_hide">숨기기</string>
+    <string name="hidden_unhide">숨기기 해제</string>
+    <string name="hidden_title">숨긴 대화</string>
+    <string name="hidden_empty_text">숨긴 대화가 여기에 표시됩니다</string>
+    <string name="hidden_unlock">계속하려면 잠금을 해제하세요</string>
+    <string name="hidden_dialog_message">숨긴 대화는 목록, 검색, 위젯, 바로가기에 더 이상 표시되지 않으며 알림도 보내지 않습니다. 암호화되지는 않으므로 SMS 읽기 권한이 있는 다른 앱에서는 계속 표시될 수 있습니다 (예: Android Auto).</string>
+    <string name="hidden_dialog_access">다시 찾으려면 목록 상단의 제목 ‘%s’을(를) 길게 누른 다음 휴대전화 잠금을 해제하세요.</string>
+    <string name="hidden_dialog_no_lock">이 휴대전화에는 화면 잠금이 없어 누구나 이 방법으로 열 수 있습니다.</string>
+    <string name="hidden_notifications_none">알림 없음</string>
+    <string name="hidden_notifications_neutral">이름과 내용 없이 ‘새 메시지’</string>
 </resources>

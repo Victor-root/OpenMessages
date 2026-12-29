@@ -44,7 +44,11 @@ class ScheduledMessageRepositoryImpl @Inject constructor(
     }
 
     override fun getScheduledMessages(): Observable<List<ScheduledMessage>> {
-        return dao.observeAll().toObservable()
+        return dao.observeListed().toObservable()
+    }
+
+    override fun getScheduledConversationIds(): Observable<Set<Long>> {
+        return dao.observeConversationIds().toObservable().map { ids -> ids.toSet() }
     }
 
     override fun getScheduledMessagesSnapshot(): List<ScheduledMessage> {

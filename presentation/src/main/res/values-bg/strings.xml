@@ -657,4 +657,15 @@
     <string name="notification_foreground_worker_channel_name">Известия на нишката, получаваща съобщения</string>
     <string name="notification_me">Аз</string>
     <string name="no_app_found">Никое приложение на този телефон не може да направи това</string>
+
+    <string name="hidden_hide">Скриване</string>
+    <string name="hidden_unhide">Показване отново</string>
+    <string name="hidden_title">Скрити разговори</string>
+    <string name="hidden_empty_text">Скритите разговори ще се появят тук</string>
+    <string name="hidden_unlock">Отключете, за да продължите</string>
+    <string name="hidden_dialog_message">Скритите разговори вече не се показват в списъците, търсенето, приспособлението и преките пътища и не изпращат известия. Те не са шифровани: друго приложение с достъп до SMS все още може да ги покаже (например Android Auto).</string>
+    <string name="hidden_dialog_access">За да ги намерите отново, задръжте заглавието „%s“ в горната част на списъка, след което отключете със заключването на телефона.</string>
+    <string name="hidden_dialog_no_lock">Този телефон няма заключване на екрана: всеки може да ги отвори по този начин.</string>
+    <string name="hidden_notifications_none">Без известие</string>
+    <string name="hidden_notifications_neutral">„Ново съобщение“, без име и текст</string>
 </resources>

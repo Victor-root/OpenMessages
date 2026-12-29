@@ -47,6 +47,7 @@ import io.openmessages.manager.MediaRecorderManager.AUDIO_FILE_SUFFIX
 import io.openmessages.R
 import io.openmessages.common.Navigator
 import io.openmessages.common.base.BaseViewModel
+import io.openmessages.common.hidden.HiddenAccess
 import io.openmessages.common.util.ClipboardUtils
 import io.openmessages.common.util.MessageDetailsFormatter
 import io.openmessages.common.util.extensions.makeToast
@@ -68,6 +69,7 @@ import io.openmessages.interactor.DeleteMessages
 import io.openmessages.interactor.MarkArchived
 import io.openmessages.interactor.MarkRead
 import io.openmessages.interactor.MarkUnread
+import io.openmessages.interactor.SetHidden
 import io.openmessages.interactor.SendExistingMessage
 import io.openmessages.interactor.SaveImage
 import io.openmessages.interactor.SendNewMessage
@@ -125,6 +127,7 @@ class ComposeViewModel @Inject constructor(
     @Named("scheduleDateTime") val sharedScheduledDateTime: Long,
     private val contactRepo: ContactRepository,
     private val context: Context,
+    private val hiddenAccess: HiddenAccess,
     private val activeConversationManager: ActiveConversationManager,
     private val addScheduledMessage: AddScheduledMessage,
     private val actionDelayedMessage: ActionDelayedMessage,
@@ -138,6 +141,7 @@ class ComposeViewModel @Inject constructor(
     private val messageDetailsFormatter: MessageDetailsFormatter,
     private val messageRepo: MessageRepository,
     private val scheduledMessageRepo: ScheduledMessageRepository,
+    private val setHidden: SetHidden,
     private val navigator: Navigator,
     private val permissionManager: PermissionManager,
     private val phoneNumberUtils: PhoneNumberUtils,
@@ -152,7 +156,11 @@ class ComposeViewModel @Inject constructor(
         query = query)
 ) {
     private val chipsReducer: Subject<(List<Recipient>) -> List<Recipient>> = PublishSubject.create()
-    private val conversation: Subject<Conversation> = BehaviorSubject.create()
+    private val conversation = BehaviorSubject.create<Conversation>()
+
+    /** Holds something once this screen needs the hidden conversations unlocked to show its own */
+    private val unlockNeeded = BehaviorSubject.create<Unit>()
+    private var unlockedHere = false
     private val messages: Subject<List<Message>> = BehaviorSubject.create()
 
     /**
@@ -268,6 +276,7 @@ class ComposeViewModel @Inject constructor(
                 conversation
             }
             .observeOn(AndroidSchedulers.mainThread())
+            .switchMap(::onceUnlocked)
             .subscribe(conversation::onNext)
 
         if (addresses.isNotEmpty())
@@ -410,6 +419,16 @@ class ComposeViewModel @Inject constructor(
             }
     }
 
+    /**
+     * [next] once it can be shown: a hidden conversation waits for the user to unlock it, however
+     * this screen was opened. One already shown stays, as when it is being hidden from here.
+     */
+    private fun onceUnlocked(next: Conversation): Observable<Conversation> {
+        if (!next.hidden || next.id == conversation.value?.id) return Observable.just(next)
+        if (!hiddenAccess.isOpen && !unlockNeeded.hasValue()) unlockNeeded.onNext(Unit)
+        return hiddenAccess.opened.take(1).map { next }
+    }
+
     /** A short confirmation tone right as a message is handed off to send, if enabled in Settings. */
     private fun playSentSound() {
         if (prefs.sendSoundId.get() == Preferences.SEND_SOUND_OFF || !sentSoundLoaded) return
@@ -420,6 +439,22 @@ class ComposeViewModel @Inject constructor(
     @SuppressLint("StringFormatInvalid")
     override fun bindView(view: ComposeView) {
         super.bindView(view)
+
+        unlockNeeded
+            .filter { !hiddenAccess.isOpen }
+            .autoDispose(view.scope())
+            .subscribe { view.unlockHidden() }
+
+        view.hiddenUnlockedIntent
+            .autoDispose(view.scope())
+            .subscribe { unlocked ->
+                if (unlocked) {
+                    unlockedHere = true
+                    hiddenAccess.open()
+                } else {
+                    newState { copy(hasError = true) }
+                }
+            }
 
         val sharing = (sharedText.isNotEmpty() || sharedAttachments.isNotEmpty())
         if (shouldShowContacts) {
@@ -514,9 +549,8 @@ class ComposeViewModel @Inject constructor(
             .subscribe { navigator.makePhoneCall(it) }
 
         // Header quick-action button: perform whichever action is configured in Settings. Archive
-        // and delete leave nothing to look at, so they close the screen (delete does so via the
-        // existing watch on the conversation above, once the underlying row is actually gone), as
-        // does mark unread, which looked at would be read again at once.
+        // and delete leave nothing to look at, so they close the screen, as does mark unread, which
+        // looked at would be read again at once.
         view.optionsItemIntent
             .filter { it == R.id.headerQuickAction }
             .withLatestFrom(conversation, BiFunction { _, conversation -> conversation.id })
@@ -537,7 +571,15 @@ class ComposeViewModel @Inject constructor(
 
         view.confirmDeleteConversationIntent
             .autoDispose(view.scope())
-            .subscribe { threadId -> deleteConversations.execute(listOf(threadId)) }
+            .subscribe { threadId ->
+                deleteConversations.execute(listOf(threadId)) { newState { copy(hasError = true) } }
+            }
+
+        view.confirmHideConversationIntent
+            .autoDispose(view.scope())
+            .subscribe { threadId ->
+                setHidden.execute(SetHidden.Params(listOf(threadId), true)) { newState { copy(hasError = true) } }
+            }
 
         // The conversation's options float under its ⋮ rather than taking a page of their own
         view.optionsItemIntent
@@ -582,6 +624,11 @@ class ComposeViewModel @Inject constructor(
                         ConversationMenuAction.Archive -> when (conversation.archived) {
                             true -> markUnarchived.execute(listOf(conversation.id))
                             false -> markArchived.execute(listOf(conversation.id)) { newState { copy(hasError = true) } }
+                        }
+
+                        ConversationMenuAction.Hide -> when (conversation.hidden) {
+                            true -> setHidden.execute(SetHidden.Params(listOf(conversation.id), false))
+                            false -> newState { copy(dialog = ComposeDialog.HideConversation(conversation.id)) }
                         }
 
                         ConversationMenuAction.Block ->
@@ -1528,6 +1575,7 @@ class ComposeViewModel @Inject constructor(
 
     override fun onCleared() {
         super.onCleared()
+        if (unlockedHere) hiddenAccess.close()
         sentSoundPool.release()
         // Leaving the screen in any other way must not leave the microphone on either; an unsent
         // recording is left to the cache clean-up

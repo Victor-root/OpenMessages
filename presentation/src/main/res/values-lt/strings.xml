@@ -707,4 +707,15 @@
     <string name="stt_toast_extra_prompt">Pasakykite savo žinutę</string>
     <string name="messages_text_share_file_error">Oi! Bendrinant kažkas nutiko</string>
     <string name="no_app_found">Jokia šio telefono programa negali to atlikti</string>
+
+    <string name="hidden_hide">Slėpti</string>
+    <string name="hidden_unhide">Neslėpti</string>
+    <string name="hidden_title">Paslėpti pokalbiai</string>
+    <string name="hidden_empty_text">Jūsų paslėpti pokalbiai bus čia</string>
+    <string name="hidden_unlock">Atrakinkite, kad tęstumėte</string>
+    <string name="hidden_dialog_message">Paslėpti pokalbiai neberodomi sąrašuose, paieškoje, valdiklyje ir nuorodose ir nesiunčia pranešimų. Jie nėra šifruojami: kita programa, turinti leidimą skaityti SMS, vis tiek gali juos parodyti (pavyzdžiui, „Android Auto“).</string>
+    <string name="hidden_dialog_access">Norėdami vėl juos rasti, palaikykite paspaudę antraštę „%s“ sąrašo viršuje, tada atrakinkite telefono užraktu.</string>
+    <string name="hidden_dialog_no_lock">Šiame telefone nėra ekrano užrakto: taip juos gali atidaryti bet kas.</string>
+    <string name="hidden_notifications_none">Jokio pranešimo</string>
+    <string name="hidden_notifications_neutral">„Nauja žinutė“ be vardo ir teksto</string>
 </resources>

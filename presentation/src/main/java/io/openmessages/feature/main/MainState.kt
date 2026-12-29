@@ -24,7 +24,7 @@ import io.openmessages.repository.SyncRepository
 
 data class MainState(
     val hasError: Boolean = false,
-    val page: MainPage = Inbox(),
+    val page: MainPage = Listing(),
     val drawerOpen: Boolean = false,
     val showRating: Boolean = false,
     val syncing: SyncRepository.SyncProgress = SyncRepository.SyncProgress.Idle,
@@ -40,7 +40,11 @@ data class MainState(
 
 sealed class MainPage
 
-data class Inbox(
+enum class ConversationList { INBOX, ARCHIVED, HIDDEN }
+
+/** One of the lists of conversations */
+data class Listing(
+    val list: ConversationList = ConversationList.INBOX,
     val addContact: Boolean = false,
     val markPinned: Boolean = true,
     val markRead: Boolean = false,
@@ -51,12 +55,4 @@ data class Inbox(
 data class Searching(
     val loading: Boolean = false,
     val data: List<SearchResult>? = null
-) : MainPage()
-
-data class Archived(
-    val addContact: Boolean = false,
-    val markPinned: Boolean = true,
-    val markRead: Boolean = false,
-    val data: List<Conversation>? = null,
-    val selected: Int = 0
 ) : MainPage()

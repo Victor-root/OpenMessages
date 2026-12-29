@@ -93,6 +93,8 @@ import io.openmessages.common.glass.floatAsGlassBar
 import io.openmessages.common.glass.setGlassBackground
 import io.openmessages.common.glass.setGlassBarMargins
 import io.openmessages.common.glass.wrapInGlassSource
+import io.openmessages.common.hidden.DeviceUnlock
+import io.openmessages.common.hidden.hideDialog
 import io.openmessages.common.util.DateFormatter
 import io.openmessages.common.util.DialogHost
 import io.openmessages.common.util.extensions.applyInsetBottomMargin
@@ -342,6 +344,8 @@ class ComposeActivity : ThemedActivity(), ComposeView {
     override val backPressedIntent: Subject<Unit> = PublishSubject.create()
     override val confirmDeleteIntent: Subject<List<Long>> = PublishSubject.create()
     override val confirmDeleteConversationIntent: Subject<Long> = PublishSubject.create()
+    override val confirmHideConversationIntent: Subject<Long> = PublishSubject.create()
+    override val hiddenUnlockedIntent: Subject<Boolean> = PublishSubject.create()
     override val clearCurrentMessageIntent: Subject<Boolean> = PublishSubject.create()
     override val messageLinkAskIntent: Subject<Uri> by lazy { messageAdapter.messageLinkClicks }
     override val reactionClickIntent: Subject<Long> by lazy { messageAdapter.reactionClicks }
@@ -406,6 +410,8 @@ class ComposeActivity : ThemedActivity(), ComposeView {
             binding.message.requestFocus()
         }
     }
+
+    private val hiddenUnlock = DeviceUnlock(this) { unlocked -> hiddenUnlockedIntent.onNext(unlocked) }
 
     private val camera = registerForActivityResult(StartActivityForResult()) { result ->
         val destination = cameraDestination ?: return@registerForActivityResult
@@ -764,6 +770,7 @@ class ComposeActivity : ThemedActivity(), ComposeView {
         }
 
         threadId.onNext(state.threadId)
+        if (state.messages?.first?.hidden == true) showsHidden = true
 
         dialogHost.render(state.dialog)
 
@@ -811,7 +818,9 @@ class ComposeActivity : ThemedActivity(), ComposeView {
                 && state.query.isEmpty()
         binding.toolbar.menu.findItem(R.id.headerQuickAction)?.apply {
             val quickAction = prefs.headerQuickAction.get()
-            isVisible = quickAction != Preferences.HEADER_ACTION_NONE && !state.editingMode &&
+            // In no list, a hidden conversation has none to be archived from
+            val isUseless = quickAction == Preferences.HEADER_ACTION_ARCHIVE && state.messages?.first?.hidden == true
+            isVisible = quickAction != Preferences.HEADER_ACTION_NONE && !isUseless && !state.editingMode &&
                 state.selectedMessages == 0 && state.query.isEmpty()
             if (isVisible) {
                 val (iconRes, titleRes) = when (quickAction) {
@@ -1006,14 +1015,20 @@ class ComposeActivity : ThemedActivity(), ComposeView {
             }
         }
 
+        if (conversation.hidden) {
+            menu.hide.setText(R.string.hidden_unhide)
+            menu.hide.setCompoundDrawablesRelativeWithIntrinsicBounds(R.drawable.ic_eye_24dp, 0, 0, 0)
+        }
+
         val accent = ColorStateList.valueOf(colors.readableOnBackground(this, conversationColor))
-        listOf(menu.media, menu.rename, menu.notifications, menu.markUnread, menu.archive, menu.block)
+        listOf(menu.media, menu.rename, menu.notifications, menu.markUnread, menu.archive, menu.hide, menu.block)
             .forEach { item -> TextViewCompat.setCompoundDrawableTintList(item, accent) }
         TextViewCompat.setCompoundDrawableTintList(menu.delete, ColorStateList.valueOf(getColorCompat(R.color.destructive)))
 
-        // A blocked conversation sends no notifications, and leaves the inbox for the blocked list
-        menu.notifications.setVisible(!conversation.blocked)
-        menu.archive.setVisible(!conversation.blocked)
+        // A blocked conversation sends no notifications, and leaves the inbox for the blocked list.
+        // A hidden one leaves every list, and all of them notify alike.
+        menu.notifications.setVisible(!conversation.blocked && !conversation.hidden)
+        menu.archive.setVisible(!conversation.blocked && !conversation.hidden)
         menu.archive.setText(if (conversation.archived) R.string.info_unarchive else R.string.info_archive)
         menu.block.setText(if (conversation.blocked) R.string.info_unblock else R.string.info_block)
 
@@ -1022,6 +1037,7 @@ class ComposeActivity : ThemedActivity(), ComposeView {
         menu.notifications.setOnClickListener { pick(ConversationMenuAction.Notifications) }
         menu.markUnread.setOnClickListener { pick(ConversationMenuAction.MarkUnread) }
         menu.archive.setOnClickListener { pick(ConversationMenuAction.Archive) }
+        menu.hide.setOnClickListener { pick(ConversationMenuAction.Hide) }
         menu.block.setOnClickListener { pick(ConversationMenuAction.Block) }
         menu.delete.setOnClickListener { pick(ConversationMenuAction.Delete) }
 
@@ -1029,6 +1045,8 @@ class ComposeActivity : ThemedActivity(), ComposeView {
         val anchor = binding.toolbar.findViewById<View>(R.id.info) ?: binding.toolbar
         popup.showAsDropDown(anchor, -MENU_INSET_DP.dpToPx(this), -anchor.height + MENU_INSET_DP.dpToPx(this), Gravity.END)
     }
+
+    override fun unlockHidden() = hiddenUnlock.ask()
 
     override fun requestDefaultSms() {
         navigator.showDefaultSmsDialog(this)
@@ -1251,6 +1269,8 @@ class ComposeActivity : ThemedActivity(), ComposeView {
             }
             .setNegativeButton(R.string.button_cancel, null)
             .create()
+
+        is ComposeDialog.HideConversation -> hideDialog(this) { confirmHideConversationIntent.onNext(spec.threadId) }
 
         ComposeDialog.ClearMessage -> AlertDialog.Builder(this)
             .setTitle(R.string.dialog_clear_compose_title)

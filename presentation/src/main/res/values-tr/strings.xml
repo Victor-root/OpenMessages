@@ -676,4 +676,15 @@
     <string name="notification_foreground_worker_channel_name">İleti alma işleyicisi bildirimi</string>
     <string name="notification_me">Ben</string>
     <string name="no_app_found">Bu telefonda bunu yapabilecek bir uygulama yok</string>
+
+    <string name="hidden_hide">Gizle</string>
+    <string name="hidden_unhide">Gizlemeyi kaldır</string>
+    <string name="hidden_title">Gizli konuşmalar</string>
+    <string name="hidden_empty_text">Gizli konuşmalarınız burada görünür</string>
+    <string name="hidden_unlock">Devam etmek için kilidi açın</string>
+    <string name="hidden_dialog_message">Gizli konuşmalar artık listelerde, aramada, widget’ta veya kısayollarda görünmez ve bildirim göndermez. Şifrelenmezler: SMS okuma izni olan başka bir uygulama bunları yine de gösterebilir (örneğin Android Auto).</string>
+    <string name="hidden_dialog_access">Yeniden bulmak için listenin üstündeki “%s” başlığına uzun basın, ardından telefonun kilidini açın.</string>
+    <string name="hidden_dialog_no_lock">Bu telefonda ekran kilidi yok: bu yolla herkes açabilir.</string>
+    <string name="hidden_notifications_none">Bildirim yok</string>
+    <string name="hidden_notifications_neutral">“Yeni mesaj”, ad ve metin olmadan</string>
 </resources>

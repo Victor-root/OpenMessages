@@ -659,4 +659,15 @@
     <string name="stt_toast_extra_prompt">Ucapkan pesan Anda</string>
     <string name="messages_text_share_file_error">Ups! Terjadi kesalahan saat berbagi</string>
     <string name="no_app_found">Tidak ada aplikasi di ponsel ini yang dapat melakukannya</string>
+
+    <string name="hidden_hide">Sembunyikan</string>
+    <string name="hidden_unhide">Tampilkan lagi</string>
+    <string name="hidden_title">Percakapan tersembunyi</string>
+    <string name="hidden_empty_text">Percakapan tersembunyi Anda akan ditampilkan di sini</string>
+    <string name="hidden_unlock">Buka kunci untuk melanjutkan</string>
+    <string name="hidden_dialog_message">Percakapan tersembunyi tidak lagi tampil di daftar, pencarian, widget, atau pintasan, dan tidak mengirim notifikasi. Percakapan ini tidak dienkripsi: aplikasi lain yang diizinkan membaca SMS masih dapat menampilkannya (misalnya Android Auto).</string>
+    <string name="hidden_dialog_access">Untuk menemukannya lagi, tekan lama judul “%s” di bagian atas daftar, lalu buka dengan kunci ponsel.</string>
+    <string name="hidden_dialog_no_lock">Ponsel ini tidak memiliki kunci layar: siapa pun dapat membukanya dengan cara ini.</string>
+    <string name="hidden_notifications_none">Tanpa notifikasi</string>
+    <string name="hidden_notifications_neutral">“Pesan baru”, tanpa nama atau teks</string>
 </resources>

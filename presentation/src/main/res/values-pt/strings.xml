@@ -688,4 +688,15 @@
     <string name="notification_foreground_worker_channel_name">Serviço de notificação de receção de mensagens</string>
     <string name="notification_me">Eu</string>
     <string name="no_app_found">Nenhuma aplicação neste telemóvel permite fazê-lo</string>
+
+    <string name="hidden_hide">Ocultar</string>
+    <string name="hidden_unhide">Deixar de ocultar</string>
+    <string name="hidden_title">Conversas ocultas</string>
+    <string name="hidden_empty_text">As conversas ocultas aparecerão aqui</string>
+    <string name="hidden_unlock">Desbloqueie para continuar</string>
+    <string name="hidden_dialog_message">As conversas ocultas deixam de aparecer nas listas, na pesquisa, no widget e nos atalhos, e não enviam notificações. Não são encriptadas: outra aplicação autorizada a ler SMS pode continuar a mostrá-las (por exemplo, o Android Auto).</string>
+    <string name="hidden_dialog_access">Para as reencontrar, mantenha premido o título “%s” no topo da lista e desbloqueie com o bloqueio do telemóvel.</string>
+    <string name="hidden_dialog_no_lock">Este telemóvel não tem bloqueio de ecrã: qualquer pessoa pode abri-las desta forma.</string>
+    <string name="hidden_notifications_none">Nenhuma notificação</string>
+    <string name="hidden_notifications_neutral">“Nova mensagem”, sem nome nem texto</string>
 </resources>

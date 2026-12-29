@@ -32,6 +32,7 @@ import dagger.android.DispatchingAndroidInjector
 import dagger.android.HasAndroidInjector
 import io.openmessages.R
 import io.openmessages.common.journal.Journal
+import io.openmessages.common.hidden.HiddenAccess
 import io.openmessages.common.util.FileLoggingTree
 import io.openmessages.injection.AppComponentManager
 import io.openmessages.injection.appComponent
@@ -59,6 +60,7 @@ class OpenMessagesApplication : Application(), HasAndroidInjector {
 
     @Inject lateinit var androidInjector: DispatchingAndroidInjector<Any>
     @Inject lateinit var fileLoggingTree: FileLoggingTree
+    @Inject lateinit var hiddenAccess: HiddenAccess
     @Inject lateinit var nightModeManager: NightModeManager
     @Inject lateinit var permissionManager: PermissionManager
     @Inject lateinit var prefs: Preferences
@@ -136,6 +138,8 @@ class OpenMessagesApplication : Application(), HasAndroidInjector {
                 if (enabled) PhishingListWorker.register(applicationContext)
                 else PhishingListWorker.cancel(applicationContext)
             }
+
+        ProcessLifecycleOwner.get().lifecycle.addObserver(hiddenAccess)
 
         // A contact edited while the app was away shows as soon as the app is back, whatever
         // screen it comes back to, rather than once Android reports the change, which can come

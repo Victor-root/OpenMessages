@@ -31,4 +31,9 @@ sealed class MainDialog {
     data class DeleteConversations(val conversationIds: List<Long>) : MainDialog()
 
     data class RenameConversation(val conversationId: Long, val currentName: String) : MainDialog()
+
+    data class HideConversations(val conversationIds: List<Long>) : MainDialog()
+
+    /** Whether the hidden conversations notify, as it is [enabled] now */
+    data class HiddenNotifications(val enabled: Boolean) : MainDialog()
 }

@@ -675,4 +675,15 @@
     <string name="deduplicating_messages_no_messages">پیام تکراری یافت نشد.</string>
     <string name="deduplicating_messages_failed">ستردن پیام‌های تکراری ناکام ماند، لطفا دوباره بیازمایید</string>
     <string name="no_app_found">هیچ برنامه‌ای در این تلفن نمی‌تواند این کار را انجام دهد</string>
+
+    <string name="hidden_hide">پنهان کردن</string>
+    <string name="hidden_unhide">لغو پنهان‌سازی</string>
+    <string name="hidden_title">گفتگوهای پنهان</string>
+    <string name="hidden_empty_text">گفتگوهای پنهان شما اینجا نمایش داده می‌شوند</string>
+    <string name="hidden_unlock">برای ادامه قفل را باز کنید</string>
+    <string name="hidden_dialog_message">گفتگوهای پنهان دیگر در فهرست‌ها، جستجو، ابزارک و میانبرها دیده نمی‌شوند و هیچ آگاهنده‌ای نمی‌فرستند. آن‌ها رمزگذاری نشده‌اند: برنامه دیگری که اجازه خواندن پیامک دارد همچنان می‌تواند آن‌ها را نشان دهد (مانند Android Auto).</string>
+    <string name="hidden_dialog_access">برای یافتن دوباره آن‌ها، عنوان «%s» را در بالای فهرست نگه دارید و سپس با قفل تلفن باز کنید.</string>
+    <string name="hidden_dialog_no_lock">این تلفن قفل صفحه ندارد: هر کسی می‌تواند از این راه آن‌ها را باز کند.</string>
+    <string name="hidden_notifications_none">بدون آگاهنده</string>
+    <string name="hidden_notifications_neutral">«پیام تازه»، بدون نام و متن</string>
 </resources>

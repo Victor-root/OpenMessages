@@ -657,4 +657,15 @@
     <string name="stt_toast_extra_prompt">നിങ്ങളുടെ സന്ദേശം പറയുക</string>
     <string name="messages_text_share_file_error">അയ്യോ! പങ്കിടുന്നതിനിടെ എന്തോ പിശക് സംഭവിച്ചു</string>
     <string name="no_app_found">ഈ ഫോണിലെ ഒരു ആപ്പിനും ഇത് ചെയ്യാനാകില്ല</string>
+
+    <string name="hidden_hide">മറയ്ക്കുക</string>
+    <string name="hidden_unhide">വീണ്ടും കാണിക്കുക</string>
+    <string name="hidden_title">മറച്ച സംഭാഷണങ്ങൾ</string>
+    <string name="hidden_empty_text">നിങ്ങൾ മറച്ച സംഭാഷണങ്ങൾ ഇവിടെ കാണാം</string>
+    <string name="hidden_unlock">തുടരാൻ അൺലോക്ക് ചെയ്യുക</string>
+    <string name="hidden_dialog_message">മറച്ച സംഭാഷണങ്ങൾ ലിസ്റ്റുകളിലോ തിരയലിലോ വിജറ്റിലോ കുറുക്കുവഴികളിലോ ഇനി കാണില്ല, അറിയിപ്പുകളും അയയ്ക്കില്ല. അവ എൻക്രിപ്റ്റ് ചെയ്തിട്ടില്ല: SMS വായിക്കാൻ അനുമതിയുള്ള മറ്റൊരു ആപ്പിന് അവ തുടർന്നും കാണിക്കാനാകും (ഉദാഹരണത്തിന് Android Auto).</string>
+    <string name="hidden_dialog_access">അവ വീണ്ടും കണ്ടെത്താൻ, ലിസ്റ്റിന്റെ മുകളിലുള്ള “%s” എന്ന ശീർഷകം അമർത്തിപ്പിടിക്കുക, തുടർന്ന് ഫോണിന്റെ ലോക്ക് ഉപയോഗിച്ച് അൺലോക്ക് ചെയ്യുക.</string>
+    <string name="hidden_dialog_no_lock">ഈ ഫോണിന് സ്ക്രീൻ ലോക്ക് ഇല്ല: ആർക്കും ഈ വഴി അവ തുറക്കാനാകും.</string>
+    <string name="hidden_notifications_none">അറിയിപ്പ് വേണ്ട</string>
+    <string name="hidden_notifications_neutral">“പുതിയ സന്ദേശം”, പേരോ വാചകമോ ഇല്ലാതെ</string>
 </resources>

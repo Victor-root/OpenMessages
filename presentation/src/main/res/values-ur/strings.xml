@@ -675,4 +675,15 @@
     <string name="stt_toast_extra_prompt">اپنا پیغام بولیں</string>
     <string name="messages_text_share_file_error">اوہ! شیئر کرتے وقت کچھ غلط ہو گیا</string>
     <string name="no_app_found">اس فون پر کوئی ایپ یہ نہیں کر سکتی</string>
+
+    <string name="hidden_hide">چھپائیں</string>
+    <string name="hidden_unhide">دوبارہ دکھائیں</string>
+    <string name="hidden_title">چھپی ہوئی گفتگوئیں</string>
+    <string name="hidden_empty_text">آپ کی چھپی ہوئی گفتگوئیں یہاں نظر آئیں گی</string>
+    <string name="hidden_unlock">جاری رکھنے کے لیے ان لاک کریں</string>
+    <string name="hidden_dialog_message">چھپی ہوئی گفتگوئیں اب فہرستوں، تلاش، ویجیٹ یا شارٹ کٹس میں نظر نہیں آتیں اور کوئی اطلاع نہیں بھیجتیں۔ یہ مرموز نہیں ہیں: SMS پڑھنے کی اجازت رکھنے والی کوئی دوسری ایپ انہیں اب بھی دکھا سکتی ہے (مثلاً Android Auto)۔</string>
+    <string name="hidden_dialog_access">انہیں دوبارہ تلاش کرنے کے لیے، فہرست کے اوپر عنوان ”%s“ کو دبا کر رکھیں، پھر فون کے لاک سے ان لاک کریں۔</string>
+    <string name="hidden_dialog_no_lock">اس فون میں اسکرین لاک نہیں ہے: کوئی بھی انہیں اس طرح کھول سکتا ہے۔</string>
+    <string name="hidden_notifications_none">کوئی اطلاع نہیں</string>
+    <string name="hidden_notifications_neutral">”نیا پیغام“، نام یا متن کے بغیر</string>
 </resources>

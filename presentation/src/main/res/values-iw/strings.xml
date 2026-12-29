@@ -706,4 +706,15 @@
     <string name="stt_toast_extra_prompt">אמור את ההודעה שלך</string>
     <string name="messages_text_share_file_error">אופס! משהו השתבש בעת השיתוף</string>
     <string name="no_app_found">אין בטלפון הזה אפליקציה שיכולה לבצע זאת</string>
+
+    <string name="hidden_hide">הסתרה</string>
+    <string name="hidden_unhide">ביטול ההסתרה</string>
+    <string name="hidden_title">התכתבויות מוסתרות</string>
+    <string name="hidden_empty_text">ההתכתבויות המוסתרות יופיעו כאן</string>
+    <string name="hidden_unlock">יש לבטל את הנעילה כדי להמשיך</string>
+    <string name="hidden_dialog_message">התכתבויות מוסתרות אינן מופיעות עוד ברשימות, בחיפוש, בווידג׳ט ובקיצורי הדרך, ואינן שולחות התראות. הן אינן מוצפנות: יישום אחר שמורשה לקרוא SMS עדיין יכול להציג אותן (למשל Android Auto).</string>
+    <string name="hidden_dialog_access">כדי למצוא אותן שוב, יש ללחוץ לחיצה ארוכה על הכותרת „%s” בראש הרשימה ואז לבטל את הנעילה בעזרת נעילת הטלפון.</string>
+    <string name="hidden_dialog_no_lock">בטלפון הזה אין נעילת מסך: כל אחד יוכל לפתוח אותן כך.</string>
+    <string name="hidden_notifications_none">ללא התראה</string>
+    <string name="hidden_notifications_neutral">„הודעה חדשה”, ללא שם או טקסט</string>
 </resources>

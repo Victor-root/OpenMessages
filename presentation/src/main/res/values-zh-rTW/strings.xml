@@ -663,4 +663,15 @@
     <string name="notification_foreground_worker_channel_name">接收訊息服務通知</string>
     <string name="notification_me">我</string>
     <string name="no_app_found">這支手機上沒有應用程式可以執行此操作</string>
+
+    <string name="hidden_hide">隱藏</string>
+    <string name="hidden_unhide">取消隱藏</string>
+    <string name="hidden_title">隱藏的對話</string>
+    <string name="hidden_empty_text">您隱藏的對話將出現在這裡</string>
+    <string name="hidden_unlock">請解鎖以繼續</string>
+    <string name="hidden_dialog_message">隱藏的對話不再出現在清單、搜尋、小工具和捷徑中，也不會傳送通知。這些對話並未加密：其他獲准讀取簡訊的應用程式仍可顯示它們（例如 Android Auto）。</string>
+    <string name="hidden_dialog_access">若要再次查看，請長按清單頂端的標題「%s」，然後使用手機的螢幕鎖定方式解鎖。</string>
+    <string name="hidden_dialog_no_lock">此手機沒有螢幕鎖定：任何人都可以這樣開啟它們。</string>
+    <string name="hidden_notifications_none">不通知</string>
+    <string name="hidden_notifications_neutral">「新訊息」，不顯示姓名和內容</string>
 </resources>
