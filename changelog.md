@@ -27,7 +27,7 @@ A major update: this is a rewrite of the app's foundations more than a redesign.
 
 ### ⚡ Faster
 - **A sent SMS appears the moment you tap send,** and long conversations open at once, older messages loading as you scroll.
-- **The conversation list and typing no longer stall** with hundreds of conversations or a long message.
+- **The conversation list and typing no longer stall** with hundreds of conversations or contacts, or a long message.
 
 ### 🐛 Fixed
 - **Messages arriving during a synchronisation** were stored twice, the oldest went missing, and the app could stop responding while it waited.

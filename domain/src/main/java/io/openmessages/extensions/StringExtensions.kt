@@ -20,10 +20,13 @@ package io.openmessages.extensions
 
 import java.text.Normalizer
 
+// Built once: building it takes longer than going through a name with it
+private val ACCENTS = Regex("\\p{M}")
+
 /**
  * Strip the accents from a string
  */
-fun CharSequence.removeAccents(): String = Normalizer.normalize(this, Normalizer.Form.NFKD).replace(Regex("\\p{M}"), "")
+fun CharSequence.removeAccents(): String = Normalizer.normalize(this, Normalizer.Form.NFKD).replace(ACCENTS, "")
 
 fun String.joinTo(rhs:String, separator: String) =
     when {

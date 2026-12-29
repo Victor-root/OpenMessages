@@ -39,6 +39,7 @@ import io.openmessages.util.PhoneNumberUtils
 import io.openmessages.util.note
 import io.reactivex.rxjava3.android.schedulers.AndroidSchedulers
 import io.reactivex.rxjava3.core.Observable
+import io.reactivex.rxjava3.kotlin.Observables
 import io.reactivex.rxjava3.schedulers.Schedulers
 import kotlinx.coroutines.runBlocking
 import kotlinx.coroutines.rx3.awaitFirst
@@ -97,88 +98,27 @@ class ContactsViewModel @Inject constructor(
                 .autoDispose(view.scope())
                 .subscribe { view.clearQuery() }
 
-        // Update the list of contact suggestions based on the query input, while also filtering out any contacts
-        // that have already been selected
-        Observable
+        // Update the list of contact suggestions based on the query input. With many contacts this takes
+        // longer than a key press, so it is done off the main thread, and dropped for the next query.
+        Observables
                 .combineLatest(
-                        view.queryChangedIntent, recents, starredContacts, contactGroups, contacts, selectedChips
-                ) { query, recents, starredContacts, contactGroups, contacts, selectedChips ->
-                    val composeItems = mutableListOf<ComposeItem>()
-                    if (query.isBlank()) {
-                        composeItems += recents
-                                .filter { conversation ->
-                                    conversation.recipients.any { recipient ->
-                                        selectedChips.none { chip ->
-                                            if (recipient.contact == null) {
-                                                chip.address == recipient.address
-                                            } else {
-                                                chip.contact?.lookupKey == recipient.contact?.lookupKey
-                                            }
-                                        }
-                                    }
-                                }
-                                .map(ComposeItem::Recent)
-
-                        composeItems += starredContacts
-                                .filter { contact -> selectedChips.none { it.contact?.lookupKey == contact.lookupKey } }
-                                .map(ComposeItem::Starred)
-
-                        composeItems += contactGroups
-                                .filter { group ->
-                                    group.contacts.any { contact ->
-                                        selectedChips.none { chip -> chip.contact?.lookupKey == contact.lookupKey }
-                                    }
-                                }
-                                .map(ComposeItem::Group)
-
-                        composeItems += contacts
-                                .filter { contact -> selectedChips.none { it.contact?.lookupKey == contact.lookupKey } }
-                                .map(ComposeItem::Person)
-                    } else {
-                        // If the entry is a valid destination, allow it as a recipient
-                        if (phoneNumberUtils.isPossibleNumber(query.toString())) {
-                            val newAddress = phoneNumberUtils.formatNumber(query)
-                            val newContact = Contact.forAddress(newAddress)
-                            composeItems += ComposeItem.New(newContact)
-                        }
-
-                        // Strip the accents from the query. This can be an expensive operation, so
-                        // cache the result instead of doing it for each contact
-                        val normalizedQuery = query.removeAccents()
-                        composeItems += starredContacts
-                                .asSequence()
-                                .filter { contact -> selectedChips.none { it.contact?.lookupKey == contact.lookupKey } }
-                                .filter { contact -> contactFilter.filter(contact, normalizedQuery) }
-                                .map(ComposeItem::Starred)
-
-                        composeItems += contactGroups
-                                .asSequence()
-                                .filter { group ->
-                                    group.contacts.any { contact ->
-                                        selectedChips.none { chip -> chip.contact?.lookupKey == contact.lookupKey }
-                                    }
-                                }
-                                .filter { group -> contactGroupFilter.filter(group, normalizedQuery) }
-                                .map(ComposeItem::Group)
-
-                        composeItems += contacts
-                                .asSequence()
-                                .filter { contact -> selectedChips.none { it.contact?.lookupKey == contact.lookupKey } }
-                                .filter { contact -> contactFilter.filter(contact, normalizedQuery) }
-                                .map(ComposeItem::Person)
-                    }
-
-                    composeItems
+                        view.queryChangedIntent.map { query -> query.toString() },
+                        Observables.combineLatest(
+                                recents, starredContacts, contactGroups, contacts, selectedChips, ::Suggestions)
+                )
+                .switchMap { (query, suggestions) ->
+                    Observable.fromCallable { query to suggestions.matching(query) }
+                            .subscribeOn(Schedulers.computation())
                 }
-                .subscribeOn(Schedulers.computation())
                 .autoDispose(view.scope())
-                .subscribe { items -> newState { copy(composeItems = items) } }
+                .subscribe { (query, items) -> newState { copy(composeItems = items, composeItemsQuery = query) } }
 
         // Listen for ComposeItems being selected, and then send them off to the number picker dialog in case
         // the user needs to select a phone number
         view.queryEditorActionIntent
                 .filter { actionId -> actionId == EditorInfo.IME_ACTION_DONE }
-                .withLatestFrom(state) { _, state -> state }
+                // The suggestions may still be those of the text before the last key
+                .switchMapMaybe { state.filter { state -> state.composeItemsQuery == state.query }.firstElement() }
                 .mapNotNull { state ->
                     state.composeItems.firstOrNull() ?: run {
                         note { "picker: done on the keyboard with nothing to pick" }
@@ -225,6 +165,84 @@ class ContactsViewModel @Inject constructor(
                 .observeOn(AndroidSchedulers.mainThread())
                 .autoDispose(view.scope())
                 .subscribe { result -> view.finish(result) }
+    }
+
+    /** All that can be suggested, and the recipients there are already, who are left out */
+    private class Suggestions(
+        val recents: List<Conversation>,
+        val starredContacts: List<Contact>,
+        val contactGroups: List<ContactGroup>,
+        val contacts: List<Contact>,
+        val selectedChips: List<Recipient>
+    )
+
+    private fun Suggestions.matching(query: String): List<ComposeItem> {
+        val composeItems = mutableListOf<ComposeItem>()
+        if (query.isBlank()) {
+            composeItems += recents
+                    .filter { conversation ->
+                        conversation.recipients.any { recipient ->
+                            selectedChips.none { chip ->
+                                if (recipient.contact == null) {
+                                    chip.address == recipient.address
+                                } else {
+                                    chip.contact?.lookupKey == recipient.contact?.lookupKey
+                                }
+                            }
+                        }
+                    }
+                    .map(ComposeItem::Recent)
+
+            composeItems += starredContacts
+                    .filter { contact -> selectedChips.none { it.contact?.lookupKey == contact.lookupKey } }
+                    .map(ComposeItem::Starred)
+
+            composeItems += contactGroups
+                    .filter { group ->
+                        group.contacts.any { contact ->
+                            selectedChips.none { chip -> chip.contact?.lookupKey == contact.lookupKey }
+                        }
+                    }
+                    .map(ComposeItem::Group)
+
+            composeItems += contacts
+                    .filter { contact -> selectedChips.none { it.contact?.lookupKey == contact.lookupKey } }
+                    .map(ComposeItem::Person)
+        } else {
+            // If the entry is a valid destination, allow it as a recipient
+            if (phoneNumberUtils.isPossibleNumber(query)) {
+                val newAddress = phoneNumberUtils.formatNumber(query)
+                val newContact = Contact.forAddress(newAddress)
+                composeItems += ComposeItem.New(newContact)
+            }
+
+            // Strip the accents from the query. This can be an expensive operation, so
+            // cache the result instead of doing it for each contact
+            val normalizedQuery = query.removeAccents()
+            composeItems += starredContacts
+                    .asSequence()
+                    .filter { contact -> selectedChips.none { it.contact?.lookupKey == contact.lookupKey } }
+                    .filter { contact -> contactFilter.filter(contact, normalizedQuery) }
+                    .map(ComposeItem::Starred)
+
+            composeItems += contactGroups
+                    .asSequence()
+                    .filter { group ->
+                        group.contacts.any { contact ->
+                            selectedChips.none { chip -> chip.contact?.lookupKey == contact.lookupKey }
+                        }
+                    }
+                    .filter { group -> contactGroupFilter.filter(group, normalizedQuery) }
+                    .map(ComposeItem::Group)
+
+            composeItems += contacts
+                    .asSequence()
+                    .filter { contact -> selectedChips.none { it.contact?.lookupKey == contact.lookupKey } }
+                    .filter { contact -> contactFilter.filter(contact, normalizedQuery) }
+                    .map(ComposeItem::Person)
+        }
+
+        return composeItems
     }
 
 }

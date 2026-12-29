@@ -134,13 +134,14 @@ class ComposeItemAdapter @Inject constructor(
      */
     private fun initialOf(contact: Contact): String {
         val letter = contact.name.firstOrNull()?.takeIf(Char::isLetter)?.uppercase() ?: return "#"
+        if (letter.single() in 'A'..'Z') return letter
         return letter.removeAccents().takeIf { plain -> letterCollator.compare(plain, letter) == 0 } ?: letter
     }
 
     /** The position each initial's group starts at, in list order */
     fun initials(): Map<String, Int> = buildMap {
         data.forEachIndexed { index, item ->
-            if (item is ComposeItem.Person) getOrPut(initialOf(item.value)) { index }
+            if (item is ComposeItem.Person) rowGroups.groupLabel(index)?.let { initial -> getOrPut(initial) { index } }
         }
     }
 
@@ -222,6 +223,9 @@ class ComposeItemAdapter @Inject constructor(
     }
 
     override fun areItemsTheSame(old: ComposeItem, new: ComposeItem): Boolean {
+        // Most pairs by far, compared without making lists of them
+        if (old is ComposeItem.Person && new is ComposeItem.Person) return old.value.lookupKey == new.value.lookupKey
+
         val oldIds = old.getContacts().map { contact -> contact.lookupKey }
         val newIds = new.getContacts().map { contact -> contact.lookupKey }
         return oldIds == newIds

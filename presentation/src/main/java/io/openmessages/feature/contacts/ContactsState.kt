@@ -24,5 +24,7 @@ import io.openmessages.model.Contact
 data class ContactsState(
     val query: String = "",
     val composeItems: List<ComposeItem> = ArrayList(),
+    /** What [composeItems] were looked up for, which [query] can be ahead of */
+    val composeItemsQuery: String = "",
     val selectedContact: Contact? = null // For phone number picker
 )

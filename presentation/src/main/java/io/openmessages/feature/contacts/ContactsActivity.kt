@@ -135,11 +135,7 @@ class ContactsActivity : ThemedActivity(), ContactsContract {
     override fun render(state: ContactsState) {
         binding.cancel.isVisible = state.query.length > 1
 
-        contactsAdapter.data = state.composeItems
-        binding.letterRail.letters = contactsAdapter.initials().keys.toList()
-        // A lone letter has nothing to jump to, and floated on its own mid-screen
-        binding.letterRail.isVisible = binding.letterRail.letters.size > 1
-        updateRailSelection()
+        contactsAdapter.submit(state.composeItems, ::updateRail)
 
         if (state.selectedContact != null && !phoneNumberDialog.isShowing) {
             phoneNumberAdapter.data = state.selectedContact.numbers
@@ -203,6 +199,14 @@ class ContactsActivity : ThemedActivity(), ContactsContract {
         binding.contacts.addOnScrollListener(object : RecyclerView.OnScrollListener() {
             override fun onScrolled(recyclerView: RecyclerView, dx: Int, dy: Int) = updateRailSelection()
         })
+    }
+
+    /** Gives the rail the initials of the list just shown */
+    private fun updateRail() {
+        binding.letterRail.letters = contactsAdapter.initials().keys.toList()
+        // A lone letter has nothing to jump to, and floated on its own mid-screen
+        binding.letterRail.isVisible = binding.letterRail.letters.size > 1
+        updateRailSelection()
     }
 
     /** Sets the rail on the initial of the first contact in view, or none above the contacts */

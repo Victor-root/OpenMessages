@@ -23,6 +23,8 @@ import android.view.View
 import androidx.recyclerview.widget.DiffUtil
 import androidx.recyclerview.widget.RecyclerView
 import io.openmessages.common.util.extensions.setVisible
+import io.reactivex.rxjava3.android.schedulers.AndroidSchedulers
+import io.reactivex.rxjava3.schedulers.Schedulers
 import io.reactivex.rxjava3.subjects.BehaviorSubject
 import io.reactivex.rxjava3.subjects.Subject
 
@@ -32,19 +34,48 @@ import io.reactivex.rxjava3.subjects.Subject
  */
 abstract class BaseAdapter<T, VHT : RecyclerView.ViewHolder> : RecyclerView.Adapter<VHT>() {
 
-    var data: List<T> = ArrayList()
+    private var shown: List<T> = ArrayList()
+
+    /** The list [submit] is preparing, if any */
+    @Volatile private var submitted: List<T>? = null
+
+    var data: List<T>
+        get() = shown
         set(value) {
-            if (field === value) return
-
-            val diff = DiffUtil.calculateDiff(getDiffUtilCallback(field, value))
-            field = value
-            loaded = true
-            dropSelectionGone()
-            diff.dispatchUpdatesTo(this)
-            onDatasetChanged()
-
-            emptyView?.setVisible(value.isEmpty())
+            submitted = null
+            if (shown !== value) show(value, DiffUtil.calculateDiff(getDiffUtilCallback(shown, value)))
         }
+
+    /**
+     * Sets [data] once compared with the list shown, away from the main thread, which a long list
+     * would hold up. Only the latest list given is ever shown, and [onShown] called after it.
+     */
+    fun submit(value: List<T>, onShown: () -> Unit) {
+        if (value === (submitted ?: shown)) return
+        submitted = value
+        val callback = getDiffUtilCallback(shown, value)
+        Schedulers.computation().scheduleDirect {
+            if (submitted !== value) return@scheduleDirect
+            val diff = DiffUtil.calculateDiff(callback)
+            AndroidSchedulers.mainThread().scheduleDirect {
+                if (submitted === value) {
+                    submitted = null
+                    show(value, diff)
+                    onShown()
+                }
+            }
+        }
+    }
+
+    private fun show(value: List<T>, diff: DiffUtil.DiffResult) {
+        shown = value
+        loaded = true
+        dropSelectionGone()
+        diff.dispatchUpdatesTo(this)
+        onDatasetChanged()
+
+        emptyView?.setVisible(value.isEmpty())
+    }
 
     /**
      * Whether a list has been handed to [data] yet. Until one has, the list is not known to be
