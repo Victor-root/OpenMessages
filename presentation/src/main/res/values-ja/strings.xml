@@ -374,6 +374,9 @@
     <string name="settings_edge_to_edge_summary">ステータスバーとナビゲーションバーの裏側にもコンテンツを表示します</string>
     <string name="settings_glass_effect_title">ガラス効果</string>
     <string name="settings_glass_effect_summary">バー、メニュー、ボタンを、背後の内容が透けるガラス調で表示します</string>
+    <string name="settings_glass_color_title">ヘッダーの色</string>
+    <string name="settings_glass_color_summary">ヘッダーに反映するテーマの色の濃さ</string>
+    <string name="settings_glass_color_none">ニュートラル</string>
     <string name="settings_system_show_stt_title">音声入力ボタンを表示</string>
     <string name="settings_drawer_swipe_title">スワイプでメニューを開く</string>
     <string name="settings_drawer_swipe_summary">会話リストの左端からスワイプしてサイドメニューを開きます</string>

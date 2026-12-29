@@ -377,6 +377,9 @@
     <string name="settings_edge_to_edge_summary">แสดงเนื้อหาด้านหลังแถบสถานะและแถบนำทาง</string>
     <string name="settings_glass_effect_title">เอฟเฟกต์กระจก</string>
     <string name="settings_glass_effect_summary">แถบ เมนู และปุ่มเป็นกระจกเหนือเนื้อหาด้านหลัง</string>
+    <string name="settings_glass_color_title">สีส่วนหัว</string>
+    <string name="settings_glass_color_summary">ส่วนหัวใช้สีธีมมากน้อยเพียงใด</string>
+    <string name="settings_glass_color_none">เป็นกลาง</string>
     <string name="settings_system_show_stt_title">แสดงปุ่มแปลงเสียงเป็นข้อความ</string>
     <string name="settings_drawer_swipe_title">ปัดเพื่อเปิดเมนู</string>
     <string name="settings_drawer_swipe_summary">เปิดเมนูด้านข้างโดยปัดจากขอบซ้ายของรายการการสนทนา</string>

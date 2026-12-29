@@ -386,6 +386,9 @@
     <string name="settings_edge_to_edge_summary">Tegn indholdet bag status- og navigationslinjerne</string>
     <string name="settings_glass_effect_title">Glaseffekt</string>
     <string name="settings_glass_effect_summary">Linjer, menuer og knapper i glas oven på indholdet bagved</string>
+    <string name="settings_glass_color_title">Farve på overskriftslinjen</string>
+    <string name="settings_glass_color_summary">Hvor meget af temafarven linjen får</string>
+    <string name="settings_glass_color_none">Neutral</string>
     <string name="settings_system_show_stt_title">Vis knappen til tale-til-tekst</string>
     <string name="settings_drawer_swipe_title">Stryg for at åbne menuen</string>
     <string name="settings_drawer_swipe_summary">Åbn sidemenuen ved at stryge fra venstre kant af samtalelisten</string>

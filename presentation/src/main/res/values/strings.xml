@@ -425,6 +425,9 @@
     <string name="settings_edge_to_edge_summary">Draw content behind the status and navigation bars</string>
     <string name="settings_glass_effect_title">Glass effect</string>
     <string name="settings_glass_effect_summary">Bars, menus and buttons in glass, over the content behind them</string>
+    <string name="settings_glass_color_title">Header color</string>
+    <string name="settings_glass_color_summary">How much of the theme color the header takes</string>
+    <string name="settings_glass_color_none">Neutral</string>
     <string name="settings_system_show_stt_title">Show the speech-to-text button</string>
     <string name="settings_drawer_swipe_title">Swipe to open the menu</string>
     <string name="settings_drawer_swipe_summary">Open the side menu by swiping from the left edge of the conversation list</string>

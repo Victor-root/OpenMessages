@@ -395,6 +395,9 @@
     <string name="settings_edge_to_edge_summary">Прикажи садржај иза статусне и навигационе траке</string>
     <string name="settings_glass_effect_title">Ефекат стакла</string>
     <string name="settings_glass_effect_summary">Траке, менији и дугмад од стакла изнад садржаја иза њих</string>
+    <string name="settings_glass_color_title">Боја заглавља</string>
+    <string name="settings_glass_color_summary">Колико боје теме преузима заглавље</string>
+    <string name="settings_glass_color_none">Неутрално</string>
     <string name="settings_system_show_stt_title">Прикажи дугме за диктирање</string>
     <string name="settings_drawer_swipe_title">Превлачење за отварање менија</string>
     <string name="settings_drawer_swipe_summary">Отвори бочни мени превлачењем са леве ивице листе разговора</string>

@@ -328,6 +328,9 @@
     <string name="settings_edge_to_edge_summary">Mostra i contenuti dietro la barra di stato e quella di navigazione</string>
     <string name="settings_glass_effect_title">Effetto vetro</string>
     <string name="settings_glass_effect_summary">Barre, menu e pulsanti in vetro sopra il contenuto dietro di essi</string>
+    <string name="settings_glass_color_title">Colore dell’intestazione</string>
+    <string name="settings_glass_color_summary">Quanto colore del tema prende l’intestazione</string>
+    <string name="settings_glass_color_none">Neutro</string>
     <string name="settings_auto_emoji_title">Emoji automatico</string>
     <string name="settings_notifications_title">Notifiche</string>
     <string name="settings_notifications_o_summary">Seleziona per personalizzare</string>

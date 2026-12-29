@@ -404,6 +404,9 @@
     <string name="settings_edge_to_edge_summary">Vykresľovať obsah pod stavovým a navigačným panelom</string>
     <string name="settings_glass_effect_title">Efekt skla</string>
     <string name="settings_glass_effect_summary">Panely, ponuky a tlačidlá ako sklo nad obsahom za nimi</string>
+    <string name="settings_glass_color_title">Farba hlavičky</string>
+    <string name="settings_glass_color_summary">Ako silno hlavička preberá farbu motívu</string>
+    <string name="settings_glass_color_none">Neutrálna</string>
     <string name="settings_system_show_stt_title">Zobraziť tlačidlo prevodu reči na text</string>
     <string name="settings_drawer_swipe_title">Otvoriť menu potiahnutím</string>
     <string name="settings_drawer_swipe_summary">Otvoriť bočné menu potiahnutím od ľavého okraja zoznamu konverzácií</string>

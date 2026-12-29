@@ -316,6 +316,9 @@
     <string name="settings_edge_to_edge_summary">Tegn innholdet bak status- og navigasjonsfeltene</string>
     <string name="settings_glass_effect_title">Glasseffekt</string>
     <string name="settings_glass_effect_summary">Felt, menyer og knapper i glass over innholdet bak</string>
+    <string name="settings_glass_color_title">Farge på toppfeltet</string>
+    <string name="settings_glass_color_summary">Hvor mye av temafargen toppfeltet får</string>
+    <string name="settings_glass_color_none">Nøytral</string>
     <string name="settings_auto_emoji_title">Automatisk emoji</string>
     <string name="settings_notifications_title">Varsler</string>
     <string name="settings_notifications_o_summary">Trykk for å tilpasse</string>

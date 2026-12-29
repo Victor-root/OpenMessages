@@ -269,6 +269,8 @@ class MainActivity : ThemedActivity(), MainView {
         root
     }
 
+    override val glassHeader: View get() = binding.toolbarFrame
+
     /** The banners at the bottom float over the list too, as cards the compose button stands on */
     @RequiresApi(Build.VERSION_CODES.S)
     private fun floatBanners() {
@@ -427,7 +429,7 @@ class MainActivity : ThemedActivity(), MainView {
         binding.drawer.journal.isVisible = BuildConfig.DEBUG
 
         // Apply the theme color to all dynamic UI elements
-        theme
+        headerTheme
                 .autoDispose(scope())
                 .subscribe { theme ->
                     val density = resources.displayMetrics.density
@@ -435,7 +437,7 @@ class MainActivity : ThemedActivity(), MainView {
                     // here rather than read from toolbarContentColor: this subscription is registered
                     // in onCreate, so it fires before ThemedActivity's own in onPostCreate.
                     val onTheme = colors.contentColorOnTheme(theme.theme)
-                    val onToolbar = colors.contentColorOnTheme(barColorOf(theme.theme))
+                    val onToolbar = headerContentColorOf(theme.theme)
 
                     // Drawer: the entry showing is a pill in the theme colour, its icon and text in the
                     // colour that reads on it; the others keep their own icon colour
@@ -504,8 +506,8 @@ class MainActivity : ThemedActivity(), MainView {
                     (binding.toolbarUnreadCount.background as? GradientDrawable)?.apply {
                         mutate()
                         setColor(theme.theme)
-                        // On glass the colour stands out by itself
-                        setStroke(if (isGlass) 0 else (1.5f * density).toInt(), onTheme)
+                        // On neutral glass the colour stands out by itself
+                        setStroke(if (isHeaderColored) (1.5f * density).toInt() else 0, onTheme)
                     }
 
                     // The search row lies on the toolbar's background, so it reads the same way

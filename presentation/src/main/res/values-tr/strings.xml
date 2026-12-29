@@ -316,6 +316,9 @@
     <string name="settings_edge_to_edge_summary">İçeriği durum ve gezinme çubuklarının arkasına çiz</string>
     <string name="settings_glass_effect_title">Cam efekti</string>
     <string name="settings_glass_effect_summary">Çubuklar, menüler ve düğmeler arkalarındaki içeriğin üzerinde cam gibi görünür</string>
+    <string name="settings_glass_color_title">Başlık rengi</string>
+    <string name="settings_glass_color_summary">Başlığın tema rengini ne kadar alacağı</string>
+    <string name="settings_glass_color_none">Nötr</string>
     <string name="settings_auto_emoji_title">Otomatik emoji</string>
     <string name="settings_notifications_title">Bildirimler</string>
     <string name="settings_notifications_o_summary">Özelleştirmek için dokunun</string>

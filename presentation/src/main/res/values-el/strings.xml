@@ -386,6 +386,9 @@
     <string name="settings_edge_to_edge_summary">Εμφάνιση περιεχομένου πίσω από τη γραμμή κατάστασης και πλοήγησης</string>
     <string name="settings_glass_effect_title">Εφέ γυαλιού</string>
     <string name="settings_glass_effect_summary">Γραμμές, μενού και κουμπιά από γυαλί πάνω από το περιεχόμενο πίσω τους</string>
+    <string name="settings_glass_color_title">Χρώμα κεφαλίδας</string>
+    <string name="settings_glass_color_summary">Πόσο από το χρώμα του θέματος παίρνει η κεφαλίδα</string>
+    <string name="settings_glass_color_none">Ουδέτερο</string>
     <string name="settings_system_show_stt_title">Εμφάνιση κουμπιού υπαγόρευσης</string>
     <string name="settings_drawer_swipe_title">Σύρετε για άνοιγμα του μενού</string>
     <string name="settings_drawer_swipe_summary">Ανοίξτε το πλαϊνό μενού σύροντας από την αριστερή άκρη της λίστας συζητήσεων</string>

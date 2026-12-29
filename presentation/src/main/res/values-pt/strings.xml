@@ -319,6 +319,9 @@
     <string name="settings_edge_to_edge_summary">Mostrar o conteúdo por trás das barras de estado e de navegação</string>
     <string name="settings_glass_effect_title">Efeito de vidro</string>
     <string name="settings_glass_effect_summary">Barras, menus e botões em vidro sobre o conteúdo por trás</string>
+    <string name="settings_glass_color_title">Cor do cabeçalho</string>
+    <string name="settings_glass_color_summary">Quanto da cor do tema o cabeçalho recebe</string>
+    <string name="settings_glass_color_none">Neutra</string>
     <string name="settings_auto_emoji_title">Emoji automático</string>
     <string name="settings_notifications_title">Notificações</string>
     <string name="settings_notifications_o_summary">Toque para personalizar</string>

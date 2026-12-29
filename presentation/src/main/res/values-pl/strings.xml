@@ -369,6 +369,9 @@
     <string name="settings_edge_to_edge_summary">Wyświetlaj zawartość pod paskiem stanu i paskiem nawigacji</string>
     <string name="settings_glass_effect_title">Efekt szkła</string>
     <string name="settings_glass_effect_summary">Paski, menu i przyciski ze szkła nad zawartością za nimi</string>
+    <string name="settings_glass_color_title">Kolor nagłówka</string>
+    <string name="settings_glass_color_summary">Jak mocno nagłówek przejmuje kolor motywu</string>
+    <string name="settings_glass_color_none">Neutralny</string>
     <string name="settings_system_show_stt_title">Pokaż przycisk zamiany mowy na tekst</string>
     <string name="settings_drawer_swipe_title">Otwieraj menu przesunięciem</string>
     <string name="settings_drawer_swipe_summary">Otwieraj menu boczne, przesuwając od lewej krawędzi listy rozmów</string>

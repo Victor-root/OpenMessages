@@ -21,7 +21,6 @@ package io.openmessages.common.base
 import android.app.ActivityManager
 import android.content.Context
 import android.graphics.Bitmap
-import android.graphics.drawable.ColorDrawable
 import android.os.Build
 import android.os.Bundle
 import android.view.View
@@ -87,6 +86,11 @@ abstract class ThemedActivity : BaseActivity() {
             .replay(1)
             .refCount()
 
+    /** The theme, again whenever how much of it a glass header takes changes: for what is drawn on the header */
+    protected val headerTheme: Observable<Colors.Theme> by lazy {
+        Observable.combineLatest(theme, prefs.glassColor.asObservable()) { theme, _ -> theme }
+    }
+
     /** The theme of conversation [threadId], from its recipient or its last sender in a group */
     private fun conversationTheme(threadId: Long): Observable<Colors.Theme> = when (threadId) {
         // 0 is no conversation, so the default theme can be applied before the first frame rather
@@ -151,32 +155,25 @@ abstract class ThemedActivity : BaseActivity() {
     override fun onPostCreate(savedInstanceState: Bundle?) {
         super.onPostCreate(savedInstanceState)
 
-        Observable.combineLatest(menu, theme) { menu, theme ->
+        Observable.combineLatest(menu, headerTheme) { menu, theme ->
             menu.iterator().forEach { menuItem ->
                 val tint = when (menuItem.itemId) {
                     in getColoredMenuItems() -> theme.theme
-                    else -> colors.contentColorOnTheme(barColorOf(theme.theme))
+                    else -> headerContentColorOf(theme.theme)
                 }
 
                 menuItem.icon = menuItem.icon?.apply { setTint(tint) }
             }
         }.autoDispose(scope(Lifecycle.Event.ON_DESTROY)).subscribe()
 
-        theme
+        headerTheme
             .autoDispose(scope(Lifecycle.Event.ON_DESTROY))
             .subscribe { theme ->
-                // Transparent bars behind content (edge-to-edge) or opaque themed bars, plus the
-                // correct light/dark icon contrast for each. See BaseActivity.applySystemBars.
-                applySystemBars(barColorOf(theme.theme))
+                showThemeColor(theme.theme)
 
                 // The toolbar carries the same colour as the status bar above it, so its icons and
-                // title follow the same light/dark rule. Runs before the background is set below so
-                // toolbarContentColor is ready for anything a subclass tints from its own theme
-                // subscription.
-                applyToolbarContentColor(barColorOf(theme.theme))
-
-                // The toolbar is the theme colour, flat, as in AukDialer, unless it is glass
-                if (!isGlass) toolbar?.background = ColorDrawable(theme.theme)
+                // title follow the same light/dark rule.
+                applyToolbarContentColor(theme.theme)
 
                 // Keep the recent-apps card header color in sync with the live theme color.
                 // The card would otherwise show whatever color was active when the task was created,

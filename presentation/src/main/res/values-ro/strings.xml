@@ -395,6 +395,9 @@
     <string name="settings_edge_to_edge_summary">Afișează conținutul în spatele barelor de stare și de navigare</string>
     <string name="settings_glass_effect_title">Efect de sticlă</string>
     <string name="settings_glass_effect_summary">Bare, meniuri și butoane din sticlă peste conținutul din spate</string>
+    <string name="settings_glass_color_title">Culoarea antetului</string>
+    <string name="settings_glass_color_summary">Cât din culoarea temei preia antetul</string>
+    <string name="settings_glass_color_none">Neutră</string>
     <string name="settings_system_show_stt_title">Arată butonul vorbire-în-text</string>
     <string name="settings_drawer_swipe_title">Glisează pentru a deschide meniul</string>
     <string name="settings_drawer_swipe_summary">Deschide meniul lateral glisând de la marginea stângă a listei de conversații</string>

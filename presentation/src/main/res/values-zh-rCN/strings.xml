@@ -351,6 +351,9 @@
     <string name="settings_edge_to_edge_summary">在状态栏和导航栏后方显示内容</string>
     <string name="settings_glass_effect_title">玻璃效果</string>
     <string name="settings_glass_effect_summary">栏、菜单和按钮呈玻璃质感，透出其后的内容</string>
+    <string name="settings_glass_color_title">标题栏颜色</string>
+    <string name="settings_glass_color_summary">标题栏采用主题颜色的程度</string>
+    <string name="settings_glass_color_none">中性</string>
     <string name="settings_system_show_stt_title">显示语音输入按钮</string>
     <string name="settings_drawer_swipe_title">滑动打开菜单</string>
     <string name="settings_drawer_swipe_summary">从对话列表的左边缘滑动以打开侧边菜单</string>

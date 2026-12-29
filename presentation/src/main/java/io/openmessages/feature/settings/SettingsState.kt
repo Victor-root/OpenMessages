@@ -46,6 +46,7 @@ data class SettingsState(
     val hideCountryCodeEnabled: Boolean = false,
     val edgeToEdgeEnabled: Boolean = false,
     val glassEffectEnabled: Boolean = false,
+    val glassColor: Int = 0,
     val showStt: Boolean = true,
     val drawerSwipe: Boolean = false,
     val showSttOffsetX: Float = Float.MIN_VALUE,

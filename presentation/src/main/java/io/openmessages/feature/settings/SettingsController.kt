@@ -28,6 +28,7 @@ import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import android.widget.SeekBar
+import android.widget.TextView
 import androidx.core.view.allViews
 import androidx.core.view.isVisible
 import com.bluelinelabs.conductor.RouterTransaction
@@ -60,6 +61,7 @@ import io.openmessages.util.Preferences
 import io.reactivex.rxjava3.core.Observable
 import io.reactivex.rxjava3.subjects.PublishSubject
 import io.reactivex.rxjava3.subjects.Subject
+import java.util.Locale
 import javax.inject.Inject
 
 class SettingsController : BaseController<SettingsControllerBinding, SettingsView, SettingsState, SettingsPresenter>(), SettingsView {
@@ -86,6 +88,7 @@ class SettingsController : BaseController<SettingsControllerBinding, SettingsVie
     private val startTimeSelectedSubject: Subject<Pair<Int, Int>> = PublishSubject.create()
     private val endTimeSelectedSubject: Subject<Pair<Int, Int>> = PublishSubject.create()
     private val signatureSubject: Subject<String> = PublishSubject.create()
+    private val glassColorSubject: Subject<Int> = PublishSubject.create()
     private val sendSoundVolumeSubject: Subject<Int> = PublishSubject.create()
     private val sendSoundVolumeCommittedSubject: Subject<Int> = PublishSubject.create()
 
@@ -129,6 +132,18 @@ class SettingsController : BaseController<SettingsControllerBinding, SettingsVie
                 }
             })
         }
+        binding.glassColorBar.apply {
+            max = Preferences.GLASS_COLOR_MAX
+            progressTintList = ColorStateList.valueOf(accent)
+            thumbTintList = ColorStateList.valueOf(accent)
+            setOnSeekBarChangeListener(object : SeekBar.OnSeekBarChangeListener {
+                override fun onProgressChanged(seekBar: SeekBar?, progress: Int, fromUser: Boolean) {
+                    if (fromUser) glassColorSubject.onNext(progress)
+                }
+                override fun onStartTrackingTouch(seekBar: SeekBar?) = Unit
+                override fun onStopTrackingTouch(seekBar: SeekBar?) = Unit
+            })
+        }
         headerQuickActionDialog.adapter.setData(R.array.header_quick_action_labels)
         mmsSizeDialog.adapter.setData(R.array.mms_sizes, R.array.mms_sizes_ids)
         messageLinkHandlingDialog.adapter.setData(R.array.messageLinkHandlings, R.array.messageLinkHandling_ids)
@@ -149,6 +164,8 @@ class SettingsController : BaseController<SettingsControllerBinding, SettingsVie
 
     override fun preferenceClicks(): Observable<PreferenceView> = binding.preferences.allViews
             .filterIsInstance<PreferenceView>()
+            // Set with the slider under it, a tap does nothing
+            .filter { preference -> preference.id != R.id.glassColor }
             .toList()
             .map { preference -> preference.clicks().map { preference } }
             .let { preferences -> Observable.merge(preferences) }
@@ -160,6 +177,8 @@ class SettingsController : BaseController<SettingsControllerBinding, SettingsVie
     override fun nightStartSelected(): Observable<Pair<Int, Int>> = startTimeSelectedSubject
 
     override fun nightEndSelected(): Observable<Pair<Int, Int>> = endTimeSelectedSubject
+
+    override fun glassColorSelected(): Observable<Int> = glassColorSubject
 
     override fun textSizeSelected(): Observable<Int> = textSizeDialog.adapter.menuItemClicks
 
@@ -234,6 +253,12 @@ class SettingsController : BaseController<SettingsControllerBinding, SettingsVie
         binding.edgeToEdge.checkbox?.setChecked(state.edgeToEdgeEnabled, animate)
         binding.glassEffect.setVisible(isGlassPossible)
         binding.glassEffect.checkbox?.setChecked(state.glassEffectEnabled, animate)
+        binding.glassColorRow.setVisible(isGlassPossible && state.glassEffectEnabled)
+        binding.glassColorBar.progress = state.glassColor
+        (binding.glassColor.widget as? TextView)?.text = when (state.glassColor) {
+            0 -> context.getString(R.string.settings_glass_color_none)
+            else -> String.format(Locale.getDefault(), "%d", state.glassColor)
+        }
 
         binding.showStt.checkbox?.setChecked(state.showStt, animate)
         binding.drawerSwipe.checkbox?.setChecked(state.drawerSwipe, animate)

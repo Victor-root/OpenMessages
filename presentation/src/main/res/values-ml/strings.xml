@@ -367,6 +367,9 @@
     <string name="settings_edge_to_edge_summary">സ്റ്റാറ്റസ് ബാറിനും നാവിഗേഷൻ ബാറിനും പിന്നിൽ ഉള്ളടക്കം കാണിക്കുക</string>
     <string name="settings_glass_effect_title">ഗ്ലാസ് ഇഫക്റ്റ്</string>
     <string name="settings_glass_effect_summary">ബാറുകളും മെനുകളും ബട്ടണുകളും പിന്നിലെ ഉള്ളടക്കത്തിനു മുകളിൽ ഗ്ലാസ് പോലെ</string>
+    <string name="settings_glass_color_title">തലക്കെട്ടിന്റെ നിറം</string>
+    <string name="settings_glass_color_summary">തലക്കെട്ട് തീം നിറം എത്രത്തോളം എടുക്കണം</string>
+    <string name="settings_glass_color_none">നിഷ്പക്ഷം</string>
     <string name="settings_system_show_stt_title">സംസാരം-ടെക്സ്റ്റ് ബട്ടൺ കാണിക്കുക</string>
     <string name="settings_drawer_swipe_title">മെനു തുറക്കാൻ സ്വൈപ്പ് ചെയ്യുക</string>
     <string name="settings_drawer_swipe_summary">സംഭാഷണ ലിസ്റ്റിന്റെ ഇടത് അരികിൽ നിന്ന് സ്വൈപ്പ് ചെയ്ത് സൈഡ് മെനു തുറക്കുക</string>

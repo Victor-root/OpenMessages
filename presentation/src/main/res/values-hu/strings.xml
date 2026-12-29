@@ -316,6 +316,9 @@
     <string name="settings_edge_to_edge_summary">Tartalom megjelenítése az állapot- és navigációs sáv mögött</string>
     <string name="settings_glass_effect_title">Üveghatás</string>
     <string name="settings_glass_effect_summary">Sávok, menük és gombok üvegként a mögöttük lévő tartalom felett</string>
+    <string name="settings_glass_color_title">Fejléc színe</string>
+    <string name="settings_glass_color_summary">Mennyit vesz át a fejléc a téma színéből</string>
+    <string name="settings_glass_color_none">Semleges</string>
     <string name="settings_auto_emoji_title">Automatikus emodzsi</string>
     <string name="settings_notifications_title">Értesítések</string>
     <string name="settings_notifications_o_summary">Koppintson a testreszabáshoz</string>

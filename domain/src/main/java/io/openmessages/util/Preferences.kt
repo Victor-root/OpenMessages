@@ -78,6 +78,8 @@ class Preferences @Inject constructor(
         const val BLOCKING_MANAGER_SIA = 2
         const val BLOCKING_MANAGER_CB = 3
 
+        const val GLASS_COLOR_MAX = 10
+
         const val HEADER_ACTION_NONE = 0
         const val HEADER_ACTION_ARCHIVE = 1
         const val HEADER_ACTION_UNREAD = 2
@@ -153,6 +155,9 @@ class Preferences @Inject constructor(
 
     /** Show headers, floating buttons, the side menu and sheets as glass over the content (Android 12+). */
     val glassEffect = rxPrefs.getBoolean("glassEffect", false)
+
+    /** How much of the theme colour a glass header takes, from none to [GLASS_COLOR_MAX]. */
+    val glassColor = rxPrefs.getInteger("glassColor", 0)
     val showStt = rxPrefs.getBoolean("showStt", false)
     val drawerSwipe = rxPrefs.getBoolean("drawerSwipe", false)
     val showSttOffsetX = rxPrefs.getFloat("showSttOffsetX", Float.MIN_VALUE)

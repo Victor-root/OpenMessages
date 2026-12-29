@@ -386,6 +386,9 @@
     <string name="settings_edge_to_edge_summary">Piirrä sisältö tila- ja navigointipalkkien taakse</string>
     <string name="settings_glass_effect_title">Lasitehoste</string>
     <string name="settings_glass_effect_summary">Palkit, valikot ja painikkeet lasina taustalla olevan sisällön päällä</string>
+    <string name="settings_glass_color_title">Yläpalkin väri</string>
+    <string name="settings_glass_color_summary">Kuinka paljon yläpalkki saa teeman väriä</string>
+    <string name="settings_glass_color_none">Neutraali</string>
     <string name="settings_system_show_stt_title">Näytä puheentunnistuspainike</string>
     <string name="settings_drawer_swipe_title">Avaa valikko pyyhkäisemällä</string>
     <string name="settings_drawer_swipe_summary">Avaa sivuvalikko pyyhkäisemällä keskusteluluettelon vasemmasta reunasta</string>

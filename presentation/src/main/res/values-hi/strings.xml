@@ -316,6 +316,9 @@
     <string name="settings_edge_to_edge_summary">स्टेटस और नेविगेशन बार के पीछे भी सामग्री दिखाएँ</string>
     <string name="settings_glass_effect_title">काँच का प्रभाव</string>
     <string name="settings_glass_effect_summary">बार, मेन्यू और बटन पीछे की सामग्री के ऊपर काँच जैसे</string>
+    <string name="settings_glass_color_title">हेडर का रंग</string>
+    <string name="settings_glass_color_summary">हेडर थीम का रंग कितना ले</string>
+    <string name="settings_glass_color_none">तटस्थ</string>
     <string name="settings_auto_emoji_title">स्वचालित इमोजी</string>
     <string name="settings_notifications_title">सूचनाएं</string>
     <string name="settings_notifications_o_summary">अनुकूलित करने के लिए टैप करें</string>

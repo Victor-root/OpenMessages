@@ -386,6 +386,9 @@
     <string name="settings_edge_to_edge_summary">مواد کو اسٹیٹس اور نیویگیشن بارز کے پیچھے دکھائیں</string>
     <string name="settings_glass_effect_title">شیشے کا اثر</string>
     <string name="settings_glass_effect_summary">بارز، مینو اور بٹن اپنے پیچھے کے مواد کے اوپر شیشے جیسے</string>
+    <string name="settings_glass_color_title">ہیڈر کا رنگ</string>
+    <string name="settings_glass_color_summary">ہیڈر تھیم کا رنگ کتنا لے</string>
+    <string name="settings_glass_color_none">غیر جانبدار</string>
     <string name="settings_system_show_stt_title">بول کر لکھنے کا بٹن دکھائیں</string>
     <string name="settings_drawer_swipe_title">مینو کھولنے کے لیے سوائپ کریں</string>
     <string name="settings_drawer_swipe_summary">گفتگو کی فہرست کے بائیں کنارے سے سوائپ کر کے سائیڈ مینو کھولیں</string>

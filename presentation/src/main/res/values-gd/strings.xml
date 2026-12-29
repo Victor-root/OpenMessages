@@ -404,6 +404,9 @@
     <string name="settings_edge_to_edge_summary">Seall an t-susbaint air cùlaibh bàr na staide is bàr na seòladaireachd</string>
     <string name="settings_glass_effect_title">Buaidh glainne</string>
     <string name="settings_glass_effect_summary">Bàraichean, clàran-taice is putanan mar ghlainne os cionn an t-susbaint air an cùlaibh</string>
+    <string name="settings_glass_color_title">Dath a’ bhanna-chinn</string>
+    <string name="settings_glass_color_summary">Dè na ghabhas am bann-cinn de dhath an ùrlair</string>
+    <string name="settings_glass_color_none">Neodrach</string>
     <string name="settings_system_show_stt_title">Seall am putan cainnt gu teacsa</string>
     <string name="settings_drawer_swipe_title">Grad-shlaighd gus an clàr-taice fhosgladh</string>
     <string name="settings_drawer_swipe_summary">Fosgail an clàr-taice taobh le grad-shlaighdeadh on oir chlì aig liosta nan còmhraidhean</string>

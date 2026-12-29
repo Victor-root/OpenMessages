@@ -22,7 +22,6 @@ import android.app.Dialog
 import android.app.WallpaperManager
 import android.content.DialogInterface
 import android.content.res.ColorStateList
-import android.graphics.drawable.ColorDrawable
 import android.graphics.drawable.Drawable
 import android.graphics.drawable.GradientDrawable
 import android.graphics.drawable.InsetDrawable
@@ -35,7 +34,6 @@ import android.widget.FrameLayout
 import android.widget.ImageView
 import android.widget.LinearLayout
 import androidx.appcompat.app.AlertDialog
-import androidx.appcompat.widget.Toolbar
 import androidx.core.view.isVisible
 import androidx.fragment.app.DialogFragment
 import androidx.recyclerview.widget.GridLayoutManager
@@ -77,11 +75,7 @@ class ThemePickerDialog : DialogFragment() {
     // 0 = the global app theme; a non-zero recipient id themes a single conversation instead.
     private var recipientId: Long = 0L
 
-    private var originalBarColor: Int = DEFAULT_COLOR
-    private var originalToolbarBackground: Drawable? = null
-
-    /** A glass header wears none of the colour, so there is nothing to preview it on */
-    private val isOnGlass get() = (activity as? BaseActivity)?.isGlass == true
+    private var originalColor: Int = DEFAULT_COLOR
     private var colorSaved = false
 
     private var hsvDisposable: Disposable? = null
@@ -244,11 +238,10 @@ class ThemePickerDialog : DialogFragment() {
 
     override fun onStart() {
         super.onStart()
-        originalBarColor = (activity as? BaseActivity)?.systemBarColor ?: DEFAULT_COLOR
-        originalToolbarBackground = activity?.findViewById<Toolbar>(R.id.toolbar)?.background
+        originalColor = (activity as? BaseActivity)?.shownThemeColor ?: DEFAULT_COLOR
         previewColor(selectedColor)
         updateButtonColors(selectedColor)
-        if (!isOnGlass) applyRoundedDialogBackground()
+        if ((activity as? BaseActivity)?.isGlass != true) applyRoundedDialogBackground()
     }
 
     /** Gives the dialog window rounded corners for a more modern look. */
@@ -266,10 +259,7 @@ class ThemePickerDialog : DialogFragment() {
         super.onDismiss(dialog)
         // If the user cancelled, revert the live header/bar preview to what it was.
         // If a color was saved, the host activity's own theme subscription takes over.
-        if (!colorSaved && !isOnGlass) {
-            (activity as? BaseActivity)?.applySystemBars(originalBarColor)
-            activity?.findViewById<Toolbar>(R.id.toolbar)?.background = originalToolbarBackground
-        }
+        if (!colorSaved) previewColor(originalColor)
     }
 
     override fun onDestroyView() {
@@ -356,9 +346,7 @@ class ThemePickerDialog : DialogFragment() {
 
     /** Live-preview the chosen color in the status bar, navigation bar and toolbar header. */
     private fun previewColor(color: Int) {
-        if (isOnGlass) return
-        (activity as? BaseActivity)?.applySystemBars(color)
-        activity?.findViewById<Toolbar>(R.id.toolbar)?.background = ColorDrawable(color)
+        (activity as? BaseActivity)?.showThemeColor(color)
     }
 
     private fun updateButtonColors(color: Int) {

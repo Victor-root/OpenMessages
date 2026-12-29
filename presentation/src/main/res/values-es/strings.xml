@@ -318,6 +318,9 @@
     <string name="settings_edge_to_edge_summary">Mostrar el contenido detrás de las barras de estado y de navegación</string>
     <string name="settings_glass_effect_title">Efecto cristal</string>
     <string name="settings_glass_effect_summary">Barras, menús y botones de cristal sobre el contenido de detrás</string>
+    <string name="settings_glass_color_title">Color del encabezado</string>
+    <string name="settings_glass_color_summary">Cuánto color del tema toma el encabezado</string>
+    <string name="settings_glass_color_none">Neutro</string>
     <string name="settings_auto_emoji_title">Emojis automáticos</string>
     <string name="settings_notifications_title">Notificaciones</string>
     <string name="settings_notifications_o_summary">Toca para personalizar</string>

@@ -403,6 +403,9 @@
     <string name="settings_edge_to_edge_summary">הצג תוכן מאחורי שורת המצב וסרגל הניווט</string>
     <string name="settings_glass_effect_title">אפקט זכוכית</string>
     <string name="settings_glass_effect_summary">סרגלים, תפריטים וכפתורים כזכוכית מעל התוכן שמאחוריהם</string>
+    <string name="settings_glass_color_title">צבע הכותרת</string>
+    <string name="settings_glass_color_summary">כמה מצבע ערכת הנושא הכותרת מקבלת</string>
+    <string name="settings_glass_color_none">ניטרלי</string>
     <string name="settings_system_show_stt_title">הצג את לחצן ההכתבה</string>
     <string name="settings_drawer_swipe_title">החלק לפתיחת התפריט</string>
     <string name="settings_drawer_swipe_summary">פתח את התפריט הצדדי בהחלקה מהקצה השמאלי של רשימת ההתכתבויות</string>

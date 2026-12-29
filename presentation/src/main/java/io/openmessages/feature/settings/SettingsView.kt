@@ -28,6 +28,7 @@ interface SettingsView : ControllerView<SettingsState> {
     fun nightModeSelected(): Observable<Int>
     fun nightStartSelected(): Observable<Pair<Int, Int>>
     fun nightEndSelected(): Observable<Pair<Int, Int>>
+    fun glassColorSelected(): Observable<Int>
     fun textSizeSelected(): Observable<Int>
     fun sendDelaySelected(): Observable<Int>
     fun headerQuickActionSelected(): Observable<Int>

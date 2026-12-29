@@ -386,6 +386,9 @@
     <string name="settings_edge_to_edge_summary">நிலைப் பட்டி மற்றும் வழிசெலுத்தல் பட்டிக்குப் பின்னாலும் உள்ளடக்கத்தைக் காட்டு</string>
     <string name="settings_glass_effect_title">கண்ணாடி விளைவு</string>
     <string name="settings_glass_effect_summary">பட்டிகள், மெனுக்கள், பொத்தான்கள் பின்னுள்ள உள்ளடக்கத்தின் மேல் கண்ணாடி போல</string>
+    <string name="settings_glass_color_title">தலைப்பின் நிறம்</string>
+    <string name="settings_glass_color_summary">தலைப்பு தீம் நிறத்தை எவ்வளவு எடுக்கும்</string>
+    <string name="settings_glass_color_none">நடுநிலை</string>
     <string name="settings_system_show_stt_title">பேச்சிலிருந்து உரை பொத்தானைக் காட்டு</string>
     <string name="settings_drawer_swipe_title">மெனுவைத் திறக்க ஸ்வைப் செய்</string>
     <string name="settings_drawer_swipe_summary">உரையாடல் பட்டியலின் இடது விளிம்பிலிருந்து ஸ்வைப் செய்து பக்க மெனுவைத் திற</string>

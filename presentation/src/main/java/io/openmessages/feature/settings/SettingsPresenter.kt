@@ -146,6 +146,9 @@ class SettingsPresenter @Inject constructor(
         disposables += prefs.glassEffect.asObservable()
             .subscribe { enabled -> newState { copy(glassEffectEnabled = enabled) } }
 
+        disposables += prefs.glassColor.asObservable()
+            .subscribe { amount -> newState { copy(glassColor = amount) } }
+
         disposables += prefs.showStt.asObservable()
             .subscribe { enabled -> newState { copy(showStt = enabled) } }
 
@@ -329,6 +332,10 @@ class SettingsPresenter @Inject constructor(
                     prefs.sendSoundId.set(id)
                     prefs.sendSoundVolume.set(sendSoundPreviewVolume)
                 }
+
+        view.glassColorSelected()
+                .autoDispose(view.scope())
+                .subscribe(prefs.glassColor::set)
 
         view.sendSoundVolumeChanged()
                 .autoDispose(view.scope())

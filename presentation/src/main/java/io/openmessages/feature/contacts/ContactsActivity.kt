@@ -162,7 +162,7 @@ class ContactsActivity : ThemedActivity(), ContactsContract {
 
     /** The search field and its clear button in the colour that reads on the toolbar */
     private fun colorSearchField() {
-        val content = colors.contentColorOnTheme(barColorOf(colors.theme().theme))
+        val content = headerContentColorOf(colors.theme().theme)
         binding.search.setTextColor(content)
         binding.search.setHintTextColor(ColorUtils.setAlphaComponent(content, 0xB3))
         binding.cancel.setTint(content)

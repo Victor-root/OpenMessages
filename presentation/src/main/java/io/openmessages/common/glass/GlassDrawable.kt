@@ -332,7 +332,6 @@ class GlassDrawable(
             ceil((bounds.height() + overflow.top + overflow.bottom + 2 * margin) * detail).toInt())
         val recorder = behind.beginRecording()
         recorder.scale(detail, detail)
-        // Past the source, as behind a navigation bar the screen stops above, its background goes on
         recorder.drawColor(source.backgroundColor)
         recorder.translate(
             (margin + overflow.left - drawnX).toFloat(),

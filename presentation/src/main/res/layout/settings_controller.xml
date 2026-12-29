@@ -139,6 +139,35 @@
                 app:summary="@string/settings_glass_effect_summary"
                 app:widget="@layout/settings_switch_widget" />
 
+            <LinearLayout
+                android:id="@+id/glassColorRow"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:visibility="gone">
+
+                <io.openmessages.common.widget.PreferenceView
+                    android:id="@+id/glassColor"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    app:icon="@drawable/ic_color_fill_24dp"
+                    app:title="@string/settings_glass_color_title"
+                    app:summary="@string/settings_glass_color_summary"
+                    app:widget="@layout/settings_value_widget" />
+
+                <!-- Under the text of its row, the thumb's own room taken off its sides -->
+                <SeekBar
+                    android:id="@+id/glassColorBar"
+                    style="@style/Widget.AppCompat.SeekBar"
+                    android:layout_width="match_parent"
+                    android:layout_height="40dp"
+                    android:layout_marginStart="56dp"
+                    android:layout_marginEnd="4dp"
+                    android:layout_marginBottom="6dp"
+                    android:contentDescription="@string/settings_glass_color_title" />
+
+            </LinearLayout>
+
             <io.openmessages.common.widget.PreferenceView
                 android:id="@+id/showStt"
                 android:layout_width="match_parent"

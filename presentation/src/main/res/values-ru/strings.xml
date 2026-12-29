@@ -328,6 +328,9 @@
     <string name="settings_edge_to_edge_summary">Показывать содержимое под строкой состояния и панелью навигации</string>
     <string name="settings_glass_effect_title">Эффект стекла</string>
     <string name="settings_glass_effect_summary">Панели, меню и кнопки как стекло поверх содержимого</string>
+    <string name="settings_glass_color_title">Цвет заголовка</string>
+    <string name="settings_glass_color_summary">Насколько заголовок принимает цвет темы</string>
+    <string name="settings_glass_color_none">Нейтральный</string>
     <string name="settings_auto_emoji_title">Автоматические emoji</string>
     <string name="settings_notifications_title">Уведомления</string>
     <string name="settings_notifications_o_summary">Нажмите для настройки</string>

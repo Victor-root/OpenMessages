@@ -530,12 +530,12 @@ class ComposeActivity : ThemedActivity(), ComposeView {
                 .autoDispose(scope())
                 .subscribe { binding.message.post { updateExpandButton() } }
 
-            theme
+            headerTheme
                 .doOnNext {
                     binding.loading.setTint(it.theme)
 
                     // The avatar beside the title sits on the toolbar, which wears this colour
-                    if (!isGlass) binding.toolbarAvatars.barColor = it.theme
+                    binding.toolbarAvatars.barColor = it.theme.takeIf { isHeaderColored }
                     conversationColor = it.theme
 
                     // Attach button + the bottom-sheet option circles follow the conversation theme.
@@ -578,7 +578,7 @@ class ComposeActivity : ThemedActivity(), ComposeView {
                     }
 
                     messageAdapter.theme = it
-                    chipsAdapter.textColor = colors.contentColorOnTheme(barColorOf(it.theme))
+                    chipsAdapter.textColor = headerContentColorOf(it.theme)
                 }
                 .autoDispose(scope())
                 .subscribe()

@@ -328,6 +328,9 @@
     <string name="settings_edge_to_edge_summary">Inhoud achter de status- en navigatiebalk tonen</string>
     <string name="settings_glass_effect_title">Glaseffect</string>
     <string name="settings_glass_effect_summary">Balken, menu’s en knoppen van glas boven de inhoud erachter</string>
+    <string name="settings_glass_color_title">Kleur van de kopbalk</string>
+    <string name="settings_glass_color_summary">Hoeveel van de themakleur de kopbalk krijgt</string>
+    <string name="settings_glass_color_none">Neutraal</string>
     <string name="settings_auto_emoji_title">Automatische emoji</string>
     <string name="settings_notifications_title">Notificaties</string>
     <string name="settings_notifications_o_summary">Tikken om aan te passen</string>

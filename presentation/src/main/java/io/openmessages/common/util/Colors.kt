@@ -120,6 +120,13 @@ class Colors @Inject constructor(
         else -> Color.WHITE
     }
 
+    /**
+     * The colour for content on a glass header that looks like [color] at rest: the one that stands
+     * out the most, as what scrolls behind the glass takes some of the contrast away
+     */
+    fun contentColorOnGlass(color: Int): Int = listOf(Color.WHITE, context.getColorCompat(R.color.contentOnLightTheme))
+        .maxBy { content -> ColorUtils.calculateContrast(content, color) }
+
     data class Theme(val theme: Int, private val colors: Colors) {
         val highlight by lazy { colors.highlightColorForTheme(theme) }
         val textPrimary by lazy { colors.textPrimaryOnThemeForColor(theme) }

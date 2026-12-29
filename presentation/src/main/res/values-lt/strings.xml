@@ -404,6 +404,9 @@
     <string name="settings_edge_to_edge_summary">Rodyti turinį po būsenos ir naršymo juostomis</string>
     <string name="settings_glass_effect_title">Stiklo efektas</string>
     <string name="settings_glass_effect_summary">Juostos, meniu ir mygtukai tarsi stiklas virš turinio už jų</string>
+    <string name="settings_glass_color_title">Antraštės spalva</string>
+    <string name="settings_glass_color_summary">Kiek temos spalvos perima antraštė</string>
+    <string name="settings_glass_color_none">Neutrali</string>
     <string name="settings_system_show_stt_title">Rodyti diktavimo mygtuką</string>
     <string name="settings_drawer_swipe_title">Braukti, kad atidarytumėte meniu</string>
     <string name="settings_drawer_swipe_summary">Atidarykite šoninį meniu braukdami nuo kairiojo pokalbių sąrašo krašto</string>

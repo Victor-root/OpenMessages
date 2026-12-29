@@ -38,6 +38,7 @@ class GlassSource(content: View) : FrameLayout(content.context) {
 
     val recording = RenderNode("GlassSource")
 
+    /** What the content lies on, for the glass to draw behind it: here it is already there */
     val backgroundColor = context.resolveThemeColor(android.R.attr.windowBackground)
     private val watchers = mutableSetOf<GlassDrawable>()
 
@@ -73,7 +74,6 @@ class GlassSource(content: View) : FrameLayout(content.context) {
         }
         recording.setPosition(0, 0, width, height)
         val recorder = recording.beginRecording()
-        recorder.drawColor(backgroundColor)
         super.dispatchDraw(recorder)
         recording.endRecording()
         canvas.drawRenderNode(recording)

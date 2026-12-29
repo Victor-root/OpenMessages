@@ -290,6 +290,9 @@
     <string name="settings_edge_to_edge_summary">نمایش محتوا پشت نوار وضعیت و نوار ناوبری</string>
     <string name="settings_glass_effect_title">جلوه شیشه‌ای</string>
     <string name="settings_glass_effect_summary">نوارها، منوها و دکمه‌ها به‌شکل شیشه روی محتوای پشت آن‌ها</string>
+    <string name="settings_glass_color_title">رنگ سربرگ</string>
+    <string name="settings_glass_color_summary">میزان رنگ پوسته در سربرگ</string>
+    <string name="settings_glass_color_none">خنثی</string>
     <string name="settings_auto_emoji_title">دیمگ خودکار</string>
     <string name="settings_notifications_title">آگاهنده‌ها</string>
     <string name="settings_notifications_o_summary">پَرماسیدن برای سفارشی‌سازی</string>

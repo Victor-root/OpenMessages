@@ -394,6 +394,9 @@
     <string name="settings_edge_to_edge_summary">Desenha o conteúdo atrás das barras de status e de navegação</string>
     <string name="settings_glass_effect_title">Efeito de vidro</string>
     <string name="settings_glass_effect_summary">Barras, menus e botões em vidro sobre o conteúdo atrás</string>
+    <string name="settings_glass_color_title">Cor do cabeçalho</string>
+    <string name="settings_glass_color_summary">Quanto da cor do tema o cabeçalho recebe</string>
+    <string name="settings_glass_color_none">Neutra</string>
     <string name="settings_system_show_stt_title">Mostrar o botão de voz para texto</string>
     <string name="settings_drawer_swipe_title">Deslizar para abrir o menu</string>
     <string name="settings_drawer_swipe_summary">Abre o menu lateral deslizando a partir da borda esquerda da lista de conversas</string>

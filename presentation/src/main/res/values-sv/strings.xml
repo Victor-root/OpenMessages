@@ -364,6 +364,9 @@
     <string name="settings_edge_to_edge_summary">Rita innehållet bakom status- och navigeringsfälten</string>
     <string name="settings_glass_effect_title">Glaseffekt</string>
     <string name="settings_glass_effect_summary">Fält, menyer och knappar i glas ovanpå innehållet bakom</string>
+    <string name="settings_glass_color_title">Sidhuvudets färg</string>
+    <string name="settings_glass_color_summary">Hur mycket av temafärgen sidhuvudet får</string>
+    <string name="settings_glass_color_none">Neutral</string>
     <string name="settings_system_show_stt_title">Visa knappen för tal till text</string>
     <string name="settings_drawer_swipe_title">Svep för att öppna menyn</string>
     <string name="settings_drawer_swipe_summary">Öppna sidomenyn genom att svepa från vänsterkanten av konversationslistan</string>

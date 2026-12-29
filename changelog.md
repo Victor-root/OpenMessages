@@ -10,7 +10,7 @@ A major update: this is a rewrite of the app's foundations more than a redesign.
 - **Time and sending state inside each bubble**, with day headings only when the day changes.
 - **Contacts grouped by initial**, with a letter rail to jump through them.
 - **Voice recorder as a bottom sheet**, any file attachable, and videos shrunk to fit an MMS.
-- **Glass effect**, an option in the appearance settings, off by default: headers, message bar, side menu, dialogs and buttons float over the content like frosted glass. Android 12 and later.
+- **Glass effect**, an option in the appearance settings, off by default: headers, message bar, side menu, dialogs and buttons float over the content like frosted glass, neutral or tinted with the theme color. Android 12 and later.
 - **A limit on automatic backups:** only the latest are kept, five by default. Those made by hand are never deleted.
 - **An undo bar after blocking** a conversation from the list.
 - **Translations completed** in every language the app ships.

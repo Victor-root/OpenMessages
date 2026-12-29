@@ -316,6 +316,9 @@
     <string name="settings_edge_to_edge_summary">Inhalte hinter Status- und Navigationsleiste anzeigen</string>
     <string name="settings_glass_effect_title">Glaseffekt</string>
     <string name="settings_glass_effect_summary">Leisten, Menüs und Schaltflächen aus Glas über dem Inhalt dahinter</string>
+    <string name="settings_glass_color_title">Farbe der Kopfzeile</string>
+    <string name="settings_glass_color_summary">Wie stark die Kopfzeile die Designfarbe annimmt</string>
+    <string name="settings_glass_color_none">Neutral</string>
     <string name="settings_auto_emoji_title">Automatische Emoji</string>
     <string name="settings_notifications_title">Benachrichtigungen</string>
     <string name="settings_notifications_o_summary">Zum Anpassen antippen</string>

@@ -23,6 +23,7 @@ import android.graphics.Color
 import android.graphics.ColorFilter
 import android.graphics.Paint
 import android.graphics.PixelFormat
+import android.graphics.drawable.ColorDrawable
 import android.graphics.drawable.Drawable
 import android.os.Build
 import android.os.Bundle
@@ -60,6 +61,7 @@ import io.openmessages.common.util.extensions.applyInsetBottomMargin
 import io.openmessages.common.util.extensions.applyInsetPadding
 import io.openmessages.common.util.extensions.applyInsetTop
 import io.openmessages.common.util.extensions.resolveThemeColor
+import io.openmessages.common.util.extensions.setBackgroundTint
 import io.openmessages.util.Preferences
 import io.reactivex.rxjava3.disposables.Disposable
 import io.reactivex.rxjava3.subjects.BehaviorSubject
@@ -96,8 +98,14 @@ abstract class BaseActivity : AppCompatActivity() {
     @get:ChecksSdkIntAtLeast(api = Build.VERSION_CODES.S)
     val isGlass: Boolean by lazy { isGlassPossible && supportsGlass && prefs.glassEffect.get() }
 
-    /** The colour of a glass header */
+    /** The colour of a glass header, before it takes any of the theme's */
     protected open val glassTint: Int get() = resolveThemeColor(R.attr.cardColor)
+
+    /** What wears the glass of the header */
+    protected open val glassHeader: View? get() = toolbar
+
+    /** How much of the theme colour a glass header takes, from 0 to 1 */
+    protected val glassColorShare: Float get() = prefs.glassColor.get() / Preferences.GLASS_COLOR_MAX.toFloat()
 
     /** The whole screen, for what opens over it in a window of its own to be glass, where it is */
     var glassSource: GlassSource? = null
@@ -106,8 +114,37 @@ abstract class BaseActivity : AppCompatActivity() {
     /** This screen's glass header over its content, on the screens that don't lay their glass out themselves */
     private var glassScreen: GlassScreen? = null
 
-    /** The colour of the header and the system bars where the theme is [themeColor]: glass wears none of it */
-    protected fun barColorOf(themeColor: Int): Int = if (isGlass) glassBarLook(glassTint) else themeColor
+    /** The colour of the header and the system bars where the theme is [themeColor], as glass shows it */
+    protected fun barColorOf(themeColor: Int): Int =
+        if (isGlass) glassBarLook(glassTintOf(themeColor)) else themeColor
+
+    /** The colour of what is drawn on the header where the theme is [themeColor] */
+    protected fun headerContentColorOf(themeColor: Int): Int =
+        if (isGlass) colors.contentColorOnGlass(barColorOf(themeColor)) else colors.contentColorOnTheme(themeColor)
+
+    /** Whether the icons of a system bar showing [color] are dark, as the header beside it has its own */
+    private fun needsDarkIcons(color: Int): Boolean =
+        if (isGlass) colors.contentColorOnGlass(color) != Color.WHITE else colors.useDarkSystemBarIcons(color)
+
+    private fun glassTintOf(themeColor: Int): Int = ColorUtils.blendARGB(glassTint, themeColor, glassColorShare)
+
+    /** Whether the header is closer to the theme colour than to neutral, which would lose that colour on it */
+    protected val isHeaderColored: Boolean get() = !isGlass || glassColorShare > 0.5f
+
+    /** The theme colour the header and the system bars were last shown in */
+    var shownThemeColor: Int = Color.TRANSPARENT
+        private set
+
+    /** Shows the header and the system bars in [themeColor], or in what glass takes of it */
+    fun showThemeColor(themeColor: Int) {
+        shownThemeColor = themeColor
+        // Transparent bars behind content (edge-to-edge) or opaque themed bars, plus the
+        // correct light/dark icon contrast for each
+        applySystemBars(barColorOf(themeColor))
+        // The toolbar is the theme colour, flat, as in AukDialer, unless it is glass
+        if (isGlass) glassHeader?.setBackgroundTint(glassTintOf(themeColor))
+        else toolbar?.background = ColorDrawable(themeColor)
+    }
 
     /**
      * Whether, out of edge-to-edge too, the screen lays itself out behind the system bars and paints
@@ -131,8 +168,7 @@ abstract class BaseActivity : AppCompatActivity() {
     private val systemBarsBackground = SystemBarsDrawable()
 
     /** The colour last given to [applySystemBars] */
-    var systemBarColor: Int = Color.TRANSPARENT
-        private set
+    private var systemBarColor: Int = Color.TRANSPARENT
 
     /** What shows behind the status bar where that isn't [systemBarColor], see [setStatusBarBackdrop] */
     private var statusBarBackdrop: Int? = null
@@ -173,7 +209,7 @@ abstract class BaseActivity : AppCompatActivity() {
         val edgeToEdge = isEdgeToEdge()
         // In edge-to-edge the nav icons sit over the window background; a light background wants dark
         // icons. Otherwise they sit over the bar colour, like the status icons.
-        val lightNavIcons = colors.useDarkSystemBarIcons(navigationBarBackdrop
+        val lightNavIcons = needsDarkIcons(navigationBarBackdrop
                 ?: if (edgeToEdge) resolveThemeColor(android.R.attr.windowBackground) else barColor)
         val navigationBandColor = navigationBarBackdrop ?: if (edgeToEdge) Color.TRANSPARENT else barColor
         // A screen that paints its own bars paints the bottom band, not one on the side
@@ -228,7 +264,11 @@ abstract class BaseActivity : AppCompatActivity() {
 
     private fun applyStatusBarIcons() {
         WindowCompat.getInsetsController(window, window.decorView).isAppearanceLightStatusBars =
-                colors.useDarkSystemBarIcons(statusBarBackdrop ?: systemBarColor)
+                needsDarkIcons(statusBarBackdrop ?: when {
+                    // A glass header floats clear of the status bar, which shows the screen's background
+                    isGlass && isEdgeToEdge() -> resolveThemeColor(android.R.attr.windowBackground)
+                    else -> systemBarColor
+                })
     }
 
     /**
@@ -248,13 +288,13 @@ abstract class BaseActivity : AppCompatActivity() {
     }
 
     /**
-     * Repaints the toolbar chrome for [barColor] — the same colour [applySystemBars] gets, so the
+     * Repaints the toolbar chrome for [themeColor], the same colour [showThemeColor] gets, so the
      * navigation icon, the overflow icon and the title always resolve light or dark exactly like the
      * status-bar icons immediately above them. Subclasses tinting their own toolbar views afterwards
      * read [toolbarContentColor].
      */
-    protected fun applyToolbarContentColor(barColor: Int) {
-        toolbarContentColor = colors.contentColorOnTheme(barColor)
+    protected fun applyToolbarContentColor(themeColor: Int) {
+        toolbarContentColor = headerContentColorOf(themeColor)
         toolbar?.navigationIcon?.setTint(toolbarContentColor)
         toolbar?.overflowIcon = toolbar?.overflowIcon?.apply { setTint(toolbarContentColor) }
         toolbarTitle?.setTextColor(toolbarContentColor)
