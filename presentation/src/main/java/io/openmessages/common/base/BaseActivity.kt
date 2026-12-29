@@ -51,17 +51,18 @@ import androidx.core.view.marginBottom
 import androidx.core.widget.NestedScrollView
 import androidx.recyclerview.widget.RecyclerView
 import io.openmessages.R
+import io.openmessages.common.glass.GlassLook
 import io.openmessages.common.glass.GlassScreen
 import io.openmessages.common.glass.GlassSource
-import io.openmessages.common.glass.glassBarLook
+import io.openmessages.common.glass.glassLook
 import io.openmessages.common.glass.isGlassPossible
+import io.openmessages.common.glass.tintGlass
 import io.openmessages.common.util.Colors
 import io.openmessages.common.util.extensions.applyHeaderInset
 import io.openmessages.common.util.extensions.applyInsetBottomMargin
 import io.openmessages.common.util.extensions.applyInsetPadding
 import io.openmessages.common.util.extensions.applyInsetTop
 import io.openmessages.common.util.extensions.resolveThemeColor
-import io.openmessages.common.util.extensions.setBackgroundTint
 import io.openmessages.util.Preferences
 import io.reactivex.rxjava3.disposables.Disposable
 import io.reactivex.rxjava3.subjects.BehaviorSubject
@@ -116,17 +117,29 @@ abstract class BaseActivity : AppCompatActivity() {
 
     /** The colour of the header and the system bars where the theme is [themeColor], as glass shows it */
     protected fun barColorOf(themeColor: Int): Int =
-        if (isGlass) glassBarLook(glassTintOf(themeColor)) else themeColor
+        if (isGlass) glassLook(glassTintOf(themeColor), glassTintAlpha) else themeColor
 
     /** The colour of what is drawn on the header where the theme is [themeColor] */
-    protected fun headerContentColorOf(themeColor: Int): Int =
-        if (isGlass) colors.contentColorOnGlass(barColorOf(themeColor)) else colors.contentColorOnTheme(themeColor)
+    protected fun headerContentColorOf(themeColor: Int): Int {
+        if (!isGlass) return colors.contentColorOnTheme(themeColor)
+        // Over the bare screen, a block of a list, or a bubble in the theme colour
+        val behind = listOf(resolveThemeColor(android.R.attr.windowBackground), glassTint, themeColor)
+        return colors.mostLegibleOn(
+            *behind.map { glassLook(glassTintOf(themeColor), glassTintAlpha, it) }.toIntArray())
+    }
 
     /** Whether the icons of a system bar showing [color] are dark, as the header beside it has its own */
     private fun needsDarkIcons(color: Int): Boolean =
-        if (isGlass) colors.contentColorOnGlass(color) != Color.WHITE else colors.useDarkSystemBarIcons(color)
+        if (isGlass) colors.mostLegibleOn(color) != Color.WHITE else colors.useDarkSystemBarIcons(color)
 
     private fun glassTintOf(themeColor: Int): Int = ColorUtils.blendARGB(glassTint, themeColor, glassColorShare)
+
+    /**
+     * How much of its colour a glass header keeps: as much as a coloured button from halfway up, or
+     * its title is lost over a bright bubble or picture scrolling by
+     */
+    private val glassTintAlpha: Float
+        get() = (GlassLook.NEUTRAL_ALPHA + glassColorShare / 2).coerceAtMost(GlassLook.COLOURED_ALPHA)
 
     /** Whether the header is closer to the theme colour than to neutral, which would lose that colour on it */
     protected val isHeaderColored: Boolean get() = !isGlass || glassColorShare > 0.5f
@@ -142,7 +155,7 @@ abstract class BaseActivity : AppCompatActivity() {
         // correct light/dark icon contrast for each
         applySystemBars(barColorOf(themeColor))
         // The toolbar is the theme colour, flat, as in AukDialer, unless it is glass
-        if (isGlass) glassHeader?.setBackgroundTint(glassTintOf(themeColor))
+        if (isGlass) glassHeader?.tintGlass(glassTintOf(themeColor), glassTintAlpha)
         else toolbar?.background = ColorDrawable(themeColor)
     }
 
@@ -302,7 +315,7 @@ abstract class BaseActivity : AppCompatActivity() {
         // same colour at reduced alpha rather than the theme's tertiary text, which is picked for the
         // window background and not for the toolbar.
         findViewById<TextView>(R.id.toolbarSubtitle)
-                ?.setTextColor(ColorUtils.setAlphaComponent(toolbarContentColor, 0xB3))
+                ?.setTextColor(ColorUtils.setAlphaComponent(toolbarContentColor, if (isGlass) 0xE6 else 0xB3))
     }
 
     private fun installEdgeToEdgeInsets() {

@@ -121,11 +121,11 @@ class Colors @Inject constructor(
     }
 
     /**
-     * The colour for content on a glass header that looks like [color] at rest: the one that stands
-     * out the most, as what scrolls behind the glass takes some of the contrast away
+     * White or the dark of our light themes, the one that stays the most legible on all of [surfaces]:
+     * one glass takes several as things scroll by behind it
      */
-    fun contentColorOnGlass(color: Int): Int = listOf(Color.WHITE, context.getColorCompat(R.color.contentOnLightTheme))
-        .maxBy { content -> ColorUtils.calculateContrast(content, color) }
+    fun mostLegibleOn(vararg surfaces: Int): Int = listOf(Color.WHITE, context.getColorCompat(R.color.contentOnLightTheme))
+        .maxBy { content -> surfaces.minOf { surface -> ColorUtils.calculateContrast(content, surface) } }
 
     data class Theme(val theme: Int, private val colors: Colors) {
         val highlight by lazy { colors.highlightColorForTheme(theme) }

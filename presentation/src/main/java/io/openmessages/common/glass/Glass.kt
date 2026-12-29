@@ -43,10 +43,14 @@ const val GLASS_BAR_RADIUS_DP = 32
 const val GLASS_BAR_SIDE_DP = 12
 const val GLASS_BAR_GAP_DP = 8
 
-/** How a glass bar of that [tint] looks over the screen's bare background, for the bands behind the system bars */
-fun Context.glassBarLook(tint: Int): Int = ColorUtils.compositeColors(
-    ColorUtils.setAlphaComponent(tint, (GlassLook.NEUTRAL_ALPHA * 255).toInt()),
-    resolveThemeColor(android.R.attr.windowBackground))
+/** How glass keeping [alpha] of its [tint] looks over [behind], the screen's bare background unless told */
+fun Context.glassLook(tint: Int, alpha: Float, behind: Int = resolveThemeColor(android.R.attr.windowBackground)): Int =
+    ColorUtils.compositeColors(ColorUtils.setAlphaComponent(tint, (alpha * 255).toInt()), behind)
+
+/** Gives this view's glass another [tint], and [alpha] of it to keep */
+fun View.tintGlass(tint: Int, alpha: Float) {
+    if (isGlassPossible) (background as? GlassDrawable)?.setTint(tint, alpha)
+}
 
 /** Puts this view inside a [GlassSource] of its own, in the place it had, for glass to lie over it */
 @RequiresApi(Build.VERSION_CODES.S)

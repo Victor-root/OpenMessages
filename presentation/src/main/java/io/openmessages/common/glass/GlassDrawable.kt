@@ -92,6 +92,8 @@ class GlassDrawable(
     private var tint: Int = Color.TRANSPARENT
 ) : Drawable() {
 
+    private var tintAlpha = look.tintAlpha
+
     private val density = host.resources.displayMetrics.density
     private val behind = RenderNode("Glass")
     private val shape = Path()
@@ -188,6 +190,12 @@ class GlassDrawable(
     /** Whether it is off the source altogether, as a header slid away */
     private fun isOutOfSight(): Boolean =
         drawnX + bounds.width() <= 0 || drawnY + bounds.height() <= 0 || drawnX >= source.width || drawnY >= source.height
+
+    fun setTint(tint: Int, alpha: Float) {
+        this.tint = tint
+        tintAlpha = alpha
+        invalidateSelf()
+    }
 
     override fun setTintList(tint: ColorStateList?) {
         this.tint = tint?.defaultColor ?: return
@@ -320,7 +328,7 @@ class GlassDrawable(
                 scale(1 / detail, 1 / detail)
                 drawRenderNode(behind)
             }
-            drawColor(ColorUtils.setAlphaComponent(tint, (look.tintAlpha * Color.alpha(tint)).toInt()))
+            drawColor(ColorUtils.setAlphaComponent(tint, (tintAlpha * Color.alpha(tint)).toInt()))
         }
         if (look.panel == null) canvas.drawRenderNode(rim) else canvas.drawPath(panelRim, rimPaint)
     }

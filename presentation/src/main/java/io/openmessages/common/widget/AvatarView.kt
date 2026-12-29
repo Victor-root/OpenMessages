@@ -93,13 +93,18 @@ class AvatarView @JvmOverloads constructor(
 
     private fun updateView() {
         // Apply theme
-        setBackgroundTint(when (val bar = barColor) {
+        val tile = when (val bar = barColor) {
             null -> theme.theme
             else -> ColorUtils.compositeColors(
                 ColorUtils.setAlphaComponent(colors.contentColorOnTheme(bar), 0x40), theme.theme)
-        })
-        layout.initial.setTextColor(theme.textPrimary)
-        layout.icon.setTint(theme.textPrimary)
+        }
+        // Lifted off the bar, a tile may be too light for the white its colour goes with
+        val content = theme.textPrimary.takeIf { color ->
+            barColor == null || ColorUtils.calculateContrast(color, tile) >= MIN_CONTRAST
+        } ?: colors.mostLegibleOn(tile)
+        setBackgroundTint(tile)
+        layout.initial.setTextColor(content)
+        layout.icon.setTint(content)
 
         val initials = initialsOf(fullName)
         layout.initial.text = initials
@@ -111,6 +116,11 @@ class AvatarView @JvmOverloads constructor(
                     .load(photoUri)
                     .into(layout.photo)
         }
+    }
+
+    private companion object {
+        /** What large letters and icons need against what they are on */
+        const val MIN_CONTRAST = 3.0
     }
 }
 
