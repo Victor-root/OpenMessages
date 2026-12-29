@@ -384,6 +384,8 @@
     <string name="settings_hide_country_code_summary">Εμφάνιση αριθμών τηλεφώνου σε τοπική μορφή, π.χ. \"06 ...\" αντί για \"+33 6 ...\"</string>
     <string name="settings_edge_to_edge_title">Από άκρη σε άκρη</string>
     <string name="settings_edge_to_edge_summary">Εμφάνιση περιεχομένου πίσω από τη γραμμή κατάστασης και πλοήγησης</string>
+    <string name="settings_glass_effect_title">Εφέ γυαλιού</string>
+    <string name="settings_glass_effect_summary">Γραμμές, μενού και κουμπιά από γυαλί πάνω από το περιεχόμενο πίσω τους</string>
     <string name="settings_system_show_stt_title">Εμφάνιση κουμπιού υπαγόρευσης</string>
     <string name="settings_drawer_swipe_title">Σύρετε για άνοιγμα του μενού</string>
     <string name="settings_drawer_swipe_summary">Ανοίξτε το πλαϊνό μενού σύροντας από την αριστερή άκρη της λίστας συζητήσεων</string>

@@ -21,10 +21,12 @@ package io.openmessages.feature.contacts
 import android.app.Activity
 import android.content.Intent
 import android.os.Bundle
+import android.view.ViewGroup
 import androidx.activity.OnBackPressedCallback
 import androidx.core.content.IntentCompat
 import androidx.core.graphics.ColorUtils
 import androidx.core.view.isVisible
+import androidx.core.view.updateLayoutParams
 import androidx.lifecycle.ViewModelProvider
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
@@ -41,6 +43,8 @@ import io.openmessages.common.util.extensions.hideKeyboard
 import io.openmessages.common.util.extensions.setBackgroundTint
 import io.openmessages.common.util.extensions.setTint
 import io.openmessages.common.util.extensions.showKeyboard
+import io.openmessages.common.glass.asGlassButton
+import io.openmessages.common.glass.wrapInGlassSource
 import io.openmessages.common.widget.GroupHeadingDecoration
 import io.openmessages.common.widget.ListDialog
 import io.openmessages.databinding.ContactsActivityBinding
@@ -151,9 +155,14 @@ class ContactsActivity : ThemedActivity(), ContactsContract {
         if (isEdgeToEdge()) binding.letterRail.applyInsetBottomMargin(bottom)
     }
 
+    override fun onHeaderHeight(height: Int) {
+        super.onHeaderHeight(height)
+        binding.letterRail.updateLayoutParams<ViewGroup.MarginLayoutParams> { topMargin = height }
+    }
+
     /** The search field and its clear button in the colour that reads on the toolbar */
     private fun colorSearchField() {
-        val content = colors.contentColorOnTheme(colors.theme().theme)
+        val content = colors.contentColorOnTheme(barColorOf(colors.theme().theme))
         binding.search.setTextColor(content)
         binding.search.setHintTextColor(ColorUtils.setAlphaComponent(content, 0xB3))
         binding.cancel.setTint(content)
@@ -167,10 +176,13 @@ class ContactsActivity : ThemedActivity(), ContactsContract {
         val accent = colors.theme().theme
         val onAccent = colors.contentColorOnTheme(accent)
         binding.contacts.addItemDecoration(GroupHeadingDecoration(binding.contacts,
-            headingColor = colors.readableOnBackground(this, accent), sticky = true))
+            headingColor = colors.readableOnBackground(this, accent),
+            // The top of the list, where they would stay, is behind a glass header
+            sticky = !isGlass))
 
         binding.letterRail.accent = accent
         binding.letterRail.onAccent = onAccent
+        if (isGlass) binding.letterBubble.asGlassButton(binding.contacts.wrapInGlassSource(), 40)
         binding.letterBubble.setBackgroundTint(accent)
         binding.letterBubble.setTextColor(onAccent)
 

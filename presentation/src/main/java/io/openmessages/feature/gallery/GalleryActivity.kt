@@ -47,6 +47,12 @@ class GalleryActivity : BaseActivity(), GalleryView {
     // Full-screen media viewer with its own chrome, its bars black like its background
     override val supportsEdgeToEdge get() = false
 
+    /** Dark over the pictures, as the title written on it is always white */
+    override val glassTint get() = Color.BLACK
+
+    /** The pictures fill the screen, the bar over them */
+    override fun onHeaderHeight(height: Int) = Unit
+
     private lateinit var binding: GalleryActivityBinding
 
     @Inject lateinit var dateFormatter: DateFormatter

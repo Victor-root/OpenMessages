@@ -53,7 +53,9 @@ import android.widget.Toast
 import androidx.activity.addCallback
 import androidx.activity.result.contract.ActivityResultContracts.RequestPermission
 import androidx.activity.result.contract.ActivityResultContracts.StartActivityForResult
+import androidx.annotation.RequiresApi
 import androidx.appcompat.app.AlertDialog
+import androidx.constraintlayout.widget.ConstraintLayout
 import androidx.constraintlayout.widget.ConstraintSet
 import androidx.core.app.ActivityCompat
 import androidx.core.content.ContextCompat
@@ -61,6 +63,7 @@ import androidx.core.graphics.ColorUtils
 import androidx.core.os.BundleCompat
 import androidx.core.view.WindowCompat
 import androidx.core.view.isVisible
+import androidx.core.view.updateLayoutParams
 import androidx.core.widget.TextViewCompat
 import androidx.lifecycle.ViewModelProvider
 import androidx.recyclerview.widget.ConcatAdapter
@@ -80,8 +83,20 @@ import io.openmessages.R
 import io.openmessages.common.Navigator
 import io.openmessages.common.ViewModelFactory
 import io.openmessages.common.base.ThemedActivity
+import io.openmessages.common.glass.GLASS_BAR_GAP_DP
+import io.openmessages.common.glass.GlassDrawable
+import io.openmessages.common.glass.GlassLook
+import io.openmessages.common.glass.GlassPanelEdge
+import io.openmessages.common.glass.StatusBarScrim
+import io.openmessages.common.glass.asGlassButton
+import io.openmessages.common.glass.floatAsGlassBar
+import io.openmessages.common.glass.setGlassBackground
+import io.openmessages.common.glass.setGlassBarMargins
+import io.openmessages.common.glass.wrapInGlassSource
 import io.openmessages.common.util.DateFormatter
 import io.openmessages.common.util.DialogHost
+import io.openmessages.common.util.extensions.applyInsetBottomMargin
+import io.openmessages.common.util.extensions.applyInsetMargins
 import io.openmessages.common.util.extensions.autoScrollToStart
 import io.openmessages.common.util.extensions.applyInsetPadding
 import io.openmessages.common.util.extensions.dpToPx
@@ -94,6 +109,7 @@ import io.openmessages.common.util.extensions.resolveThemeAttribute
 import io.openmessages.common.util.extensions.resolveThemeColor
 import io.openmessages.common.util.extensions.scrapViews
 import io.openmessages.common.util.extensions.setBackgroundTint
+import io.openmessages.common.util.extensions.setPadding
 import io.openmessages.common.util.extensions.setTint
 import io.openmessages.common.util.extensions.setVisible
 import io.openmessages.common.util.extensions.showKeyboard
@@ -140,9 +156,84 @@ class ComposeActivity : ThemedActivity(), ComposeView {
     override val extendsBehindNavigationBar = false
 
     override fun onApplyEdgeToEdgeInsets(top: Int, bottom: Int) {
+        if (isGlass && isEdgeToEdge()) {
+            extendGlassBehindSystemBars(top, bottom)
+            return
+        }
         super.onApplyEdgeToEdgeInsets(top, bottom)
         // The full-screen editor covers the toolbar, so its own bar keeps clear of the status bar
         if (isEdgeToEdge()) binding.fullscreenEditor.applyInsetPadding(top = top)
+    }
+
+    /** The messages run on behind both bars, and what floats over them keeps clear of the bars */
+    private fun extendGlassBehindSystemBars(top: Int, bottom: Int) = with(binding) {
+        contentView.applyInsetPadding(left = sideInsetLeft, right = sideInsetRight)
+        toolbar.applyInsetMargins(top = top)
+        statusBarScrim?.setBarHeight(top)
+        messageBackground.applyInsetBottomMargin(bottom)
+        noValidRecipients.applyInsetBottomMargin(bottom)
+        audioMsgBackground.applyInsetPadding(bottom = bottom)
+        fullscreenEditor.applyInsetPadding(top = top, bottom = bottom)
+    }
+
+    private var statusBarScrim: StatusBarScrim? = null
+
+    /** The toolbar and the message bar float over the messages, which run on behind them */
+    @RequiresApi(Build.VERSION_CODES.S)
+    override fun layOutGlass(content: ViewGroup): View = with(binding) {
+        val context = root.context
+        val messages = messageList.wrapInGlassSource()
+        messages.updateLayoutParams<ConstraintLayout.LayoutParams> {
+            topToBottom = ConstraintLayout.LayoutParams.UNSET
+            topToTop = ConstraintLayout.LayoutParams.PARENT_ID
+            bottomToTop = ConstraintLayout.LayoutParams.UNSET
+            bottomToBottom = ConstraintLayout.LayoutParams.PARENT_ID
+            bottomMargin = 0
+        }
+        messageList.clipToPadding = false
+        toolbar.floatAsGlassBar(messages, glassTint)
+
+        val field = GlassLook.text(22.dpToPx(context).toFloat())
+        messageBackground.setGlassBackground(messages, field)
+        listOf(attach, send, scheduledSend, recordAudioMsg).forEach { button -> button.asGlassButton(messages, 12) }
+        speechToTextIconBorder.asGlassButton(messages, 39)
+        listOf(counter, noValidRecipients).forEach { text -> text.setGlassBackground(messages, field, glassTint) }
+
+        // As wide as what it says, in the narrow room over the send button
+        counter.updateLayoutParams { width = ViewGroup.LayoutParams.WRAP_CONTENT }
+        counter.setPadding(left = 6.dpToPx(context), top = 2.dpToPx(context), right = 6.dpToPx(context), bottom = 2.dpToPx(context))
+
+        noValidRecipients.setPadding(left = 20.dpToPx(context), right = 20.dpToPx(context))
+
+        sendAsGroupBackground.updateLayoutParams<ViewGroup.MarginLayoutParams> { setGlassBarMargins(context) }
+        sendAsGroupBackground.setGlassBackground(messages, field, glassTint)
+        sendAsGroupBackground.clipToOutline = true
+        sendAsGroupShadow.background = null
+        titleBarShadow.isVisible = false
+
+        audioMsgBackground.setGlassBackground(messages,
+            GlassLook.panel(GlassPanelEdge.TOP, 20.dpToPx(context).toFloat()), resolveThemeColor(android.R.attr.windowBackground))
+
+        val scrim = StatusBarScrim(context)
+        contentView.addView(scrim, ConstraintLayout.LayoutParams(ConstraintLayout.LayoutParams.MATCH_PARENT, 0))
+        statusBarScrim = scrim
+
+        contentView.viewTreeObserver.addOnPreDrawListener(::leaveRoomForGlass)
+        root
+    }
+
+    /**
+     * Keeps the first and last messages clear of what floats over them, whose height follows the
+     * text typed, the attachments and the keyboard. False when they have to be laid out again first.
+     */
+    private fun leaveRoomForGlass(): Boolean = with(binding) {
+        val header = if (sendAsGroupBackground.isVisible) sendAsGroupBackground else toolbar
+        val bar = listOf(messageBackground, noValidRecipients).firstOrNull { it.isVisible }
+        val top = header.bottom + GLASS_BAR_GAP_DP.dpToPx(root.context)
+        val bottom = if (bar == null) 0 else contentView.height - bar.top + BAR_TO_MESSAGES_DP.dpToPx(root.context)
+        if (messageList.paddingTop == top && messageList.paddingBottom == bottom) return true
+        messageList.setPadding(top = top, bottom = bottom)
+        false
     }
 
     @Inject lateinit var composeAttachmentAdapter: ComposeAttachmentAdapter
@@ -190,7 +281,7 @@ class ComposeActivity : ThemedActivity(), ComposeView {
                 // The sheet's own frame wears our rounded background, so it reaches down through the
                 // room the frame keeps for the navigation bar instead of leaving a dimmed band there
                 findViewById<View>(com.google.android.material.R.id.design_bottom_sheet)
-                    ?.background = ContextCompat.getDrawable(this@ComposeActivity, R.drawable.bg_bottom_sheet)
+                    ?.let(::paintAttachSheet)
                 window?.let { sheetWindow ->
                     WindowCompat.getInsetsController(sheetWindow, sheetWindow.decorView).isAppearanceLightNavigationBars =
                         colors.useDarkSystemBarIcons(this@ComposeActivity.resolveThemeColor(android.R.attr.windowBackground))
@@ -206,6 +297,16 @@ class ComposeActivity : ThemedActivity(), ComposeView {
         }
     }
     private val attachSheet by attachSheetDelegate
+
+    private fun paintAttachSheet(sheet: View) {
+        val screen = glassSource
+        when {
+            screen == null || !isGlass -> sheet.background = ContextCompat.getDrawable(this, R.drawable.bg_bottom_sheet)
+            // Shown again, it already has it
+            sheet.background !is GlassDrawable -> sheet.setGlassBackground(screen,
+                GlassLook.panel(GlassPanelEdge.TOP, 20.dpToPx(this).toFloat()), resolveThemeColor(android.R.attr.windowBackground))
+        }
+    }
 
     override val activityVisibleIntent: Subject<Boolean> = PublishSubject.create()
     override val chipsSelectedIntent: Subject<HashMap<String, String?>> = PublishSubject.create()
@@ -434,7 +535,7 @@ class ComposeActivity : ThemedActivity(), ComposeView {
                     binding.loading.setTint(it.theme)
 
                     // The avatar beside the title sits on the toolbar, which wears this colour
-                    binding.toolbarAvatars.barColor = it.theme
+                    if (!isGlass) binding.toolbarAvatars.barColor = it.theme
                     conversationColor = it.theme
 
                     // Attach button + the bottom-sheet option circles follow the conversation theme.
@@ -477,7 +578,7 @@ class ComposeActivity : ThemedActivity(), ComposeView {
                     }
 
                     messageAdapter.theme = it
-                    chipsAdapter.textColor = colors.contentColorOnTheme(it.theme)
+                    chipsAdapter.textColor = colors.contentColorOnTheme(barColorOf(it.theme))
                 }
                 .autoDispose(scope())
                 .subscribe()
@@ -794,7 +895,8 @@ class ComposeActivity : ThemedActivity(), ComposeView {
         // show or hide audio message recording panel and shade background
         binding.audioMsgBackground.isVisible = state.audioMsgRecording
         // The recorder's sheet runs on into the navigation bar, which wears its colour meanwhile
-        setNavigationBarBackdrop(resolveThemeColor(android.R.attr.windowBackground).takeIf { state.audioMsgRecording })
+        val sheetOverBar = state.audioMsgRecording && !(isGlass && isEdgeToEdge())
+        setNavigationBarBackdrop(resolveThemeColor(android.R.attr.windowBackground).takeIf { sheetOverBar })
 
         binding.counter.text = state.remaining
         binding.counter.setVisible(!state.loading && binding.counter.text.isNotBlank())
@@ -818,8 +920,9 @@ class ComposeActivity : ThemedActivity(), ComposeView {
             binding.recordAudioMsg.visibility = View.GONE
             binding.noValidRecipients.visibility = View.VISIBLE
 
-            // change constraint of messageList to constrain bottom to top of noValidRecipients
-            ConstraintSet().apply {
+            // change constraint of messageList to constrain bottom to top of noValidRecipients, unless
+            // the messages run on behind it
+            if (!isGlass) ConstraintSet().apply {
                 clone(binding.contentView)
                 connect(
                     R.id.messageList,
@@ -871,6 +974,9 @@ class ComposeActivity : ThemedActivity(), ComposeView {
         val menu = ConversationMenuBinding.inflate(layoutInflater)
         val popup = PopupWindow(menu.root, ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT, true)
         popup.elevation = 12.dpToPx(this).toFloat()
+        glassSource?.takeIf { isGlass }?.let { screen ->
+            menu.root.setGlassBackground(screen, GlassLook.text(24.dpToPx(this).toFloat()))
+        }
         popup.animationStyle = R.style.ConversationMenuAnimation
 
         fun pick(action: ConversationMenuAction) {
@@ -1263,6 +1369,8 @@ class ComposeActivity : ThemedActivity(), ComposeView {
         private const val SCROLL_ID_KEY = "scrollId"
         /** How far the conversation menu sits in from the corner of the ⋮ it opens from */
         private const val MENU_INSET_DP = 8
+        /** How far the last message stays from the message bar */
+        private const val BAR_TO_MESSAGES_DP = 12
         /** How the buttons at the end of the compose bar take each other's place, see swapShown */
         private const val SWAP_SCALE = 0.5f
         private const val SWAP_OVERSHOOT = 2f

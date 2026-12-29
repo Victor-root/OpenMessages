@@ -35,10 +35,14 @@ import android.view.Menu
 import android.view.MenuItem
 import android.view.MotionEvent
 import android.view.View
+import android.view.ViewGroup
 import androidx.activity.addCallback
 import androidx.annotation.PluralsRes
+import androidx.annotation.RequiresApi
 import androidx.appcompat.app.ActionBarDrawerToggle
 import androidx.appcompat.app.AlertDialog
+import androidx.constraintlayout.widget.ConstraintLayout
+import androidx.coordinatorlayout.widget.CoordinatorLayout
 import androidx.core.animation.doOnEnd
 import androidx.core.app.ActivityCompat
 import androidx.core.content.ContextCompat
@@ -47,6 +51,7 @@ import androidx.core.view.GravityCompat
 import androidx.core.view.doOnPreDraw
 import androidx.core.view.isInvisible
 import androidx.core.view.isVisible
+import androidx.core.view.updateLayoutParams
 import androidx.core.view.updatePaddingRelative
 import androidx.drawerlayout.widget.DrawerLayout
 import androidx.interpolator.view.animation.FastOutSlowInInterpolator
@@ -69,10 +74,22 @@ import io.openmessages.R
 import io.openmessages.common.Navigator
 import io.openmessages.common.ViewModelFactory
 import io.openmessages.common.base.ThemedActivity
+import io.openmessages.common.glass.GLASS_BAR_GAP_DP
+import io.openmessages.common.glass.GLASS_BAR_RADIUS_DP
+import io.openmessages.common.glass.GlassHeaderSlide
+import io.openmessages.common.glass.GlassLook
+import io.openmessages.common.glass.GlassPanelEdge
+import io.openmessages.common.glass.GlassSource
+import io.openmessages.common.glass.StatusBarScrim
+import io.openmessages.common.glass.asGlassButton
+import io.openmessages.common.glass.setGlassBackground
+import io.openmessages.common.glass.setGlassBarMargins
+import io.openmessages.common.glass.wrapInGlassSource
 import io.openmessages.common.journal.Journal
 import io.openmessages.common.util.ClipboardUtils
 import io.openmessages.common.util.Colors
 import io.openmessages.common.util.DialogHost
+import io.openmessages.common.util.extensions.applyHeaderInset
 import io.openmessages.common.util.extensions.applyInsetBottomMargin
 import io.openmessages.common.util.extensions.applyInsetMargins
 import io.openmessages.common.util.extensions.applyInsetPadding
@@ -80,10 +97,12 @@ import io.openmessages.common.util.extensions.applyInsetTop
 import io.openmessages.common.util.extensions.autoScrollToStart
 import io.openmessages.common.util.extensions.dismissKeyboard
 import io.openmessages.common.util.extensions.dpToPx
+import io.openmessages.common.util.extensions.getColorCompat
 import io.openmessages.common.util.extensions.keepRowsForReuse
 import io.openmessages.common.util.extensions.makeToast
 import io.openmessages.common.util.extensions.resolveThemeColor
 import io.openmessages.common.util.extensions.scrapViews
+import io.openmessages.common.util.extensions.setBackgroundTint
 import io.openmessages.common.util.extensions.setTint
 import io.openmessages.common.util.extensions.setVisible
 import io.openmessages.common.util.extensions.showKeyboard
@@ -136,6 +155,17 @@ class MainActivity : ThemedActivity(), MainView {
     private var statusBarHeight = 0
     private var appBarOffset = 0
     private var drawerOffset = 0f
+
+    private var statusBarScrim: StatusBarScrim? = null
+
+    /** What the menu is glass over, everything else of this screen */
+    private var glassPage: GlassSource? = null
+
+    /** What the glass of this screen is over, its list */
+    private var glassList: GlassSource? = null
+
+    /** Slides the header away as the list scrolls, where it is glass over it */
+    private var headerSlide: GlassHeaderSlide? = null
 
     /** What the drawer was last told to do, so that it is only ever told when that changes. */
     private var appliedDrawerOpen: Boolean? = null
@@ -199,6 +229,75 @@ class MainActivity : ThemedActivity(), MainView {
 
     private val backPressedSubject: Subject<NavItem> = PublishSubject.create()
 
+    /**
+     * The toolbar floats over the conversations as a glass bar, the buttons are glass over them too,
+     * and the menu over the whole screen
+     */
+    @RequiresApi(Build.VERSION_CODES.S)
+    override fun layOutGlass(content: ViewGroup): View = with(binding) {
+        val screen = mainContent.wrapInGlassSource().also { glassPage = it }
+        drawer.root.setGlassBackground(screen,
+            GlassLook.panel(GlassPanelEdge.END, 20.dpToPx(root.context).toFloat()), resolveThemeColor(R.attr.bubbleColor))
+
+        (contentLayout.layoutParams as CoordinatorLayout.LayoutParams).behavior = null
+        val list = contentLayout.wrapInGlassSource().also { glassList = it }
+        // Over the conversations, which it was above
+        appBarLayout.bringToFront()
+        scrollToTop.bringToFront()
+        compose.bringToFront()
+
+        appBarLayout.background = null
+        appBarLayout.outlineProvider = null
+        appBarLayout.clipChildren = false
+        mainContent.clipChildren = false
+        toolbar.background = null
+        toolbarFrame.updateLayoutParams<AppBarLayout.LayoutParams> {
+            setGlassBarMargins(root.context)
+            // Slides with the list instead, see GlassHeaderSlide
+            scrollFlags = 0
+        }
+        toolbarFrame.setGlassBackground(list,
+            GlassLook(GLASS_BAR_RADIUS_DP.dpToPx(root.context).toFloat()), glassTint)
+        scrollToTop.asGlassButton(list, 20)
+        compose.asGlassButton(list, 16)
+
+        val scrim = StatusBarScrim(root.context)
+        mainContent.addView(scrim, CoordinatorLayout.LayoutParams(CoordinatorLayout.LayoutParams.MATCH_PARENT, 0))
+        statusBarScrim = scrim
+        headerSlide = GlassHeaderSlide(appBarLayout).also(recyclerView::addOnScrollListener)
+        leaveRoomForHeader(0)
+        root
+    }
+
+    /** The banners at the bottom float over the list too, as cards the compose button stands on */
+    @RequiresApi(Build.VERSION_CODES.S)
+    private fun floatBanners() {
+        val list = glassList ?: return
+        binding.bottom.isVisible = false
+        listOf(binding.recyclerView, binding.empty).forEach { view ->
+            view.updateLayoutParams<ConstraintLayout.LayoutParams> {
+                bottomToTop = ConstraintLayout.LayoutParams.UNSET
+                bottomToBottom = ConstraintLayout.LayoutParams.PARENT_ID
+            }
+        }
+        listOf(snackbarBinding.root, syncingBinding.root).forEach { banner ->
+            (banner.parent as ViewGroup).removeView(banner)
+            binding.mainContent.addView(banner, binding.mainContent.indexOfChild(list) + 1,
+                CoordinatorLayout.LayoutParams(CoordinatorLayout.LayoutParams.MATCH_PARENT, CoordinatorLayout.LayoutParams.WRAP_CONTENT)
+                    .apply { gravity = Gravity.BOTTOM; setGlassBarMargins(this@MainActivity) })
+            banner.setGlassBackground(list, GlassLook.text(24.dpToPx(this).toFloat()), glassTint)
+        }
+    }
+
+    /** The list runs on behind a glass header, under a status bar [top] tall */
+    private fun leaveRoomForHeader(top: Int) = binding.recyclerView.applyHeaderInset(
+        top + binding.toolbar.layoutParams.height + 2 * GLASS_BAR_GAP_DP.dpToPx(this))
+
+    /** Brings the toolbar back in view if it scrolled away */
+    private fun showToolbar(animate: Boolean) {
+        headerSlide?.show() ?: binding.appBarLayout.setExpanded(true, animate)
+    }
+
     override fun onCreate(savedInstanceState: Bundle?) {
         AndroidInjection.inject(this)
         super.onCreate(savedInstanceState)
@@ -225,6 +324,7 @@ class MainActivity : ThemedActivity(), MainView {
         binding.drawerLayout.addDrawerListener(object : DrawerLayout.SimpleDrawerListener() {
             override fun onDrawerSlide(drawerView: View, slideOffset: Float) {
                 drawerOffset = slideOffset
+                if (isGlass) glassPage?.isStill = slideOffset > 0
                 updateSystemBarBackdrops()
             }
 
@@ -245,6 +345,8 @@ class MainActivity : ThemedActivity(), MainView {
             it.syncingProgress.progressTintList = ColorStateList.valueOf(theme.blockingFirst().theme)
             it.syncingProgress.indeterminateTintList = ColorStateList.valueOf(theme.blockingFirst().theme)
         }
+
+        if (isGlass) floatBanners()
 
         toggle.syncState()
         binding.toolbar.setNavigationOnClickListener {
@@ -317,7 +419,7 @@ class MainActivity : ThemedActivity(), MainView {
             } else {
                 binding.recyclerView.smoothScrollToPosition(0)
             }
-            binding.appBarLayout.setExpanded(true, true)
+            showToolbar(animate = true)
         }
 
         // Don't allow clicks to pass through the drawer layout
@@ -333,6 +435,7 @@ class MainActivity : ThemedActivity(), MainView {
                     // here rather than read from toolbarContentColor: this subscription is registered
                     // in onCreate, so it fires before ThemedActivity's own in onPostCreate.
                     val onTheme = colors.contentColorOnTheme(theme.theme)
+                    val onToolbar = colors.contentColorOnTheme(barColorOf(theme.theme))
 
                     // Drawer: the entry showing is a pill in the theme colour, its icon and text in the
                     // colour that reads on it; the others keep their own icon colour
@@ -353,64 +456,70 @@ class MainActivity : ThemedActivity(), MainView {
                     syncingBinding.syncingProgress.indeterminateTintList = ColorStateList.valueOf(theme.theme)
                     binding.drawer.rateIcon.setTint(theme.theme)
 
-                    // Compose FAB, a rounded square in the theme colour
-                    val cornerPx = 16f * density
-                    val composeBackground = GradientDrawable().apply {
-                        setColor(theme.theme)
-                        shape = GradientDrawable.RECTANGLE
-                        cornerRadius = cornerPx
-                    }
-                    val composeMask = GradientDrawable().apply {
-                        shape = GradientDrawable.RECTANGLE
-                        cornerRadius = cornerPx
-                        setColor(Color.WHITE)
-                    }
-                    binding.compose.background = RippleDrawable(
-                        ColorStateList.valueOf(ColorUtils.setAlphaComponent(onTheme, 0x40)),
-                        composeBackground, composeMask
-                    )
                     binding.compose.setTint(onTheme)
-
-                    // Scroll-to-top, a disc in the theme colour
-                    val scrollBackground = GradientDrawable().apply {
-                        setColor(theme.theme)
-                        shape = GradientDrawable.OVAL
-                    }
-                    val scrollMask = GradientDrawable().apply {
-                        shape = GradientDrawable.OVAL
-                        setColor(Color.WHITE)
-                    }
-                    binding.scrollToTop.background = RippleDrawable(
-                        ColorStateList.valueOf(ColorUtils.setAlphaComponent(onTheme, 0x40)),
-                        scrollBackground, scrollMask
-                    )
                     binding.scrollToTop.setTint(onTheme)
+                    if (isGlass) {
+                        binding.compose.setBackgroundTint(theme.theme)
+                        binding.scrollToTop.setBackgroundTint(theme.theme)
+                    } else {
+                        // Compose FAB, a rounded square in the theme colour
+                        val cornerPx = 16f * density
+                        val composeBackground = GradientDrawable().apply {
+                            setColor(theme.theme)
+                            shape = GradientDrawable.RECTANGLE
+                            cornerRadius = cornerPx
+                        }
+                        val composeMask = GradientDrawable().apply {
+                            shape = GradientDrawable.RECTANGLE
+                            cornerRadius = cornerPx
+                            setColor(Color.WHITE)
+                        }
+                        binding.compose.background = RippleDrawable(
+                            ColorStateList.valueOf(ColorUtils.setAlphaComponent(onTheme, 0x40)),
+                            composeBackground, composeMask
+                        )
+
+                        // Scroll-to-top, a disc in the theme colour
+                        val scrollBackground = GradientDrawable().apply {
+                            setColor(theme.theme)
+                            shape = GradientDrawable.OVAL
+                        }
+                        val scrollMask = GradientDrawable().apply {
+                            shape = GradientDrawable.OVAL
+                            setColor(Color.WHITE)
+                        }
+                        binding.scrollToTop.background = RippleDrawable(
+                            ColorStateList.valueOf(ColorUtils.setAlphaComponent(onTheme, 0x40)),
+                            scrollBackground, scrollMask
+                        )
+                    }
 
                     // Toolbar content: search icon, unread envelope and its count badge all sit on the
                     // themed toolbar, so they take the same color as the status-bar icons above them.
-                    binding.toolbarSearchIcon.setTint(onTheme)
-                    binding.toolbarUnreadIcon.setTint(onTheme)
+                    binding.toolbarSearchIcon.setTint(onToolbar)
+                    binding.toolbarUnreadIcon.setTint(onToolbar)
                     binding.toolbarUnreadCount.setTextColor(onTheme)
                     // The badge is filled with the theme color on a toolbar of that same color, so its
                     // border is the only thing that separates the two: it has to stay legible too.
                     (binding.toolbarUnreadCount.background as? GradientDrawable)?.apply {
                         mutate()
                         setColor(theme.theme)
-                        setStroke((1.5f * density).toInt(), onTheme)
+                        // On glass the colour stands out by itself
+                        setStroke(if (isGlass) 0 else (1.5f * density).toInt(), onTheme)
                     }
 
                     // The search row lies on the toolbar's background, so it reads the same way
-                    binding.searchBack.setTint(onTheme)
-                    binding.searchClear.setTint(onTheme)
-                    binding.toolbarSearch.setTextColor(onTheme)
-                    binding.toolbarSearch.setHintTextColor(ColorUtils.setAlphaComponent(onTheme, 0xB3))
+                    binding.searchBack.setTint(onToolbar)
+                    binding.searchClear.setTint(onToolbar)
+                    binding.toolbarSearch.setTextColor(onToolbar)
+                    binding.toolbarSearch.setHintTextColor(ColorUtils.setAlphaComponent(onToolbar, 0xB3))
                     if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
-                        binding.toolbarSearch.textCursorDrawable?.setTint(onTheme)
+                        binding.toolbarSearch.textCursorDrawable?.setTint(onToolbar)
                     }
 
                     // The drawer arrow / hamburger is drawn by ActionBarDrawerToggle, outside the
                     // toolbar's own icon tinting, so it needs the color applied here as well.
-                    toggle.drawerArrowDrawable.color = onTheme
+                    toggle.drawerArrowDrawable.color = onToolbar
 
                     // Drawer logo tile, in the theme colour like the compose button
                     binding.drawer.drawerLogo.background = GradientDrawable().apply {
@@ -464,13 +573,23 @@ class MainActivity : ThemedActivity(), MainView {
             return
         }
         statusBarHeight = top
-        binding.toolbar.applyInsetTop(top)
-        binding.searchBar.applyInsetTop(top)
+        if (isGlass) {
+            binding.appBarLayout.applyInsetPadding(top = top)
+            statusBarScrim?.setBarHeight(top)
+            leaveRoomForHeader(top)
+        } else {
+            binding.toolbar.applyInsetTop(top)
+            binding.searchBar.applyInsetTop(top)
+        }
         binding.recyclerView.applyInsetPadding(bottom = bottom)
         binding.compose.applyInsetBottomMargin(bottom)
         binding.scrollToTop.applyInsetBottomMargin(bottom)
-        if (::snackbarBinding.isInitialized) snackbarBinding.root.applyInsetPadding(bottom = bottom)
-        if (::syncingBinding.isInitialized) syncingBinding.root.applyInsetPadding(bottom = bottom)
+        listOfNotNull(
+            if (::snackbarBinding.isInitialized) snackbarBinding.root else null,
+            if (::syncingBinding.isInitialized) syncingBinding.root else null
+        ).forEach { banner ->
+            if (isGlass) banner.applyInsetBottomMargin(bottom) else banner.applyInsetPadding(bottom = bottom)
+        }
         updateSystemBarBackdrops()
     }
 
@@ -625,16 +744,22 @@ class MainActivity : ThemedActivity(), MainView {
         // visible area so the banner stays put. Restore the collapsing toolbar once neither applies.
         val bannerShown = state.syncing !is SyncRepository.SyncProgress.Idle ||
             !state.defaultSms || !state.smsPermission || !state.contactPermission || !state.notificationPermission
-        val toolbarParams = binding.toolbarFrame.layoutParams as? AppBarLayout.LayoutParams
-        if (selectedConversations > 0 || bannerShown) {
-            toolbarParams?.scrollFlags = 0
-            binding.appBarLayout.setExpanded(true, false)
+        // A glass header has the content whole under it, banners included.
+        val slide = headerSlide
+        if (slide != null) {
+            slide.pinned = selectedConversations > 0
         } else {
-            toolbarParams?.scrollFlags = AppBarLayout.LayoutParams.SCROLL_FLAG_SCROLL or
-                AppBarLayout.LayoutParams.SCROLL_FLAG_ENTER_ALWAYS or
-                AppBarLayout.LayoutParams.SCROLL_FLAG_SNAP
+            val toolbarParams = binding.toolbarFrame.layoutParams as? AppBarLayout.LayoutParams
+            if (selectedConversations > 0 || bannerShown) {
+                toolbarParams?.scrollFlags = 0
+                binding.appBarLayout.setExpanded(true, false)
+            } else {
+                toolbarParams?.scrollFlags = AppBarLayout.LayoutParams.SCROLL_FLAG_SCROLL or
+                    AppBarLayout.LayoutParams.SCROLL_FLAG_ENTER_ALWAYS or
+                    AppBarLayout.LayoutParams.SCROLL_FLAG_SNAP
+            }
+            binding.toolbarFrame.layoutParams = toolbarParams
         }
-        binding.toolbarFrame.layoutParams = toolbarParams
 
         binding.drawer.inbox.isActivated = state.page is Inbox
         binding.drawer.archived.isActivated = state.page is Archived
@@ -797,7 +922,8 @@ class MainActivity : ThemedActivity(), MainView {
         searchBarShown = show
         val bar = binding.searchBar
         if (show) {
-            // A copy of the toolbar's own background
+            // A copy of the toolbar's own background. Over glass there is none to cover the toolbar
+            // with, which fades away under the row instead.
             bar.background = binding.toolbar.background?.constantState?.newDrawable()?.mutate()
             bar.isVisible = true
         }
@@ -807,7 +933,9 @@ class MainActivity : ThemedActivity(), MainView {
             duration = SEARCH_REVEAL_MILLIS
             interpolator = FastOutSlowInInterpolator()
             addUpdateListener { animator ->
-                bar.clipBounds = Rect(animator.animatedValue as Int, 0, bar.width, bar.height)
+                val left = animator.animatedValue as Int
+                bar.clipBounds = Rect(left, 0, bar.width, bar.height)
+                if (isGlass) binding.toolbar.alpha = left / bar.width.toFloat()
             }
             doOnEnd {
                 bar.clipBounds = null
@@ -961,6 +1089,11 @@ class MainActivity : ThemedActivity(), MainView {
             if (count < 10) Snackbar.LENGTH_LONG else Snackbar.LENGTH_INDEFINITE
         ).let {
             it.setAction(R.string.button_undo) { undo() }
+            glassList?.takeIf { isGlass }?.let { list ->
+                it.view.updateLayoutParams<ViewGroup.MarginLayoutParams> { setGlassBarMargins(this@MainActivity) }
+                it.view.setGlassBackground(list, GlassLook(16.dpToPx(this).toFloat(), GlassLook.COLOURED_ALPHA),
+                    getColorCompat(R.color.snackbarGlass))
+            }
             it.setActionTextColor(Colors.readableOnDark(colors.theme().theme))
             it.show()
         }

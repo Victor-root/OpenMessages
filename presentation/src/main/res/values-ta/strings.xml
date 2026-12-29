@@ -384,6 +384,8 @@
     <string name="settings_hide_country_code_summary">தொலைபேசி எண்களை உள்ளூர் வடிவத்தில் காட்டு, எ.கா. \"+33 6 ...\" என்பதற்குப் பதிலாக \"06 ...\"</string>
     <string name="settings_edge_to_edge_title">விளிம்பு முதல் விளிம்பு வரை</string>
     <string name="settings_edge_to_edge_summary">நிலைப் பட்டி மற்றும் வழிசெலுத்தல் பட்டிக்குப் பின்னாலும் உள்ளடக்கத்தைக் காட்டு</string>
+    <string name="settings_glass_effect_title">கண்ணாடி விளைவு</string>
+    <string name="settings_glass_effect_summary">பட்டிகள், மெனுக்கள், பொத்தான்கள் பின்னுள்ள உள்ளடக்கத்தின் மேல் கண்ணாடி போல</string>
     <string name="settings_system_show_stt_title">பேச்சிலிருந்து உரை பொத்தானைக் காட்டு</string>
     <string name="settings_drawer_swipe_title">மெனுவைத் திறக்க ஸ்வைப் செய்</string>
     <string name="settings_drawer_swipe_summary">உரையாடல் பட்டியலின் இடது விளிம்பிலிருந்து ஸ்வைப் செய்து பக்க மெனுவைத் திற</string>

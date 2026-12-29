@@ -367,6 +367,8 @@
     <string name="settings_hide_country_code_summary">Pokazuj numery w formacie lokalnym, np. „06 ...” zamiast „+33 6 ...”</string>
     <string name="settings_edge_to_edge_title">Od krawędzi do krawędzi</string>
     <string name="settings_edge_to_edge_summary">Wyświetlaj zawartość pod paskiem stanu i paskiem nawigacji</string>
+    <string name="settings_glass_effect_title">Efekt szkła</string>
+    <string name="settings_glass_effect_summary">Paski, menu i przyciski ze szkła nad zawartością za nimi</string>
     <string name="settings_system_show_stt_title">Pokaż przycisk zamiany mowy na tekst</string>
     <string name="settings_drawer_swipe_title">Otwieraj menu przesunięciem</string>
     <string name="settings_drawer_swipe_summary">Otwieraj menu boczne, przesuwając od lewej krawędzi listy rozmów</string>

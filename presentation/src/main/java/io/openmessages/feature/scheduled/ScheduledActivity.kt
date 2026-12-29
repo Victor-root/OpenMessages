@@ -32,6 +32,8 @@ import dagger.android.AndroidInjection
 import io.openmessages.R
 import io.openmessages.common.ViewModelFactory
 import io.openmessages.common.base.ThemedActivity
+import io.openmessages.common.glass.asGlassButton
+import io.openmessages.common.glass.wrapInGlassSource
 import io.openmessages.common.util.extensions.setBackgroundTint
 import io.openmessages.common.util.extensions.setTint
 import io.openmessages.common.util.extensions.themeButtons
@@ -78,6 +80,7 @@ class ScheduledActivity : ThemedActivity(), ScheduledView {
         scheduledMessageAdapter.emptyView = binding.empty
         binding.messages.adapter = scheduledMessageAdapter
 
+        if (isGlass) binding.compose.asGlassButton(binding.list.wrapInGlassSource(), 16)
         theme
             .autoDispose(scope())
             .subscribe { theme ->

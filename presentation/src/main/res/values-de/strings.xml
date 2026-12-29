@@ -314,6 +314,8 @@
     <string name="settings_hide_country_code_summary">Telefonnummern im Titel im lokalen Format anzeigen, z. B. \"06 ...\" statt \"+33 6 ...\"</string>
     <string name="settings_edge_to_edge_title">Randlose Anzeige</string>
     <string name="settings_edge_to_edge_summary">Inhalte hinter Status- und Navigationsleiste anzeigen</string>
+    <string name="settings_glass_effect_title">Glaseffekt</string>
+    <string name="settings_glass_effect_summary">Leisten, Menüs und Schaltflächen aus Glas über dem Inhalt dahinter</string>
     <string name="settings_auto_emoji_title">Automatische Emoji</string>
     <string name="settings_notifications_title">Benachrichtigungen</string>
     <string name="settings_notifications_o_summary">Zum Anpassen antippen</string>

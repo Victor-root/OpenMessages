@@ -326,6 +326,8 @@
     <string name="settings_hide_country_code_summary">Показувати номери в місцевому форматі, наприклад «06 ...» замість «+33 6 ...»</string>
     <string name="settings_edge_to_edge_title">На весь екран</string>
     <string name="settings_edge_to_edge_summary">Показувати вміст під рядком стану та панеллю навігації</string>
+    <string name="settings_glass_effect_title">Ефект скла</string>
+    <string name="settings_glass_effect_summary">Панелі, меню та кнопки як скло поверх вмісту</string>
     <string name="settings_auto_emoji_title">Автоматичні emoji</string>
     <string name="settings_notifications_title">Сповіщення</string>
     <string name="settings_notifications_o_summary">Торкніться, щоб налаштувати</string>

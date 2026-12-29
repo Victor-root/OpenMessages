@@ -384,6 +384,8 @@
     <string name="settings_hide_country_code_summary">فون نمبر مقامی انداز میں دکھائیں، مثلاً \"+33 6 ...\" کے بجائے \"06 ...\"</string>
     <string name="settings_edge_to_edge_title">کنارے سے کنارے تک</string>
     <string name="settings_edge_to_edge_summary">مواد کو اسٹیٹس اور نیویگیشن بارز کے پیچھے دکھائیں</string>
+    <string name="settings_glass_effect_title">شیشے کا اثر</string>
+    <string name="settings_glass_effect_summary">بارز، مینو اور بٹن اپنے پیچھے کے مواد کے اوپر شیشے جیسے</string>
     <string name="settings_system_show_stt_title">بول کر لکھنے کا بٹن دکھائیں</string>
     <string name="settings_drawer_swipe_title">مینو کھولنے کے لیے سوائپ کریں</string>
     <string name="settings_drawer_swipe_summary">گفتگو کی فہرست کے بائیں کنارے سے سوائپ کر کے سائیڈ مینو کھولیں</string>

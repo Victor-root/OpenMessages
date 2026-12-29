@@ -402,6 +402,8 @@
     <string name="settings_hide_country_code_summary">Telefonske številke prikaži v lokalni obliki, npr. \"06 ...\" namesto \"+33 6 ...\"</string>
     <string name="settings_edge_to_edge_title">Od roba do roba</string>
     <string name="settings_edge_to_edge_summary">Prikaži vsebino za vrstico stanja in navigacijsko vrstico</string>
+    <string name="settings_glass_effect_title">Učinek stekla</string>
+    <string name="settings_glass_effect_summary">Vrstice, meniji in gumbi iz stekla nad vsebino za njimi</string>
     <string name="settings_system_show_stt_title">Prikaži gumb za narekovanje</string>
     <string name="settings_drawer_swipe_title">Odpri meni s podrsanjem</string>
     <string name="settings_drawer_swipe_summary">Stranski meni odprite s podrsanjem od levega roba seznama pogovorov</string>

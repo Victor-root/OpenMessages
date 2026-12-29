@@ -131,6 +131,15 @@
                 app:widget="@layout/settings_switch_widget" />
 
             <io.openmessages.common.widget.PreferenceView
+                android:id="@+id/glassEffect"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                app:icon="@drawable/ic_blur_24dp"
+                app:title="@string/settings_glass_effect_title"
+                app:summary="@string/settings_glass_effect_summary"
+                app:widget="@layout/settings_switch_widget" />
+
+            <io.openmessages.common.widget.PreferenceView
                 android:id="@+id/showStt"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"

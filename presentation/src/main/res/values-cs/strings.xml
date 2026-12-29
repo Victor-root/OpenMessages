@@ -326,6 +326,8 @@
     <string name="settings_hide_country_code_summary">Zobrazovat čísla v místním formátu, např. „06 ...“ místo „+33 6 ...“</string>
     <string name="settings_edge_to_edge_title">Od okraje k okraji</string>
     <string name="settings_edge_to_edge_summary">Vykreslovat obsah pod stavovým a navigačním panelem</string>
+    <string name="settings_glass_effect_title">Efekt skla</string>
+    <string name="settings_glass_effect_summary">Panely, nabídky a tlačítka jako sklo nad obsahem za nimi</string>
     <string name="settings_auto_emoji_title">Automatické emoji</string>
     <string name="settings_notifications_title">Upozornění</string>
     <string name="settings_notifications_o_summary">Klepnutím přizpůsobit</string>

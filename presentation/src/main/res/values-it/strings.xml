@@ -326,6 +326,8 @@
     <string name="settings_hide_country_code_summary">Mostra i numeri di telefono nel titolo in formato locale, ad es. \"06 ...\" invece di \"+33 6 ...\"</string>
     <string name="settings_edge_to_edge_title">Schermo intero</string>
     <string name="settings_edge_to_edge_summary">Mostra i contenuti dietro la barra di stato e quella di navigazione</string>
+    <string name="settings_glass_effect_title">Effetto vetro</string>
+    <string name="settings_glass_effect_summary">Barre, menu e pulsanti in vetro sopra il contenuto dietro di essi</string>
     <string name="settings_auto_emoji_title">Emoji automatico</string>
     <string name="settings_notifications_title">Notifiche</string>
     <string name="settings_notifications_o_summary">Seleziona per personalizzare</string>

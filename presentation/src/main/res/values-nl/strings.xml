@@ -326,6 +326,8 @@
     <string name="settings_hide_country_code_summary">Telefoonnummers in titels in lokaal formaat tonen, bijv. \"06 ...\" in plaats van \"+33 6 ...\"</string>
     <string name="settings_edge_to_edge_title">Rand tot rand</string>
     <string name="settings_edge_to_edge_summary">Inhoud achter de status- en navigatiebalk tonen</string>
+    <string name="settings_glass_effect_title">Glaseffect</string>
+    <string name="settings_glass_effect_summary">Balken, menu’s en knoppen van glas boven de inhoud erachter</string>
     <string name="settings_auto_emoji_title">Automatische emoji</string>
     <string name="settings_notifications_title">Notificaties</string>
     <string name="settings_notifications_o_summary">Tikken om aan te passen</string>

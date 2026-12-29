@@ -314,6 +314,8 @@
     <string name="settings_hide_country_code_summary">Telefon numaralarını yerel biçimde göster, ör. \"+33 6 ...\" yerine \"06 ...\"</string>
     <string name="settings_edge_to_edge_title">Kenardan kenara</string>
     <string name="settings_edge_to_edge_summary">İçeriği durum ve gezinme çubuklarının arkasına çiz</string>
+    <string name="settings_glass_effect_title">Cam efekti</string>
+    <string name="settings_glass_effect_summary">Çubuklar, menüler ve düğmeler arkalarındaki içeriğin üzerinde cam gibi görünür</string>
     <string name="settings_auto_emoji_title">Otomatik emoji</string>
     <string name="settings_notifications_title">Bildirimler</string>
     <string name="settings_notifications_o_summary">Özelleştirmek için dokunun</string>

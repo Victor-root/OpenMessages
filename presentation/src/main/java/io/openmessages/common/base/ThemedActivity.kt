@@ -137,7 +137,7 @@ abstract class ThemedActivity : BaseActivity() {
         // back-stacked, alias-launched activity must not be relaunched while the icon may be changing.
         // The 400ms debounce guarantees the theme picker dialog has dismissed before the rebuild.
         val triggers: List<Preference<*>> =
-                listOf<Preference<*>>(prefs.nightMode, prefs.night, prefs.black, prefs.textSize, prefs.systemFont, prefs.edgeToEdge,
+                listOf<Preference<*>>(prefs.nightMode, prefs.night, prefs.black, prefs.textSize, prefs.systemFont, prefs.edgeToEdge, prefs.glassEffect,
                         prefs.hideCountryCode) +
                         recreateOnThemeChangeTriggers()
         Observable.merge(triggers.map { it.asObservable().skip(1) })
@@ -155,7 +155,7 @@ abstract class ThemedActivity : BaseActivity() {
             menu.iterator().forEach { menuItem ->
                 val tint = when (menuItem.itemId) {
                     in getColoredMenuItems() -> theme.theme
-                    else -> colors.contentColorOnTheme(theme.theme)
+                    else -> colors.contentColorOnTheme(barColorOf(theme.theme))
                 }
 
                 menuItem.icon = menuItem.icon?.apply { setTint(tint) }
@@ -167,16 +167,16 @@ abstract class ThemedActivity : BaseActivity() {
             .subscribe { theme ->
                 // Transparent bars behind content (edge-to-edge) or opaque themed bars, plus the
                 // correct light/dark icon contrast for each. See BaseActivity.applySystemBars.
-                applySystemBars(theme.theme)
+                applySystemBars(barColorOf(theme.theme))
 
                 // The toolbar carries the same colour as the status bar above it, so its icons and
                 // title follow the same light/dark rule. Runs before the background is set below so
                 // toolbarContentColor is ready for anything a subclass tints from its own theme
                 // subscription.
-                applyToolbarContentColor(theme.theme)
+                applyToolbarContentColor(barColorOf(theme.theme))
 
-                // The toolbar is the theme colour, flat, as in AukDialer
-                toolbar?.background = ColorDrawable(theme.theme)
+                // The toolbar is the theme colour, flat, as in AukDialer, unless it is glass
+                if (!isGlass) toolbar?.background = ColorDrawable(theme.theme)
 
                 // Keep the recent-apps card header color in sync with the live theme color.
                 // The card would otherwise show whatever color was active when the task was created,

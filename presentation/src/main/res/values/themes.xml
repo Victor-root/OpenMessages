@@ -22,6 +22,9 @@
     <attr name="bubbleColor" format="reference" />
     <!-- The rounded blocks lists are grouped into, set off from the window background -->
     <attr name="cardColor" format="reference" />
+    <!-- The theme of a toolbar, and of a conversation's: dark for one in the theme colour -->
+    <attr name="toolbarOverlay" format="reference" />
+    <attr name="conversationToolbarOverlay" format="reference" />
     <attr name="switchThumbEnabled" format="color" />
     <attr name="switchThumbDisabled" format="color" />
     <attr name="switchTrackEnabled" format="color" />
@@ -60,6 +63,8 @@
         <item name="switchThumbDisabled">@color/switchThumbDisabledLight</item>
         <item name="switchTrackEnabled">@color/switchTrackEnabledLight</item>
         <item name="switchTrackDisabled">@color/switchTrackDisabledLight</item>
+        <item name="toolbarOverlay">@style/ThemeOverlay.AppCompat.Dark.ActionBar</item>
+        <item name="conversationToolbarOverlay">@style/ThemeOverlay.OpenMessages.CompactNavigation</item>
         <item name="windowActionBar">false</item>
     </style>
 
@@ -74,6 +79,7 @@
         <item name="colorPrimary">@color/backgroundLight</item>
         <item name="colorPrimaryDark">@color/backgroundLight</item>
         <item name="selectableItemBackground">@drawable/ripple</item>
+        <item name="toolbarOverlay">@style/ThemeOverlay.AppCompat.Dark.ActionBar</item>
         <item name="windowActionBar">false</item>
     </style>
 
@@ -96,6 +102,33 @@
     <style name="ThemeOverlay.OpenMessages.Lato" parent="">
         <item name="android:fontFamily">@font/lato</item>
         <item name="fontFamily">@font/lato</item>
+    </style>
+
+    <!-- Added to a screen's theme when its header is glass, for its dialogs and menus to be too -->
+    <style name="ThemeOverlay.OpenMessages.Glass" parent="">
+        <item name="alertDialogTheme">@style/AlertDialogTheme.Glass</item>
+        <item name="actionBarPopupTheme">@style/PopupTheme.Glass</item>
+        <item name="android:contextPopupMenuStyle">@style/GlassContextMenu</item>
+        <item name="toolbarOverlay">@style/ThemeOverlay.AppCompat.DayNight.ActionBar</item>
+        <item name="conversationToolbarOverlay">@style/ThemeOverlay.OpenMessages.CompactNavigation.Glass</item>
+    </style>
+
+    <style name="AlertDialogTheme.Glass">
+        <item name="android:windowBackground">@drawable/glass_dialog</item>
+    </style>
+
+    <style name="PopupTheme.Glass" parent="ThemeOverlay.AppCompat.DayNight">
+        <item name="android:textColor">?android:attr/textColorPrimary</item>
+        <item name="actionOverflowMenuStyle">@style/GlassMenu</item>
+        <item name="popupMenuStyle">@style/GlassMenu</item>
+    </style>
+
+    <style name="GlassMenu" parent="Widget.AppCompat.PopupMenu.Overflow">
+        <item name="android:popupBackground">@drawable/glass_menu</item>
+    </style>
+
+    <style name="GlassContextMenu" parent="android:Widget.Material.PopupMenu">
+        <item name="android:popupBackground">@drawable/glass_menu</item>
     </style>
 
     <!-- Buttons in sentence case and bold, as the app's own dialogs and Material 3 -->
@@ -123,9 +156,9 @@
     <style name="PopupTheme.Black" />
 
     <!--
-        Material 3 context for individual Material components (the MaterialSwitch and the scheduled
-        FAB). The app runs on a Theme.AppCompat base, which doesn't define the Material color tokens
-        these components need at construction, so the affected views are wrapped in this via
+        Material 3 context for individual Material components (such as the MaterialSwitch). The app
+        runs on a Theme.AppCompat base, which doesn't define the Material color tokens these
+        components need at construction, so the affected views are wrapped in this via
         android:theme (or a ContextThemeWrapper). DayNight so it follows the app's night mode. The
         visible colors are still applied explicitly in code to track the user's theme color.
     -->

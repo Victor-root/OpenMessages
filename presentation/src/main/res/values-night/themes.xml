@@ -48,6 +48,8 @@
         <item name="switchThumbDisabled">@color/switchThumbDisabledDark</item>
         <item name="switchTrackEnabled">@color/switchTrackEnabledDark</item>
         <item name="switchTrackDisabled">@color/switchTrackDisabledDark</item>
+        <item name="toolbarOverlay">@style/ThemeOverlay.AppCompat.Dark.ActionBar</item>
+        <item name="conversationToolbarOverlay">@style/ThemeOverlay.OpenMessages.CompactNavigation</item>
         <item name="windowActionBar">false</item>
     </style>
 

@@ -150,6 +150,9 @@ class Preferences @Inject constructor(
 
     /** Draw page content behind the transparent status and navigation bars (edge-to-edge). */
     val edgeToEdge = rxPrefs.getBoolean("edgeToEdge", false)
+
+    /** Show headers, floating buttons, the side menu and sheets as glass over the content (Android 12+). */
+    val glassEffect = rxPrefs.getBoolean("glassEffect", false)
     val showStt = rxPrefs.getBoolean("showStt", false)
     val drawerSwipe = rxPrefs.getBoolean("drawerSwipe", false)
     val showSttOffsetX = rxPrefs.getFloat("showSttOffsetX", Float.MIN_VALUE)

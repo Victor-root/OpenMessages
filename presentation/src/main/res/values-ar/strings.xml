@@ -338,6 +338,8 @@
     <string name="settings_hide_country_code_summary">عرض أرقام الهاتف بالصيغة المحلية، مثل \"06 ...\" بدلًا من \"+33 6 ...\"</string>
     <string name="settings_edge_to_edge_title">من الحافة إلى الحافة</string>
     <string name="settings_edge_to_edge_summary">عرض المحتوى خلف شريط الحالة وشريط التنقل</string>
+    <string name="settings_glass_effect_title">تأثير الزجاج</string>
+    <string name="settings_glass_effect_summary">الأشرطة والقوائم والأزرار بمظهر زجاجي فوق المحتوى خلفها</string>
     <string name="settings_auto_emoji_title">إيموجي تلقائية</string>
     <string name="settings_notifications_title">الإشعارات</string>
     <string name="settings_notifications_o_summary">أنقر للتخصيص</string>

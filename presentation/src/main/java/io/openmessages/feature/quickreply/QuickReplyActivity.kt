@@ -57,6 +57,9 @@ class QuickReplyActivity : ThemedActivity(), QuickReplyView {
     // Floating dialog window: keep the platform's default bars, no edge-to-edge.
     override val supportsEdgeToEdge get() = false
 
+    // A small window over another app, whose content it cannot see through
+    override val supportsGlass get() = false
+
     private lateinit var binding: QuickReplyActivityBinding
 
     @Inject lateinit var adapter: MessagesAdapter

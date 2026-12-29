@@ -384,6 +384,8 @@
     <string name="settings_hide_country_code_summary">ফোন নম্বর স্থানীয় ধাঁচে দেখাও, যেমন \"+33 6 ...\" এর বদলে \"06 ...\"</string>
     <string name="settings_edge_to_edge_title">কিনারা থেকে কিনারা</string>
     <string name="settings_edge_to_edge_summary">স্ট্যাটাস ও নেভিগেশন বারের পেছনেও কনটেন্ট দেখাও</string>
+    <string name="settings_glass_effect_title">কাচের প্রভাব</string>
+    <string name="settings_glass_effect_summary">বার, মেনু ও বোতাম পেছনের কনটেন্টের ওপরে কাচের মতো</string>
     <string name="settings_system_show_stt_title">কথা থেকে লেখার বোতাম দেখাও</string>
     <string name="settings_drawer_swipe_title">মেনু খুলতে সোয়াইপ করো</string>
     <string name="settings_drawer_swipe_summary">আলাপের তালিকার বাঁ কিনারা থেকে সোয়াইপ করে পাশের মেনু খোলো</string>

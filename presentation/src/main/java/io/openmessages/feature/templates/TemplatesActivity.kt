@@ -35,6 +35,8 @@ import io.openmessages.R
 import io.openmessages.common.Navigator
 import io.openmessages.common.ViewModelFactory
 import io.openmessages.common.base.ThemedActivity
+import io.openmessages.common.glass.asGlassButton
+import io.openmessages.common.glass.wrapInGlassSource
 import io.openmessages.common.util.extensions.keepAboveKeyboard
 import io.openmessages.common.util.extensions.outlinedFieldBackground
 import io.openmessages.common.util.extensions.setBackgroundTint
@@ -101,6 +103,7 @@ class TemplatesActivity : ThemedActivity(), TemplatesView {
         templatesAdapter.emptyView = binding.empty
         binding.templates.adapter = templatesAdapter
 
+        if (isGlass) binding.add.asGlassButton(binding.list.wrapInGlassSource(), 16)
         theme
             .autoDispose(scope())
             .subscribe { theme ->

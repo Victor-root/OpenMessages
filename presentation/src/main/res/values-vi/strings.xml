@@ -308,6 +308,8 @@
     <string name="settings_hide_country_code_summary">Hiện số điện thoại theo định dạng trong nước, ví dụ \"06 ...\" thay vì \"+33 6 ...\"</string>
     <string name="settings_edge_to_edge_title">Tràn viền</string>
     <string name="settings_edge_to_edge_summary">Hiển thị nội dung phía sau thanh trạng thái và thanh điều hướng</string>
+    <string name="settings_glass_effect_title">Hiệu ứng kính</string>
+    <string name="settings_glass_effect_summary">Các thanh, menu và nút bằng kính, phủ trên nội dung phía sau</string>
     <string name="settings_auto_emoji_title">Emoji tự động</string>
     <string name="settings_notifications_title">Thông báo</string>
     <string name="settings_notifications_o_summary">Chạm để tuỳ chỉnh</string>

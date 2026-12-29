@@ -33,8 +33,11 @@ import android.view.View
 import android.view.ViewGroup
 import android.view.WindowManager
 import android.widget.AbsListView
+import android.widget.LinearLayout
 import android.widget.ScrollView
 import android.widget.TextView
+import androidx.annotation.ChecksSdkIntAtLeast
+import androidx.annotation.RequiresApi
 import androidx.appcompat.app.AppCompatActivity
 import androidx.appcompat.widget.Toolbar
 import androidx.core.graphics.ColorUtils
@@ -47,7 +50,12 @@ import androidx.core.view.marginBottom
 import androidx.core.widget.NestedScrollView
 import androidx.recyclerview.widget.RecyclerView
 import io.openmessages.R
+import io.openmessages.common.glass.GlassScreen
+import io.openmessages.common.glass.GlassSource
+import io.openmessages.common.glass.glassBarLook
+import io.openmessages.common.glass.isGlassPossible
 import io.openmessages.common.util.Colors
+import io.openmessages.common.util.extensions.applyHeaderInset
 import io.openmessages.common.util.extensions.applyInsetBottomMargin
 import io.openmessages.common.util.extensions.applyInsetPadding
 import io.openmessages.common.util.extensions.applyInsetTop
@@ -80,6 +88,26 @@ abstract class BaseActivity : AppCompatActivity() {
     protected open val supportsEdgeToEdge: Boolean get() = true
 
     protected fun isEdgeToEdge(): Boolean = supportsEdgeToEdge && prefs.edgeToEdge.get()
+
+    /** Whether this screen follows the glass effect. Floating windows, with nothing behind them, don't. */
+    protected open val supportsGlass: Boolean get() = true
+
+    /** Whether the header and the floating buttons of this screen are glass over its content */
+    @get:ChecksSdkIntAtLeast(api = Build.VERSION_CODES.S)
+    val isGlass: Boolean by lazy { isGlassPossible && supportsGlass && prefs.glassEffect.get() }
+
+    /** The colour of a glass header */
+    protected open val glassTint: Int get() = resolveThemeColor(R.attr.cardColor)
+
+    /** The whole screen, for what opens over it in a window of its own to be glass, where it is */
+    var glassSource: GlassSource? = null
+        private set
+
+    /** This screen's glass header over its content, on the screens that don't lay their glass out themselves */
+    private var glassScreen: GlassScreen? = null
+
+    /** The colour of the header and the system bars where the theme is [themeColor]: glass wears none of it */
+    protected fun barColorOf(themeColor: Int): Int = if (isGlass) glassBarLook(glassTint) else themeColor
 
     /**
      * Whether, out of edge-to-edge too, the screen lays itself out behind the system bars and paints
@@ -116,10 +144,11 @@ abstract class BaseActivity : AppCompatActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        if (isGlass) theme.applyStyle(R.style.ThemeOverlay_OpenMessages_Glass, true)
         if (isEdgeToEdge() || drawsOwnSystemBars) {
             WindowCompat.setDecorFitsSystemWindows(window, false)
         }
-        applySystemBars(prefs.theme().get())
+        applySystemBars(barColorOf(prefs.theme().get()))
         onNewIntent(intent)
         // Followed while the screen lives, so the setting also covers the screen it is changed on
         screenshotsSetting = prefs.disableScreenshots.asObservable().subscribe(::disableScreenshots)
@@ -244,7 +273,8 @@ abstract class BaseActivity : AppCompatActivity() {
             // its own came out at -1 tall: the nav bar strip was drawn above the screen
             content.foregroundGravity = Gravity.FILL
             content.viewTreeObserver.addOnGlobalLayoutListener {
-                systemBarsBackground.toolbarBottom = toolbar?.takeIf(View::isShown)
+                // A glass header stands clear of the sides, with no colour to carry on to them
+                systemBarsBackground.toolbarBottom = toolbar?.takeIf { !isGlass && it.isShown }
                     ?.let { bar -> bar.bottomIn(content) } ?: 0
             }
         }
@@ -324,15 +354,54 @@ abstract class BaseActivity : AppCompatActivity() {
             !isEdgeToEdge() -> content.applyInsetPadding(sideInsetLeft, top, sideInsetRight, bottom)
             extendsBehindNavigationBar -> {
                 content.applyInsetPadding(left = sideInsetLeft, right = sideInsetRight)
-                toolbar?.applyInsetTop(top)
+                extendBehindStatusBar(top)
                 bottomInset = bottom
                 extendBehindNavigationBar(content)
             }
             else -> {
-                toolbar?.applyInsetTop(top)
+                extendBehindStatusBar(top)
                 content.applyInsetPadding(sideInsetLeft, bottom = bottom, right = sideInsetRight)
             }
         }
+    }
+
+    private fun extendBehindStatusBar(top: Int) {
+        val glass = glassScreen
+        if (glass != null) glass.setTopInset(top) else toolbar?.applyInsetTop(top)
+    }
+
+    /**
+     * Leaves room at the top of what scrolls in [view] for the glass header it runs on behind, if
+     * there is one. For views that come after the header, like a controller's.
+     */
+    fun extendBehindHeader(view: View) {
+        glassScreen?.let { glass -> extendBehindHeader(view, glass.headerHeight) }
+    }
+
+    private fun extendBehindHeader(view: View, headerHeight: Int) {
+        when {
+            view is RecyclerView || view is ScrollView || view is NestedScrollView ->
+                view.applyHeaderInset(headerHeight)
+            // Only the first of a column is at the top
+            view is LinearLayout && view.orientation == LinearLayout.VERTICAL ->
+                view.children.firstOrNull()?.let { child -> extendBehindHeader(child, headerHeight) }
+            view is ViewGroup -> view.children.forEach { child -> extendBehindHeader(child, headerHeight) }
+        }
+    }
+
+    /** Told the room a glass header takes at the top of the screen, for what has to keep clear of it */
+    protected open fun onHeaderHeight(height: Int) {
+        findViewById<View>(android.R.id.content)?.let { content -> extendBehindHeader(content, height) }
+    }
+
+    /**
+     * Lays this screen's [content] out for glass, giving the view to show in its place: its header
+     * floats over it. The screens with a layout of their own do it their own way.
+     */
+    @RequiresApi(Build.VERSION_CODES.S)
+    protected open fun layOutGlass(content: ViewGroup): View {
+        val toolbar = content.findViewById<Toolbar>(R.id.toolbar) ?: return content
+        return GlassScreen(content, toolbar, glassTint, ::onHeaderHeight).also { glassScreen = it }
     }
 
     /**
@@ -386,7 +455,11 @@ abstract class BaseActivity : AppCompatActivity() {
     }
 
     override fun setContentView(view: View?) {
-        super.setContentView(view)
+        super.setContentView(when {
+            isGlass && view is ViewGroup -> GlassSource(layOutGlass(view)).also { glassSource = it }
+            else -> view
+        })
+        glassScreen?.setTopInset(0)
         onContentSet()
     }
 

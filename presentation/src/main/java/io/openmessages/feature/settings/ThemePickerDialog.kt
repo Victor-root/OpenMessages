@@ -79,6 +79,9 @@ class ThemePickerDialog : DialogFragment() {
 
     private var originalBarColor: Int = DEFAULT_COLOR
     private var originalToolbarBackground: Drawable? = null
+
+    /** A glass header wears none of the colour, so there is nothing to preview it on */
+    private val isOnGlass get() = (activity as? BaseActivity)?.isGlass == true
     private var colorSaved = false
 
     private var hsvDisposable: Disposable? = null
@@ -245,7 +248,7 @@ class ThemePickerDialog : DialogFragment() {
         originalToolbarBackground = activity?.findViewById<Toolbar>(R.id.toolbar)?.background
         previewColor(selectedColor)
         updateButtonColors(selectedColor)
-        applyRoundedDialogBackground()
+        if (!isOnGlass) applyRoundedDialogBackground()
     }
 
     /** Gives the dialog window rounded corners for a more modern look. */
@@ -263,7 +266,7 @@ class ThemePickerDialog : DialogFragment() {
         super.onDismiss(dialog)
         // If the user cancelled, revert the live header/bar preview to what it was.
         // If a color was saved, the host activity's own theme subscription takes over.
-        if (!colorSaved) {
+        if (!colorSaved && !isOnGlass) {
             (activity as? BaseActivity)?.applySystemBars(originalBarColor)
             activity?.findViewById<Toolbar>(R.id.toolbar)?.background = originalToolbarBackground
         }
@@ -353,6 +356,7 @@ class ThemePickerDialog : DialogFragment() {
 
     /** Live-preview the chosen color in the status bar, navigation bar and toolbar header. */
     private fun previewColor(color: Int) {
+        if (isOnGlass) return
         (activity as? BaseActivity)?.applySystemBars(color)
         activity?.findViewById<Toolbar>(R.id.toolbar)?.background = ColorDrawable(color)
     }

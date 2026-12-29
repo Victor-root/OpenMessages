@@ -372,6 +372,8 @@
     <string name="settings_hide_country_code_summary">電話番号のタイトルを国内形式で表示します (例: 「+81 90 ...」ではなく「090 ...」)</string>
     <string name="settings_edge_to_edge_title">エッジツーエッジ</string>
     <string name="settings_edge_to_edge_summary">ステータスバーとナビゲーションバーの裏側にもコンテンツを表示します</string>
+    <string name="settings_glass_effect_title">ガラス効果</string>
+    <string name="settings_glass_effect_summary">バー、メニュー、ボタンを、背後の内容が透けるガラス調で表示します</string>
     <string name="settings_system_show_stt_title">音声入力ボタンを表示</string>
     <string name="settings_drawer_swipe_title">スワイプでメニューを開く</string>
     <string name="settings_drawer_swipe_summary">会話リストの左端からスワイプしてサイドメニューを開きます</string>

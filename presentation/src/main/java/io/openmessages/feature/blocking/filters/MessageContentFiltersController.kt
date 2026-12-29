@@ -27,6 +27,8 @@ import autodispose2.autoDispose
 import com.jakewharton.rxbinding4.view.clicks
 import io.openmessages.R
 import io.openmessages.common.base.BaseController
+import io.openmessages.common.glass.asGlassButton
+import io.openmessages.common.glass.wrapInGlassSource
 import io.openmessages.common.util.Colors
 import io.openmessages.common.util.extensions.keepAboveKeyboard
 import io.openmessages.common.util.extensions.outlinedFieldBackground
@@ -69,6 +71,7 @@ class MessageContentFiltersController : BaseController<MessageContentFiltersCont
 
     override fun onViewCreated() {
         super.onViewCreated()
+        if (themedActivity?.isGlass == true) binding.add.asGlassButton(binding.filters.wrapInGlassSource(), 28)
         binding.add.setBackgroundTint(colors.theme().theme)
         binding.add.setTint(colors.theme().textPrimary)
         adapter.emptyView = binding.empty

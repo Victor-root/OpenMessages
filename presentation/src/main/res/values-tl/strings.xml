@@ -384,6 +384,8 @@
     <string name="settings_hide_country_code_summary">Ipakita ang mga numero ng telepono sa lokal na format, hal. \"06 ...\" sa halip na \"+33 6 ...\"</string>
     <string name="settings_edge_to_edge_title">Hanggang gilid</string>
     <string name="settings_edge_to_edge_summary">Ipakita ang content sa likod ng status bar at navigation bar</string>
+    <string name="settings_glass_effect_title">Epektong salamin</string>
+    <string name="settings_glass_effect_summary">Mga bar, menu at button na parang salamin sa ibabaw ng content sa likod</string>
     <string name="settings_system_show_stt_title">Ipakita ang speech-to-text button</string>
     <string name="settings_drawer_swipe_title">Mag-swipe para buksan ang menu</string>
     <string name="settings_drawer_swipe_summary">Buksan ang side menu sa pag-swipe mula sa kaliwang gilid ng listahan ng mga usapan</string>

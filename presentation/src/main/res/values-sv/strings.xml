@@ -362,6 +362,8 @@
     <string name="settings_hide_country_code_summary">Visa telefonnummer i lokalt format, t.ex. \"06 ...\" i stället för \"+33 6 ...\"</string>
     <string name="settings_edge_to_edge_title">Kant till kant</string>
     <string name="settings_edge_to_edge_summary">Rita innehållet bakom status- och navigeringsfälten</string>
+    <string name="settings_glass_effect_title">Glaseffekt</string>
+    <string name="settings_glass_effect_summary">Fält, menyer och knappar i glas ovanpå innehållet bakom</string>
     <string name="settings_system_show_stt_title">Visa knappen för tal till text</string>
     <string name="settings_drawer_swipe_title">Svep för att öppna menyn</string>
     <string name="settings_drawer_swipe_summary">Öppna sidomenyn genom att svepa från vänsterkanten av konversationslistan</string>

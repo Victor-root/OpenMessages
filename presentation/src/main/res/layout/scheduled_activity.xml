@@ -57,6 +57,7 @@
         android:layout_height="match_parent">
 
         <androidx.core.widget.NestedScrollView
+            android:id="@+id/list"
             android:layout_width="match_parent"
             android:layout_height="match_parent"
             app:layout_behavior="@string/appbar_scrolling_view_behavior">
@@ -140,16 +141,18 @@
 
         </androidx.core.widget.NestedScrollView>
 
-        <com.google.android.material.floatingactionbutton.FloatingActionButton
+        <ImageView
             android:id="@+id/compose"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
+            android:layout_width="56dp"
+            android:layout_height="56dp"
             android:layout_gravity="bottom|end"
             android:layout_margin="16dp"
+            android:background="@drawable/rounded_rect_16dp_ripple"
             android:contentDescription="@string/scheduled_compose_cd"
+            android:elevation="6dp"
+            android:padding="16dp"
             android:src="@drawable/ic_schedule_send_black_24dp"
-            android:theme="@style/Theme.OpenMessages.Material3Context"
-            android:tint="@color/white"
+            app:tint="@color/white"
             android:visibility="visible"
             tools:backgroundTint="@color/tools_theme" />
 

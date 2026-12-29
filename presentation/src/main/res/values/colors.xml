@@ -26,6 +26,8 @@
 
     <color name="toolbarLight">#F1F3FE</color>
     <color name="toolbarDark">#1d262b</color>
+    <!-- The undo bar where it is glass, dark on every theme as the Material one -->
+    <color name="snackbarGlass">#323232</color>
     <color name="toolbarTranslucent">#88000000</color>
 
     <color name="backgroundLight">#F1F3FE</color>

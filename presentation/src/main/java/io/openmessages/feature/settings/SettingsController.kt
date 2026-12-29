@@ -39,6 +39,7 @@ import io.openmessages.common.MenuItem
 import io.openmessages.common.ScreenChangeHandler
 import io.openmessages.common.MenuDialog
 import io.openmessages.common.base.BaseController
+import io.openmessages.common.glass.isGlassPossible
 import io.openmessages.common.util.Colors
 import io.openmessages.common.util.extensions.animateLayoutChanges
 import io.openmessages.common.util.extensions.setBackgroundTint
@@ -231,6 +232,8 @@ class SettingsController : BaseController<SettingsControllerBinding, SettingsVie
         binding.hideCountryCode.checkbox?.setChecked(state.hideCountryCodeEnabled, animate)
 
         binding.edgeToEdge.checkbox?.setChecked(state.edgeToEdgeEnabled, animate)
+        binding.glassEffect.setVisible(isGlassPossible)
+        binding.glassEffect.checkbox?.setChecked(state.glassEffectEnabled, animate)
 
         binding.showStt.checkbox?.setChecked(state.showStt, animate)
         binding.drawerSwipe.checkbox?.setChecked(state.drawerSwipe, animate)

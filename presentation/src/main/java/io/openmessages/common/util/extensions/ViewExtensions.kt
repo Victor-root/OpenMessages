@@ -34,6 +34,7 @@ import android.widget.EditText
 import android.widget.ImageView
 import android.widget.ProgressBar
 import android.widget.TextView
+import androidx.core.view.doOnNextLayout
 import androidx.recyclerview.widget.RecyclerView
 import androidx.viewpager.widget.ViewPager
 import io.openmessages.R
@@ -119,6 +120,21 @@ fun View.applyInsetTop(top: Int) {
         params.height = baseHeight + top
         layoutParams = params
     }
+}
+
+/**
+ * Leaves [inset] more at the top of a scrolling view for a header its content runs on behind, on top
+ * of its own padding and of what [applyInsetPadding] adds.
+ */
+fun ViewGroup.applyHeaderInset(inset: Int) {
+    val added = inset - (getTag(R.id.headerInset) as? Int ?: 0)
+    if (added == 0) return
+    setTag(R.id.headerInset, inset)
+    (getTag(R.id.insetBasePadding) as? Rect)?.let { base -> base.top += added }
+    // A list keeps its first row where it was as its padding changes, under the header that grew
+    if (this is RecyclerView && isLaidOut && !canScrollVertically(-1)) doOnNextLayout { post { scrollBy(0, -added) } }
+    clipToPadding = false
+    setPadding(top = paddingTop + added)
 }
 
 /** Adds [extra] to the view's *original* bottom margin (captured once) for window-inset handling. */

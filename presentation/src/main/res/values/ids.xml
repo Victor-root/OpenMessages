@@ -5,6 +5,8 @@
     <item name="insetBasePadding" type="id" />
     <item name="insetBaseMargin" type="id" />
     <item name="insetBaseHeight" type="id" />
+    <!-- What View.applyHeaderInset has added to a view's top padding -->
+    <item name="headerInset" type="id" />
     <!-- Marks a view BaseActivity.extendBehindNavigationBar has laid out around the navigation bar -->
     <item name="navigationBarInset" type="id" />
     <!-- Whether a button at the end of the compose bar is shown or on its way to be, see swapShown -->

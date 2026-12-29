@@ -375,6 +375,8 @@
     <string name="settings_hide_country_code_summary">以本地格式顯示電話號碼標題，例如「9123 4567」而非「+852 9123 4567」</string>
     <string name="settings_edge_to_edge_title">全螢幕延伸顯示</string>
     <string name="settings_edge_to_edge_summary">在狀態列和導覽列後方顯示內容</string>
+    <string name="settings_glass_effect_title">玻璃效果</string>
+    <string name="settings_glass_effect_summary">列、選單和按鈕呈玻璃質感，透出其後的內容</string>
     <string name="settings_system_show_stt_title">顯示語音輸入按鈕</string>
     <string name="settings_drawer_swipe_title">滑動開啟選單</string>
     <string name="settings_drawer_swipe_summary">從對話清單的左側邊緣滑動以開啟側邊選單</string>

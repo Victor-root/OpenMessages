@@ -372,6 +372,8 @@
     <string name="settings_hide_country_code_summary">Показване на номерата в местен формат, напр. „06 ...“ вместо „+33 6 ...“</string>
     <string name="settings_edge_to_edge_title">От край до край</string>
     <string name="settings_edge_to_edge_summary">Съдържанието се показва под лентата на състоянието и навигационната лента</string>
+    <string name="settings_glass_effect_title">Стъклен ефект</string>
+    <string name="settings_glass_effect_summary">Лентите, менютата и бутоните са като стъкло над съдържанието зад тях</string>
     <string name="settings_system_show_stt_title">Бутон за превръщане на реч в текст</string>
     <string name="settings_drawer_swipe_title">Отваряне на менюто с плъзгане</string>
     <string name="settings_drawer_swipe_summary">Отваряне на страничното меню с плъзгане от левия край на списъка с разговори</string>

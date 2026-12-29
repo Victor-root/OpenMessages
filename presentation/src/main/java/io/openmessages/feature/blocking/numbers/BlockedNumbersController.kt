@@ -25,6 +25,8 @@ import android.view.ViewGroup
 import com.jakewharton.rxbinding4.view.clicks
 import io.openmessages.R
 import io.openmessages.common.base.BaseController
+import io.openmessages.common.glass.asGlassButton
+import io.openmessages.common.glass.wrapInGlassSource
 import io.openmessages.common.util.Colors
 import io.openmessages.common.util.extensions.setBackgroundTint
 import io.openmessages.common.util.extensions.setTint
@@ -66,6 +68,7 @@ class BlockedNumbersController : BaseController<BlockedNumbersControllerBinding,
 
     override fun onViewCreated() {
         super.onViewCreated()
+        if (themedActivity?.isGlass == true) binding.add.asGlassButton(binding.numbers.wrapInGlassSource(), 28)
         binding.add.setBackgroundTint(colors.theme().theme)
         binding.add.setTint(colors.theme().textPrimary)
         adapter.emptyView = binding.empty

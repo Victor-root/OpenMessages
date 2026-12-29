@@ -384,6 +384,8 @@
     <string name="settings_hide_country_code_summary">फोन नम्बरहरू स्थानीय ढाँचामा देखाउनुहोस्, जस्तै \"+33 6 ...\" को सट्टा \"06 ...\"</string>
     <string name="settings_edge_to_edge_title">किनारादेखि किनारासम्म</string>
     <string name="settings_edge_to_edge_summary">स्थिति र नेभिगेसन बारपछाडि पनि सामग्री देखाउनुहोस्</string>
+    <string name="settings_glass_effect_title">काँचको प्रभाव</string>
+    <string name="settings_glass_effect_summary">बार, मेनु र बटनहरू पछाडिको सामग्रीमाथि काँचजस्तै</string>
     <string name="settings_system_show_stt_title">बोलेर लेख्ने बटन देखाउनुहोस्</string>
     <string name="settings_drawer_swipe_title">मेनु खोल्न स्वाइप गर्नुहोस्</string>
     <string name="settings_drawer_swipe_summary">कुराकानी सूचीको बायाँ किनाराबाट स्वाइप गरेर छेउको मेनु खोल्नुहोस्</string>

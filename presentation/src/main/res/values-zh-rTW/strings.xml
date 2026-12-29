@@ -308,6 +308,8 @@
     <string name="settings_hide_country_code_summary">以本地格式顯示電話號碼標題，例如「0912 ...」而非「+886 912 ...」</string>
     <string name="settings_edge_to_edge_title">全螢幕延伸顯示</string>
     <string name="settings_edge_to_edge_summary">在狀態列和導覽列後方顯示內容</string>
+    <string name="settings_glass_effect_title">玻璃效果</string>
+    <string name="settings_glass_effect_summary">列、選單和按鈕呈玻璃質感，透出其後的內容</string>
     <string name="settings_auto_emoji_title">自動表情符號</string>
     <string name="settings_notifications_title">通知</string>
     <string name="settings_notifications_o_summary">輕觸以自訂</string>

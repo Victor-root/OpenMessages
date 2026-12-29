@@ -143,6 +143,9 @@ class SettingsPresenter @Inject constructor(
         disposables += prefs.edgeToEdge.asObservable()
             .subscribe { enabled -> newState { copy(edgeToEdgeEnabled = enabled) } }
 
+        disposables += prefs.glassEffect.asObservable()
+            .subscribe { enabled -> newState { copy(glassEffectEnabled = enabled) } }
+
         disposables += prefs.showStt.asObservable()
             .subscribe { enabled -> newState { copy(showStt = enabled) } }
 
@@ -250,6 +253,7 @@ class SettingsPresenter @Inject constructor(
                         R.id.hideCountryCode -> prefs.hideCountryCode.set(!prefs.hideCountryCode.get())
 
                         R.id.edgeToEdge -> prefs.edgeToEdge.set(!prefs.edgeToEdge.get())
+                        R.id.glassEffect -> prefs.glassEffect.set(!prefs.glassEffect.get())
 
                         R.id.drawerSwipe -> prefs.drawerSwipe.set(!prefs.drawerSwipe.get())
 

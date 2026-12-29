@@ -365,6 +365,8 @@
     <string name="settings_hide_country_code_summary">ناونیشانی ژمارە تەلەفۆنەکان بە شێوازی ناوخۆیی پیشان بدە، بۆ نموونە \"06 ...\" لە جیاتی \"+33 6 ...\"</string>
     <string name="settings_edge_to_edge_title">لێوار بۆ لێوار</string>
     <string name="settings_edge_to_edge_summary">ناوەڕۆک لە پشت شریتی دۆخ و ڕێنیشاندەر بکێشە</string>
+    <string name="settings_glass_effect_title">کاریگەری شووشە</string>
+    <string name="settings_glass_effect_summary">شریت و پێڕست و دوگمەکان وەک شووشە لەسەر ناوەڕۆکی پشتیان</string>
     <string name="settings_system_show_stt_title">پیشاندانی دوگمەی قسە بۆ دەق</string>
     <string name="settings_drawer_swipe_title">ڕاکێشان بۆ کردنەوەی لیست</string>
     <string name="settings_drawer_swipe_summary">لیستی لاتەنیشت بکەرەوە بە ڕاکێشان لە لێواری چەپی لیستی گفتوگۆکان</string>

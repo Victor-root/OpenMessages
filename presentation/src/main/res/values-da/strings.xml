@@ -384,6 +384,8 @@
     <string name="settings_hide_country_code_summary">Vis telefonnumre i lokalt format, f.eks. \"06 ...\" i stedet for \"+33 6 ...\"</string>
     <string name="settings_edge_to_edge_title">Kant til kant</string>
     <string name="settings_edge_to_edge_summary">Tegn indholdet bag status- og navigationslinjerne</string>
+    <string name="settings_glass_effect_title">Glaseffekt</string>
+    <string name="settings_glass_effect_summary">Linjer, menuer og knapper i glas oven på indholdet bagved</string>
     <string name="settings_system_show_stt_title">Vis knappen til tale-til-tekst</string>
     <string name="settings_drawer_swipe_title">Stryg for at åbne menuen</string>
     <string name="settings_drawer_swipe_summary">Åbn sidemenuen ved at stryge fra venstre kant af samtalelisten</string>

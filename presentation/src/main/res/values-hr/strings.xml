@@ -393,6 +393,8 @@
     <string name="settings_hide_country_code_summary">Prikaži brojeve telefona u lokalnom obliku, npr. \"06 ...\" umjesto \"+33 6 ...\"</string>
     <string name="settings_edge_to_edge_title">Od ruba do ruba</string>
     <string name="settings_edge_to_edge_summary">Prikaži sadržaj iza trake stanja i navigacijske trake</string>
+    <string name="settings_glass_effect_title">Efekt stakla</string>
+    <string name="settings_glass_effect_summary">Trake, izbornici i gumbi od stakla iznad sadržaja iza njih</string>
     <string name="settings_system_show_stt_title">Prikaži gumb za diktiranje</string>
     <string name="settings_drawer_swipe_title">Povlačenje za otvaranje izbornika</string>
     <string name="settings_drawer_swipe_summary">Otvorite bočni izbornik povlačenjem s lijevog ruba popisa razgovora</string>

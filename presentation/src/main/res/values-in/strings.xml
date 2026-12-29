@@ -375,6 +375,8 @@
     <string name="settings_hide_country_code_summary">Tampilkan nomor telepon dalam format lokal, misalnya \"06 ...\" bukan \"+33 6 ...\"</string>
     <string name="settings_edge_to_edge_title">Layar penuh tepi ke tepi</string>
     <string name="settings_edge_to_edge_summary">Tampilkan konten di balik bilah status dan bilah navigasi</string>
+    <string name="settings_glass_effect_title">Efek kaca</string>
+    <string name="settings_glass_effect_summary">Bilah, menu, dan tombol bergaya kaca di atas konten di belakangnya</string>
     <string name="settings_system_show_stt_title">Tampilkan tombol ucapan ke teks</string>
     <string name="settings_drawer_swipe_title">Geser untuk membuka menu</string>
     <string name="settings_drawer_swipe_summary">Buka menu samping dengan menggeser dari tepi kiri daftar percakapan</string>

@@ -314,6 +314,8 @@
     <string name="settings_hide_country_code_summary">Telefonszámok megjelenítése helyi formátumban, pl. \"06 ...\" a \"+33 6 ...\" helyett</string>
     <string name="settings_edge_to_edge_title">Széltől szélig</string>
     <string name="settings_edge_to_edge_summary">Tartalom megjelenítése az állapot- és navigációs sáv mögött</string>
+    <string name="settings_glass_effect_title">Üveghatás</string>
+    <string name="settings_glass_effect_summary">Sávok, menük és gombok üvegként a mögöttük lévő tartalom felett</string>
     <string name="settings_auto_emoji_title">Automatikus emodzsi</string>
     <string name="settings_notifications_title">Értesítések</string>
     <string name="settings_notifications_o_summary">Koppintson a testreszabáshoz</string>
