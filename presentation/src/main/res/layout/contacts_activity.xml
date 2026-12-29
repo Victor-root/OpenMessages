@@ -82,9 +82,10 @@
         app:layout_constrainedHeight="true"
         app:layout_constraintTop_toTopOf="parent">
 
+        <!-- As high as the toolbar itself, whose height a glass header leaves to its content -->
         <FrameLayout
             android:layout_width="match_parent"
-            android:layout_height="match_parent"
+            android:layout_height="56dp"
             android:animateLayoutChanges="true">
 
             <!-- Laid on the toolbar's own colour, as the inbox search is; coloured in code -->
