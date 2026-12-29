@@ -86,6 +86,7 @@ import io.openmessages.common.glass.setGlassBackground
 import io.openmessages.common.glass.setGlassBarMargins
 import io.openmessages.common.glass.wrapInGlassSource
 import io.openmessages.common.journal.Journal
+import io.openmessages.common.journal.People
 import io.openmessages.common.util.ClipboardUtils
 import io.openmessages.common.util.Colors
 import io.openmessages.common.util.DialogHost
@@ -136,6 +137,7 @@ class MainActivity : ThemedActivity(), MainView {
     @Inject lateinit var blockingDialog: BlockingDialog
     @Inject lateinit var disposables: CompositeDisposable
     @Inject lateinit var navigator: Navigator
+    @Inject lateinit var people: People
     @Inject lateinit var conversationsAdapter: ConversationsAdapter
     @Inject lateinit var searchAdapter: SearchAdapter
     @Inject lateinit var itemTouchCallback: ConversationItemTouchCallback
@@ -436,6 +438,7 @@ class MainActivity : ThemedActivity(), MainView {
         // Don't allow clicks to pass through the drawer layout
         binding.drawer.root.clicks().autoDispose(scope()).subscribe()
         binding.drawer.journal.isVisible = BuildConfig.DEBUG
+        listOf(binding.testBadge, binding.drawer.testBadge).forEach { badge -> badge.root.isVisible = BuildConfig.TRIAL }
 
         // Apply the theme color to all dynamic UI elements
         headerTheme
@@ -1072,7 +1075,7 @@ class MainActivity : ThemedActivity(), MainView {
     }
 
     override fun copyJournal() {
-        Single.fromCallable { Journal.forPaste(applicationContext) }
+        Single.fromCallable { Journal.forPaste(applicationContext, people.names()) }
             .subscribeOn(Schedulers.io())
             .observeOn(AndroidSchedulers.mainThread())
             .autoDispose(scope())

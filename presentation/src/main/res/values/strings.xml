@@ -20,6 +20,7 @@
 
     <string name="app_name" translatable="false">Open Messages</string>
     <string name="launcher_name" translatable="false">Messages</string>
+    <string name="test_badge" translatable="false">TEST</string>
     <string name="app_tagline">Simple, open-source messaging</string>
 
     <string name="shortcut_compose_long_label">New conversation</string>

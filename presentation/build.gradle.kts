@@ -44,6 +44,9 @@ android {
         // Update versionName for each release; versionCode follows the build time on its own
         versionCode = providers.of(MinutesSince2024::class) {}.get()
         versionName = "2.0.0"
+        manifestPlaceholders["label"] = "@string/launcher_name"
+        // Whether this is the test build, which says so in the app
+        buildConfigField("boolean", "TRIAL", "false")
     }
 
     signingConfigs {
@@ -89,6 +92,15 @@ android {
             initWith(getByName("release"))
             versionNameSuffix = "-debug"
             buildConfigField("boolean", "DEBUG", "true")
+        }
+        // The debug build under another name, to hand to testers: it installs next to the real app
+        create("trial") {
+            initWith(getByName("debug"))
+            applicationIdSuffix = ".test"
+            versionNameSuffix = "-test"
+            manifestPlaceholders["label"] = "Messages Test"
+            buildConfigField("boolean", "TRIAL", "true")
+            matchingFallbacks += "debug"
         }
     }
 

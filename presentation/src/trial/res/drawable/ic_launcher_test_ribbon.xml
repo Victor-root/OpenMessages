@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  ~ Copyright (C) 2026 OpenMessages contributors
+  ~
+  ~ This file is part of Open Messages.
+  ~
+  ~ Open Messages is free software: you can redistribute it and/or modify
+  ~ it under the terms of the GNU General Public License as published by
+  ~ the Free Software Foundation, either version 3 of the License, or
+  ~ (at your option) any later version.
+  ~
+  ~ Open Messages is distributed in the hope that it will be useful,
+  ~ but WITHOUT ANY WARRANTY; without even the implied warranty of
+  ~ MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+  ~ GNU General Public License for more details.
+  ~
+  ~ You should have received a copy of the GNU General Public License
+  ~ along with Open Messages.  If not, see <http://www.gnu.org/licenses/>.
+  -->
+<!-- The word TEST across the top left corner, where a round mask still shows enough of it -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+
+    <path
+        android:fillColor="#FF8C00"
+        android:pathData="M0,62 L62,0 L78,0 L0,78 Z" />
+    <path
+        android:fillColor="#FFB74D"
+        android:pathData="M0,62 L62,0 L63.2,0 L0,63.2 Z" />
+    <path
+        android:fillColor="#E65100"
+        android:pathData="M0,76.8 L76.8,0 L78,0 L0,78 Z" />
+
+    <group
+        android:pivotX="35"
+        android:pivotY="35"
+        android:rotation="-45">
+        <path
+            android:fillColor="#FFFFFF"
+            android:pathData="M19.9,30.5 H26.9 V32.7 H24.5 V39.5 H22.3 V32.7 H19.9 Z
+                M28.5,30.5 H33.9 V32.7 H30.7 V33.9 H33.4 V36.1 H30.7 V37.3 H33.9 V39.5 H28.5 Z
+                M35.5,30.5 H41.5 V32.7 H37.7 V33.9 H41.5 V39.5 H35.5 V37.3 H39.3 V36.1 H35.5 Z
+                M43.1,30.5 H50.1 V32.7 H47.7 V39.5 H45.5 V32.7 H43.1 Z" />
+    </group>
+</vector>

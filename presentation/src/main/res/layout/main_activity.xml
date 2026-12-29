@@ -72,6 +72,10 @@
                             android:textSize="22sp"
                             android:textStyle="bold" />
 
+                        <include
+                            android:id="@+id/testBadge"
+                            layout="@layout/test_badge" />
+
                     </LinearLayout>
 
                     <ImageView
