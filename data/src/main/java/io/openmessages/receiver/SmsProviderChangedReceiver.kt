@@ -44,13 +44,13 @@ class SmsProviderChangedReceiver : BroadcastReceiver() {
     override fun onReceive(context: Context, intent: Intent) {
         AndroidInjection.inject(this, context)
 
-        // Sync the message to our database
-        val pendingResult = goAsync()
         val uri = intent.data ?: run {
             note { "change in the system's messages ignored: it names none" }
             return
         }
         note { "another app changed ${uri.authority}/${uri.lastPathSegment?.toLongOrNull()}" }
+        // Sync the message to our database
+        val pendingResult = goAsync()
         syncMessage.execute(SyncMessage.Params(uri)) {
             pendingResult.finish()
         }
