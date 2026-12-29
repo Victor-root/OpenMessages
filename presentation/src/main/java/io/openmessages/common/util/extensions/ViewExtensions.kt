@@ -104,6 +104,12 @@ fun View.applyInsetPadding(left: Int = 0, top: Int = 0, right: Int = 0, bottom: 
     setPadding(base.left + left, base.top + top, base.right + right, base.bottom + bottom)
 }
 
+/** Pads the view's sides by [side], as its original padding from then on: a later inset pass keeps it */
+fun View.setSidePadding(side: Int) {
+    (getTag(R.id.insetBasePadding) as? Rect)?.let { base -> base.left = side; base.right = side }
+    setPadding(left = side, right = side)
+}
+
 /**
  * Extends a fixed-height bar (e.g. a Toolbar) upward behind the status bar: grows its height by [top]
  * and pads the top by [top], so its background fills the status-bar area while its content stays in

@@ -52,7 +52,6 @@ import androidx.core.view.doOnPreDraw
 import androidx.core.view.isInvisible
 import androidx.core.view.isVisible
 import androidx.core.view.updateLayoutParams
-import androidx.core.view.updatePaddingRelative
 import androidx.drawerlayout.widget.DrawerLayout
 import androidx.interpolator.view.animation.FastOutSlowInInterpolator
 import androidx.lifecycle.Lifecycle
@@ -103,6 +102,7 @@ import io.openmessages.common.util.extensions.makeToast
 import io.openmessages.common.util.extensions.resolveThemeColor
 import io.openmessages.common.util.extensions.scrapViews
 import io.openmessages.common.util.extensions.setBackgroundTint
+import io.openmessages.common.util.extensions.setSidePadding
 import io.openmessages.common.util.extensions.setTint
 import io.openmessages.common.util.extensions.setVisible
 import io.openmessages.common.util.extensions.showKeyboard
@@ -737,7 +737,7 @@ class MainActivity : ThemedActivity(), MainView {
         // The conversations run edge to edge, as Google Messages lists them; search results keep
         // the gutter their blocks sit in
         val gutter = if (binding.recyclerView.adapter === conversationsAdapter) 0 else LIST_GUTTER_DP.dpToPx(this)
-        binding.recyclerView.updatePaddingRelative(start = gutter, end = gutter)
+        binding.recyclerView.setSidePadding(gutter)
 
         // Pin the toolbar during multi-selection, and while a bottom banner (the default-SMS /
         // permission hint or the syncing bar) is shown. Those banners are anchored to the bottom of
