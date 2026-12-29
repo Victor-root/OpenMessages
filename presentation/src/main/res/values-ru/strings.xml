@@ -150,6 +150,7 @@
     <string name="compose_details_type">Тип: %s</string>
     <string name="compose_details_from">От: %s</string>
     <string name="compose_details_to">Кому: %s</string>
+    <string name="compose_details_sim">SIM: %1$d (%2$s)</string>
     <string name="compose_details_subject">Тема: %s</string>
     <string name="compose_details_priority">Приоритет: %s</string>
     <string name="compose_details_size">Размер: %s</string>
@@ -347,6 +348,10 @@
     <string name="settings_quick_reply_summary">Всплывающее окно для новых сообщений</string>
     <string name="settings_quick_reply_tap_dismiss_title">Нажмите, чтобы отклонить</string>
     <string name="settings_quick_reply_tap_dismiss_summary">Нажмите за пределами всплывающего окна, чтобы закрыть его</string>
+    <string name="settings_sending_sim_title">SIM-карта для отправки</string>
+    <string name="settings_sending_sim_phone">SIM-карта телефона по умолчанию</string>
+    <string name="settings_sending_sim_last">SIM-карта последнего сообщения</string>
+    <string name="settings_sending_sim_slot">SIM %1$d (%2$s)</string>
     <string name="settings_delayed_title">Задержка перед отправкой</string>
     <string name="settings_swipe_actions">Действия жестами</string>
     <string name="settings_swipe_actions_summary">Настройка действий жестами для бесед</string>

@@ -198,6 +198,7 @@
     <string name="compose_details_type">Tip: %s</string>
     <string name="compose_details_from">De la: %s</string>
     <string name="compose_details_to">Către: %s</string>
+    <string name="compose_details_sim">SIM: %1$d (%2$s)</string>
     <string name="compose_details_subject">Subiect: %s</string>
     <string name="compose_details_priority">Prioritate: %s</string>
     <string name="compose_details_size">Dimensiune: %s</string>
@@ -425,6 +426,10 @@
     <string name="settings_quick_reply_summary">Popup pentru mesaje noi</string>
     <string name="settings_quick_reply_tap_dismiss_title">Atinge pentru a respinge</string>
     <string name="settings_quick_reply_tap_dismiss_summary">Atinge în afara ferestrei pop-up pentru a o închide</string>
+    <string name="settings_sending_sim_title">SIM pentru trimitere</string>
+    <string name="settings_sending_sim_phone">SIM-ul implicit al telefonului</string>
+    <string name="settings_sending_sim_last">SIM-ul ultimului mesaj</string>
+    <string name="settings_sending_sim_slot">SIM %1$d (%2$s)</string>
     <string name="settings_delayed_title">Trimitere întârziată</string>
     <string name="settings_swipe_actions">Acțiuni la glisare</string>
     <string name="settings_swipe_actions_summary">Configurează acțiunile de glisare pentru conversații</string>

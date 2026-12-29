@@ -212,6 +212,9 @@ abstract class ConversationDao {
     @Query("UPDATE conversation SET sendAsGroup = :sendAsGroup WHERE id = :id")
     abstract fun setSendAsGroup(id: Long, sendAsGroup: Boolean)
 
+    @Query("UPDATE conversation SET subId = :subId WHERE id = :id")
+    abstract fun setSubscription(id: Long, subId: Int?)
+
     @Query("UPDATE conversation SET draft = :draft, draftDate = :draftDate WHERE id = :id")
     abstract fun setDraft(id: Long, draft: String, draftDate: Long)
 
@@ -298,7 +301,7 @@ abstract class ConversationDao {
     protected abstract fun getHiddenIds(ids: List<Long>): List<Long>
 
     /** Leaves nothing of these conversations but who they are with, and that they are hidden or blocked */
-    @Query("UPDATE conversation SET name = '', draft = '', pinned = 0, archived = 0 WHERE id IN (:ids)")
+    @Query("UPDATE conversation SET name = '', draft = '', pinned = 0, archived = 0, subId = NULL WHERE id IN (:ids)")
     protected abstract fun resetConversationRows(ids: List<Long>)
 
     @Query("SELECT id FROM message WHERE threadId IN (:threadIds)")

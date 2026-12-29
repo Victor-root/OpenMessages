@@ -144,6 +144,7 @@
     <string name="compose_details_type">टाइप %s</string>
     <string name="compose_details_from">से: %s</string>
     <string name="compose_details_to">को: %s</string>
+    <string name="compose_details_sim">SIM: %1$d (%2$s)</string>
     <string name="compose_details_subject">विषय: %s</string>
     <string name="compose_details_priority">महत्व: %s</string>
     <string name="compose_details_size">आकार: %s</string>
@@ -335,6 +336,10 @@
     <string name="settings_quick_reply_summary">नए संदेशों के लिए पॉपअप</string>
     <string name="settings_quick_reply_tap_dismiss_title">खारिज करने के लिए टैप करें</string>
     <string name="settings_quick_reply_tap_dismiss_summary">पॉपअप को बंद करने के लिए उसके बाहर टैप करें</string>
+    <string name="settings_sending_sim_title">भेजने के लिए सिम</string>
+    <string name="settings_sending_sim_phone">फ़ोन का डिफ़ॉल्ट सिम</string>
+    <string name="settings_sending_sim_last">पिछले संदेश का सिम</string>
+    <string name="settings_sending_sim_slot">SIM %1$d (%2$s)</string>
     <string name="settings_delayed_title">विलंबित भेजें</string>
     <string name="settings_swipe_actions">स्वाइप क्रिया</string>
     <string name="settings_swipe_actions_summary">बातचीत के लिए स्वाइप कार्रवाइयां कॉन्फ़िगर करें</string>

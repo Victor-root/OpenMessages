@@ -46,6 +46,9 @@ data class Conversation(
     var name: String = "", // custom title
 
     var sendAsGroup: Boolean = true,
+
+    /** The SIM picked for it by hand, or null for the one from the settings */
+    var subId: Int? = null,
 ) {
 
     @Ignore var recipients: List<Recipient> = emptyList()

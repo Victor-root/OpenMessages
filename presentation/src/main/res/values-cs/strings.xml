@@ -150,6 +150,7 @@
     <string name="compose_details_type">Typ: %s</string>
     <string name="compose_details_from">Od: %s</string>
     <string name="compose_details_to">Pro: %s</string>
+    <string name="compose_details_sim">SIM: %1$d (%2$s)</string>
     <string name="compose_details_subject">Předmět: %s</string>
     <string name="compose_details_priority">Priorita: %s</string>
     <string name="compose_details_size">Velikost: %s</string>
@@ -347,6 +348,10 @@
     <string name="settings_quick_reply_summary">Vyskakovací okno pro nové zprávy</string>
     <string name="settings_quick_reply_tap_dismiss_title">Klepnutím zavřít</string>
     <string name="settings_quick_reply_tap_dismiss_summary">Pro ukončení klepněte kamkoli mimo okno zprávy</string>
+    <string name="settings_sending_sim_title">SIM pro odesílání</string>
+    <string name="settings_sending_sim_phone">Výchozí SIM telefonu</string>
+    <string name="settings_sending_sim_last">SIM poslední zprávy</string>
+    <string name="settings_sending_sim_slot">SIM %1$d (%2$s)</string>
     <string name="settings_delayed_title">Zpožděné odeslání</string>
     <string name="settings_swipe_actions">Akce přejetí</string>
     <string name="settings_swipe_actions_summary">Nastavení akcí pro přejetí v konverzacích</string>

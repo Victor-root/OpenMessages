@@ -155,6 +155,7 @@
     <string name="compose_details_type">Tipo: %s</string>
     <string name="compose_details_from">Da: %s</string>
     <string name="compose_details_to">A: %s</string>
+    <string name="compose_details_sim">SIM: %1$d (%2$s)</string>
     <string name="compose_details_subject">Oggetto: %s</string>
     <string name="compose_details_priority">Priorità: %s</string>
     <string name="compose_details_size">Dimensione: %s</string>
@@ -347,6 +348,10 @@
     <string name="settings_quick_reply_summary">Popup per i nuovi messaggi</string>
     <string name="settings_quick_reply_tap_dismiss_title">Tocca per archiviare</string>
     <string name="settings_quick_reply_tap_dismiss_summary">Tocca al di fuori del popup per chiuderlo</string>
+    <string name="settings_sending_sim_title">SIM per l’invio</string>
+    <string name="settings_sending_sim_phone">SIM predefinita del telefono</string>
+    <string name="settings_sending_sim_last">SIM dell’ultimo messaggio</string>
+    <string name="settings_sending_sim_slot">SIM %1$d (%2$s)</string>
     <string name="settings_delayed_title">Invio posticipato</string>
     <string name="settings_swipe_actions">Azioni di scorrimento</string>
     <string name="settings_swipe_actions_summary">Configura le azioni di scorrimento per le conversazioni</string>

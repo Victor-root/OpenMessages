@@ -145,6 +145,7 @@
     <string name="compose_details_type">Escribe: %s</string>
     <string name="compose_details_from">De: %s</string>
     <string name="compose_details_to">Para: %s</string>
+    <string name="compose_details_sim">SIM: %1$d (%2$s)</string>
     <string name="compose_details_subject">Asunto: %s</string>
     <string name="compose_details_priority">Prioridad: %s</string>
     <string name="compose_details_size">Tamaño: %s</string>
@@ -337,6 +338,10 @@
     <string name="settings_quick_reply_summary">Ventana emergente para los nuevos mensajes</string>
     <string name="settings_quick_reply_tap_dismiss_title">Tocar para descartar</string>
     <string name="settings_quick_reply_tap_dismiss_summary">Toque fuera de la ventana emergente para cerrarla</string>
+    <string name="settings_sending_sim_title">SIM para enviar</string>
+    <string name="settings_sending_sim_phone">SIM predeterminada del teléfono</string>
+    <string name="settings_sending_sim_last">SIM del último mensaje</string>
+    <string name="settings_sending_sim_slot">SIM %1$d (%2$s)</string>
     <string name="settings_delayed_title">Retraso en el envío</string>
     <string name="settings_swipe_actions">Acciones al deslizar</string>
     <string name="settings_swipe_actions_summary">Configurar acciones de deslizamiento para conversaciones</string>

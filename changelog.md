@@ -11,6 +11,7 @@ A major update: this is a rewrite of the app's foundations more than a redesign.
 - **Contacts grouped by initial**, with a letter rail to jump through them.
 - **Voice recorder as a bottom sheet**, any file attachable, and videos shrunk to fit an MMS.
 - **Hidden conversations:** out of every list, the search, the widget, the shortcuts and the recent apps, without notifications, or with a bare "New message" if you prefer. A long press on the title of the inbox opens them, behind the phone's own lock. Android Auto, which reads SMS by itself, still shows them.
+- **Two SIM cards:** messages go out on the phone's default SIM, or on the one chosen in the settings. The SIM picked in a conversation is kept for it, and the details of a message name the one it used.
 - **Glass effect**, an option in the appearance settings, off by default: headers, message bar, side menu, dialogs and buttons float over the content like frosted glass, neutral or tinted with the theme color. Android 12 and later.
 - **A limit on automatic backups:** only the latest are kept, five by default. Those made by hand are never deleted.
 - **An undo bar after blocking** a conversation from the list.
@@ -37,6 +38,7 @@ A major update: this is a rewrite of the app's foundations more than a redesign.
 - **A message the carrier could not deliver** showed as delivered: it now says so.
 - **The automatic clean-up emptied the app's cache,** and automatic deletion and backups stopped after settings were restored.
 - **Restoring a backup,** on another phone as well, brings back every message, picture and conversation setting without duplicates, tells what could not be restored, and takes half the time.
+- **A message could leave on another SIM** than the one picked when the network changed while it was written, or when a scheduled one was edited.
 - **Scheduled pictures** could be erased before they were sent, or reach only the first of several people.
 - **Turning the phone** lost selections, the place in a conversation, the text being typed in a dialog and a voice recording, and the app's icon closed the conversation that was open.
 - **A conversation emptied of its messages** became a second one, without its name or colour, when written in again.

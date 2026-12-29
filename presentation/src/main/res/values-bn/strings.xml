@@ -192,6 +192,7 @@
     <string name="compose_details_type">ধরন: %s</string>
     <string name="compose_details_from">থেকে: %s</string>
     <string name="compose_details_to">কাছে: %s</string>
+    <string name="compose_details_sim">SIM: %1$d (%2$s)</string>
     <string name="compose_details_subject">বিষয়: %s</string>
     <string name="compose_details_priority">অগ্রাধিকার: %s</string>
     <string name="compose_details_size">আকার: %s</string>
@@ -416,6 +417,10 @@
     <string name="settings_quick_reply_summary">নতুন বার্তার জন্য পপ-আপ</string>
     <string name="settings_quick_reply_tap_dismiss_title">সরিয়ে দিতে ট্যাপ করুন</string>
     <string name="settings_quick_reply_tap_dismiss_summary">এটি বন্ধ করার জন্য পপআপের বাইরে ট্যাপ করুন</string>
+    <string name="settings_sending_sim_title">পাঠানোর সিম</string>
+    <string name="settings_sending_sim_phone">ফোনের ডিফল্ট সিম</string>
+    <string name="settings_sending_sim_last">শেষ বার্তার সিম</string>
+    <string name="settings_sending_sim_slot">SIM %1$d (%2$s)</string>
     <string name="settings_delayed_title">বিলম্বে পাঠাও</string>
     <string name="settings_swipe_actions">সোয়াইপের জন্য অ্যাকশনগুলি</string>
     <string name="settings_swipe_actions_summary">আলাপের জন্য সোয়াইপ সংকেতগুলো পরিবর্তন করো</string>

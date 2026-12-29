@@ -43,7 +43,7 @@ import io.openmessages.model.ScheduledMessage
 import io.openmessages.model.SyncLog
 
 @Database(
-    version = 5,
+    version = 6,
     autoMigrations = [
         // Contacts' companies
         AutoMigration(from = 1, to = 2),
@@ -52,7 +52,9 @@ import io.openmessages.model.SyncLog
         // The "suspected spam" label and the senders approved despite it
         AutoMigration(from = 3, to = 4, spec = AppDatabase.WithoutSpamLabel::class),
         // Hidden conversations
-        AutoMigration(from = 4, to = 5)
+        AutoMigration(from = 4, to = 5),
+        // The SIM picked for a conversation
+        AutoMigration(from = 5, to = 6)
     ],
     entities = [
         Conversation::class,

@@ -144,6 +144,7 @@
     <string name="compose_details_type">Tip: %s</string>
     <string name="compose_details_from">Gönderen: %s</string>
     <string name="compose_details_to">Alıcı: %s</string>
+    <string name="compose_details_sim">SIM: %1$d (%2$s)</string>
     <string name="compose_details_subject">Konu: %s</string>
     <string name="compose_details_priority">Öncelik: %s</string>
     <string name="compose_details_size">Boyut: %s</string>
@@ -335,6 +336,10 @@
     <string name="settings_quick_reply_summary">Yeni iletiler için açılan menü</string>
     <string name="settings_quick_reply_tap_dismiss_title">Kapatmak için dokunun</string>
     <string name="settings_quick_reply_tap_dismiss_summary">Açılır pencereyi kapatmak için pencere dışındaki herhangi bir yere dokunun</string>
+    <string name="settings_sending_sim_title">Göndermek için SIM</string>
+    <string name="settings_sending_sim_phone">Telefonun varsayılan SIM’i</string>
+    <string name="settings_sending_sim_last">Son mesajın SIM’i</string>
+    <string name="settings_sending_sim_slot">SIM %1$d (%2$s)</string>
     <string name="settings_delayed_title">Gecikmeli gönderme</string>
     <string name="settings_swipe_actions">Kaydırma eylemleri</string>
     <string name="settings_swipe_actions_summary">Konuşmalar için kaydırma eylemlerini yapılandırma</string>

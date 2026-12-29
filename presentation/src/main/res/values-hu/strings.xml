@@ -144,6 +144,7 @@
     <string name="compose_details_type">Típus: %s</string>
     <string name="compose_details_from">Feladó: %s</string>
     <string name="compose_details_to">Címzett: %s</string>
+    <string name="compose_details_sim">SIM: %1$d (%2$s)</string>
     <string name="compose_details_subject">Tárgy: %s</string>
     <string name="compose_details_priority">Prioritás: %s</string>
     <string name="compose_details_size">Méret: %s</string>
@@ -335,6 +336,10 @@
     <string name="settings_quick_reply_summary">Felugró ablak az új üzenetekhez</string>
     <string name="settings_quick_reply_tap_dismiss_title">Koppintson az eltüntetéshez</string>
     <string name="settings_quick_reply_tap_dismiss_summary">Koppintson a felugró ablakon kívülre a bezáráshoz</string>
+    <string name="settings_sending_sim_title">SIM a küldéshez</string>
+    <string name="settings_sending_sim_phone">A telefon alapértelmezett SIM-je</string>
+    <string name="settings_sending_sim_last">Az utolsó üzenet SIM-je</string>
+    <string name="settings_sending_sim_slot">SIM %1$d (%2$s)</string>
     <string name="settings_delayed_title">Késleltetett küldés</string>
     <string name="settings_swipe_actions">Elhúzásos funkciók</string>
     <string name="settings_swipe_actions_summary">A beszélgetésekhez tartozó elhúzások beállítása</string>

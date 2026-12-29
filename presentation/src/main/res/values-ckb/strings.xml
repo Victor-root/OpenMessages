@@ -175,6 +175,7 @@
     <string name="compose_details_type">جۆر: %s</string>
     <string name="compose_details_from">لە: %s</string>
     <string name="compose_details_to">بۆ: %s</string>
+    <string name="compose_details_sim">SIM: %1$d (%2$s)</string>
     <string name="compose_details_subject">بابەت: %s</string>
     <string name="compose_details_priority">پێشینە: %s</string>
     <string name="compose_details_size">قەبارە: %s</string>
@@ -397,6 +398,10 @@
     <string name="settings_quick_reply_summary">پەنجەرەی بچووک بۆ نامە نوێیەکان</string>
     <string name="settings_quick_reply_tap_dismiss_title">لێدان بۆ لابردن</string>
     <string name="settings_quick_reply_tap_dismiss_summary">لە دەرەوەی پەنجەرەکە بدە بۆ داخستنی</string>
+    <string name="settings_sending_sim_title">SIM بۆ ناردن</string>
+    <string name="settings_sending_sim_phone">SIMی بنەڕەتیی تەلەفۆن</string>
+    <string name="settings_sending_sim_last">SIMی دوایین نامە</string>
+    <string name="settings_sending_sim_slot">SIM %1$d (%2$s)</string>
     <string name="settings_delayed_title">ناردنی دواخراو</string>
     <string name="settings_swipe_actions">کردارەکانی ڕاکێشان</string>
     <string-array name="settings_swipe_actions">

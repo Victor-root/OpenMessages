@@ -144,6 +144,7 @@
     <string name="compose_details_type">Type: %s</string>
     <string name="compose_details_from">Fra: %s</string>
     <string name="compose_details_to">Til: %s</string>
+    <string name="compose_details_sim">SIM: %1$d (%2$s)</string>
     <string name="compose_details_subject">Emne: %s</string>
     <string name="compose_details_priority">Prioritet: %s</string>
     <string name="compose_details_size">Størrelse: %s</string>
@@ -335,6 +336,10 @@
     <string name="settings_quick_reply_summary">Sprettopp-vindu ved nye meldinger</string>
     <string name="settings_quick_reply_tap_dismiss_title">Trykk for å forkaste</string>
     <string name="settings_quick_reply_tap_dismiss_summary">Trykk hvor som helst utenfor sprettopp-vinduet for å lukke det</string>
+    <string name="settings_sending_sim_title">SIM for sending</string>
+    <string name="settings_sending_sim_phone">Telefonens standard-SIM</string>
+    <string name="settings_sending_sim_last">SIM for den siste meldingen</string>
+    <string name="settings_sending_sim_slot">SIM %1$d (%2$s)</string>
     <string name="settings_delayed_title">Forsinket sending</string>
     <string name="settings_swipe_actions">Sveipe-handlinger</string>
     <string name="settings_swipe_actions_summary">Still inn sveipe-handlinger for samtaler</string>

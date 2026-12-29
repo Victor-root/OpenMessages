@@ -177,6 +177,7 @@
     <string name="compose_details_type">Typ: %s</string>
     <string name="compose_details_from">Od: %s</string>
     <string name="compose_details_to">Do: %s</string>
+    <string name="compose_details_sim">SIM: %1$d (%2$s)</string>
     <string name="compose_details_subject">Temat: %s</string>
     <string name="compose_details_priority">Priorytet: %s</string>
     <string name="compose_details_size">Rozmiar: %s</string>
@@ -399,6 +400,10 @@
     <string name="settings_quick_reply_summary">Powiadomienia o nowych wiadomościach</string>
     <string name="settings_quick_reply_tap_dismiss_title">Dotknij, aby odrzucić</string>
     <string name="settings_quick_reply_tap_dismiss_summary">Dotknij gdziekolwiek poza okienkiem, aby zamknąć</string>
+    <string name="settings_sending_sim_title">Karta SIM do wysyłania</string>
+    <string name="settings_sending_sim_phone">Domyślna karta SIM telefonu</string>
+    <string name="settings_sending_sim_last">Karta SIM ostatniej wiadomości</string>
+    <string name="settings_sending_sim_slot">SIM %1$d (%2$s)</string>
     <string name="settings_delayed_title">Opóźnione wysyłanie</string>
     <string name="settings_swipe_actions">Akcje po przeciągnięciu</string>
     <string name="settings_swipe_actions_summary">Ustaw akcje dla rozmów po przeciągnięciu</string>

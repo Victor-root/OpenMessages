@@ -183,6 +183,7 @@
     <string name="compose_details_type">タイプ: %s</string>
     <string name="compose_details_from">差出人: %s</string>
     <string name="compose_details_to">宛先:%s</string>
+    <string name="compose_details_sim">SIM: %1$d (%2$s)</string>
     <string name="compose_details_subject">件名: %s</string>
     <string name="compose_details_priority">優先度: %s</string>
     <string name="compose_details_size">サイズ: %s</string>
@@ -404,6 +405,10 @@
     <string name="settings_quick_reply_summary">新しいメッセージをポップアップ</string>
     <string name="settings_quick_reply_tap_dismiss_title">タップして閉じる</string>
     <string name="settings_quick_reply_tap_dismiss_summary">ポップアップの外側をタップすると閉じます</string>
+    <string name="settings_sending_sim_title">送信に使う SIM</string>
+    <string name="settings_sending_sim_phone">端末のデフォルトの SIM</string>
+    <string name="settings_sending_sim_last">最後のメッセージの SIM</string>
+    <string name="settings_sending_sim_slot">SIM %1$d (%2$s)</string>
     <string name="settings_delayed_title">遅延送信</string>
     <string name="settings_swipe_actions">スワイプアクション</string>
     <string name="settings_swipe_actions_summary">会話のスワイプアクションを設定</string>

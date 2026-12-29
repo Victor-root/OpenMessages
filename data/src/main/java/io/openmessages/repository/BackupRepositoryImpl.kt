@@ -30,6 +30,7 @@ import android.os.Environment
 import android.os.SystemClock
 import android.provider.DocumentsContract
 import android.provider.MediaStore
+import android.provider.Settings
 import android.provider.Telephony
 import androidx.annotation.RequiresApi
 import androidx.core.content.contentValuesOf
@@ -40,6 +41,8 @@ import com.google.android.mms.pdu_alt.PduPersister
 import com.squareup.moshi.JsonAdapter
 import com.squareup.moshi.Moshi
 import io.openmessages.common.util.extensions.now
+import io.openmessages.compat.SendingSim
+import io.openmessages.compat.SubscriptionManagerCompat
 import io.openmessages.compat.TelephonyCompat
 import io.openmessages.database.AppDatabase
 import io.openmessages.database.ConversationWithRelations
@@ -91,7 +94,9 @@ class BackupRepositoryImpl @Inject constructor(
     private val conversationRepo: ConversationRepository,
     private val scheduledMessageRepo: ScheduledMessageRepository,
     private val addScheduledMessage: AddScheduledMessage,
-    private val phoneNumberUtils: PhoneNumberUtils
+    private val phoneNumberUtils: PhoneNumberUtils,
+    private val sendingSim: SendingSim,
+    private val subscriptionManager: SubscriptionManagerCompat
 ) : BackupRepository {
 
     companion object {
@@ -243,6 +248,8 @@ class BackupRepositoryImpl @Inject constructor(
      */
     data class BackupManifest(
         val version: Int = 0,
+        /** The phone it was made on, whose SIMs its ids name; null in one made before it was told */
+        val phone: String? = null,
         val createdAt: Long = 0,
         val app: String = "",
         val files: Map<String, String> = emptyMap(),
@@ -283,7 +290,8 @@ class BackupRepositoryImpl @Inject constructor(
         val settings: SettingsBackup? = null,
         /** The colours chosen for its recipients, by address */
         val colors: Map<String, Int>? = null,
-        val hidden: Boolean = false
+        val hidden: Boolean = false,
+        val subId: Int? = null
     )
 
     /** Pending scheduled messages. Only future-dated ones are restored, then re-armed with an alarm. */
@@ -480,14 +488,14 @@ class BackupRepositoryImpl @Inject constructor(
                                     .toMap()
                             val isAsNew = !conversation.archived && !conversation.pinned && !conversation.blocked &&
                                     !conversation.hidden && conversation.name.isBlank() &&
-                                    settings.isEmpty() && colors.isEmpty()
+                                    conversation.subId == null && settings.isEmpty() && colors.isEmpty()
                             if (addresses.isEmpty() || isAsNew) null
                             else ConversationBackup(addresses, conversation.archived, conversation.pinned,
                                     conversation.blocked, conversation.name, conversation.blockingClient,
                                     conversation.blockReason,
                                     settings.takeIf { it.isNotEmpty() }?.let(::toSettingsBackup),
                                     colors.takeIf { it.isNotEmpty() },
-                                    conversation.hidden)
+                                    conversation.hidden, conversation.subId)
                         }
                 val bytes = moshi.adapter(ConversationsBackup::class.java).indent("\t")
                         .toJson(ConversationsBackup(conversations)).toByteArray()
@@ -526,6 +534,7 @@ class BackupRepositoryImpl @Inject constructor(
 
             val manifest = BackupManifest(
                     version = BACKUP_FORMAT_VERSION,
+                    phone = phoneId(),
                     createdAt = createdAt,
                     app = "OpenMessages",
                     files = payloads.entries.associate { (category, payload) -> category.name to payload.first },
@@ -1041,6 +1050,8 @@ class BackupRepositoryImpl @Inject constructor(
             return
         }
 
+        val simIds = simIdsKept(manifest)
+
         // Each category is restored inside its own guard so a failure in one never cascades into the
         // others (the conversation overlay and scheduled messages come last and would otherwise be
         // skipped whenever anything before them threw).
@@ -1062,7 +1073,7 @@ class BackupRepositoryImpl @Inject constructor(
             if (fileName == null) note { "restore MESSAGES skipped: this backup has none" }
             if (fileName != null) {
                 val restored = try {
-                    restoreMessages(backupDir, fileName)
+                    restoreMessages(backupDir, fileName, simIds)
                 } catch (e: Exception) {
                     Timber.w(e)
                     outcome // a thrown failure still shouldn't abort the later categories
@@ -1080,11 +1091,15 @@ class BackupRepositoryImpl @Inject constructor(
         // Conversation overlay after the sync has completed: it matches by address against the now-synced
         // conversations, so archived / pinned / blocked / named threads are re-applied.
         if (BackupCategory.CONVERSATIONS in categories) {
-            restoreCategory(BackupCategory.CONVERSATIONS, manifest) { fileName -> restoreConversations(backupDir, fileName) }
+            restoreCategory(BackupCategory.CONVERSATIONS, manifest) { fileName ->
+                restoreConversations(backupDir, fileName, simIds)
+            }
         }
 
         if (BackupCategory.SCHEDULED in categories) {
-            restoreCategory(BackupCategory.SCHEDULED, manifest) { fileName -> restoreScheduled(backupDir, fileName) }
+            restoreCategory(BackupCategory.SCHEDULED, manifest) { fileName ->
+                restoreScheduled(backupDir, fileName, simIds)
+            }
         }
 
         note { "restore done in ${SystemClock.elapsedRealtime() - startedAt} ms" }
@@ -1092,6 +1107,26 @@ class BackupRepositoryImpl @Inject constructor(
         restoreProgress.onNext(outcome)
         Timer().schedule(1000) { restoreProgress.onNext(BackupRepository.Progress.Idle()) }
     }
+
+    /** This phone, as Android names it to this app alone */
+    @SuppressLint("HardwareIds")
+    private fun phoneId(): String? =
+        Settings.Secure.getString(context.contentResolver, Settings.Secure.ANDROID_ID)
+
+    /**
+     * Which SIM ids of a backup still name the same SIM. Each phone numbers its own, so those of
+     * another phone would fall on the wrong one here.
+     */
+    private fun simIdsKept(manifest: BackupManifest): (Int) -> Boolean = when (manifest.phone) {
+        null -> subscriptionManager.activeSubscriptionInfoList.map { sim -> sim.subscriptionId }::contains
+        phoneId() -> { _ -> true }
+        else -> { _ -> false }
+    }.also { note { "restore: from this phone=${manifest.phone == phoneId()}, told=${manifest.phone != null}" } }
+
+    private fun Backup.withSimIds(kept: (Int) -> Boolean) = copy(
+        messages = messages.map { message -> if (kept(message.subId)) message else message.copy(subId = -1) },
+        mms = mms.map { message -> if (kept(message.subId)) message else message.copy(subId = -1) }
+    )
 
     /**
      * Runs one category's restore in isolation: resolves its file from the manifest, logs when it is
@@ -1164,7 +1199,7 @@ class BackupRepositoryImpl @Inject constructor(
      * each backed-up conversation to an existing one by recipient address. Conversations not present on
      * this device are skipped.
      */
-    private fun restoreConversations(dir: DocumentFile, fileName: String) {
+    private fun restoreConversations(dir: DocumentFile, fileName: String, simIds: (Int) -> Boolean) {
         val backup = readJson(dir, fileName, moshi.adapter(ConversationsBackup::class.java)) ?: run {
             note { "conversations not restored: their file can't be read" }
             return
@@ -1182,6 +1217,7 @@ class BackupRepositoryImpl @Inject constructor(
             if (conversation.blocked) {
                 conversationRepo.markBlocked(listOf(threadId), conversation.blockingClient ?: 0, conversation.blockReason)
             }
+            conversation.subId?.takeIf(simIds)?.let { subId -> conversationRepo.setSubscription(threadId, subId) }
             if (conversation.name.isNotBlank()) {
                 conversationRepo.setConversationName(threadId, conversation.name).blockingAwait()
             }
@@ -1205,7 +1241,7 @@ class BackupRepositoryImpl @Inject constructor(
      * would otherwise fire immediately). Each is saved with its attachments and its alarm re-armed so
      * it sends at its time; the conversation link is re-resolved by recipient address.
      */
-    private fun restoreScheduled(dir: DocumentFile, fileName: String) {
+    private fun restoreScheduled(dir: DocumentFile, fileName: String, simIds: (Int) -> Boolean) {
         val backup = readJson(dir, fileName, moshi.adapter(ScheduledBackup::class.java)) ?: run {
             note { "scheduled messages not restored: their file can't be read" }
             return
@@ -1230,15 +1266,16 @@ class BackupRepositoryImpl @Inject constructor(
                 }
                 .also { new -> note { "scheduled messages to restore, those already there left out: ${new.size}" } }
                 .forEach { message ->
-                    val conversationId = conversationRepo.getConversation(message.recipients)?.id ?: 0
+                    val conversation = conversationRepo.getConversation(message.recipients)
+                    val subId = message.subId.takeIf(simIds) ?: sendingSim.of(conversation)?.subscriptionId ?: -1
                     val files = message.attachmentFiles.orEmpty().mapIndexedNotNull { index, attachment ->
                         readScheduledAttachment(attachmentsDir, attachment, File(restoreTempScheduledDir, "$index"))
                     }
                     addScheduledMessage.buildObservable(AddScheduledMessage.Params(
-                            message.date, message.subId, message.recipients, message.sendAsGroup, message.body,
+                            message.date, subId, message.recipients, message.sendAsGroup, message.body,
                             // A backup that holds no copy only names files of the install it was made on
                             files.ifEmpty { message.attachments.map(Uri::parse).filter { it.resourceExists(context) } },
-                            conversationId))
+                            conversation?.id ?: 0))
                             .ignoreElements()
                             .blockingAwait()
                     restoreTempScheduledDir.deleteRecursively()
@@ -1334,8 +1371,12 @@ class BackupRepositoryImpl @Inject constructor(
      * Restores SMS and MMS messages into the system provider, then triggers a sync. Returns null if
      * the user cancelled part-way through (so the caller can leave the progress at Idle).
      */
-    private fun restoreMessages(tree: DocumentFile, fileName: String): BackupRepository.Progress.Finished? {
-        val backup = readJson(tree, fileName, moshi.adapter(Backup::class.java))
+    private fun restoreMessages(
+        tree: DocumentFile,
+        fileName: String,
+        simIds: (Int) -> Boolean
+    ): BackupRepository.Progress.Finished? {
+        val backup = readJson(tree, fileName, moshi.adapter(Backup::class.java))?.withSimIds(simIds)
                 ?: run {
                     note { "messages not restored: their file can't be read" }
                     return BackupRepository.Progress.Finished()

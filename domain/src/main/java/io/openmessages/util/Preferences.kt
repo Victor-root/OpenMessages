@@ -93,6 +93,10 @@ class Preferences @Inject constructor(
         const val SEND_SOUND_DESCENDING = 3
         const val SEND_SOUND_TRIAD = 4
 
+        // For sendingSim, any other value being the slot of a SIM
+        const val SENDING_SIM_PHONE = -2
+        const val SENDING_SIM_LAST_MESSAGE = -1
+
         const val MESSAGE_LINK_HANDLING_BLOCK = 0
         const val MESSAGE_LINK_HANDLING_ALLOW = 1
         const val MESSAGE_LINK_HANDLING_ASK = 2
@@ -181,6 +185,9 @@ class Preferences @Inject constructor(
     // Stored under the keys they always had, which settings already saved and backups still carry
     val quickReply = rxPrefs.getBoolean("qkreply", Build.VERSION.SDK_INT < Build.VERSION_CODES.N)
     val quickReplyTapDismiss = rxPrefs.getBoolean("qkreplyTapDismiss", true)
+
+    /** The SIM messages go out on in a conversation where none was picked. See SENDING_SIM_*. */
+    val sendingSim = rxPrefs.getInteger("sendingSim", SENDING_SIM_PHONE)
     val sendDelay = rxPrefs.getInteger("sendDelay", SEND_DELAY_NONE)
     val swipeRight = rxPrefs.getInteger("swipeRight", SWIPE_ACTION_READ)
     val swipeLeft = rxPrefs.getInteger("swipeLeft", SWIPE_ACTION_ARCHIVE)

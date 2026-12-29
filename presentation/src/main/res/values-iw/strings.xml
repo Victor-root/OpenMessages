@@ -203,6 +203,7 @@
     <string name="compose_details_type">סוג: %s</string>
     <string name="compose_details_from">מאת: %s</string>
     <string name="compose_details_to">אל: %s</string>
+    <string name="compose_details_sim">SIM: %1$d (%2$s)</string>
     <string name="compose_details_subject">נושא: %s</string>
     <string name="compose_details_priority">עדיפות: %s</string>
     <string name="compose_details_size">גודל: %s</string>
@@ -433,6 +434,10 @@
     <string name="settings_quick_reply_summary">חלונית קופצת להודעות חדשות</string>
     <string name="settings_quick_reply_tap_dismiss_title">הקש כדי להתעלם</string>
     <string name="settings_quick_reply_tap_dismiss_summary">הקש מחוץ לחלונית הקופצת כדי לסגור אותה</string>
+    <string name="settings_sending_sim_title">SIM לשליחה</string>
+    <string name="settings_sending_sim_phone">ה‑SIM המוגדר כברירת מחדל בטלפון</string>
+    <string name="settings_sending_sim_last">ה‑SIM של ההודעה האחרונה</string>
+    <string name="settings_sending_sim_slot">SIM %1$d (%2$s)</string>
     <string name="settings_delayed_title">שליחה בעיכוב</string>
     <string name="settings_swipe_actions">פעולות ניגוב</string>
     <string name="settings_swipe_actions_summary">הגדר פעולות ניגוב להתכתבויות</string>

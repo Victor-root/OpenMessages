@@ -18,6 +18,7 @@
  */
 package io.openmessages.feature.settings
 
+import io.openmessages.common.MenuItem
 import io.openmessages.repository.SyncRepository
 import io.openmessages.util.Preferences
 
@@ -31,6 +32,9 @@ data class SettingsState(
     val autoColor: Boolean = true,
     val autoEmojiEnabled: Boolean = true,
     val notificationsEnabled: Boolean = true,
+    /** The SIMs to send from, empty on a phone that leaves no choice */
+    val sendingSims: List<MenuItem> = emptyList(),
+    val sendingSimId: Int = Preferences.SENDING_SIM_PHONE,
     val sendDelaySummary: String = "",
     val sendDelayId: Int = 0,
     val deliveryEnabled: Boolean = false,

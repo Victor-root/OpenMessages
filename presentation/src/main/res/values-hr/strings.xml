@@ -198,6 +198,7 @@
     <string name="compose_details_type">Vrsta: %s</string>
     <string name="compose_details_from">Od: %s</string>
     <string name="compose_details_to">Za: %s</string>
+    <string name="compose_details_sim">SIM: %1$d (%2$s)</string>
     <string name="compose_details_subject">Predmet: %s</string>
     <string name="compose_details_priority">Prioritet: %s</string>
     <string name="compose_details_size">Veličina: %s</string>
@@ -425,6 +426,10 @@
     <string name="settings_quick_reply_summary">Skočni prozor za nove poruke</string>
     <string name="settings_quick_reply_tap_dismiss_title">Dodirnite za odbacivanje</string>
     <string name="settings_quick_reply_tap_dismiss_summary">Dodirnite izvan skočnog prozora za zatvaranje</string>
+    <string name="settings_sending_sim_title">SIM za slanje</string>
+    <string name="settings_sending_sim_phone">Zadani SIM telefona</string>
+    <string name="settings_sending_sim_last">SIM posljednje poruke</string>
+    <string name="settings_sending_sim_slot">SIM %1$d (%2$s)</string>
     <string name="settings_delayed_title">Odgođeno slanje</string>
     <string name="settings_swipe_actions">Radnje poteza</string>
     <string name="settings_swipe_actions_summary">Konfigurirajte radnje poteza za razgovore</string>

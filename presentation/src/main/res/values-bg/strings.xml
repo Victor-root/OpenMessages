@@ -180,6 +180,7 @@
     <string name="compose_details_type">Вид: %s</string>
     <string name="compose_details_from">От: %s</string>
     <string name="compose_details_to">До: %s</string>
+    <string name="compose_details_sim">SIM: %1$d (%2$s)</string>
     <string name="compose_details_subject">Относно: %s</string>
     <string name="compose_details_priority">Приоритет: %s</string>
     <string name="compose_details_size">Размер: %s</string>
@@ -405,6 +406,10 @@
     <string name="settings_quick_reply_summary">Изскачащ прозорец за ново съобщение</string>
     <string name="settings_quick_reply_tap_dismiss_title">Докоснете за отказ</string>
     <string name="settings_quick_reply_tap_dismiss_summary">Докосване извън прозореца за затваряне</string>
+    <string name="settings_sending_sim_title">SIM карта за изпращане</string>
+    <string name="settings_sending_sim_phone">SIM картата по подразбиране на телефона</string>
+    <string name="settings_sending_sim_last">SIM картата на последното съобщение</string>
+    <string name="settings_sending_sim_slot">SIM %1$d (%2$s)</string>
     <string name="settings_delayed_title">Изчакване преди изпращане</string>
     <string name="settings_swipe_actions">Действия с жестове</string>
     <string name="settings_delay_duration_hint">Въведете продължителност (в секунди)</string>

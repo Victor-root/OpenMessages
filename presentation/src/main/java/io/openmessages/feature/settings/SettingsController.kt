@@ -74,6 +74,7 @@ class SettingsController : BaseController<SettingsControllerBinding, SettingsVie
     @Inject lateinit var colors: Colors
     @Inject lateinit var nightModeDialog: MenuDialog
     @Inject lateinit var textSizeDialog: MenuDialog
+    @Inject lateinit var sendingSimDialog: MenuDialog
     @Inject lateinit var sendDelayDialog: MenuDialog
     @Inject lateinit var sendSoundDialog: MenuDialog
     @Inject lateinit var headerQuickActionDialog: MenuDialog
@@ -183,6 +184,8 @@ class SettingsController : BaseController<SettingsControllerBinding, SettingsVie
 
     override fun textSizeSelected(): Observable<Int> = textSizeDialog.adapter.menuItemClicks
 
+    override fun sendingSimSelected(): Observable<Int> = sendingSimDialog.adapter.menuItemClicks
+
     override fun sendDelaySelected(): Observable<Int> = sendDelayDialog.adapter.menuItemClicks
 
     override fun headerQuickActionSelected(): Observable<Int> = headerQuickActionDialog.adapter.menuItemClicks
@@ -223,6 +226,13 @@ class SettingsController : BaseController<SettingsControllerBinding, SettingsVie
         binding.black.checkbox?.setChecked(state.black, animate)
 
         binding.autoEmoji.checkbox?.setChecked(state.autoEmojiEnabled, animate)
+
+        binding.sendingSim.setVisible(state.sendingSims.isNotEmpty())
+        binding.sendingSim.summary = state.sendingSims
+            .run { firstOrNull { it.actionId == state.sendingSimId } ?: firstOrNull() }
+            ?.title
+        sendingSimDialog.adapter.data = state.sendingSims
+        sendingSimDialog.adapter.selectedItem = state.sendingSimId
 
         binding.delayed.summary = state.sendDelaySummary
         sendDelayDialog.adapter.selectedItem = state.sendDelayId
@@ -314,6 +324,8 @@ class SettingsController : BaseController<SettingsControllerBinding, SettingsVie
     }
 
     override fun showTextSizePicker() = textSizeDialog.show(activity!!)
+
+    override fun showSendingSimDialog() = sendingSimDialog.show(activity!!)
 
     override fun showDelayDurationDialog() = sendDelayDialog.show(activity!!)
 

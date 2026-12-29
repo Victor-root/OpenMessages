@@ -141,6 +141,7 @@
     <string name="compose_details_type">Loại: %s</string>
     <string name="compose_details_from">Từ: %s</string>
     <string name="compose_details_to">Tới: %s</string>
+    <string name="compose_details_sim">SIM: %1$d (%2$s)</string>
     <string name="compose_details_subject">Chủ đề: %s</string>
     <string name="compose_details_priority">Độ ưu tiên: %s</string>
     <string name="compose_details_size">Kích cỡ: %s</string>
@@ -329,6 +330,10 @@
     <string name="settings_quick_reply_summary">Hiển thị popup khi có tin nhắn mới</string>
     <string name="settings_quick_reply_tap_dismiss_title">Chạm để bỏ qua</string>
     <string name="settings_quick_reply_tap_dismiss_summary">Chạm vào phía ngoài của hộp thoại để đóng</string>
+    <string name="settings_sending_sim_title">SIM để gửi</string>
+    <string name="settings_sending_sim_phone">SIM mặc định của điện thoại</string>
+    <string name="settings_sending_sim_last">SIM của tin nhắn gần nhất</string>
+    <string name="settings_sending_sim_slot">SIM %1$d (%2$s)</string>
     <string name="settings_delayed_title">Trì hoãn gửi tin</string>
     <string name="settings_swipe_actions">Các hành động vuốt</string>
     <string name="settings_swipe_actions_summary">Tuỳ chỉnh hành động vuốt cho cuộc trò chuyện</string>

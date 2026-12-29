@@ -218,8 +218,10 @@ class ConversationRepositoryImpl @Inject constructor(
         if (providerThreadId == 0L || providerThreadId == threadId) return conversation
 
         note { "empty conversation $threadId goes on as $providerThreadId, the thread the phone gives now" }
-        return createConversationFromCp(providerThreadId, conversation.sendAsGroup)
+        val next = createConversationFromCp(providerThreadId, conversation.sendAsGroup)
             ?: createEmptyConversation(providerThreadId, addresses, conversation.sendAsGroup)
+        conversation.subId?.let { subId -> setSubscription(providerThreadId, subId) }
+        return next
     }
 
     override fun saveDraft(threadId: Long, draft: String) =
@@ -242,6 +244,8 @@ class ConversationRepositoryImpl @Inject constructor(
     override fun markUnpinned(vararg threadIds: Long) = dao.setPinned(threadIds.toList(), false)
 
     override fun setHidden(threadIds: Collection<Long>, hidden: Boolean) = dao.setHidden(threadIds, hidden)
+
+    override fun setSubscription(threadId: Long, subId: Int?) = dao.setSubscription(threadId, subId)
 
     override fun markBlocked(threadIds: Collection<Long>, blockingClient: Int, blockReason: String?) {
         note { "conversations $threadIds marked blocked by blocking client $blockingClient" }

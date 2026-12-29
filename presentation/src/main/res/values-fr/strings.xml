@@ -182,6 +182,7 @@
     <string name="compose_details_type">Type : %s</string>
     <string name="compose_details_from">De : %s</string>
     <string name="compose_details_to">À : %s</string>
+    <string name="compose_details_sim">SIM : %1$d (%2$s)</string>
     <string name="compose_details_subject">Objet : %s</string>
     <string name="compose_details_priority">Priorité : %s</string>
     <string name="compose_details_size">Taille : %s</string>
@@ -410,6 +411,10 @@
     <string name="settings_quick_reply_summary">Fenêtre pour les nouveaux messages</string>
     <string name="settings_quick_reply_tap_dismiss_title">Appuyer pour annuler</string>
     <string name="settings_quick_reply_tap_dismiss_summary">Appuyer en dehors de la fenêtre pour la fermer</string>
+    <string name="settings_sending_sim_title">SIM pour l’envoi</string>
+    <string name="settings_sending_sim_phone">SIM par défaut du téléphone</string>
+    <string name="settings_sending_sim_last">SIM du dernier message</string>
+    <string name="settings_sending_sim_slot">SIM %1$d (%2$s)</string>
     <string name="settings_delayed_title">Envoi retardé</string>
     <string name="settings_swipe_actions">Actions de balayage</string>
     <string name="settings_swipe_actions_summary">Configurer les actions de balayage pour les conversations</string>

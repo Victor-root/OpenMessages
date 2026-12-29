@@ -18,13 +18,18 @@
  */
 package io.openmessages.compat
 
+import android.content.BroadcastReceiver
 import android.content.Context
+import android.content.Intent
+import android.content.IntentFilter
 import android.os.Build
+import android.telephony.SmsManager
 import android.telephony.SubscriptionManager
 import androidx.core.content.ContextCompat
 import io.openmessages.manager.PermissionManager
 import io.openmessages.util.note
 import io.openmessages.util.noteFailure
+import io.reactivex.rxjava3.core.Observable
 import javax.inject.Inject
 
 class SubscriptionManagerCompat @Inject constructor(
@@ -56,6 +61,9 @@ class SubscriptionManagerCompat @Inject constructor(
             }
         }
 
+    /** The SIM Android's settings give SMS, or an invalid id when they ask every time */
+    val defaultSmsSubscriptionId: Int get() = SmsManager.getDefaultSmsSubscriptionId()
+
     init {
         subscriptionManager = context.getSystemService(SubscriptionManager::class.java)
     }
@@ -77,6 +85,18 @@ class SubscriptionManagerCompat @Inject constructor(
     fun removeOnSubscriptionsChangedListener(listener: OnSubscriptionsChangedListener) {
         subscriptionManager?.removeOnSubscriptionsChangedListener(listener.listener)
     }
+
+    /** Emits at once, then each time Android's settings give SMS another SIM */
+    fun defaultSmsChanges(): Observable<Unit> = Observable.create<Unit> { emitter ->
+        val receiver = object : BroadcastReceiver() {
+            override fun onReceive(context: Context, intent: Intent) = emitter.onNext(Unit)
+        }
+        ContextCompat.registerReceiver(
+            context, receiver, IntentFilter(SubscriptionManager.ACTION_DEFAULT_SMS_SUBSCRIPTION_CHANGED),
+            ContextCompat.RECEIVER_NOT_EXPORTED
+        )
+        emitter.setCancellable { context.unregisterReceiver(receiver) }
+    }.startWithItem(Unit)
 
     abstract class OnSubscriptionsChangedListener {
 

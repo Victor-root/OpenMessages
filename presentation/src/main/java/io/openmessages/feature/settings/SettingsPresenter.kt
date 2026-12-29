@@ -22,17 +22,22 @@ import android.content.Context
 import autodispose2.androidx.lifecycle.scope
 import autodispose2.autoDispose
 import io.openmessages.R
+import io.openmessages.common.MenuItem
 import io.openmessages.common.Navigator
 import io.openmessages.common.base.BasePresenter
 import io.openmessages.common.util.Colors
 import io.openmessages.common.util.DateFormatter
 import io.openmessages.common.util.extensions.labelFor
 import io.openmessages.common.util.extensions.makeToast
+import io.openmessages.compat.SubscriptionInfoCompat
+import io.openmessages.compat.SubscriptionManagerCompat
 import io.openmessages.interactor.SyncMessages
 import io.openmessages.repository.SyncRepository
+import io.openmessages.util.ActiveSubscriptionObservable
 import io.openmessages.util.NightModeManager
 import io.openmessages.util.Preferences
 import io.openmessages.util.note
+import io.reactivex.rxjava3.kotlin.Observables
 import io.reactivex.rxjava3.kotlin.plusAssign
 import java.util.Calendar
 import java.util.concurrent.TimeUnit
@@ -46,6 +51,7 @@ class SettingsPresenter @Inject constructor(
     private val navigator: Navigator,
     private val nightModeManager: NightModeManager,
     private val prefs: Preferences,
+    private val subscriptionManager: SubscriptionManagerCompat,
     private val syncMessages: SyncMessages
 ) : BasePresenter<SettingsView, SettingsState>(SettingsState(
         nightModeId = prefs.nightMode.get()
@@ -89,6 +95,13 @@ class SettingsPresenter @Inject constructor(
 
         disposables += prefs.autoEmoji.asObservable()
                 .subscribe { enabled -> newState { copy(autoEmojiEnabled = enabled) } }
+
+        disposables += Observables.combineLatest(
+            ActiveSubscriptionObservable(subscriptionManager),
+            prefs.sendingSim.asObservable()
+        ).subscribe { (sims, id) ->
+            newState { copy(sendingSims = sendingSimChoices(sims), sendingSimId = id) }
+        }
 
         val delayedSendingLabels = context.resources.getStringArray(R.array.delayed_sending_labels)
         disposables += prefs.sendDelay.asObservable()
@@ -227,6 +240,8 @@ class SettingsPresenter @Inject constructor(
 
                         R.id.swipeActions -> view.showSwipeActions()
 
+                        R.id.sendingSim -> view.showSendingSimDialog()
+
                         R.id.delayed -> view.showDelayDurationDialog()
 
                         R.id.delivery -> prefs.delivery.set(!prefs.delivery.get())
@@ -312,6 +327,10 @@ class SettingsPresenter @Inject constructor(
                 .autoDispose(view.scope())
                 .subscribe(prefs.textSize::set)
 
+        view.sendingSimSelected()
+                .autoDispose(view.scope())
+                .subscribe(prefs.sendingSim::set)
+
         view.sendDelaySelected()
                 .autoDispose(view.scope())
                 .subscribe(prefs.sendDelay::set)
@@ -360,6 +379,17 @@ class SettingsPresenter @Inject constructor(
         view.messageLinkHandlingSelected()
             .autoDispose(view.scope())
             .subscribe(prefs.messageLinkHandling::set)
+    }
+
+    private fun sendingSimChoices(sims: List<SubscriptionInfoCompat>): List<MenuItem> {
+        if (sims.size < 2) return emptyList()
+        return listOf(
+            MenuItem(context.getString(R.string.settings_sending_sim_phone), Preferences.SENDING_SIM_PHONE),
+            MenuItem(context.getString(R.string.settings_sending_sim_last), Preferences.SENDING_SIM_LAST_MESSAGE)
+        ) + sims.map { sim ->
+            val label = context.getString(R.string.settings_sending_sim_slot, sim.simSlotIndex + 1, sim.displayName)
+            MenuItem(label, sim.simSlotIndex)
+        }
     }
 
 }

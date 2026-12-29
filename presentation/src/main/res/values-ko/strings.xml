@@ -186,6 +186,7 @@
     <string name="compose_details_type">종류: %s</string>
     <string name="compose_details_from">%s 가</string>
     <string name="compose_details_to">%s 에게</string>
+    <string name="compose_details_sim">SIM: %1$d (%2$s)</string>
     <string name="compose_details_subject">제목: %s</string>
     <string name="compose_details_priority">우선 순위: %s</string>
     <string name="compose_details_size">크기: %s</string>
@@ -407,6 +408,10 @@
     <string name="settings_quick_reply_summary">새로운 메시지에 대한 팝업</string>
     <string name="settings_quick_reply_tap_dismiss_title">탭해서 닫기</string>
     <string name="settings_quick_reply_tap_dismiss_summary">아무데나 탭하면 팝업이 닫힙니다.</string>
+    <string name="settings_sending_sim_title">전송에 사용할 SIM</string>
+    <string name="settings_sending_sim_phone">휴대전화의 기본 SIM</string>
+    <string name="settings_sending_sim_last">마지막 메시지의 SIM</string>
+    <string name="settings_sending_sim_slot">SIM %1$d (%2$s)</string>
     <string name="settings_delayed_title">전송 지연</string>
     <string name="settings_swipe_actions">쓸어넘기기 설정</string>
     <string name="settings_swipe_actions_summary">대화를 쓸어넘겼을 때 할 작업</string>

@@ -156,6 +156,7 @@
     <string name="compose_details_type">Type: %s</string>
     <string name="compose_details_from">Van: %s</string>
     <string name="compose_details_to">Naar: %s</string>
+    <string name="compose_details_sim">SIM: %1$d (%2$s)</string>
     <string name="compose_details_subject">Onderwerp: %s</string>
     <string name="compose_details_priority">Prioriteit: %s</string>
     <string name="compose_details_size">Grootte: %s</string>
@@ -347,6 +348,10 @@
     <string name="settings_quick_reply_summary">Popup voor nieuwe berichten</string>
     <string name="settings_quick_reply_tap_dismiss_title">Tik om te sluiten</string>
     <string name="settings_quick_reply_tap_dismiss_summary">Tik buiten de popup om deze te sluiten</string>
+    <string name="settings_sending_sim_title">Simkaart voor verzenden</string>
+    <string name="settings_sending_sim_phone">Standaardsimkaart van de telefoon</string>
+    <string name="settings_sending_sim_last">Simkaart van het laatste bericht</string>
+    <string name="settings_sending_sim_slot">SIM %1$d (%2$s)</string>
     <string name="settings_delayed_title">Vertraagd verzenden</string>
     <string name="settings_swipe_actions">Swipe acties</string>
     <string name="settings_swipe_actions_summary">Pas de veeg-acties aan voor conversaties</string>

@@ -146,6 +146,7 @@
     <string name="compose_details_type">Tipo: %s</string>
     <string name="compose_details_from">De: %s</string>
     <string name="compose_details_to">Para: %s</string>
+    <string name="compose_details_sim">SIM: %1$d (%2$s)</string>
     <string name="compose_details_subject">Assunto: %s</string>
     <string name="compose_details_priority">Prioridade: %s</string>
     <string name="compose_details_size">Tamanho: %s</string>
@@ -338,6 +339,10 @@
     <string name="settings_quick_reply_summary">Alerta para novas mensagens</string>
     <string name="settings_quick_reply_tap_dismiss_title">Toque para fechar</string>
     <string name="settings_quick_reply_tap_dismiss_summary">Toque fora do alerta para o fechar</string>
+    <string name="settings_sending_sim_title">SIM para envio</string>
+    <string name="settings_sending_sim_phone">SIM predefinido do telemóvel</string>
+    <string name="settings_sending_sim_last">SIM da última mensagem</string>
+    <string name="settings_sending_sim_slot">SIM %1$d (%2$s)</string>
     <string name="settings_delayed_title">Atraso de envio</string>
     <string name="settings_swipe_actions">Ações de deslize</string>
     <string name="settings_swipe_actions_summary">Configurar ações de deslize nas conversas</string>

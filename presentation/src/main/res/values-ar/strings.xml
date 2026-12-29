@@ -156,6 +156,7 @@
     <string name="compose_details_type">النوع: %s</string>
     <string name="compose_details_from">من: %s</string>
     <string name="compose_details_to">إلى: %s</string>
+    <string name="compose_details_sim">SIM: %1$d (%2$s)</string>
     <string name="compose_details_subject">الموضوع: %s</string>
     <string name="compose_details_priority">الأولوية: %s</string>
     <string name="compose_details_size">الحجم: %s</string>
@@ -359,6 +360,10 @@
     <string name="settings_quick_reply_summary">نافذة منبثقة للرسائل الجديدة</string>
     <string name="settings_quick_reply_tap_dismiss_title">إلمس للاستبعاد</string>
     <string name="settings_quick_reply_tap_dismiss_summary">إلمس خارج المنبثقة لإغلاقها</string>
+    <string name="settings_sending_sim_title">شريحة SIM للإرسال</string>
+    <string name="settings_sending_sim_phone">شريحة SIM الافتراضية للهاتف</string>
+    <string name="settings_sending_sim_last">شريحة SIM لآخر رسالة</string>
+    <string name="settings_sending_sim_slot">SIM %1$d (%2$s)</string>
     <string name="settings_delayed_title">الإرسال المؤخَّر</string>
     <string name="settings_swipe_actions">إجراءات السَّحْب</string>
     <string name="settings_swipe_actions_summary">ضبط إجراءات السحب بالنسبة للمحادثات</string>

@@ -30,6 +30,7 @@ interface SettingsView : ControllerView<SettingsState> {
     fun nightEndSelected(): Observable<Pair<Int, Int>>
     fun glassColorSelected(): Observable<Int>
     fun textSizeSelected(): Observable<Int>
+    fun sendingSimSelected(): Observable<Int>
     fun sendDelaySelected(): Observable<Int>
     fun headerQuickActionSelected(): Observable<Int>
     fun sendSoundSelected(): Observable<Int>
@@ -44,6 +45,7 @@ interface SettingsView : ControllerView<SettingsState> {
     fun showStartTimePicker(hour: Int, minute: Int)
     fun showEndTimePicker(hour: Int, minute: Int)
     fun showTextSizePicker()
+    fun showSendingSimDialog()
     fun showDelayDurationDialog()
     fun showHeaderQuickActionDialog()
     fun showSendSoundDialog(id: Int, volume: Int)

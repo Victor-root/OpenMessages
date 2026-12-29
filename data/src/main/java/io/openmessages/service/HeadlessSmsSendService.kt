@@ -24,6 +24,7 @@ import android.net.Uri
 import android.os.IBinder
 import android.telephony.TelephonyManager
 import dagger.android.AndroidInjection
+import io.openmessages.compat.SendingSim
 import io.openmessages.interactor.SendNewMessage
 import io.openmessages.repository.ConversationRepository
 import io.openmessages.util.note
@@ -36,6 +37,7 @@ import javax.inject.Inject
 class HeadlessSmsSendService : Service() {
     @Inject lateinit var conversationRepo: ConversationRepository
     @Inject lateinit var sendNewMessage: SendNewMessage
+    @Inject lateinit var sendingSim: SendingSim
 
     // One at a time, in the order they came, so the service only stops once the last is through
     private val executor = Executors.newSingleThreadExecutor()
@@ -79,7 +81,8 @@ class HeadlessSmsSendService : Service() {
 
             note { "quick reply to a call, ${recipients.size} recipient(s), thread ${conversation?.id}" }
             sendNewMessage.execute(SendNewMessage.Params(
-                -1, 0, recipients, body, conversation?.sendAsGroup ?: false
+                sendingSim.of(conversation)?.subscriptionId ?: -1, 0, recipients, body,
+                conversation?.sendAsGroup ?: false
             ))
         } ?: note { "quick reply to a call not sent: no text given" }
     }

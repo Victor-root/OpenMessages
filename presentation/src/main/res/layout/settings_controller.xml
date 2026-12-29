@@ -210,6 +210,15 @@
                 app:widget="@layout/settings_switch_widget" />
 
             <io.openmessages.common.widget.PreferenceView
+                android:id="@+id/sendingSim"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:visibility="gone"
+                app:icon="@drawable/ic_sim_card_black_24dp"
+                app:title="@string/settings_sending_sim_title"
+                tools:summary="Phone’s default SIM" />
+
+            <io.openmessages.common.widget.PreferenceView
                 android:id="@+id/delayed"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"

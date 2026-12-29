@@ -170,6 +170,7 @@
     <string name="compose_details_type">Typ: %s</string>
     <string name="compose_details_from">Från: %s</string>
     <string name="compose_details_to">Till: %s</string>
+    <string name="compose_details_sim">SIM: %1$d (%2$s)</string>
     <string name="compose_details_subject">Ämne: %s</string>
     <string name="compose_details_priority">Prioritet: %s</string>
     <string name="compose_details_size">Storlek: %s</string>
@@ -394,6 +395,10 @@
     <string name="settings_quick_reply_summary">Popup för nya meddelanden</string>
     <string name="settings_quick_reply_tap_dismiss_title">Tryck för att avfärda</string>
     <string name="settings_quick_reply_tap_dismiss_summary">Tryck var som helst utanför popupen för att stänga den</string>
+    <string name="settings_sending_sim_title">SIM för att skicka</string>
+    <string name="settings_sending_sim_phone">Telefonens standard-SIM</string>
+    <string name="settings_sending_sim_last">SIM för det senaste meddelandet</string>
+    <string name="settings_sending_sim_slot">SIM %1$d (%2$s)</string>
     <string name="settings_delayed_title">Fördröj skickande av meddelanden</string>
     <string name="settings_swipe_actions">Svepåtgärder</string>
     <string name="settings_swipe_actions_summary">Ställ in svep-åtgärder för konversationer</string>

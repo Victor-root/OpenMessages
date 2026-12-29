@@ -192,6 +192,7 @@
     <string name="compose_details_type">قسم: %s</string>
     <string name="compose_details_from">از: %s</string>
     <string name="compose_details_to">To: %s</string>
+    <string name="compose_details_sim">SIM: %1$d (%2$s)</string>
     <string name="compose_details_subject">موضوع: %s</string>
     <string name="compose_details_priority">ترجیح: %s</string>
     <string name="compose_details_size">سائز: %s</string>
@@ -416,6 +417,10 @@
     <string name="settings_quick_reply_summary">نئے پیغامات کے لیے پاپ اپ</string>
     <string name="settings_quick_reply_tap_dismiss_title">بند کرنے کے لیے ٹیپ کریں</string>
     <string name="settings_quick_reply_tap_dismiss_summary">پاپ اپ بند کرنے کے لیے اس کے باہر ٹیپ کریں</string>
+    <string name="settings_sending_sim_title">بھیجنے کے لیے SIM</string>
+    <string name="settings_sending_sim_phone">فون کی ڈیفالٹ SIM</string>
+    <string name="settings_sending_sim_last">آخری پیغام کی SIM</string>
+    <string name="settings_sending_sim_slot">SIM %1$d (%2$s)</string>
     <string name="settings_delayed_title">تاخیر سے بھیجنا</string>
     <string name="settings_swipe_actions">سوائپ اعمال</string>
     <string name="settings_swipe_actions_summary">گفتگوؤں کے لیے سوائپ اعمال ترتیب دیں</string>

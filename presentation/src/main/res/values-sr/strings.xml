@@ -198,6 +198,7 @@
     <string name="compose_details_type">Тип: %s</string>
     <string name="compose_details_from">Шаље: %s</string>
     <string name="compose_details_to">Прима: %s</string>
+    <string name="compose_details_sim">SIM: %1$d (%2$s)</string>
     <string name="compose_details_subject">Наслов: %s</string>
     <string name="compose_details_priority">Важност: %s</string>
     <string name="compose_details_size">Величина: %s</string>
@@ -425,6 +426,10 @@
     <string name="settings_quick_reply_summary">Искачући прозор за нове поруке</string>
     <string name="settings_quick_reply_tap_dismiss_title">Додирни да уклониш</string>
     <string name="settings_quick_reply_tap_dismiss_summary">Додирни екран изван искачућег прозора да га уклониш</string>
+    <string name="settings_sending_sim_title">SIM картица за слање</string>
+    <string name="settings_sending_sim_phone">Подразумевана SIM картица телефона</string>
+    <string name="settings_sending_sim_last">SIM картица последње поруке</string>
+    <string name="settings_sending_sim_slot">SIM %1$d (%2$s)</string>
     <string name="settings_delayed_title">Одложено слање</string>
     <string name="settings_swipe_actions">Радње превлачењем</string>
     <string name="settings_swipe_actions_summary">Подеси радње превлачењем у оквиру разговора</string>

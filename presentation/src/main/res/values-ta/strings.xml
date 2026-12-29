@@ -192,6 +192,7 @@
     <string name="compose_details_type">தட்டு: %s</string>
     <string name="compose_details_from">அனுப்புநர்: %s</string>
     <string name="compose_details_to">பெறுநர்: %s</string>
+    <string name="compose_details_sim">SIM: %1$d (%2$s)</string>
     <string name="compose_details_subject">பொருள்: %s</string>
     <string name="compose_details_priority">முன்னுரிமை: %s</string>
     <string name="compose_details_size">அளவு: %s</string>
@@ -416,6 +417,10 @@
     <string name="settings_quick_reply_summary">புது தகவல்களுக்கு பாப்அப்</string>
     <string name="settings_quick_reply_tap_dismiss_title">நிராகரிக்க தட்டு</string>
     <string name="settings_quick_reply_tap_dismiss_summary">பாப்அப்பை மூட அதன் வெளியே தட்டு</string>
+    <string name="settings_sending_sim_title">அனுப்புவதற்கான SIM</string>
+    <string name="settings_sending_sim_phone">தொலைபேசியின் இயல்புநிலை SIM</string>
+    <string name="settings_sending_sim_last">கடைசி செய்தியின் SIM</string>
+    <string name="settings_sending_sim_slot">SIM %1$d (%2$s)</string>
     <string name="settings_delayed_title">தாமத அனுப்பல்</string>
     <string name="settings_swipe_actions">தேய்த்தல் செயல்கள்</string>
     <string name="settings_swipe_actions_summary">உரையாடல் தேய்த்தல் செயல்களை உள்ளமை</string>

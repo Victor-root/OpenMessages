@@ -204,6 +204,7 @@
     <string name="compose_details_type">Tipas: %s</string>
     <string name="compose_details_from">Nuo: %s</string>
     <string name="compose_details_to">To: %s</string>
+    <string name="compose_details_sim">SIM: %1$d (%2$s)</string>
     <string name="compose_details_subject">Tema: %s</string>
     <string name="compose_details_priority">Prioritetas: %s</string>
     <string name="compose_details_size">Dydis: %s</string>
@@ -434,6 +435,10 @@
     <string name="settings_quick_reply_summary">Iššokantis langas naujiems pranešimams</string>
     <string name="settings_quick_reply_tap_dismiss_title">Spustelėkite, kad atmestumėte</string>
     <string name="settings_quick_reply_tap_dismiss_summary">Spustelėkite bet kur už iššokamo lango, kad išjungtumėte</string>
+    <string name="settings_sending_sim_title">SIM siuntimui</string>
+    <string name="settings_sending_sim_phone">Numatytoji telefono SIM</string>
+    <string name="settings_sending_sim_last">Paskutinės žinutės SIM</string>
+    <string name="settings_sending_sim_slot">SIM %1$d (%2$s)</string>
     <string name="settings_delayed_title">Atidėtas siuntimas</string>
     <string name="settings_swipe_actions">Braukimo veiksmai</string>
     <string name="settings_swipe_actions_summary">Konfigūruoti braukimo veiksmus pokalbiams</string>

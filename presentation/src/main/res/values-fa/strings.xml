@@ -152,6 +152,7 @@
     <string name="compose_details_type">سان: %s</string>
     <string name="compose_details_from">از: %s</string>
     <string name="compose_details_to">به: %s</string>
+    <string name="compose_details_sim">SIM: %1$d (%2$s)</string>
     <string name="compose_details_subject">جستار: %s</string>
     <string name="compose_details_priority">فرَدُم: %s</string>
     <string name="compose_details_size">اندازه: %s</string>
@@ -309,6 +310,10 @@
     <string name="settings_quick_reply_summary">برون‌پَر برای پیام‌های نو</string>
     <string name="settings_quick_reply_tap_dismiss_title">برای هلیدن بِپَرماسید</string>
     <string name="settings_quick_reply_tap_dismiss_summary">بیرون حبابک را برای بستن آن بِپَرماسید</string>
+    <string name="settings_sending_sim_title">سیم‌کارت فرستادن</string>
+    <string name="settings_sending_sim_phone">سیم‌کارت پیش‌فرض تلفن</string>
+    <string name="settings_sending_sim_last">سیم‌کارت آخرین پیام</string>
+    <string name="settings_sending_sim_slot">SIM %1$d (%2$s)</string>
     <string name="settings_delayed_title">فرستادن با درنگ</string>
     <string name="settings_swipe_actions">کنش‌های کشیدن</string>
     <string name="settings_swipe_actions_summary">کارگذاردن کنش‌های کشیدن برای گفتگو‌ها</string>

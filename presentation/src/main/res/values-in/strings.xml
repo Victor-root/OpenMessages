@@ -186,6 +186,7 @@
     <string name="compose_details_type">Tipe: %s</string>
     <string name="compose_details_from">Dari: %s</string>
     <string name="compose_details_to">Ke: %s</string>
+    <string name="compose_details_sim">SIM: %1$d (%2$s)</string>
     <string name="compose_details_subject">Subyek: %s</string>
     <string name="compose_details_priority">Prioritas: %s</string>
     <string name="compose_details_size">Ukuran: %s</string>
@@ -407,6 +408,10 @@
     <string name="settings_quick_reply_summary">Popup untuk pesan baru</string>
     <string name="settings_quick_reply_tap_dismiss_title">Ketuk untuk mengabaikan</string>
     <string name="settings_quick_reply_tap_dismiss_summary">Ketuk di luar popup untuk menutupnya</string>
+    <string name="settings_sending_sim_title">SIM untuk mengirim</string>
+    <string name="settings_sending_sim_phone">SIM default ponsel</string>
+    <string name="settings_sending_sim_last">SIM pesan terakhir</string>
+    <string name="settings_sending_sim_slot">SIM %1$d (%2$s)</string>
     <string name="settings_delayed_title">Pengiriman tertunda</string>
     <string name="settings_swipe_actions">Tindakan geser</string>
     <string name="settings_swipe_actions_summary">Atur tindakan geser untuk percakapan</string>

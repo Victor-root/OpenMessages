@@ -204,6 +204,7 @@
     <string name="compose_details_type">Typ: %s</string>
     <string name="compose_details_from">Od: %s</string>
     <string name="compose_details_to">Pre: %s</string>
+    <string name="compose_details_sim">SIM: %1$d (%2$s)</string>
     <string name="compose_details_subject">Predmet: %s</string>
     <string name="compose_details_priority">Priorita: %s</string>
     <string name="compose_details_size">Veľkosť: %s</string>
@@ -434,6 +435,10 @@
     <string name="settings_quick_reply_summary">Vyskakovacie okno pre nové správy</string>
     <string name="settings_quick_reply_tap_dismiss_title">Klepnutím zavriete</string>
     <string name="settings_quick_reply_tap_dismiss_summary">Zavriete klepnutím mimo vyskakovacie okno</string>
+    <string name="settings_sending_sim_title">SIM na odosielanie</string>
+    <string name="settings_sending_sim_phone">Predvolená SIM telefónu</string>
+    <string name="settings_sending_sim_last">SIM poslednej správy</string>
+    <string name="settings_sending_sim_slot">SIM %1$d (%2$s)</string>
     <string name="settings_delayed_title">Oneskorené odoslanie</string>
     <string name="settings_swipe_actions">Akcie potiahnutím</string>
     <string name="settings_swipe_actions_summary">Nastavenie akcií potiahnutím pre konverzácie</string>

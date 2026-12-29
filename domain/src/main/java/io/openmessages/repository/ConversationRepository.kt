@@ -115,6 +115,9 @@ interface ConversationRepository {
 
     fun setHidden(threadIds: Collection<Long>, hidden: Boolean)
 
+    /** Sets the SIM picked for the conversation, or none */
+    fun setSubscription(threadId: Long, subId: Int?)
+
     fun markBlocked(threadIds: Collection<Long>, blockingClient: Int, blockReason: String?)
 
     fun markUnblocked(vararg threadIds: Long)

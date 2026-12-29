@@ -192,6 +192,7 @@
     <string name="compose_details_type">Tyyppi: %s</string>
     <string name="compose_details_from">Lähettäjä: %s</string>
     <string name="compose_details_to">Vastaanottaja: %s</string>
+    <string name="compose_details_sim">SIM: %1$d (%2$s)</string>
     <string name="compose_details_subject">Aihe: %s</string>
     <string name="compose_details_priority">Tärkeys: %s</string>
     <string name="compose_details_size">Koko: %s</string>
@@ -416,6 +417,10 @@
     <string name="settings_quick_reply_summary">Ponnahdusikkuna uusille viesteille</string>
     <string name="settings_quick_reply_tap_dismiss_title">Sulje napauttamalla</string>
     <string name="settings_quick_reply_tap_dismiss_summary">Sulje ponnahdusikkuna napauttamalla sen ulkopuolelle</string>
+    <string name="settings_sending_sim_title">Lähetyksen SIM</string>
+    <string name="settings_sending_sim_phone">Puhelimen oletus-SIM</string>
+    <string name="settings_sending_sim_last">Viimeisimmän viestin SIM</string>
+    <string name="settings_sending_sim_slot">SIM %1$d (%2$s)</string>
     <string name="settings_delayed_title">Lykätty lähetys</string>
     <string name="settings_swipe_actions">Pyyhkäisytoiminnot</string>
     <string name="settings_swipe_actions_summary">Muokkaa keskustelujen pyyhkäisytoimintoja</string>

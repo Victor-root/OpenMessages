@@ -23,12 +23,11 @@ import android.content.Context
 import android.content.Intent
 import androidx.core.app.RemoteInput
 import dagger.android.AndroidInjection
-import io.openmessages.compat.SubscriptionManagerCompat
+import io.openmessages.compat.SendingSim
 import io.openmessages.interactor.MarkRead
 import io.openmessages.interactor.SendNewMessage
 import io.openmessages.manager.NotificationManager
 import io.openmessages.repository.ConversationRepository
-import io.openmessages.repository.MessageRepository
 import io.openmessages.util.note
 import io.reactivex.rxjava3.schedulers.Schedulers
 import javax.inject.Inject
@@ -36,10 +35,9 @@ import javax.inject.Inject
 class RemoteMessagingReceiver : BroadcastReceiver() {
     @Inject lateinit var conversationRepo: ConversationRepository
     @Inject lateinit var markRead: MarkRead
-    @Inject lateinit var messageRepo: MessageRepository
     @Inject lateinit var notificationManager: NotificationManager
     @Inject lateinit var sendNewMessage: SendNewMessage
-    @Inject lateinit var subscriptionManager: SubscriptionManagerCompat
+    @Inject lateinit var sendingSim: SendingSim
 
     override fun onReceive(context: Context, intent: Intent) {
         AndroidInjection.inject(this, context)
@@ -64,7 +62,6 @@ class RemoteMessagingReceiver : BroadcastReceiver() {
 
         // The conversation is read off the main thread, which the database does not allow
         Schedulers.io().scheduleDirect {
-            val lastMessage = messageRepo.getMessagesSync(threadId).lastOrNull()
             val conversation = conversationRepo.getConversation(threadId)
             if (conversation == null) {
                 note { "reply not sent: no conversation for thread $threadId" }
@@ -74,9 +71,7 @@ class RemoteMessagingReceiver : BroadcastReceiver() {
 
             sendNewMessage.execute(
                 SendNewMessage.Params(
-                    subscriptionManager.activeSubscriptionInfoList
-                        .firstOrNull { it.subscriptionId == lastMessage?.subId }
-                        ?.subscriptionId ?: -1,
+                    sendingSim.of(conversation)?.subscriptionId ?: -1,
                     0,
                     conversation.recipients.map { it.address },
                     body,

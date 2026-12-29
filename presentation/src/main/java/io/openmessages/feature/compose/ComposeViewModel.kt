@@ -55,6 +55,7 @@ import io.openmessages.common.util.sendSoundAudioAttributes
 import io.openmessages.common.util.sendSoundRes
 import io.openmessages.common.widget.MicInputCloudView
 import io.openmessages.common.widget.ContextMenuRecyclerView
+import io.openmessages.compat.SendingSim
 import io.openmessages.compat.SubscriptionManagerCompat
 import io.openmessages.extensions.Optional
 import io.openmessages.extensions.isImage
@@ -85,7 +86,6 @@ import io.openmessages.repository.ContactRepository
 import io.openmessages.repository.ConversationRepository
 import io.openmessages.repository.MessageRepository
 import io.openmessages.repository.ScheduledMessageRepository
-import io.openmessages.util.ActiveSubscriptionObservable
 import io.openmessages.util.DisplayNames
 import io.openmessages.util.FileUtils
 import io.openmessages.util.PhoneNumberUtils
@@ -152,6 +152,7 @@ class ComposeViewModel @Inject constructor(
     private val prefs: Preferences,
     private val sendExistingMessage: SendExistingMessage,
     private val sendNewMessage: SendNewMessage,
+    private val sendingSim: SendingSim,
     private val subscriptionManager: SubscriptionManagerCompat,
     private val saveImage: SaveImage,
 ) : BaseViewModel<ComposeView, ComposeState>(ComposeState(
@@ -182,6 +183,13 @@ class ComposeViewModel @Inject constructor(
     private val selectedChips: Subject<List<Recipient>> = BehaviorSubject.createDefault(listOf())
     private val searchResults: Subject<List<Message>> = BehaviorSubject.create()
     private val searchSelection: Subject<Long> = BehaviorSubject.createDefault(-1)
+
+    /** The SIM picked on this screen, or the one of the scheduled message being edited */
+    private val pickedSim = BehaviorSubject.createDefault(
+        Optional(subscriptionManager.activeSubscriptionInfoList.firstOrNull { sim ->
+            sim.subscriptionId == sharedSubscriptionId
+        })
+    )
 
     private var shouldShowContacts = threadId == 0L && addresses.isEmpty()
     private var showScheduledToast = false
@@ -221,11 +229,6 @@ class ComposeViewModel @Inject constructor(
                 sentSoundPool.unload(sentSoundId)
                 sentSoundId = sentSoundPool.load(context, sendSoundRes(id), 1)
             }
-
-        // set shared subscription into state if set
-        subscriptionManager.activeSubscriptionInfoList.firstOrNull {
-            it.subscriptionId == sharedSubscriptionId
-        }?.let { newState { copy(subscription = it)} }
 
         // set shared scheduled datetime into state if set
         if (sharedScheduledDateTime != 0L)
@@ -406,19 +409,15 @@ class ComposeViewModel @Inject constructor(
                 }
             }
 
-        val latestSubId = messages
-                .map { messages -> messages.lastOrNull()?.subId ?: -1 }
-                .distinctUntilChanged()
-
-        val subscriptions = ActiveSubscriptionObservable(subscriptionManager)
-        disposables += Observable.combineLatest(latestSubId, subscriptions) { subId, subs ->
-            val sub = if (subs.size > 1) subs.firstOrNull { it.subscriptionId == subId } ?: subs[0] else null
-            note {
-                "SIM of the conversation: subscription ${sub?.subscriptionId}, slot ${sub?.simSlotIndex}, " +
-                    "active ${subs.size}, last message on $subId"
+        disposables += Observables.combineLatest(sendingSim.observe(conversation), pickedSim)
+            .subscribe { (sim, picked) ->
+                val shown = sim.value?.let { picked.value ?: it }
+                note {
+                    "SIM of the conversation: subscription ${shown?.subscriptionId}, slot ${shown?.simSlotIndex}, " +
+                        "picked here=${picked.value != null}"
+                }
+                newState { copy(subscription = shown) }
             }
-            newState { copy(subscription = sub) }
-        }.subscribe()
 
         // Scheduled messages come from their own collection, shown after the real ones
         disposables += conversation
@@ -1320,17 +1319,10 @@ class ComposeViewModel @Inject constructor(
         // Toggle to the next sim slot
         view.changeSimIntent
                 .withLatestFrom(state, BiFunction { _, state ->
-                    val subs = subscriptionManager.activeSubscriptionInfoList
-                    val subIndex = subs.indexOfFirst { it.subscriptionId == state.subscription?.subscriptionId }
-                    val subscription = when {
-                        subIndex == -1 -> null
-                        subIndex < subs.size - 1 -> subs[subIndex + 1]
-                        else -> subs[0]
-                    }
-
+                    val subscription = sendingSim.next(state.subscription)
                     note {
                         "SIM switch: from subscription ${state.subscription?.subscriptionId} " +
-                            "to ${subscription?.subscriptionId}, active ${subs.size}"
+                            "to ${subscription?.subscriptionId}"
                     }
 
                     if (subscription != null) {
@@ -1344,9 +1336,11 @@ class ComposeViewModel @Inject constructor(
                         }
                         context.makeToast(context.getString(R.string.compose_sim_changed_toast,
                                 subscription.simSlotIndex + 1, subscription.displayName))
-                    }
 
-                    newState { copy(subscription = subscription) }
+                        pickedSim.onNext(Optional(subscription))
+                        // A new message has its recipients once sent
+                        if (!state.editingMode) sendingSim.keep(state.threadId, subscription)
+                    }
                 })
                 .autoDispose(view.scope())
                 .subscribe()
@@ -1606,6 +1600,7 @@ class ComposeViewModel @Inject constructor(
 
                     val subId = state.subscription?.subscriptionId ?: -1
                     val conversationId = (conversation.id)
+                    if (state.editingMode) pickedSim.value?.value?.let { sim -> sendingSim.keep(conversationId, sim) }
                     val addresses = when (conversation.recipients.isNotEmpty()) {
                         true -> conversation.recipients.map { it.address }
                         false -> chips.map { chip -> chip.address }

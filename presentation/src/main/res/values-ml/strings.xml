@@ -175,6 +175,7 @@
     <string name="compose_details_type">തരം: %s</string>
     <string name="compose_details_from">അയച്ചത്: %s</string>
     <string name="compose_details_to">സ്വീകർത്താവ്: %s</string>
+    <string name="compose_details_sim">SIM: %1$d (%2$s)</string>
     <string name="compose_details_subject">വിഷയം: %s</string>
     <string name="compose_details_priority">മുൻഗണന: %s</string>
     <string name="compose_details_size">വലുപ്പം: %s</string>
@@ -397,6 +398,10 @@
     <string name="settings_quick_reply_summary">പുതിയ സന്ദേശങ്ങൾക്കുള്ള പോപ്പ്അപ്പ്</string>
     <string name="settings_quick_reply_tap_dismiss_title">ഒഴിവാക്കാൻ ടാപ്പ് ചെയ്യുക</string>
     <string name="settings_quick_reply_tap_dismiss_summary">അടയ്ക്കാൻ പോപ്പ്അപ്പിന് പുറത്ത് ടാപ്പ് ചെയ്യുക</string>
+    <string name="settings_sending_sim_title">അയയ്ക്കാനുള്ള SIM</string>
+    <string name="settings_sending_sim_phone">ഫോണിന്റെ സ്ഥിര SIM</string>
+    <string name="settings_sending_sim_last">അവസാന സന്ദേശത്തിന്റെ SIM</string>
+    <string name="settings_sending_sim_slot">SIM %1$d (%2$s)</string>
     <string name="settings_delayed_title">വൈകിയുള്ള അയയ്ക്കൽ</string>
     <string name="settings_swipe_actions">സ്വൈപ്പ് പ്രവർത്തനങ്ങൾ</string>
     <string-array name="settings_swipe_actions">

@@ -114,7 +114,7 @@ class SyncRepositoryImpl @Inject constructor(
                         conversation.archived || conversation.blocked || conversation.pinned || conversation.hidden ||
                                 conversation.name.isNotEmpty() || conversation.blockingClient != null ||
                                 !conversation.blockReason.isNullOrEmpty() || conversation.draft.isNotEmpty() ||
-                                !conversation.sendAsGroup
+                                !conversation.sendAsGroup || conversation.subId != null
                     }
                     .associateBy { conversation -> conversation.id }
                     .toMutableMap()
@@ -238,6 +238,7 @@ class SyncRepositoryImpl @Inject constructor(
                                     blockingClient = persistedConversation.blockingClient
                                     blockReason = persistedConversation.blockReason
                                     sendAsGroup = persistedConversation.sendAsGroup
+                                    subId = persistedConversation.subId
                                     draft = persistedConversation.draft
                                     draftDate = persistedConversation.draftDate
                                 }

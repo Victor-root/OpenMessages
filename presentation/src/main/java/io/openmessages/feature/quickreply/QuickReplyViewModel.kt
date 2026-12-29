@@ -24,7 +24,7 @@ import autodispose2.autoDispose
 import io.openmessages.R
 import io.openmessages.common.Navigator
 import io.openmessages.common.base.BaseViewModel
-import io.openmessages.compat.SubscriptionManagerCompat
+import io.openmessages.compat.SendingSim
 import io.openmessages.extensions.mapNotNull
 import io.openmessages.interactor.DeleteMessages
 import io.openmessages.interactor.MarkRead
@@ -33,7 +33,6 @@ import io.openmessages.model.Conversation
 import io.openmessages.model.Message
 import io.openmessages.repository.ConversationRepository
 import io.openmessages.repository.MessageRepository
-import io.openmessages.util.ActiveSubscriptionObservable
 import io.openmessages.util.DisplayNames
 import io.openmessages.util.note
 import io.reactivex.rxjava3.android.schedulers.AndroidSchedulers
@@ -58,7 +57,7 @@ class QuickReplyViewModel @Inject constructor(
     private val messageRepo: MessageRepository,
     private val navigator: Navigator,
     private val sendNewMessage: SendNewMessage,
-    private val subscriptionManager: SubscriptionManagerCompat
+    private val sendingSim: SendingSim
 ) : BaseViewModel<QuickReplyView, QuickReplyState>(QuickReplyState(threadId = threadId)) {
 
     private val conversation: Subject<Conversation> = BehaviorSubject.create()
@@ -105,16 +104,11 @@ class QuickReplyViewModel @Inject constructor(
                 .distinctUntilChanged()
                 .subscribe { title -> newState { copy(title = title) } }
 
-        val latestSubId = messages
-                .map { messages -> messages.lastOrNull()?.subId ?: -1 }
-                .distinctUntilChanged()
-
-        val subscriptions = ActiveSubscriptionObservable(subscriptionManager)
-        disposables += Observable.combineLatest(latestSubId, subscriptions) { subId, subs ->
-            val sub = if (subs.size > 1) subs.firstOrNull { it.subscriptionId == subId } ?: subs[0] else null
-            note { "quick reply SIM: subscription ${sub?.subscriptionId}, active ${subs.size}, last message on $subId" }
-            newState { copy(subscription = sub) }
-        }.subscribe()
+        disposables += sendingSim.observe(conversation)
+            .subscribe { (sim) ->
+                note { "quick reply SIM: subscription ${sim?.subscriptionId}" }
+                newState { copy(subscription = sim) }
+            }
     }
 
     override fun bindView(view: QuickReplyView) {
@@ -222,17 +216,12 @@ class QuickReplyViewModel @Inject constructor(
         // Toggle to the next sim slot
         view.changeSimIntent
                 .withLatestFrom(state, BiFunction { _, state ->
-                    val subs = subscriptionManager.activeSubscriptionInfoList
-                    val subIndex = subs.indexOfFirst { it.subscriptionId == state.subscription?.subscriptionId }
-                    val subscription = when {
-                        subIndex == -1 -> null
-                        subIndex < subs.size - 1 -> subs[subIndex + 1]
-                        else -> subs[0]
-                    }
+                    val subscription = sendingSim.next(state.subscription)
                     note {
                         "quick reply SIM switch: from subscription ${state.subscription?.subscriptionId} " +
-                            "to ${subscription?.subscriptionId}, active ${subs.size}"
+                            "to ${subscription?.subscriptionId}"
                     }
+                    subscription?.let { sim -> sendingSim.keep(threadId, sim) }
                     newState { copy(subscription = subscription) }
                 })
                 .autoDispose(view.scope())

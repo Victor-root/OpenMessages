@@ -150,6 +150,7 @@
     <string name="compose_details_type">Тип: %s</string>
     <string name="compose_details_from">Від: %s</string>
     <string name="compose_details_to">Кому: %s</string>
+    <string name="compose_details_sim">SIM: %1$d (%2$s)</string>
     <string name="compose_details_subject">Тема: %s</string>
     <string name="compose_details_priority">Пріоритет: %s</string>
     <string name="compose_details_size">Розмір: %s</string>
@@ -347,6 +348,10 @@
     <string name="settings_quick_reply_summary">Виринаюче вікно для нових повідомлень</string>
     <string name="settings_quick_reply_tap_dismiss_title">Торкніться, щоб вимкнути</string>
     <string name="settings_quick_reply_tap_dismiss_summary">Торкніться за межами виринаючого вікна, щоб закрити його</string>
+    <string name="settings_sending_sim_title">SIM-карта для надсилання</string>
+    <string name="settings_sending_sim_phone">SIM-карта телефону за умовчанням</string>
+    <string name="settings_sending_sim_last">SIM-карта останнього повідомлення</string>
+    <string name="settings_sending_sim_slot">SIM %1$d (%2$s)</string>
     <string name="settings_delayed_title">Затримка надсилання</string>
     <string name="settings_swipe_actions">Дії жестів</string>
     <string name="settings_swipe_actions_summary">Налаштуйте використання жестів для розмови</string>

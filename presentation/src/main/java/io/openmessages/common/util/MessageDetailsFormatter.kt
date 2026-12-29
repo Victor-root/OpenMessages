@@ -23,6 +23,7 @@ import com.google.android.mms.pdu_alt.EncodedStringValue
 import com.google.android.mms.pdu_alt.MultimediaMessagePdu
 import com.google.android.mms.pdu_alt.PduPersister
 import io.openmessages.R
+import io.openmessages.compat.SubscriptionManagerCompat
 import io.openmessages.model.Message
 import io.openmessages.util.tryOrNull
 import java.util.Locale
@@ -30,7 +31,8 @@ import javax.inject.Inject
 
 class MessageDetailsFormatter @Inject constructor(
     private val context: Context,
-    private val dateFormatter: DateFormatter
+    private val dateFormatter: DateFormatter,
+    private val subscriptionManager: SubscriptionManagerCompat
 ) {
 
     fun format(message: Message): String {
@@ -70,6 +72,13 @@ class MessageDetailsFormatter @Inject constructor(
                 ?.let { context.getString(R.string.compose_details_to, it) }
                 ?.let(builder::appendLine)
         }
+
+        // As on the bubbles, the SIM is only told when there is more than one
+        subscriptionManager.activeSubscriptionInfoList
+            .takeIf { it.size > 1 }
+            ?.find { it.subscriptionId == message.subId }
+            ?.let { context.getString(R.string.compose_details_sim, it.simSlotIndex + 1, it.displayName) }
+            ?.let(builder::appendLine)
 
         message.date
             .takeIf { it > 0 && message.isMe() }

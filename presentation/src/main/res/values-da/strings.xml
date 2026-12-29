@@ -192,6 +192,7 @@
     <string name="compose_details_type">Type: %s</string>
     <string name="compose_details_from">Fra: %s</string>
     <string name="compose_details_to">Til: %s</string>
+    <string name="compose_details_sim">SIM: %1$d (%2$s)</string>
     <string name="compose_details_subject">Emne: %s</string>
     <string name="compose_details_priority">Prioritet: %s</string>
     <string name="compose_details_size">Størrelse: %s</string>
@@ -416,6 +417,10 @@
     <string name="settings_quick_reply_summary">Popup ved nye SMS\'er</string>
     <string name="settings_quick_reply_tap_dismiss_title">Tryk for at afvise</string>
     <string name="settings_quick_reply_tap_dismiss_summary">Tryk udenfor popup-vinduet for at lukke det</string>
+    <string name="settings_sending_sim_title">SIM til afsendelse</string>
+    <string name="settings_sending_sim_phone">Telefonens standard-SIM</string>
+    <string name="settings_sending_sim_last">SIM for den seneste besked</string>
+    <string name="settings_sending_sim_slot">SIM %1$d (%2$s)</string>
     <string name="settings_delayed_title">Forsinket afsendelse</string>
     <string name="settings_swipe_actions">Strygehandlinger</string>
     <string name="settings_swipe_actions_summary">Opsæt strygehandlinger for samtaler</string>
