@@ -80,6 +80,7 @@ import io.openmessages.common.util.extensions.applyInsetTop
 import io.openmessages.common.util.extensions.autoScrollToStart
 import io.openmessages.common.util.extensions.dismissKeyboard
 import io.openmessages.common.util.extensions.dpToPx
+import io.openmessages.common.util.extensions.keepRowsForReuse
 import io.openmessages.common.util.extensions.makeToast
 import io.openmessages.common.util.extensions.resolveThemeColor
 import io.openmessages.common.util.extensions.scrapViews
@@ -275,6 +276,7 @@ class MainActivity : ThemedActivity(), MainView {
 
         itemTouchCallback.adapter = conversationsAdapter
         binding.recyclerView.addItemDecoration(GroupHeadingDecoration(binding.recyclerView))
+        binding.recyclerView.keepRowsForReuse(kinds = 2)
         conversationsAdapter.autoScrollToStart(binding.recyclerView)
 
         // Recount unread whenever the list on screen changes

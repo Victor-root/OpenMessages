@@ -213,6 +213,13 @@ fun ViewPager.addOnPageChangeListener(listener: (Int) -> Unit) {
     })
 }
 
+/**
+ * Keeps up to a screenful of rows of each of the list's first [kinds] of rows for reuse, instead of
+ * five: where one kind follows a run of the other, rows were built anew in the middle of a scroll
+ */
+fun RecyclerView.keepRowsForReuse(kinds: Int) =
+    repeat(kinds) { kind -> recycledViewPool.setMaxRecycledViews(kind, 15) }
+
 fun RecyclerView.scrapViews() {
     recycledViewPool.clear()
     adapter?.notifyDataSetChanged()

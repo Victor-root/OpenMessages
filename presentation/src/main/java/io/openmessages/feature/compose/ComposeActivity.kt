@@ -87,6 +87,7 @@ import io.openmessages.common.util.extensions.applyInsetPadding
 import io.openmessages.common.util.extensions.dpToPx
 import io.openmessages.common.util.extensions.getColorCompat
 import io.openmessages.common.util.extensions.hideKeyboard
+import io.openmessages.common.util.extensions.keepRowsForReuse
 import io.openmessages.common.util.extensions.launchOrTell
 import io.openmessages.common.util.extensions.makeToast
 import io.openmessages.common.util.extensions.resolveThemeAttribute
@@ -382,6 +383,7 @@ class ComposeActivity : ThemedActivity(), ComposeView {
             messageAdapter.emptyView = binding.messagesEmpty
 
             binding.messageList.setHasFixedSize(true)
+            binding.messageList.keepRowsForReuse(kinds = 3)
             binding.messageList.itemAnimator = MessageItemAnimator()
             binding.messageList.addOnScrollListener(object : RecyclerView.OnScrollListener() {
                 override fun onScrolled(recyclerView: RecyclerView, dx: Int, dy: Int) {
