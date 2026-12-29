@@ -19,6 +19,7 @@
 package io.openmessages.common.base
 
 import android.content.Context
+import androidx.recyclerview.widget.DiffUtil
 import androidx.recyclerview.widget.RecyclerView
 import io.openmessages.common.util.RowGroups
 
@@ -46,9 +47,8 @@ abstract class BlockAdapter<T, VHT : RecyclerView.ViewHolder>(context: Context) 
         }
     }
 
-    override fun onDatasetChanged() {
-        rowGroups.update(data.map { "" })
-        notifyItemRangeChanged(0, itemCount, RowGroups.PAYLOAD)
+    override fun onDatasetChanged(diff: DiffUtil.DiffResult) {
+        rowGroups.update(data.map { "" }, diff, this)
     }
 
 }

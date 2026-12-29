@@ -24,6 +24,7 @@ import android.text.Spanned
 import android.text.style.BackgroundColorSpan
 import android.view.LayoutInflater
 import android.view.ViewGroup
+import androidx.recyclerview.widget.DiffUtil
 import io.openmessages.R
 import io.openmessages.common.Navigator
 import io.openmessages.common.base.BaseAdapter
@@ -111,14 +112,13 @@ class SearchAdapter @Inject constructor(
         }
     }
 
-    override fun onDatasetChanged() {
+    override fun onDatasetChanged(diff: DiffUtil.DiffResult) {
         rowGroups.update(data.map { result ->
             context.getString(when (result.messages) {
                 0 -> R.string.search_group_conversations
                 else -> R.string.main_message_results_title
             })
-        })
-        notifyItemRangeChanged(0, itemCount, RowGroups.PAYLOAD)
+        }, diff, this)
     }
 
     override fun areItemsTheSame(old: SearchResult, new: SearchResult): Boolean {

@@ -21,6 +21,7 @@ package io.openmessages.feature.compose.editing
 import android.content.Context
 import android.view.LayoutInflater
 import android.view.ViewGroup
+import androidx.recyclerview.widget.DiffUtil
 import io.openmessages.R
 import io.openmessages.common.base.BaseAdapter
 import io.openmessages.common.base.BindingViewHolder
@@ -73,8 +74,8 @@ class PhoneNumberPickerAdapter @Inject constructor(
         }
     }
 
-    override fun onDatasetChanged() {
-        super.onDatasetChanged()
+    override fun onDatasetChanged(diff: DiffUtil.DiffResult) {
+        super.onDatasetChanged(diff)
         selectedItem = data.find { number -> number.isDefault }?.id ?: data.firstOrNull()?.id
     }
 

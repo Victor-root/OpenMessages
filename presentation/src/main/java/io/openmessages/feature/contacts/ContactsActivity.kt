@@ -95,6 +95,9 @@ class ContactsActivity : ThemedActivity(), ContactsContract {
     override val phoneNumberSelectedIntent: Subject<Optional<Long>> by lazy { phoneNumberAdapter.selectedItemChanges }
     override val phoneNumberActionIntent: Subject<PhoneNumberAction> = PublishSubject.create()
 
+    /** What the list was last shown for, or null before it first is */
+    private var shownQuery: String? = null
+
     private val viewModel by lazy { ViewModelProvider(this, viewModelFactory)[ContactsViewModel::class.java] }
 
     private val phoneNumberDialog by lazy {
@@ -135,7 +138,12 @@ class ContactsActivity : ThemedActivity(), ContactsContract {
     override fun render(state: ContactsState) {
         binding.cancel.isVisible = state.query.length > 1
 
-        contactsAdapter.submit(state.composeItems, ::updateRail)
+        contactsAdapter.submit(state.composeItems) {
+            // Another search starts from its first match
+            if (shownQuery != null && shownQuery != state.composeItemsQuery) binding.contacts.scrollToPosition(0)
+            shownQuery = state.composeItemsQuery
+            updateRail()
+        }
 
         if (state.selectedContact != null && !phoneNumberDialog.isShowing) {
             phoneNumberAdapter.data = state.selectedContact.numbers

@@ -24,27 +24,29 @@ import io.openmessages.model.Conversation
 
 sealed class ComposeItem {
 
+    abstract val value: Any
+
     abstract fun getContacts(): List<Contact>
 
-    data class New(val value: Contact) : ComposeItem() {
+    data class New(override val value: Contact) : ComposeItem() {
         override fun getContacts(): List<Contact> = listOf(value)
     }
 
-    data class Recent(val value: Conversation) : ComposeItem() {
+    data class Recent(override val value: Conversation) : ComposeItem() {
         override fun getContacts(): List<Contact> = value.recipients.map { recipient ->
             recipient.contact ?: Contact.forAddress(recipient.address)
         }
     }
 
-    data class Starred(val value: Contact) : ComposeItem() {
+    data class Starred(override val value: Contact) : ComposeItem() {
         override fun getContacts(): List<Contact> = listOf(value)
     }
 
-    data class Group(val value: ContactGroup) : ComposeItem() {
+    data class Group(override val value: ContactGroup) : ComposeItem() {
         override fun getContacts(): List<Contact> = value.contacts
     }
 
-    data class Person(val value: Contact) : ComposeItem() {
+    data class Person(override val value: Contact) : ComposeItem() {
         override fun getContacts(): List<Contact> = listOf(value)
     }
 }

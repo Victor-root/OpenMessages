@@ -22,6 +22,7 @@ import android.content.Context
 import android.view.LayoutInflater
 import android.view.ViewGroup
 import androidx.core.view.isVisible
+import androidx.recyclerview.widget.DiffUtil
 import androidx.recyclerview.widget.RecyclerView
 import io.openmessages.R
 import io.openmessages.common.base.BaseAdapter
@@ -114,7 +115,7 @@ class ComposeItemAdapter @Inject constructor(
         }
     }
 
-    override fun onDatasetChanged() {
+    override fun onDatasetChanged(diff: DiffUtil.DiffResult) {
         rowGroups.update(data.map { item ->
             when (item) {
                 // What was typed stands alone, under no heading
@@ -124,8 +125,7 @@ class ComposeItemAdapter @Inject constructor(
                 is ComposeItem.Group -> context.getString(R.string.contacts_group_groups)
                 is ComposeItem.Person -> initialOf(item.value)
             }
-        })
-        notifyItemRangeChanged(0, itemCount, RowGroups.PAYLOAD)
+        }, diff, this)
     }
 
     /**
@@ -225,6 +225,8 @@ class ComposeItemAdapter @Inject constructor(
     override fun areItemsTheSame(old: ComposeItem, new: ComposeItem): Boolean {
         // Most pairs by far, compared without making lists of them
         if (old is ComposeItem.Person && new is ComposeItem.Person) return old.value.lookupKey == new.value.lookupKey
+        // A starred contact also has its row among the others
+        if (old::class != new::class) return false
 
         val oldIds = old.getContacts().map { contact -> contact.lookupKey }
         val newIds = new.getContacts().map { contact -> contact.lookupKey }
@@ -232,7 +234,8 @@ class ComposeItemAdapter @Inject constructor(
     }
 
     override fun areContentsTheSame(old: ComposeItem, new: ComposeItem): Boolean {
-        return false
+        // A search only picks from what was read, which is read anew when anything in it changes
+        return old.value === new.value
     }
 
 }

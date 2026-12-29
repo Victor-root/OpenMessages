@@ -26,6 +26,8 @@ import android.graphics.drawable.GradientDrawable
 import android.graphics.drawable.LayerDrawable
 import android.graphics.drawable.RippleDrawable
 import android.graphics.drawable.StateListDrawable
+import androidx.recyclerview.widget.DiffUtil
+import androidx.recyclerview.widget.RecyclerView
 import io.openmessages.R
 import io.openmessages.common.util.extensions.resolveThemeColor
 
@@ -39,27 +41,43 @@ class RowGroups(context: Context) {
 
     private var labels: List<String> = emptyList()
 
-    /** Takes the label of every row, in list order */
-    fun update(labels: List<String>) {
+    /**
+     * Takes the label of every row, in list order, and has [adapter] rebind the rows [diff] leaves in
+     * the list whose place in their group is another. Only those: telling Android that thousands of
+     * rows changed while others come in holds the screen up for seconds.
+     */
+    fun update(labels: List<String>, diff: DiffUtil.DiffResult, adapter: RecyclerView.Adapter<*>) {
+        val before = this.labels
         this.labels = labels
+        labels.indices.forEach { position ->
+            val old = diff.convertNewPositionToOld(position)
+            if (old != DiffUtil.DiffResult.NO_POSITION && before.placeAt(old) != labels.placeAt(position)) {
+                adapter.notifyItemChanged(position, PAYLOAD)
+            }
+        }
     }
 
-    /** The heading to show above [position], or null when it continues the group above it */
-    fun labelAt(position: Int): String? {
-        val label = labels.getOrNull(position) ?: return null
-        return label.takeIf { position == 0 || labels.getOrNull(position - 1) != label }
+    /** The heading of the row at [position], if it starts its group, and whether it ends it */
+    private fun List<String>.placeAt(position: Int) = headingAt(position) to endsGroupAt(position)
+
+    private fun List<String>.headingAt(position: Int): String? {
+        val label = getOrNull(position) ?: return null
+        return label.takeIf { position == 0 || getOrNull(position - 1) != label }
     }
+
+    private fun List<String>.endsGroupAt(position: Int): Boolean =
+        position == lastIndex || getOrNull(position + 1) != getOrNull(position)
+
+    /** The heading to show above [position], or null when it continues the group above it */
+    fun labelAt(position: Int): String? = labels.headingAt(position)
 
     /** The label of the group [position] belongs to */
     fun groupLabel(position: Int): String? = labels.getOrNull(position)
 
-    private fun endsGroup(position: Int): Boolean =
-        position == labels.lastIndex || labels.getOrNull(position + 1) != labels.getOrNull(position)
-
     /** The corners of the row at [position]: rounded where it starts or ends its group */
     private fun cornerRadii(position: Int): FloatArray {
         val top = if (labelAt(position) != null) radius else 0f
-        val bottom = if (endsGroup(position)) radius else 0f
+        val bottom = if (labels.endsGroupAt(position)) radius else 0f
         return floatArrayOf(top, top, top, top, bottom, bottom, bottom, bottom)
     }
 

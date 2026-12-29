@@ -45,6 +45,7 @@ import android.widget.ImageView
 import android.widget.TextView
 import androidx.core.content.ContextCompat
 import androidx.core.net.toUri
+import androidx.recyclerview.widget.DiffUtil
 import io.openmessages.common.AppMediaPlayer
 import io.openmessages.R
 import io.openmessages.common.base.BaseAdapter
@@ -638,7 +639,7 @@ class MessagesAdapter @Inject constructor(
     /** Names the day of a message, for the heading above the first message of each day */
     private var dayLabel = dateFormatter.dayLabeller()
 
-    override fun onDatasetChanged() {
+    override fun onDatasetChanged(diff: DiffUtil.DiffResult) {
         dayLabel = dateFormatter.dayLabeller()
         val formerOldest = data.indexOfFirst { message -> message.id == oldestId }
         if (formerOldest > 0) notifyItemChanged(formerOldest)

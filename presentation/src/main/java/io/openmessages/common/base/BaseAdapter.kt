@@ -72,7 +72,7 @@ abstract class BaseAdapter<T, VHT : RecyclerView.ViewHolder> : RecyclerView.Adap
         loaded = true
         dropSelectionGone()
         diff.dispatchUpdatesTo(this)
-        onDatasetChanged()
+        onDatasetChanged(diff)
 
         emptyView?.setVisible(value.isEmpty())
     }
@@ -185,7 +185,8 @@ abstract class BaseAdapter<T, VHT : RecyclerView.ViewHolder> : RecyclerView.Adap
         return data.size
     }
 
-    open fun onDatasetChanged() {}
+    /** Called once [data] has changed, [diff] being what changed in it */
+    open fun onDatasetChanged(diff: DiffUtil.DiffResult) {}
 
     /**
      * Allows the adapter implementation to provide a custom DiffUtil.Callback
