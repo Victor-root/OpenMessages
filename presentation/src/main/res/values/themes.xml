@@ -134,6 +134,8 @@
     <!-- A bottom sheet drawn down behind the navigation bar, its content kept clear of the bar -->
     <style name="ThemeOverlay.OpenMessages.EdgeToEdgeSheet" parent="ThemeOverlay.Material3.BottomSheetDialog">
         <item name="enableEdgeToEdge">true</item>
+        <!-- Without it the dialog stops above a bar painted black -->
+        <item name="android:navigationBarColor">@android:color/transparent</item>
     </style>
 
     <!--
