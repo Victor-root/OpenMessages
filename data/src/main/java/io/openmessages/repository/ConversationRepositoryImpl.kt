@@ -80,6 +80,8 @@ class ConversationRepositoryImpl @Inject constructor(
                 .thenByDescending { conversation -> recentCounts[conversation.id] ?: 0 })
     }
 
+    override fun getConversationNames(): List<String> = dao.getNames()
+
     override fun setConversationName(id: Long, name: String) =
         Completable.fromAction { dao.setName(id, name) }
             .subscribeOn(Schedulers.io()) // Ensure the operation is performed on a background thread

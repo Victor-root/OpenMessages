@@ -37,6 +37,7 @@ import io.openmessages.common.ViewModelFactory
 import io.openmessages.common.base.ThemedActivity
 import io.openmessages.common.glass.asGlassButton
 import io.openmessages.common.glass.wrapInGlassSource
+import io.openmessages.common.journal.TouchWatch
 import io.openmessages.common.util.extensions.keepAboveKeyboard
 import io.openmessages.common.util.extensions.outlinedFieldBackground
 import io.openmessages.common.util.extensions.setBackgroundTint
@@ -147,6 +148,7 @@ class TemplatesActivity : ThemedActivity(), TemplatesView {
         val dialog = AlertDialog.Builder(this)
             .setView(editor.root)
             .create()
+        TouchWatch.watch(dialog)
 
         listOf(editor.titleField, editor.field).forEach { field ->
             field.background = outlinedFieldBackground(colors.readableOnBackground(this, accent))

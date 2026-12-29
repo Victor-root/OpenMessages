@@ -27,6 +27,12 @@ android {
     defaultConfig {
         minSdk = libs.versions.android.minSdk.get().toInt()
     }
+
+    // For BuildConfig.DEBUG, which keeps the notes of the
+    // journal in every module out of release builds.
+    buildFeatures {
+        buildConfig = true
+    }
 }
 
 dependencies {

@@ -23,6 +23,7 @@ import android.view.LayoutInflater
 import androidx.annotation.StringRes
 import androidx.appcompat.app.AlertDialog
 import androidx.core.view.isVisible
+import io.openmessages.common.journal.TouchWatch
 import io.openmessages.common.util.Colors
 import io.openmessages.common.util.extensions.styleDialogActions
 import io.openmessages.databinding.TimeDialogBinding
@@ -42,6 +43,7 @@ class TimeDialog(
 
     init {
         setView(layout.root)
+        TouchWatch.watch(this)
         layout.title.setText(title)
         steppers.set(hour, minute)
         layout.actions.delete.isVisible = false

@@ -95,6 +95,7 @@ import io.openmessages.common.glass.setGlassBarMargins
 import io.openmessages.common.glass.wrapInGlassSource
 import io.openmessages.common.hidden.DeviceUnlock
 import io.openmessages.common.hidden.hideDialog
+import io.openmessages.common.journal.TouchWatch
 import io.openmessages.common.util.DateFormatter
 import io.openmessages.common.util.DialogHost
 import io.openmessages.common.util.extensions.applyInsetBottomMargin
@@ -265,6 +266,7 @@ class ComposeActivity : ThemedActivity(), ComposeView {
             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) R.style.ThemeOverlay_OpenMessages_EdgeToEdgeSheet else 0
         ).apply {
             setContentView(attachSheetBinding.root)
+            TouchWatch.watch(this)
             // The sheet opens over a keyboard that is on its way out, and a window that makes room
             // for a keyboard is measured when it appears rather than when the keyboard finally
             // goes. It was therefore given the height the screen had while the keyboard was still

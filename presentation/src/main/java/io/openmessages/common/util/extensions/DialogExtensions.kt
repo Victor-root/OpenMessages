@@ -35,6 +35,7 @@ import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.core.widget.CompoundButtonCompat
 import androidx.core.widget.TextViewCompat
+import io.openmessages.common.journal.TouchWatch
 import io.openmessages.common.util.Colors
 import io.openmessages.databinding.DialogActionsBinding
 import io.reactivex.rxjava3.subjects.Subject
@@ -53,6 +54,7 @@ fun AlertDialog.themeButtons(@ColorInt color: Int): AlertDialog {
         getButton(AlertDialog.BUTTON_NEUTRAL)?.setTextColor(readable)
     }
     if (isShowing) apply() else setOnShowListener { apply() }
+    TouchWatch.watch(this)
     return this
 }
 

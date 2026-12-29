@@ -24,6 +24,7 @@ import androidx.annotation.StringRes
 import androidx.appcompat.app.AlertDialog
 import androidx.core.view.isVisible
 import io.openmessages.common.base.BaseAdapter
+import io.openmessages.common.journal.TouchWatch
 import io.openmessages.databinding.ListDialogBinding
 
 class ListDialog(private val context: Activity) : AlertDialog(context) {
@@ -109,6 +110,7 @@ class ListDialog(private val context: Activity) : AlertDialog(context) {
 
     init {
         setView(view.root)
+        TouchWatch.watch(this)
     }
 
 }

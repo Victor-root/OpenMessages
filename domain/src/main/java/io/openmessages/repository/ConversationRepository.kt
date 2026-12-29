@@ -36,6 +36,9 @@ interface ConversationRepository {
 
     fun getTopConversations(): List<Conversation>
 
+    /** The titles given to conversations */
+    fun getConversationNames(): List<String>
+
     fun setConversationName(id: Long, name: String): Completable
 
     fun searchConversations(query: CharSequence): List<SearchResult>

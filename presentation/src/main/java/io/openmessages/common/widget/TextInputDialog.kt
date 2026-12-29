@@ -25,6 +25,7 @@ import android.widget.EditText
 import androidx.annotation.StringRes
 import androidx.appcompat.app.AlertDialog
 import androidx.core.view.isVisible
+import io.openmessages.common.journal.TouchWatch
 import io.openmessages.common.util.Colors
 import io.openmessages.common.util.extensions.hideKeyboard
 import io.openmessages.common.util.extensions.keepAboveKeyboard
@@ -50,6 +51,7 @@ class TextInputDialog(
         // Custom action row (see dialog_actions.xml) instead of the stock AlertDialog buttons,
         // which stack into an ugly column when the localized labels are too wide to fit in a row.
         setView(layout.root)
+        TouchWatch.watch(this)
         layout.actions.save.setOnClickListener {
             listener(layout.field.text.toString())
             dismiss()

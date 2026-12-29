@@ -19,6 +19,8 @@
 package io.openmessages.common.journal
 
 import android.database.sqlite.SQLiteException
+import android.system.ErrnoException
+import android.system.OsConstants
 
 private const val FRAMES = 5
 private const val CAUSES = 4
@@ -32,6 +34,7 @@ internal fun describe(error: Throwable, frames: Int = FRAMES): String =
     generateSequence(error) { it.cause }.take(CAUSES).joinToString("; caused by ") { one ->
         val message = one.message?.lineSequence()?.first()?.take(200)
         val words = when (one) {
+            is ErrnoException -> OsConstants.errnoName(one.errno)
             is SecurityException, is NullPointerException, is IndexOutOfBoundsException,
             is ClassCastException, is LinkageError -> message
             is IllegalStateException, is IllegalArgumentException, is SQLiteException -> message?.substringBefore(':')
@@ -55,13 +58,28 @@ private val Quoted = Regex(""""[^"]*"|'[^']*'|“[^”]*”""")
 private val Email = Regex("""[^\s@<>()]+@[^\s@<>()]+\.[^\s@<>()]+""")
 private val FilePath = Regex("""(?<![\w.])/(data|storage|sdcard|mnt|document|tree)/\S+""")
 private val LongNumber = Regex("""\+?\d[\d ()./-]{4,}\d""")
+private val IpAddress = Regex("""\b\d{1,3}(\.\d{1,3}){3}\b""")
 
 /** [text] without what could name someone: addresses, paths and long numbers */
 internal fun masked(text: String): String = text
     .replace(Address) { it.groupValues[1] + ":…" }
     .replace(Email, "…@…")
+    .replace(IpAddress, "#")
     .replace(FilePath) { "/${it.groupValues[1]}/…" }
     .replace(LongNumber) { if (it.value.count(Char::isDigit) < 7) it.value else "#" }
+
+private val Word = Regex("""[\p{L}\p{N}]+""")
+
+// Words of the journal itself that a contact may well be called
+private val OwnWords = setOf("SMS", "MMS", "SIM", "Android", "phone", "mobile", "app")
+
+/** [text] without any word of the names in [people]: contacts, titles and senders, as they are written there */
+internal fun withoutPeople(text: String, people: List<String>): String {
+    val words = people.flatMap { name -> Word.findAll(name).map { it.value } }
+        .filter { word -> word.length > 1 && !(word.length < 4 && word.all(Char::isDigit)) }
+        .toSet() - OwnWords
+    return if (words.isEmpty()) text else text.replace(Word) { if (it.value in words) "…" else it.value }
+}
 
 /**
  * Of [message], which the app did not write, only what cannot be a name: common words, short numbers
@@ -99,7 +117,3 @@ internal fun setting(key: String, value: Any?): String {
     }
     return "${key.replace(Regex("""_\d+$"""), "_…")}=$shown"
 }
-
-internal fun yes(yes: Boolean) = if (yes) "yes" else "NO"
-
-internal fun onOff(on: Boolean) = if (on) "on" else "off"

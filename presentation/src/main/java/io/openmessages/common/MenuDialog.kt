@@ -28,6 +28,7 @@ import androidx.annotation.StringRes
 import androidx.appcompat.app.AlertDialog
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
+import io.openmessages.common.journal.TouchWatch
 import io.openmessages.common.util.extensions.dpToPx
 import io.openmessages.common.util.extensions.setPadding
 import io.openmessages.databinding.MenuDialogActionsBinding
@@ -92,6 +93,7 @@ class MenuDialog @Inject constructor(private val context: Context, val adapter: 
         }
 
         val dialog = builder.create()
+        TouchWatch.watch(dialog)
 
         actions?.cancel?.setOnClickListener { dialog.dismiss() }
         actions?.ok?.setOnClickListener {

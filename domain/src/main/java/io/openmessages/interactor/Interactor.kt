@@ -18,6 +18,8 @@
  */
 package io.openmessages.interactor
 
+import android.os.SystemClock
+import io.openmessages.util.note
 import io.reactivex.rxjava3.android.schedulers.AndroidSchedulers
 import io.reactivex.rxjava3.core.Flowable
 import io.reactivex.rxjava3.disposables.CompositeDisposable
@@ -33,9 +35,13 @@ abstract class Interactor<in Params> : Disposable {
     abstract fun buildObservable(params: Params): Flowable<*>
 
     fun execute(params: Params, onComplete: () -> Unit = {}) {
+        val action = javaClass.simpleName
+        val askedAt = SystemClock.elapsedRealtime()
+        note { "$action asked for" }
         disposables += buildObservable(params)
                 .subscribeOn(Schedulers.io())
                 .observeOn(AndroidSchedulers.mainThread())
+                .doOnComplete { note { "$action done in ${SystemClock.elapsedRealtime() - askedAt} ms" } }
                 .doOnComplete(onComplete)
                 .subscribe({}, Timber::w)
     }

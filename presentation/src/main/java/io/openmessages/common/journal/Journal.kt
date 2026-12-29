@@ -37,10 +37,11 @@ import java.util.concurrent.TimeoutException
  * Everything the app logs and what the phone does around it, copied from the side menu to be sent:
  * enough to find the cause of a problem without asking again.
  *
- * Neither names, numbers nor texts ever go in: the lines written by the code hold none, and [masked]
- * is there in case one the app logs lets something through all the same.
+ * Neither names, numbers, texts nor file names ever go in: the lines written by the code hold none.
+ * What libraries log is cut down to its [plainWords], and should a line let something through all the
+ * same, [masked] and [withoutPeople] take out addresses and the names the phone knows.
  *
- * Kept in files, as the phone may end the app at any time, and only in debug builds.
+ * Kept in files, as the phone may end the app at any time, and only in the debug and test builds.
  */
 object Journal {
     private const val TAG = "OpenMessagesJournal"
@@ -74,32 +75,40 @@ object Journal {
         PhoneWatch.start(app)
     }
 
-    /** What the app already logs goes in the journal, named after the class it comes from */
+    /** What the app logs goes in the journal, named after the class it comes from */
     private object Tree : Timber.DebugTree() {
+        private const val OWN = "io.openmessages."
+
         // They say the same lines at every message, thousands of them in a sync
         private val chatty = setOf("MmsConfig", "ShortcutManagerImpl", "EmojiReactionRepositoryImpl")
 
+        /** The whole name of the class, for [log] to tell the app's own lines from those of its libraries */
+        override fun createStackElementTag(element: StackTraceElement): String =
+            element.className.substringBefore('$')
+
         override fun log(priority: Int, tag: String?, message: String, t: Throwable?) {
-            if (tag in chatty && priority < Log.WARN) return
+            val source = tag.orEmpty().substringAfterLast('.')
+            if (source in chatty && priority < Log.WARN) return
             // Timber puts the error's own words and frames after the message, or in its place
             val said = when (t) {
                 null -> message
                 else -> message.lineSequence().first().takeUnless { it.startsWith(t.javaClass.name) }.orEmpty()
-            }
+            }.let { words -> if (tag.orEmpty().startsWith(OWN)) words else plainWords(words) }
             val failure = t?.let { "FAILED: ${describe(it)}" }
             val level = if (priority >= Log.WARN) "(!) " else ""
-            write(masked("$level$tag: ${listOfNotNull(said.ifEmpty { null }, failure).joinToString(" ")}"))
+            write("$level$source: ${listOfNotNull(said.ifEmpty { null }, failure).joinToString(" ")}")
         }
     }
 
     fun write(event: String) {
         if (!BuildConfig.DEBUG) return
         val at = System.currentTimeMillis()
-        writer.execute { append(at, event) }
+        val line = masked(event)
+        writer.execute { append(at, line) }
     }
 
-    /** The journal ready to paste, folded under one line on GitHub. Blocking. */
-    fun forPaste(context: Context): String {
+    /** The journal ready to paste, folded under one line on GitHub, without the names in [people]. Blocking. */
+    fun forPaste(context: Context, people: List<String>): String {
         val title = "Open Messages ${BuildConfig.VERSION_NAME} journal, ${Build.MANUFACTURER} ${Build.MODEL}, " +
                 "Android ${Build.VERSION.RELEASE}"
         val head = "<details>\n<summary>$title</summary>\n\n```text\n"
@@ -114,7 +123,7 @@ object Journal {
             lines.length <= room -> lines
             else -> "(older lines left out)\n" + lines.takeLast(room).substringAfter('\n')
         }
-        return head + "$report\n$kept".replace("```", "'''") + foot
+        return head + withoutPeople("$report\n$kept", people).replace("```", "'''") + foot
     }
 
     private fun append(at: Long, event: String) {

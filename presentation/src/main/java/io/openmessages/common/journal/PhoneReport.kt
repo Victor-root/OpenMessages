@@ -19,10 +19,12 @@
 package io.openmessages.common.journal
 
 import android.app.ActivityManager
+import android.app.AlarmManager
 import android.app.NotificationManager
 import android.app.usage.UsageStatsManager
 import android.content.Context
 import android.content.pm.PackageManager
+import android.media.AudioManager
 import android.net.ConnectivityManager
 import android.net.NetworkCapabilities
 import android.os.BatteryManager
@@ -31,7 +33,6 @@ import android.os.PowerManager
 import android.provider.Settings
 import android.provider.Telephony
 import android.provider.Telephony.Mms
-import android.telephony.ServiceState
 import android.telephony.SmsManager
 import android.telephony.SubscriptionInfo
 import android.telephony.SubscriptionManager
@@ -45,7 +46,7 @@ import androidx.work.WorkQuery
 import com.google.android.mms.pdu_alt.PduHeaders
 import com.klinker.android.send_message.SmsManagerFactory
 import io.openmessages.BuildConfig
-import java.text.SimpleDateFormat
+import io.openmessages.common.hidden.hasScreenLock
 import java.util.Locale
 import java.util.concurrent.TimeUnit
 
@@ -73,11 +74,15 @@ internal object PhoneReport {
         }
         part("phone") {
             "${Build.MANUFACTURER} ${Build.MODEL}, Android ${Build.VERSION.RELEASE} (${Build.VERSION.SDK_INT}), " +
-                    "${Build.DISPLAY}, language ${Locale.getDefault().toLanguageTag()}"
+                    "${Build.DISPLAY}, security ${Build.VERSION.SECURITY_PATCH}"
         }
-        part("allowed") { rights(context).entries.joinToString { (what, given) -> "$what ${yes(given)}" } }
+        part("display") { display(context.resources.configuration) }
+        part("allowed") {
+            rights(context).entries.joinToString { (what, given) -> "$what ${yes(given)}" } + channelsOff(context)
+        }
         part("permissions") { permissions(context) }
         part("battery") { battery(context) }
+        part("sound") { sound(context) }
         part("network") { network(context) }
         part("sims") { sims(context) }
         part("mms settings") { mmsSettings(context) }
@@ -92,8 +97,6 @@ internal object PhoneReport {
     fun settings(context: Context) =
         context.getSharedPreferences("${context.packageName}_preferences", Context.MODE_PRIVATE)
 
-    fun moment(at: Long): String = SimpleDateFormat("yyyy-MM-dd HH:mm:ss", Locale.ROOT).format(at)
-
     private fun installed(context: Context): String {
         val info = context.packageManager.getPackageInfo(context.packageName, 0)
         return "installed ${moment(info.firstInstallTime)}, updated ${moment(info.lastUpdateTime)}"
@@ -104,21 +107,46 @@ internal object PhoneReport {
         "default SMS app" to (Telephony.Sms.getDefaultSmsPackage(context) == context.packageName),
         "notifications" to (context.getSystemService<NotificationManager>()
             ?.let { Build.VERSION.SDK_INT < Build.VERSION_CODES.N || it.areNotificationsEnabled() } ?: false),
+        "exact alarms" to (Build.VERSION.SDK_INT < Build.VERSION_CODES.S ||
+                context.getSystemService<AlarmManager>()?.canScheduleExactAlarms() == true),
         "unrestricted in the background" to
-                (context.getSystemService<PowerManager>()?.isIgnoringBatteryOptimizations(context.packageName) ?: false)
+                (context.getSystemService<PowerManager>()?.isIgnoringBatteryOptimizations(context.packageName) ?: false),
+        "screen lock" to context.hasScreenLock
     )
 
-    /** Those the app asks for, given or refused */
-    private fun permissions(context: Context): String {
-        val asked = context.packageManager
-            .getPackageInfo(context.packageName, PackageManager.GET_PERMISSIONS)
-            .requestedPermissions.orEmpty()
-            .filter { it.startsWith("android.permission.") }
-        val (given, refused) = asked.partition {
-            ContextCompat.checkSelfPermission(context, it) == PackageManager.PERMISSION_GRANTED
+    /** The app's channels turned off. The one of a conversation bears its number, which is left out. */
+    private fun channelsOff(context: Context): String {
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.O) return ""
+        return context.getSystemService<NotificationManager>()?.notificationChannels.orEmpty()
+            .filter { channel -> channel.importance == NotificationManager.IMPORTANCE_NONE }
+            .map { channel -> channel.id.replace(Regex("""_\d+$"""), " of a conversation") }
+            .joinToString("") { ", $it turned OFF" }
+    }
+
+    /** Those the app asks for, and whether they are given */
+    fun permissionsAsked(context: Context): Map<String, Boolean> = context.packageManager
+        .getPackageInfo(context.packageName, PackageManager.GET_PERMISSIONS)
+        .requestedPermissions.orEmpty()
+        .filter { it.startsWith("android.permission.") }
+        .associate { permission ->
+            permission.substringAfterLast('.') to
+                    (ContextCompat.checkSelfPermission(context, permission) == PackageManager.PERMISSION_GRANTED)
         }
-        fun names(list: List<String>) = list.joinToString { it.substringAfterLast('.') }.ifEmpty { "none" }
+
+    private fun permissions(context: Context): String {
+        val (given, refused) = permissionsAsked(context).entries.partition { it.value }
+        fun names(list: List<Map.Entry<String, Boolean>>) = list.joinToString { it.key }.ifEmpty { "none" }
         return "given ${names(given)}; REFUSED ${names(refused)}"
+    }
+
+    /** What decides whether a notification is heard */
+    private fun sound(context: Context): String {
+        val audio = context.getSystemService<AudioManager>() ?: return "not told"
+        val volumes = listOf(AudioManager.STREAM_NOTIFICATION to "notifications", AudioManager.STREAM_MUSIC to "media")
+            .joinToString { (stream, name) -> "$name ${audio.getStreamVolume(stream)}/${audio.getStreamMaxVolume(stream)}" }
+        val outputs = audio.getDevices(AudioManager.GET_DEVICES_OUTPUTS).map(::audioDevice).distinct().joinToString()
+        val filter = context.getSystemService<NotificationManager>()?.currentInterruptionFilter
+        return "ringer ${ringer(audio.ringerMode)}, Do Not Disturb ${doNotDisturb(filter)}, volumes: $volumes, outputs: $outputs"
     }
 
     private fun battery(context: Context): String {
@@ -129,7 +157,7 @@ internal object PhoneReport {
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) {
             val restricted = context.getSystemService<ActivityManager>()?.isBackgroundRestricted == true
             told += "restricted by the user: ${if (restricted) "YES" else "no"}"
-            told += "standby bucket ${context.getSystemService<UsageStatsManager>()?.appStandbyBucket}"
+            told += "standby ${standby(context.getSystemService<UsageStatsManager>()?.appStandbyBucket)}"
         }
         return told.joinToString()
     }
@@ -178,12 +206,7 @@ internal object PhoneReport {
         }
         val service = when {
             Build.VERSION.SDK_INT < Build.VERSION_CODES.O -> "not told"
-            else -> when (line.serviceState?.state) {
-                ServiceState.STATE_IN_SERVICE -> "in service"
-                ServiceState.STATE_POWER_OFF -> "off"
-                null -> "unknown"
-                else -> "WITHOUT SERVICE"
-            }
+            else -> serviceState(line.serviceState?.state)
         }
         return "SIM ${sim.simSlotIndex + 1} is subscription ${sim.subscriptionId}, carrier ${line.simOperator}, " +
                 "on network ${line.networkOperator}, $service, mobile data $data and $state, " +

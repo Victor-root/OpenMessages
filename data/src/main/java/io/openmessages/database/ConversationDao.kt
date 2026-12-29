@@ -203,6 +203,9 @@ abstract class ConversationDao {
     @Query("SELECT * FROM recipient WHERE id = :id")
     abstract fun getRecipient(id: Long): RecipientWithContact?
 
+    @Query("SELECT name FROM conversation WHERE name != ''")
+    abstract fun getNames(): List<String>
+
     @Query("UPDATE conversation SET name = :name WHERE id = :id")
     abstract fun setName(id: Long, name: String)
 

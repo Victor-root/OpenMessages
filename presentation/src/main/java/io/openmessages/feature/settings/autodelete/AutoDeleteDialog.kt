@@ -22,6 +22,7 @@ import android.app.Activity
 import android.view.LayoutInflater
 import android.view.WindowManager
 import androidx.appcompat.app.AlertDialog
+import io.openmessages.common.journal.TouchWatch
 import io.openmessages.common.util.Colors
 import io.openmessages.common.util.extensions.hideKeyboard
 import io.openmessages.common.util.extensions.keepAboveKeyboard
@@ -40,6 +41,7 @@ class AutoDeleteDialog(
 
     init {
         setView(layout.root)
+        TouchWatch.watch(this)
         layout.never.setOnClickListener {
             listener(0)
             dismiss()
