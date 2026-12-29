@@ -57,7 +57,6 @@ import io.reactivex.rxjava3.kotlin.plusAssign
 import io.reactivex.rxjava3.kotlin.withLatestFrom
 import io.reactivex.rxjava3.schedulers.Schedulers
 import io.reactivex.rxjava3.subjects.BehaviorSubject
-import io.reactivex.rxjava3.subjects.Subject
 import java.util.concurrent.TimeUnit
 import javax.inject.Inject
 
@@ -93,7 +92,7 @@ class MainViewModel @Inject constructor(
      * The conversations listed. Every value starts the list over, so that a page shown again is
      * filled again.
      */
-    private val shownList: Subject<ConversationList> = BehaviorSubject.createDefault(ConversationList.INBOX)
+    private val shownList = BehaviorSubject.createDefault(ConversationList.INBOX)
 
     init {
         disposables += deleteConversations
@@ -677,6 +676,12 @@ class MainViewModel @Inject constructor(
     private fun swipeName(action: Int) = listOf(
         "nothing", "archive", "delete", "block", "call", "mark read", "mark unread", "read aloud", "toggle read"
     ).getOrElse(action) { "unknown" }
+
+    override fun onCleared() {
+        super.onCleared()
+        // The screen can go without the app being left, as when a notification starts it over
+        if (shownList.value == ConversationList.HIDDEN) hiddenAccess.close()
+    }
 
     private fun showConversations(list: ConversationList) {
         newState { copy(page = Listing(list)) }
