@@ -44,6 +44,7 @@ import io.openmessages.receiver.StartActivityFromWidgetReceiver
 import io.openmessages.repository.ConversationRepository
 import io.openmessages.util.DisplayNames
 import io.openmessages.util.Preferences
+import io.openmessages.util.note
 import io.openmessages.util.tryOrNull
 import javax.inject.Inject
 
@@ -73,6 +74,10 @@ class WidgetAdapter(intent: Intent) : RemoteViewsService.RemoteViewsFactory {
 
     override fun onDataSetChanged() {
         conversations = conversationRepo.getConversationsSnapshot(prefs.unreadAtTop.get())
+        note {
+            "widget $appWidgetId rows loaded: ${conversations.size} conversations, " +
+                    "${conversations.count { it.unread }} unread, at most $MAX_CONVERSATIONS_COUNT shown"
+        }
 
         val remoteViews = RemoteViews(context.packageName, R.layout.widget)
         appWidgetManager.partiallyUpdateAppWidget(appWidgetId, remoteViews)

@@ -31,6 +31,8 @@ import io.openmessages.manager.PermissionManager
 import io.openmessages.repository.ConversationRepository
 import io.openmessages.repository.MessageRepository
 import io.openmessages.util.DisplayNames
+import io.openmessages.util.mime
+import io.openmessages.util.note
 import io.reactivex.rxjava3.core.Maybe
 import io.reactivex.rxjava3.kotlin.plusAssign
 import io.reactivex.rxjava3.schedulers.Schedulers
@@ -48,13 +50,21 @@ class GalleryViewModel @Inject constructor(
     private val permissions: PermissionManager
 ) : BaseViewModel<GalleryView, GalleryState>(GalleryState()) {
     init {
-        val threadId = Maybe.fromCallable { messageRepo.getMessageForPart(partId)?.threadId }
+        val threadId = Maybe.fromCallable {
+            messageRepo.getMessageForPart(partId)?.threadId ?: run {
+                note { "gallery: no message for part $partId, nothing to show" }
+                null
+            }
+        }
                 .subscribeOn(Schedulers.io())
                 .cache()
 
         disposables += threadId
                 .flatMapObservable(messageRepo::getPartsForConversation)
-                .subscribe { parts -> newState { copy(parts = parts) } }
+                .subscribe { parts ->
+                    note { "gallery: ${parts.size} parts in the conversation" }
+                    newState { copy(parts = parts) }
+                }
 
         disposables += threadId
                 .flatMapObservable(conversationRepo::observeConversation)
@@ -74,10 +84,20 @@ class GalleryViewModel @Inject constructor(
         // Save image to device
         view.optionsItemSelected()
                 .filter { it == R.id.save }
-                .filter { permissions.hasStorage().also { if (!it) view.requestStoragePermission() } }
+                .filter {
+                    permissions.hasStorage().also {
+                        if (!it) {
+                            note { "not saved: no storage permission, asking" }
+                            view.requestStoragePermission()
+                        }
+                    }
+                }
                 .withLatestFrom(view.pageChanged()) { _, part -> part.id }
                 .autoDispose(view.scope())
-                .subscribe { partId -> saveImage.execute(partId) { context.makeToast(R.string.gallery_toast_saved) } }
+                .subscribe { partId ->
+                    note { "saving part $partId" }
+                    saveImage.execute(partId) { context.makeToast(R.string.gallery_toast_saved) }
+                }
 
         // Share image externally
         view.optionsItemSelected()
@@ -85,6 +105,7 @@ class GalleryViewModel @Inject constructor(
                 .withLatestFrom(view.pageChanged()) { _, part -> part }
                 .autoDispose(view.scope())
                 .subscribe {
+                    note { "sharing part ${it.id}, ${mime(it.type)}" }
                     navigator.shareFile(
                         MmsPartProvider().getUriForMmsPartId(context, it.id, it.getBestFilename()),
                         it.type
@@ -96,7 +117,10 @@ class GalleryViewModel @Inject constructor(
             .filter { it == R.id.forward }
             .withLatestFrom(view.pageChanged()) { _, part -> part }
             .autoDispose(view.scope())
-            .subscribe { navigator.showCompose("", listOf(it.getUri())) }
+            .subscribe {
+                note { "forwarding part ${it.id}, ${mime(it.type)}" }
+                navigator.showCompose("", listOf(it.getUri()))
+            }
 
         // message part context menu item selected - open externally
         view.optionsItemSelected()
@@ -104,6 +128,7 @@ class GalleryViewModel @Inject constructor(
             .withLatestFrom(view.pageChanged()) { _, part -> part }
             .autoDispose(view.scope())
             .subscribe {
+                note { "opening part ${it.id} in another app, ${mime(it.type)}" }
                 navigator.viewFile(
                     MmsPartProvider().getUriForMmsPartId(context, it.id, it.getBestFilename()),
                     it.type

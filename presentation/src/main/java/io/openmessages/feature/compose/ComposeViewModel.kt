@@ -93,6 +93,10 @@ import io.openmessages.extensions.getResourceBytes
 import io.openmessages.util.Constants.Companion.DELAY_CANCELLED_CACHED_ATTACHMENTS_FILE_PREFIX
 import io.openmessages.util.Constants.Companion.SAVED_MESSAGE_TEXT_FILE_PREFIX
 import io.openmessages.util.Preferences
+import io.openmessages.util.kb
+import io.openmessages.util.mime
+import io.openmessages.util.note
+import io.openmessages.util.noteFailure
 import io.openmessages.util.tryOrNull
 import io.reactivex.rxjava3.android.schedulers.AndroidSchedulers
 import io.reactivex.rxjava3.core.Observable
@@ -201,7 +205,14 @@ class ComposeViewModel @Inject constructor(
     @Volatile private var sentSoundLoaded = false
 
     init {
+        note {
+            "conversation opened: existing=${threadId != 0L}, recipients given=${addresses.size}, " +
+                "shared text=${sharedText.isNotEmpty()}, shared files=${sharedAttachments.size}, " +
+                "search=${query.isNotEmpty()}, scheduling=${mode == "scheduling"}, " +
+                "scheduled time given=${sharedScheduledDateTime != 0L}"
+        }
         sentSoundPool.setOnLoadCompleteListener { _, sampleId, status ->
+            if (status != 0) note { "send sound did not load, status $status" }
             if (sampleId == sentSoundId && status == 0) sentSoundLoaded = true
         }
         disposables += prefs.sendSoundId.asObservable()
@@ -230,7 +241,12 @@ class ComposeViewModel @Inject constructor(
             .filter { attachment -> fitsInMms(attachment, -1) }
             .toList()
             .observeOn(AndroidSchedulers.mainThread())
-            .subscribe { kept -> newState { copy(attachments = kept + attachments) } }
+            .subscribe { kept ->
+                if (sharedAttachments.isNotEmpty()) {
+                    note { "shared files attached: ${kept.size} of ${sharedAttachments.size}" }
+                }
+                newState { copy(attachments = kept + attachments) }
+            }
 
         val initialConversation = threadId.takeIf { it != 0L }
             ?.let(::followConversation)
@@ -241,11 +257,17 @@ class ComposeViewModel @Inject constructor(
             .map { recipients -> recipients.map { it.address } }
             .distinctUntilChanged()
             .doOnNext { newState { copy(loading = true) } }
+            .doOnNext { note { "looking up the conversation of ${it.size} recipients" } }
             .observeOn(Schedulers.io())  // background thread for possible long telephony running
             // Keep what this resolves to. It is the provider's answer, and the one the message
             // will be written against, so holding on to it is what ties this screen to the
             // conversation the message actually joins.
-            .mapNotNull { addresses -> conversationRepo.getOrCreateConversation(addresses)?.id }
+            .mapNotNull { addresses ->
+                conversationRepo.getOrCreateConversation(addresses)?.id ?: run {
+                    note { "no conversation found or made for these recipients, the screen stays loading" }
+                    null
+                }
+            }
             .observeOn(AndroidSchedulers.mainThread())
             .switchMap { threadId ->
                 // Watch that conversation, so the first message to arrive on it appears here.
@@ -272,7 +294,10 @@ class ComposeViewModel @Inject constructor(
         disposables += selectedConversation
             .mergeWith(initialConversation)
             .mapNotNull { (conversation) ->
-                if (conversation == null) newState { copy(hasError = true) }
+                if (conversation == null) {
+                    note { "conversation deleted or not found, closing" }
+                    newState { copy(hasError = true) }
+                }
                 conversation
             }
             .observeOn(AndroidSchedulers.mainThread())
@@ -305,6 +330,12 @@ class ComposeViewModel @Inject constructor(
         // A conversation opens on its newest messages
         disposables += conversation
                 .distinctUntilChanged { conversation -> conversation.id }
+                .doOnNext { shown ->
+                    note {
+                        "showing conversation ${shown.id}: recipients=${shown.recipients.size}, blocked=${shown.blocked}, " +
+                            "archived=${shown.archived}"
+                    }
+                }
                 .observeOn(Schedulers.io())
                 .map { conversation -> messageRepo.getDateOfLatest(conversation.id, MESSAGE_PAGE) }
                 .subscribe(shownSince::onNext)
@@ -328,6 +359,7 @@ class ComposeViewModel @Inject constructor(
                     val unsettled = pending.filter { message -> messages.none { it.settles(message) } }
                     if (unsettled.size != pending.size) pendingMessages.onNext(unsettled)
                     val shown = messages + unsettled.filter { message -> message.threadId == conversation.id }
+                    note { "conversation shows ${shown.size} messages, ${unsettled.size} still being written" }
                     newState { copy(threadId = conversation.id, messages = Pair(conversation, shown)) }
                 }
 
@@ -343,6 +375,7 @@ class ComposeViewModel @Inject constructor(
                 .switchMap { messages -> messages }
                 .takeUntil(state.map { it.query }.filter { it.isEmpty() })
                 .observeOn(AndroidSchedulers.mainThread())
+                .doOnNext { note { "search in the conversation: ${it.size} matches" } }
                 .subscribe(searchResults::onNext)
 
         // on conversation change/init, work out how many non-me participants of the conversation
@@ -359,6 +392,7 @@ class ComposeViewModel @Inject constructor(
                 possibleNumbers
             }
             .subscribe { validRecipientNumbers ->
+                note { "recipients that can be sent to: $validRecipientNumbers, none hides the message bar" }
                 newState { copy(validRecipientNumbers = validRecipientNumbers) }
             }
 
@@ -379,6 +413,10 @@ class ComposeViewModel @Inject constructor(
         val subscriptions = ActiveSubscriptionObservable(subscriptionManager)
         disposables += Observable.combineLatest(latestSubId, subscriptions) { subId, subs ->
             val sub = if (subs.size > 1) subs.firstOrNull { it.subscriptionId == subId } ?: subs[0] else null
+            note {
+                "SIM of the conversation: subscription ${sub?.subscriptionId}, slot ${sub?.simSlotIndex}, " +
+                    "active ${subs.size}, last message on $subId"
+            }
             newState { copy(subscription = sub) }
         }.subscribe()
 
@@ -389,6 +427,7 @@ class ComposeViewModel @Inject constructor(
                 scheduledMessageRepo.getScheduledMessagesForConversation(conversation.id)
             }
             .subscribe { scheduled ->
+                note { "scheduled messages in the conversation: ${scheduled.size}" }
                 newState { copy(scheduledMessages = scheduled, hasScheduledMessages = scheduled.isNotEmpty()) }
             }
 
@@ -413,6 +452,7 @@ class ComposeViewModel @Inject constructor(
                 emptied = current.value?.takeIf { conversation -> conversation.lastMessage == null }
 
                 if (renumbered == null) return@concatMap Observable.just(current)
+                note { "conversation emptied, followed under its new id" }
                 renumberedThreadId = renumbered.id
                 pendingMessages.value?.forEach { message -> message.threadId = renumbered.id }
                 followConversation(renumbered.id)
@@ -431,7 +471,10 @@ class ComposeViewModel @Inject constructor(
 
     /** A short confirmation tone right as a message is handed off to send, if enabled in Settings. */
     private fun playSentSound() {
-        if (prefs.sendSoundId.get() == Preferences.SEND_SOUND_OFF || !sentSoundLoaded) return
+        if (prefs.sendSoundId.get() == Preferences.SEND_SOUND_OFF || !sentSoundLoaded) {
+            note { "no send sound: turned off or not loaded yet, loaded=$sentSoundLoaded" }
+            return
+        }
         val volume = prefs.sendSoundVolume.get() / 100f
         sentSoundPool.play(sentSoundId, volume, volume, 1, 0, 1f)
     }
@@ -467,6 +510,7 @@ class ComposeViewModel @Inject constructor(
                     // If there's no contacts already selected, and the user cancelled the contact
                     // selection, close the activity
                     if (hashmap.isEmpty() && chips.isEmpty()) {
+                        note { "no recipient chosen, closing" }
                         newState { copy(hasError = true) }
                     }
                     // Filter out any numbers that are already selected
@@ -474,7 +518,10 @@ class ComposeViewModel @Inject constructor(
                         chips.none { recipient -> phoneNumberUtils.compare(address, recipient.address) }
                     }
                 })
-                .filter { hashmap -> hashmap.isNotEmpty() }
+                .filter { hashmap ->
+                    hashmap.isNotEmpty().also { if (!it) note { "no new recipient picked" } }
+                }
+                .doOnNext { note { "recipients picked: ${it.size} new" } }
                 .observeOn(Schedulers.io())
                 .map { hashmap ->
                     val recipients = conversationRepo.getRecipients()
@@ -511,6 +558,7 @@ class ComposeViewModel @Inject constructor(
                 .subscribe { contact ->
                     chipsReducer.onNext { contacts ->
                         val result = contacts.filterNot { it == contact }
+                        note { "recipient removed, ${result.size} left" }
                         if (result.isEmpty()) {
                             view.showContacts(sharing, result)
                         }
@@ -544,6 +592,10 @@ class ComposeViewModel @Inject constructor(
             .mapNotNull { (_, state, conversation) ->
                 state.messages?.second?.lastOrNull { !it.isMe() }?.address // most recent non-me msg address
                     ?: conversation.recipients.firstOrNull()?.address  // first recipient in convo
+                    ?: run {
+                        note { "call: no number in this conversation" }
+                        null
+                    }
             }
             .autoDispose(view.scope())
             .subscribe { navigator.makePhoneCall(it) }
@@ -556,7 +608,7 @@ class ComposeViewModel @Inject constructor(
             .withLatestFrom(conversation, BiFunction { _, conversation -> conversation.id })
             .autoDispose(view.scope())
             .subscribe { threadId ->
-                when (prefs.headerQuickAction.get()) {
+                when (prefs.headerQuickAction.get().also { note { "header quick action $it" } }) {
                     Preferences.HEADER_ACTION_ARCHIVE ->
                         markArchived.execute(listOf(threadId)) { newState { copy(hasError = true) } }
                     Preferences.HEADER_ACTION_UNREAD -> {
@@ -597,15 +649,16 @@ class ComposeViewModel @Inject constructor(
                     when (action) {
                         is ConversationMenuAction.Contact ->
                             conversation.recipients.firstOrNull { it.id == action.recipientId }?.let { recipient ->
+                                note { "opening a recipient: saved contact=${recipient.contact?.lookupKey != null}" }
                                 recipient.contact?.lookupKey?.let(navigator::showContact)
                                     ?: navigator.addContact(recipient.address)
-                            }
+                            } ?: note { "recipient of the menu no longer in the conversation" }
 
                         is ConversationMenuAction.CopyAddress ->
                             conversation.recipients.firstOrNull { it.id == action.recipientId }?.let { recipient ->
                                 ClipboardUtils.copy(context, recipient.address)
                                 context.makeToast(R.string.info_copied_address)
-                            }
+                            } ?: note { "recipient to copy no longer in the conversation" }
 
                         ConversationMenuAction.Media -> navigator.showConversationMedia(conversation.id)
 
@@ -636,13 +689,17 @@ class ComposeViewModel @Inject constructor(
 
                         ConversationMenuAction.Delete -> when (permissionManager.isDefaultSms()) {
                             true -> newState { copy(dialog = ComposeDialog.DeleteConversation(conversation.id)) }
-                            false -> view.requestDefaultSms()
+                            false -> {
+                                note { "not deleted: not the default SMS app, asking to be" }
+                                view.requestDefaultSms()
+                            }
                         }
                     }
                 }
 
         view.conversationNameIntent
                 .withLatestFrom(conversation, BiFunction { name: String, conversation: Conversation ->
+                    note { "conversation name saved, cleared=${name.isEmpty()}" }
                     conversationRepo.setConversationName(conversation.id, name)
                 })
                 .flatMapCompletable { setName -> setName }
@@ -653,6 +710,7 @@ class ComposeViewModel @Inject constructor(
         view.optionsItemIntent
                 .filter { it == R.id.copy }
                 .withLatestFrom(view.messagesSelectedIntent, messages) { _, messageIds, messages ->
+                    note { "copying ${messageIds.size} messages" }
                     ClipboardUtils.copy(context, messages.withIds(messageIds).getText())
                 }
                 .autoDispose(view.scope())
@@ -665,6 +723,7 @@ class ComposeViewModel @Inject constructor(
             .withLatestFrom(view.messagesSelectedIntent, messages) { _, messageIds, messages ->
                 messages.withIds(messageIds)
             }
+            .doOnNext { selectedMessages -> note { "sharing ${selectedMessages.size} messages" } }
             .doOnNext { selectedMessages -> shareText(selectedMessages.getText()) }
             .observeOn(AndroidSchedulers.mainThread())
             .autoDispose(view.scope())
@@ -677,6 +736,7 @@ class ComposeViewModel @Inject constructor(
                     messages.withIds(messageIds.take(1))
                 }
                 .mapNotNull { messages -> messages.firstOrNull().also { view.clearSelection() } }
+                .doOnNext { note { "showing details of message ${it.id}" } }
                 .map(messageDetailsFormatter::format)
                 .autoDispose(view.scope())
                 .subscribe { details -> newState { copy(dialog = ComposeDialog.MessageDetails(details)) } }
@@ -685,7 +745,14 @@ class ComposeViewModel @Inject constructor(
         view.optionsItemIntent
             .filter { it == R.id.delete }
             .withLatestFrom(view.messagesSelectedIntent, BiFunction { _, selectedMessages -> selectedMessages })
-            .filter { permissionManager.isDefaultSms().also { if (!it) view.requestDefaultSms() } }
+            .filter {
+                permissionManager.isDefaultSms().also {
+                    if (!it) {
+                        note { "not deleted: not the default SMS app, asking to be" }
+                        view.requestDefaultSms()
+                    }
+                }
+            }
             .autoDispose(view.scope())
             .subscribe { messages -> newState { copy(dialog = ComposeDialog.DeleteMessages(messages.toList())) } }
 
@@ -704,11 +771,15 @@ class ComposeViewModel @Inject constructor(
                 messages.withIds(messageIds.take(1)).firstOrNull()?.let { message ->
                     // A message of mine carries the signature it was sent with, which sending adds again
                     val text = message.getText().let { if (message.isMe()) it.removeSignature() else it }
+                    note {
+                        val files = message.parts.count { !(it.isSmil() || it.isText()) }
+                        "forwarding message ${message.id} with $files files"
+                    }
                     navigator.showCompose(
                         text,
                         message.parts.filter { !(it.isSmil() || it.isText()) }.mapNotNull { it.getUri() }
                     )
-                }
+                } ?: note { "no message to forward" }
                 Unit
             }
             .autoDispose(view.scope())
@@ -732,7 +803,9 @@ class ComposeViewModel @Inject constructor(
                     if (currentPosition <= 0L) messages.lastOrNull()?.id ?: -1
                     else messages.getOrNull(currentPosition - 1)?.id ?: -1
                 })
-                .filter { id -> id != -1L }
+                .filter { id ->
+                    (id != -1L).also { if (!it) note { "no search result to move to" } }
+                }
                 .autoDispose(view.scope())
                 .subscribe(searchSelection)
 
@@ -744,7 +817,9 @@ class ComposeViewModel @Inject constructor(
                     if (currentPosition >= messages.size - 1) messages.firstOrNull()?.id ?: -1
                     else messages.getOrNull(currentPosition + 1)?.id ?: -1
                 })
-                .filter { id -> id != -1L }
+                .filter { id ->
+                    (id != -1L).also { if (!it) note { "no search result to move to" } }
+                }
                 .autoDispose(view.scope())
                 .subscribe(searchSelection)
 
@@ -757,10 +832,19 @@ class ComposeViewModel @Inject constructor(
         // message part context menu item selected - save
         view.contextItemIntent
             .filter { it.itemId == R.id.save }
-            .filter { permissionManager.hasStorage().also { if (!it) view.requestStoragePermission() } }
+            .filter {
+                permissionManager.hasStorage().also {
+                    if (!it) {
+                        note { "not saved: no storage permission, asking" }
+                        view.requestStoragePermission()
+                    }
+                }
+            }
             .autoDispose(view.scope())
             .subscribe { item ->
+                if (item.mmsPart == null) note { "no attachment under the menu" }
                 item.mmsPart?.let { part ->
+                    note { "saving attachment part ${part.id}, ${mime(part.type)}" }
                     saveImage.execute(part.id) {
                         context.makeToast(
                             if (part.isImage() || part.isVideo()) R.string.gallery_toast_saved
@@ -776,6 +860,7 @@ class ComposeViewModel @Inject constructor(
             .autoDispose(view.scope())
             .subscribe { item ->
                 item.mmsPart?.let { part ->
+                    note { "sharing attachment part ${part.id}, ${mime(part.type)}" }
                     navigator.shareFile(
                         MmsPartProvider().getUriForMmsPartId(context, part.id, part.getBestFilename()),
                         part.type
@@ -788,7 +873,10 @@ class ComposeViewModel @Inject constructor(
             .filter { it.itemId == R.id.forward }
             .autoDispose(view.scope())
             .subscribe { item ->
-                item.mmsPart?.let { part -> navigator.showCompose("", listOf(part.getUri())) }
+                item.mmsPart?.let { part ->
+                    note { "forwarding attachment part ${part.id}, ${mime(part.type)}" }
+                    navigator.showCompose("", listOf(part.getUri()))
+                }
             }
 
         // message part context menu item selected - open externally
@@ -797,6 +885,7 @@ class ComposeViewModel @Inject constructor(
             .autoDispose(view.scope())
             .subscribe { item ->
                 item.mmsPart?.let { part ->
+                    note { "opening attachment part ${part.id} in another app, ${mime(part.type)}" }
                     navigator.viewFile(
                         MmsPartProvider().getUriForMmsPartId(context, part.id, part.getBestFilename()),
                         part.type
@@ -808,6 +897,7 @@ class ComposeViewModel @Inject constructor(
         view.sendAsGroupIntent
             .observeOn(Schedulers.io())
             .withLatestFrom(conversation, state, Function3 { _, conversation, state ->
+                note { "group sending set to ${!state.sendAsGroup}" }
                 conversationRepo.updateSendAsGroup(conversation.id, !state.sendAsGroup)
                 Unit
             })
@@ -854,10 +944,16 @@ class ComposeViewModel @Inject constructor(
         // Attachment clicks: media opens in the gallery, anything else in the app that handles it
         view.messagePartClickIntent
                 .observeOn(Schedulers.io())
-                .mapNotNull(messageRepo::getPart)
+                .mapNotNull { partId ->
+                    messageRepo.getPart(partId) ?: run {
+                        note { "attachment part $partId not found" }
+                        null
+                    }
+                }
                 .observeOn(AndroidSchedulers.mainThread())
                 .autoDispose(view.scope())
                 .subscribe { part ->
+                    note { "attachment part ${part.id} opened, ${mime(part.type)}" }
                     when {
                         part.isImage() || part.isVideo() -> navigator.showMedia(part.id)
                         else -> navigator.viewFile(
@@ -890,6 +986,7 @@ class ComposeViewModel @Inject constructor(
         view.cancelDelayedIntent
             // most important thing first - cancel the send timer
             .doOnNext(messageRepo::cancelDelayedSmsAlarm)
+            .doOnNext { note { "delayed message $it: cancel asked, alarm cancelled" } }
             .withLatestFrom(messages) { messageId, messages -> messages.withIds(listOf(messageId)) }
             .mapNotNull { messages -> messages.firstOrNull() }
             // copy text from copy of message being cancelled, without the signature it was saved with,
@@ -930,11 +1027,14 @@ class ComposeViewModel @Inject constructor(
 
                             Attachment(context, cacheFileUri)
                         } catch (e: Exception) {
+                            noteFailure(e) { "keeping an attachment of the cancelled message" }
                             null
                         }
                     }
                     .let {
-                        listOfAttachments -> newState { copy(attachments = listOfAttachments + attachments) }
+                        listOfAttachments ->
+                        note { "cancelled message: ${listOfAttachments.size} attachments put back" }
+                        newState { copy(attachments = listOfAttachments + attachments) }
                     }
 
                 message.id
@@ -951,6 +1051,7 @@ class ComposeViewModel @Inject constructor(
         view.sendDelayedNowIntent
             .autoDispose(view.scope())
             .subscribe { messageId ->
+                note { "sending delayed message $messageId now" }
                 actionDelayedMessage.execute(
                     ActionDelayedMessage.Params(messageId, ActionDelayedMessage.Action.Send)
                 )
@@ -961,8 +1062,11 @@ class ComposeViewModel @Inject constructor(
         view.resendIntent
             .withLatestFrom(messages) { messageId, messages -> messages.withIds(listOf(messageId)) }
             .mapNotNull { messages -> messages.firstOrNull() }
-            .filter { message -> message.isFailedMessage() }
+            .filter { message ->
+                message.isFailedMessage().also { if (!it) note { "not resent: message ${message.id} has not failed" } }
+            }
             .doOnNext { message ->
+                note { "resending message ${message.id}" }
                 sendExistingMessage.execute(message.id)
                 playSentSound()
             }
@@ -972,7 +1076,10 @@ class ComposeViewModel @Inject constructor(
         // Show the message details
         view.messageLinkAskIntent
             .autoDispose(view.scope())
-            .subscribe { uri -> newState { copy(dialog = ComposeDialog.OpenLink(uri)) } }
+            .subscribe { uri ->
+                note { "link touched: asking before opening it" }
+                newState { copy(dialog = ComposeDialog.OpenLink(uri)) }
+            }
 
         // Show reaction details popup
         view.reactionClickIntent
@@ -988,7 +1095,10 @@ class ComposeViewModel @Inject constructor(
                 }
             }
             .autoDispose(view.scope())
-            .subscribe { reactions -> newState { copy(dialog = ComposeDialog.Reactions(reactions)) } }
+            .subscribe { reactions ->
+                note { "showing ${reactions.size} reactions" }
+                newState { copy(dialog = ComposeDialog.Reactions(reactions)) }
+            }
 
         // Set the current conversation
         Observable
@@ -1014,12 +1124,16 @@ class ComposeViewModel @Inject constructor(
                 .withLatestFrom(conversation, BiFunction { _, conversation -> conversation.id })
                 .observeOn(Schedulers.io())
                 .withLatestFrom(view.textChangedIntent, state, Function3 { threadId, draftText, state ->
-                    if (state.saveDraft)
+                    if (state.saveDraft) {
                         conversationRepo.saveDraft(
                             threadId,
                             if (draftText.isNotBlank()) draftText.toString()
                             else ""
                         )
+                        note { if (draftText.isNotBlank()) "draft saved" else "draft cleared" }
+                    } else {
+                        note { "draft not saved: leaving to pick recipients" }
+                    }
 
                     newState { copy(saveDraft = true) }
                 })
@@ -1071,10 +1185,17 @@ class ComposeViewModel @Inject constructor(
             .withLatestFrom(state) { uri, state ->
                 Attachment(context, uri) to (state.subscription?.subscriptionId ?: -1)
             }
+            .doOnNext { (attachment) ->
+                note {
+                    runCatching { "file picked: ${mime(attachment.getType(context))}, ${kb(attachment.getSize(context))}" }
+                        .getOrDefault("file picked, type and size unreadable")
+                }
+            }
             .filter { (attachment, subId) -> fitsInMms(attachment, subId) }
             .observeOn(AndroidSchedulers.mainThread())
             .autoDispose(view.scope())
             .subscribe { (attachment) ->
+                note { "file attached" }
                 newState { copy(attachments = attachments + attachment, attaching = false) }
             }
 
@@ -1082,11 +1203,17 @@ class ComposeViewModel @Inject constructor(
         view.scheduleSelectedIntent
                 .filter { scheduled ->
                     (scheduled > System.currentTimeMillis()).also { future ->
-                        if (!future) context.makeToast(R.string.compose_scheduled_future)
+                        if (!future) {
+                            note { "schedule refused: the time picked is not in the future" }
+                            context.makeToast(R.string.compose_scheduled_future)
+                        }
                     }
                 }
                 .autoDispose(view.scope())
-                .subscribe { scheduled -> newState { copy(scheduled = scheduled) } }
+                .subscribe { scheduled ->
+                    note { "message to be scheduled in ${(scheduled - System.currentTimeMillis()) / 60_000} minutes" }
+                    newState { copy(scheduled = scheduled) }
+                }
 
         // Attach a contact
         view.attachContactIntent
@@ -1107,6 +1234,7 @@ class ComposeViewModel @Inject constructor(
                 .autoDispose(view.scope())
                 .subscribe(
                     {
+                        note { "contact picked, attaching its card" }
                         newState {
                             copy(attachments = attachments + Attachment(context, uri = it))
                         }
@@ -1120,6 +1248,7 @@ class ComposeViewModel @Inject constructor(
         view.attachmentDeletedIntent
                 .autoDispose(view.scope())
                 .subscribe {
+                    note { "attachment removed" }
                     newState { copy(attachments = attachments - it) }
 
                     // if the attachment is backed by a local file, delete the file
@@ -1136,9 +1265,12 @@ class ComposeViewModel @Inject constructor(
                     if (threadId == renumberedThreadId) {
                         // Still the same conversation, being written in
                         renumberedThreadId = null
+                        note { "message box left as it is: same conversation under a new id" }
                     } else if (sharedText.isNotBlank() && threadId != sharedTextThreadId) {
+                        note { "message box filled with the shared text" }
                         view.setDraft(sharedText)
                     } else {
+                        note { "message box filled with the saved draft, there is one=${draft.isNotEmpty()}" }
                         view.setDraft(draft)
                     }
                     sharedTextThreadId = threadId
@@ -1196,6 +1328,11 @@ class ComposeViewModel @Inject constructor(
                         else -> subs[0]
                     }
 
+                    note {
+                        "SIM switch: from subscription ${state.subscription?.subscriptionId} " +
+                            "to ${subscription?.subscriptionId}, active ${subs.size}"
+                    }
+
                     if (subscription != null) {
                         val vibrator = context.getSystemService<Vibrator>()
                         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
@@ -1232,6 +1369,7 @@ class ComposeViewModel @Inject constructor(
             .subscribe {
                 // stop any audio playback (ie from mms attachment or audio recorder)
                 AppMediaPlayer.reset()
+                note { if (it.audioMsgRecording) "voice recorder opened" else "voice recorder closed" }
 
                 // if leaving audio recording mode
                 if (!it.audioMsgRecording) {
@@ -1256,10 +1394,12 @@ class ComposeViewModel @Inject constructor(
                         object : BluetoothMicManager.Callbacks {
                             override fun onNoDeviceFound() {
                                 // no bluetooth sco device found, use built-in mic
+                                note { "no bluetooth mic, using the phone's" }
                                 this.onConnected(null)
                             }
                             override fun onDeviceFound(device: AudioDeviceInfo?) {
                                 // show bluetooth placeholder until bluetooth connected
+                                note { "bluetooth mic found, connecting" }
                                 view.recordAudioMsgRecordVisible.onNext(false)
                             }
                             override fun onConnecting(device: AudioDeviceInfo?) { /* nothing */ }
@@ -1267,11 +1407,16 @@ class ComposeViewModel @Inject constructor(
                                 // show record button and chronometer, hide bluetooth placeholder
                                 view.recordAudioMsgRecordVisible.onNext(true)
                                 MediaRecorderManager.startRecording(context, device)
+                                note {
+                                    "recording started=${MediaRecorderManager.isRecording}, " +
+                                        "bluetooth mic=${device != null}"
+                                }
                                 view.recordAudioChronometer.onNext(true)  // start chronometer
                             }
                             override fun onDisconnected(device: AudioDeviceInfo?) {
                                 // if bluetooth disconnects, stop recording
                                 if (device != null) {
+                                    note { "bluetooth mic disconnected, stopping the recording" }
                                     view.recordAudioRecord.onNext(
                                         MicInputCloudView.ViewState.PAUSED_STATE
                                     )
@@ -1285,6 +1430,7 @@ class ComposeViewModel @Inject constructor(
                     bluetoothMicManager?.close()
                     view.recordAudioChronometer.onNext(false)  // stop chronometer
                     MediaRecorderManager.stopRecording()
+                    note { "recording stopped, ${MediaRecorderManager.duration} ms" }
                 }
             }
 
@@ -1293,7 +1439,12 @@ class ComposeViewModel @Inject constructor(
             // Asked before the recorder opens, which comes back here once granted
             .filter {
                 permissionManager.hasRecordAudio()
-                    .also { granted -> if (!granted) view.requestRecordAudioPermission() }
+                    .also { granted ->
+                        if (!granted) {
+                            note { "not recording: no microphone permission, asking" }
+                            view.requestRecordAudioPermission()
+                        }
+                    }
             }
             .autoDispose(view.scope())
             .subscribe {
@@ -1338,6 +1489,8 @@ class ComposeViewModel @Inject constructor(
             .subscribe {
                 MediaRecorderManager.stopRecording()
 
+                note { "attaching the recording, ${MediaRecorderManager.duration} ms" }
+
                 try {
                     // create new filename for recorded file because leaving the recording ui
                     // will delete the original filename as a catch-all to not leave orphaned files
@@ -1361,13 +1514,16 @@ class ComposeViewModel @Inject constructor(
                         )
                     }
                 }
-                catch (e: Exception) { /* nothing */ }
+                catch (e: Exception) {
+                    noteFailure(e) { "attaching the recording" }
+                }
             }
 
         // audio recording player play/pause button
         view.recordAudioPlayerPlayPause
             .autoDispose(view.scope())
             .subscribe {
+                note { "recording playback button, player was $it" }
                 when (it) {
                     AppMediaPlayer.PlayingState.Paused ->
                         view.recordAudioPlayerConfigUI.onNext(
@@ -1378,7 +1534,12 @@ class ComposeViewModel @Inject constructor(
                             AppMediaPlayer.PlayingState.Paused
                         )
                     else -> {
+                        if (MediaRecorderManager.uri == Uri.EMPTY) note { "no recording to play" }
                         if (MediaRecorderManager.uri != Uri.EMPTY) {
+                            AppMediaPlayer.setOnErrorListener { _, what, extra ->
+                                note { "recording playback failed: $what, $extra" }
+                                false
+                            }
                             AppMediaPlayer.setOnPreparedListener {
                                 view.recordAudioPlayerConfigUI.onNext(
                                     AppMediaPlayer.PlayingState.Playing
@@ -1411,6 +1572,7 @@ class ComposeViewModel @Inject constructor(
         // Send a message when the send button is clicked, and disable editing mode if it's enabled
         view.sendIntent
             .observeOn(Schedulers.io())
+            .doOnNext { note { "send asked, conversation ready=${conversation.hasValue()}" } }
             .withLatestFrom(
                 view.textChangedIntent,
                 state,
@@ -1418,11 +1580,13 @@ class ComposeViewModel @Inject constructor(
                 selectedChips,
                 Function5 { _, body, state, conversation, chips ->
                     if (!permissionManager.isDefaultSms()) {
+                        note { "not sent: not the default SMS app, asking to be" }
                         view.requestDefaultSms()
                         return@Function5 false
                     }
 
                     if (!permissionManager.hasSendSms()) {
+                        note { "not sent: no permission to send SMS, asking" }
                         view.requestSmsPermission()
                         return@Function5 false
                     }
@@ -1435,6 +1599,7 @@ class ComposeViewModel @Inject constructor(
                     }
 
                     if ((delay != 0 || state.scheduled != 0L) && !permissionManager.hasExactAlarms()) {
+                        note { "not sent: exact alarms not allowed, needed for delay=$delay ms or a schedule" }
                         newState { copy(dialog = ComposeDialog.ExactAlarms(state.scheduled != 0L)) }
                         return@Function5 false
                     }
@@ -1452,6 +1617,11 @@ class ComposeViewModel @Inject constructor(
                     when {
                         // Scheduling a message
                         state.scheduled != 0L -> {
+                            note {
+                                "scheduling: in ${(state.scheduled - System.currentTimeMillis()) / 60_000} minutes, " +
+                                    "subscription $subId, recipients=${addresses.size}, group=$sendAsGroup, " +
+                                    "attachments=${state.attachments.size}"
+                            }
                             addScheduledMessage.execute(
                                 AddScheduledMessage.Params(
                                     state.scheduled,
@@ -1483,6 +1653,11 @@ class ComposeViewModel @Inject constructor(
                                     message.id = --lastPendingId
                                     pendingMessages.onNext(pendingMessages.value.orEmpty() + message)
                                 }
+                            }
+                            note {
+                                "sending: subscription $subId, recipients=${addresses.size}, group=$sendAsGroup, " +
+                                    "delay=$delay ms, attachments=${state.attachments.size}, " +
+                                    "shown ahead=${pending != null}"
                             }
                             sendNewMessage.execute(
                                 // The conversation this was written in, so the message joins it
@@ -1548,8 +1723,10 @@ class ComposeViewModel @Inject constructor(
             .observeOn(AndroidSchedulers.mainThread())
             .withLatestFrom(state, BiFunction { removeCacheFiles, state ->
                 // remove attachments cache files if they exist and flagged to do so
-                if (removeCacheFiles)
+                if (removeCacheFiles) {
+                    note { "text, attachments and schedule cleared by the user" }
                     state.attachments.forEach { it.removeCacheFile() }
+                }
 
                 view.setDraft("")
                 newState {
@@ -1590,7 +1767,12 @@ class ComposeViewModel @Inject constructor(
         if (!attachment.isVideo(context)) return true
 
         val maxDuration = messageRepo.getMaxVideoDuration(subId)
-        if ((attachment.getDuration(context) ?: 0) <= maxDuration) return true
+        val duration = attachment.getDuration(context) ?: 0
+        if (duration <= maxDuration) return true
+
+        note {
+            "video refused: ${duration / 1000} s, longest that fits ${maxDuration / 1000} s, subscription $subId"
+        }
 
         newState { copy(dialog = ComposeDialog.VideoTooLong((maxDuration / 1000).toInt())) }
         return false
@@ -1601,6 +1783,7 @@ class ComposeViewModel @Inject constructor(
      */
     private fun shareText(text: String) {
         if (text.length <= MAX_SHARED_TEXT_LENGTH) {
+            note { "sharing as text" }
             navigator.shareText(text)
             return
         }
@@ -1618,6 +1801,7 @@ class ComposeViewModel @Inject constructor(
             Timber.e(e, "Error writing to messages text cache file")
             context.makeToast(R.string.messages_text_share_file_error, Toast.LENGTH_LONG)
         } else {
+            note { "too long to share as text, shared as a file" }
             navigator.shareFile(
                 FileProvider.getUriForFile(context, "${context.packageName}.messagesText", uri.toFile()),
                 ContentType.TEXT_PLAIN

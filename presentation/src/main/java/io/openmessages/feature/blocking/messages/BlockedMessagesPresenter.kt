@@ -26,6 +26,7 @@ import io.openmessages.common.Navigator
 import io.openmessages.common.base.BasePresenter
 import io.openmessages.interactor.DeleteConversations
 import io.openmessages.repository.ConversationRepository
+import io.openmessages.util.note
 import io.reactivex.rxjava3.kotlin.plusAssign
 import javax.inject.Inject
 
@@ -67,6 +68,7 @@ class BlockedMessagesPresenter @Inject constructor(
         view.confirmDeleteIntent
                 .autoDispose(view.scope())
                 .subscribe { conversations ->
+                    note { "deleting ${conversations.size} blocked conversations" }
                     deleteConversations.execute(conversations)
                     view.clearSelection()
                 }

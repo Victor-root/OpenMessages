@@ -22,6 +22,7 @@ import autodispose2.androidx.lifecycle.scope
 import autodispose2.autoDispose
 import io.openmessages.common.base.BasePresenter
 import io.openmessages.repository.MessageContentFilterRepository
+import io.openmessages.util.note
 import io.reactivex.rxjava3.kotlin.plusAssign
 import io.reactivex.rxjava3.schedulers.Schedulers
 import javax.inject.Inject
@@ -40,6 +41,7 @@ class MessageContentFiltersPresenter @Inject constructor(
 
         view.removeFilter()
             .observeOn(Schedulers.io())
+            .doOnNext { id -> note { "content filter $id removed" } }
             .doOnNext(filterRepo::removeFilter)
             .subscribeOn(Schedulers.io())
             .autoDispose(view.scope())
@@ -53,7 +55,10 @@ class MessageContentFiltersPresenter @Inject constructor(
             .observeOn(Schedulers.io())
             .subscribeOn(Schedulers.io())
             .autoDispose(view.scope())
-            .subscribe { filterData -> filterRepo.createFilter(filterData) }
+            .subscribe { filterData ->
+                note { "content filter added" }
+                filterRepo.createFilter(filterData)
+            }
     }
 
 }

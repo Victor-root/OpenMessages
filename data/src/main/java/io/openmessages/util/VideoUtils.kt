@@ -37,7 +37,7 @@ import androidx.media3.transformer.ExportException
 import androidx.media3.transformer.ExportResult
 import androidx.media3.transformer.Transformer
 import androidx.media3.transformer.VideoEncoderSettings
-import io.openmessages.data.BuildConfig
+import io.openmessages.util.kb
 import timber.log.Timber
 import java.io.File
 import java.util.UUID
@@ -80,14 +80,23 @@ object VideoUtils {
         try {
             retriever.setDataSource(context, uri)
             durationMs = retriever.extractMetadata(MediaMetadataRetriever.METADATA_KEY_DURATION)
-                ?.toLongOrNull()?.takeIf { it > 0 } ?: return null
+                ?.toLongOrNull()?.takeIf { it > 0 } ?: run {
+                    note { "video not re-encoded: no duration to read" }
+                    return null
+                }
             val width = retriever.extractMetadata(MediaMetadataRetriever.METADATA_KEY_VIDEO_WIDTH)
-                ?.toIntOrNull() ?: return null
+                ?.toIntOrNull() ?: run {
+                    note { "video not re-encoded: no width to read" }
+                    return null
+                }
             val height = retriever.extractMetadata(MediaMetadataRetriever.METADATA_KEY_VIDEO_HEIGHT)
-                ?.toIntOrNull() ?: return null
+                ?.toIntOrNull() ?: run {
+                    note { "video not re-encoded: no height to read" }
+                    return null
+                }
             sourceShortSide = minOf(width, height)
         } catch (e: RuntimeException) {
-            Timber.w(e, "Can't read the video $uri")
+            Timber.w(e, "Can't read the video")
             return null
         } finally {
             retriever.release()
@@ -108,20 +117,29 @@ object VideoUtils {
         try {
             repeat(MAX_ATTEMPTS) { attempt ->
                 val videoBitrate = totalBitrate - AUDIO_BITRATE
-                if (videoBitrate < MIN_VIDEO_BITRATE) return null
+                if (videoBitrate < MIN_VIDEO_BITRATE) {
+                    note { "video not re-encoded: $videoBitrate bps left for the picture, too little" }
+                    return null
+                }
 
                 val shortSide = minOf(shortSideFor(videoBitrate), maxShortSide)
                 if (!transcode(context, uri, output, videoBitrate, shortSide)) return null
 
                 val size = output.length()
-                if (BuildConfig.DEBUG) Timber.v("Video attempt ${attempt + 1}: ${size / 1024}/" +
-                        "${maxBytes / 1024}Kb at ${videoBitrate / 1000}kbps, ${shortSide}p")
+                note {
+                    "video attempt ${attempt + 1}: ${kb(size)}/${kb(maxBytes)} " +
+                            "at ${videoBitrate / 1000}kbps, ${shortSide}p"
+                }
                 if (size <= maxBytes) return output.readBytes()
 
                 // How far off it landed is how far the next attempt has to move
                 totalBitrate = (totalBitrate * maxBytes.toDouble() / size * 0.9).toInt()
-                maxShortSide = SHORT_SIDES.firstOrNull { side -> side < shortSide } ?: return null
+                maxShortSide = SHORT_SIDES.firstOrNull { side -> side < shortSide } ?: run {
+                    note { "video still too heavy at the smallest picture size" }
+                    return null
+                }
             }
+            note { "video still too heavy after $MAX_ATTEMPTS attempts" }
             return null
         } finally {
             output.delete()
@@ -175,7 +193,7 @@ object VideoUtils {
                         exportResult: ExportResult,
                         exportException: ExportException
                     ) {
-                        Timber.w(exportException, "Can't encode the video $uri")
+                        Timber.w(exportException, "Can't encode the video")
                         done.countDown()
                     }
                 })
@@ -185,7 +203,7 @@ object VideoUtils {
 
         try {
             if (!done.await(TIMEOUT_MINUTES, TimeUnit.MINUTES)) {
-                Timber.w("Encoding the video $uri took too long")
+                Timber.w("Encoding the video took too long")
                 handler.post { transformer?.cancel() }
                 return false
             }

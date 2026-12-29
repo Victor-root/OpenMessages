@@ -36,9 +36,9 @@ import io.openmessages.feature.main.MainActivity
 import io.openmessages.manager.WidgetManager
 import io.openmessages.receiver.StartActivityFromWidgetReceiver
 import io.openmessages.util.Preferences
-import timber.log.Timber
 import javax.inject.Inject
 import androidx.core.net.toUri
+import io.openmessages.util.note
 
 class WidgetProvider : AppWidgetProvider() {
 
@@ -63,6 +63,7 @@ class WidgetProvider : AppWidgetProvider() {
      */
     override fun onUpdate(context: Context, appWidgetManager: AppWidgetManager, appWidgetIds: IntArray) {
         super.onUpdate(context, appWidgetManager, appWidgetIds)
+        note { "widget update asked for ${appWidgetIds.size} widgets" }
 
         updateData(context)
         for (appWidgetId in appWidgetIds) {
@@ -115,7 +116,7 @@ class WidgetProvider : AppWidgetProvider() {
      * Update the widget appWidgetId
      */
     private fun updateWidget(context: Context, appWidgetId: Int, smallWidget: Boolean) {
-        Timber.v("updateWidget appWidgetId: $appWidgetId")
+        note { "widget $appWidgetId redrawn, small=$smallWidget, black=${prefs.black.get()}" }
         val remoteViews = RemoteViews(context.packageName, R.layout.widget)
 
         val background = if (prefs.black.get()) R.color.black else R.color.backgroundDark

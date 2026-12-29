@@ -23,7 +23,6 @@ import android.content.ContentUris
 import android.net.Uri
 import android.os.SystemClock
 import android.provider.Telephony
-import io.openmessages.data.BuildConfig
 import io.openmessages.database.MessageDao
 import io.openmessages.database.AppDatabase
 import io.openmessages.database.ConversationWithRelations
@@ -49,6 +48,7 @@ import io.openmessages.model.Recipient
 import io.openmessages.model.SyncLog
 import io.openmessages.util.PhoneNumberUtils
 import io.openmessages.util.RxSharedPreferences
+import io.openmessages.util.note
 import io.openmessages.util.tryOrNull
 import io.reactivex.rxjava3.android.schedulers.AndroidSchedulers
 import io.reactivex.rxjava3.core.Completable
@@ -97,7 +97,12 @@ class SyncRepositoryImpl @Inject constructor(
         val oldBlockedSenders = rxPrefs.getStringSet("pref_key_blocked_senders")
 
         // If the sync is already running, don't try to do another one
-        if (syncProgress.blockingFirst() is SyncRepository.SyncProgress.Running) return
+        if (syncProgress.blockingFirst() is SyncRepository.SyncProgress.Running) {
+            note { "full sync not started: one is already running" }
+            return
+        }
+        note { "full sync started" }
+        val startedAt = SystemClock.elapsedRealtime()
         syncProgress.onNext(SyncRepository.SyncProgress.Running(0, 0, true))
 
         Completable.fromAction {
@@ -143,6 +148,13 @@ class SyncRepositoryImpl @Inject constructor(
                         (messageCursor?.count ?: 0) +
                         (conversationCursor?.count ?: 0) +
                         (recipientCursor?.count ?: 0)
+
+                note {
+                    "full sync: first=$isFirstSync, contacts=${contacts.size}, from the phone: " +
+                            "parts=${partsCursor?.count}, messages=${messageCursor?.count}, " +
+                            "conversations=${conversationCursor?.count}, recipients=${recipientCursor?.count} " +
+                            "(null is no answer)"
+                }
 
                 var progress = 0
 
@@ -194,6 +206,7 @@ class SyncRepositoryImpl @Inject constructor(
                 oldBlockedSenders.get()
                     .map { threadIdString -> threadIdString.toLong() }
                     .filter { threadId -> !persistedData.contains(threadId) }
+                    .also { old -> if (old.isNotEmpty()) note { "${old.size} blocked senders of an old version kept" } }
                     .forEach { threadId ->
                         persistedData[threadId] = Conversation(id = threadId, blocked = true)
                     }
@@ -284,11 +297,15 @@ class SyncRepositoryImpl @Inject constructor(
 
                 syncProgress.onNext(SyncRepository.SyncProgress.ParsingEmojis(0, 0, true))
 
+                note { "full sync: messages and conversations stored, reading reactions" }
+                val reactionsAt = SystemClock.elapsedRealtime()
+
                 // Now that we have all the messages, we can scan for emoji reactions
                 reactions.deleteAndReparseAllEmojiReactions(
                     onProgress = { progress ->
                         syncProgress.onNext(progress)
                     })
+                note { "full sync: reactions read in ${SystemClock.elapsedRealtime() - reactionsAt} ms" }
 
                 if (rxPrefs.getBoolean("autoDeduplicateMessages").get()) {
                     DeduplicateMessages(messageRepo.get())
@@ -297,10 +314,10 @@ class SyncRepositoryImpl @Inject constructor(
                         .subscribe { result ->
                             when (result) {
                                 is MessageRepository.DeduplicationResult.NoDuplicates -> {
-                                    Timber.i("No duplicate messages found.")
+                                    note { "no duplicate messages found" }
                                 }
                                 is MessageRepository.DeduplicationResult.Success -> {
-                                    Timber.i("Deleted duplicate messages")
+                                    note { "duplicate messages deleted" }
                                 }
                                 is MessageRepository.DeduplicationResult.Failure -> {
                                     Timber.e(result.error, "Deduplication failed")
@@ -314,6 +331,7 @@ class SyncRepositoryImpl @Inject constructor(
         }
             .subscribeOn(Schedulers.io())
             .subscribe({
+                note { "full sync done in ${SystemClock.elapsedRealtime() - startedAt} ms" }
                 oldBlockedSenders.delete()
                 syncProgress.onNext(SyncRepository.SyncProgress.Idle)
             }, { error ->
@@ -328,11 +346,17 @@ class SyncRepositoryImpl @Inject constructor(
         val type = when {
             uri.toString().contains(Message.TYPE_MMS) -> Message.TYPE_MMS
             uri.toString().contains(Message.TYPE_SMS) -> Message.TYPE_SMS
-            else -> return null
+            else -> {
+                note { "a message not synced: its address is neither SMS nor MMS" }
+                return null
+            }
         }
 
         // If we don't have a valid id, return null
-        val contentId = tryOrNull(false) { ContentUris.parseId(uri) } ?: return null
+        val contentId = tryOrNull(false) { ContentUris.parseId(uri) } ?: run {
+            note { "a message of type $type not synced: its address has no id" }
+            return null
+        }
 
         // The stable uri might be something like content://mms/inbox/id: the box might change
         // though, so the mms/id uri is the one used
@@ -353,7 +377,10 @@ class SyncRepositoryImpl @Inject constructor(
             contentResolver.query(stableUri, null, null, null, null)?.use { cursor ->
 
                 // If there are no rows, return null. Otherwise, we've moved to the first row
-                if (!cursor.moveToFirst()) return@use null
+                if (!cursor.moveToFirst()) {
+                    note { "content://$type/$contentId not synced: the phone no longer has it" }
+                    return@use null
+                }
 
                 val columnsMap = CursorToMessage.MessageColumns(cursor)
                 cursorToMessage.map(Pair(cursor, columnsMap)).apply {
@@ -372,6 +399,11 @@ class SyncRepositoryImpl @Inject constructor(
                         reactions.saveEmojiReaction(this, parsedReaction, targetMessage)
                     }
                 }
+            }
+        }.also { message ->
+            note {
+                if (message == null) "content://$type/$contentId gave no message"
+                else "content://$type/$contentId synced into thread ${message.threadId}"
             }
         }
     }
@@ -395,7 +427,10 @@ class SyncRepositoryImpl @Inject constructor(
     override fun syncContacts() {
         val start = SystemClock.uptimeMillis()
         val readAt = System.currentTimeMillis()
-        if (contactsReadAt != 0L && !cursorToContact.changedSince(contactsReadAt)) return
+        if (contactsReadAt != 0L && !cursorToContact.changedSince(contactsReadAt)) {
+            note { "contacts not read again: none changed" }
+            return
+        }
 
         // Load all the contacts
         val contacts = getContacts()
@@ -413,8 +448,10 @@ class SyncRepositoryImpl @Inject constructor(
             }
 
             conversationDao.upsertRecipients(recipients)
-            if (BuildConfig.DEBUG) Timber.d("contacts synced: ${contacts.size} contacts, " +
-                    "${recipients.size} recipients in ${SystemClock.uptimeMillis() - start} ms")
+            note {
+                "contacts synced: ${contacts.size} contacts, " +
+                        "${recipients.size} recipients in ${SystemClock.uptimeMillis() - start} ms"
+            }
         }
         contactsReadAt = readAt
     }
@@ -424,6 +461,7 @@ class SyncRepositoryImpl @Inject constructor(
     override fun reparseEmojiReactionsIfNeeded() {
         db.runInTransaction {
             if (syncDao.getEmojiSyncNeeded() != null) {
+                note { "reactions have to be read again" }
                 reactions.deleteAndReparseAllEmojiReactions { /* No progress ui needed here */ }
                 syncDao.deleteEmojiSyncNeeded()
             }
@@ -460,7 +498,10 @@ class SyncRepositoryImpl @Inject constructor(
                         numbers = uniqueNumbers
                         company = companies[lookupKey].orEmpty()
                     }
-                } ?: listOf()
+                } ?: run {
+                    note { "no contacts from the phone: no permission or no answer" }
+                    listOf()
+                }
     }
 
     private fun getContactGroups(contacts: List<Contact>): List<ContactGroup> {

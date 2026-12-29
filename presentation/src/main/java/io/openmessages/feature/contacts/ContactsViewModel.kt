@@ -36,6 +36,7 @@ import io.openmessages.model.Recipient
 import io.openmessages.repository.ContactRepository
 import io.openmessages.repository.ConversationRepository
 import io.openmessages.util.PhoneNumberUtils
+import io.openmessages.util.note
 import io.reactivex.rxjava3.android.schedulers.AndroidSchedulers
 import io.reactivex.rxjava3.core.Observable
 import io.reactivex.rxjava3.schedulers.Schedulers
@@ -54,12 +55,19 @@ class ContactsViewModel @Inject constructor(
     private val setDefaultPhoneNumber: SetDefaultPhoneNumber
 ) : BaseViewModel<ContactsContract, ContactsState>(ContactsState()) {
 
-    private val contactGroups: Observable<List<ContactGroup>> by lazy { contactsRepo.getUnmanagedContactGroups() }
-    private val contacts: Observable<List<Contact>> by lazy { contactsRepo.getUnmanagedContacts() }
-    private val recents: Observable<List<Conversation>> by lazy {
-        if (sharing) conversationRepo.getUnmanagedConversations() else Observable.just(listOf())
+    private val contactGroups: Observable<List<ContactGroup>> by lazy {
+        contactsRepo.getUnmanagedContactGroups().doOnNext { note { "picker: ${it.size} contact groups" } }
     }
-    private val starredContacts: Observable<List<Contact>> by lazy { contactsRepo.getUnmanagedContacts(true) }
+    private val contacts: Observable<List<Contact>> by lazy {
+        contactsRepo.getUnmanagedContacts().doOnNext { note { "picker: ${it.size} contacts" } }
+    }
+    private val recents: Observable<List<Conversation>> by lazy {
+        if (sharing) conversationRepo.getUnmanagedConversations().doOnNext { note { "picker: ${it.size} recents" } }
+        else Observable.just(listOf())
+    }
+    private val starredContacts: Observable<List<Contact>> by lazy {
+        contactsRepo.getUnmanagedContacts(true).doOnNext { note { "picker: ${it.size} starred contacts" } }
+    }
 
     private val selectedChips = Observable.just(serializedChips)
             .observeOn(Schedulers.io())
@@ -171,7 +179,12 @@ class ContactsViewModel @Inject constructor(
         view.queryEditorActionIntent
                 .filter { actionId -> actionId == EditorInfo.IME_ACTION_DONE }
                 .withLatestFrom(state) { _, state -> state }
-                .mapNotNull { state -> state.composeItems.firstOrNull() }
+                .mapNotNull { state ->
+                    state.composeItems.firstOrNull() ?: run {
+                        note { "picker: done on the keyboard with nothing to pick" }
+                        null
+                    }
+                }
                 .mergeWith(view.composeItemPressedIntent)
                 .map { composeItem -> composeItem to false }
                 .mergeWith(view.composeItemLongPressedIntent.map { composeItem -> composeItem to true })
@@ -183,11 +196,14 @@ class ContactsViewModel @Inject constructor(
                             address to contact.lookupKey
                         } else {
                             runBlocking {
+                                note { "picker: asking which of ${contact.numbers.size} numbers" }
                                 newState { copy(selectedContact = contact) }
                                 val action = view.phoneNumberActionIntent.awaitFirst()
                                 newState { copy(selectedContact = null) }
                                 val numberId = view.phoneNumberSelectedIntent.awaitFirst().value
                                 val number = contact.numbers.find { number -> number.id == numberId }
+
+                                note { "picker: number choice $action, number found=${number != null}" }
 
                                 if (action == PhoneNumberAction.CANCEL || number == null) {
                                     return@runBlocking null
@@ -203,7 +219,9 @@ class ContactsViewModel @Inject constructor(
                         }
                     })
                 }
-                .filter { result -> result.isNotEmpty() }
+                .filter { result ->
+                    result.isNotEmpty().also { if (!it) note { "picker: nothing added from the entry picked" } }
+                }
                 .observeOn(AndroidSchedulers.mainThread())
                 .autoDispose(view.scope())
                 .subscribe { result -> view.finish(result) }

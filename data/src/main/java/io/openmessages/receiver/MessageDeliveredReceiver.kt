@@ -25,9 +25,9 @@ import android.content.Intent
 import android.provider.Telephony.Sms
 import android.telephony.SmsMessage
 import dagger.android.AndroidInjection
-import io.openmessages.data.BuildConfig
 import io.openmessages.interactor.MarkDelivered
 import io.openmessages.interactor.MarkDeliveryFailed
+import io.openmessages.util.note
 import io.openmessages.util.tryOrNull
 import timber.log.Timber
 import javax.inject.Inject
@@ -43,13 +43,11 @@ class MessageDeliveredReceiver : BroadcastReceiver() {
     override fun onReceive(context: Context, intent: Intent) {
         AndroidInjection.inject(this, context)
 
-        Timber.v("received")
-
         intent.extras?.getLong(EXTRA_OPENMESSAGES_MESSAGE_ID)?.takeIf { it > 0 }
             ?.let { messageId ->
                 val pendingResult = goAsync()
 
-                Timber.v("resultcode: ${pendingResult.resultCode}")
+                note { "delivery report of message $messageId: result code ${pendingResult.resultCode}" }
 
                 // Android passes every report on as a success, so what became of the message is only
                 // told by the report itself
@@ -57,15 +55,20 @@ class MessageDeliveredReceiver : BroadcastReceiver() {
                     intent.getByteArrayExtra("pdu")?.let { pdu ->
                         SmsMessage.createFromPdu(pdu, intent.getStringExtra("format")).status
                     }
-                } ?: if (resultCode == Activity.RESULT_OK) Sms.STATUS_COMPLETE else Sms.STATUS_FAILED
+                } ?: (if (resultCode == Activity.RESULT_OK) Sms.STATUS_COMPLETE else Sms.STATUS_FAILED).also {
+                    note { "no readable report for message $messageId, going by the result code" }
+                }
 
-                if (BuildConfig.DEBUG) Timber.v("delivery report of message $messageId: status $status")
+                note { "delivery report of message $messageId: status $status" }
 
                 when {
                     status < Sms.STATUS_PENDING -> markDelivered.execute(messageId) { pendingResult.finish() }
 
                     // The carrier is still trying, and will report again
-                    status < Sms.STATUS_FAILED -> pendingResult.finish()
+                    status < Sms.STATUS_FAILED -> {
+                        note { "message $messageId not delivered yet: the carrier is still trying" }
+                        pendingResult.finish()
+                    }
 
                     else -> markDeliveryFailed.execute(MarkDeliveryFailed.Params(messageId, status)) {
                         pendingResult.finish()

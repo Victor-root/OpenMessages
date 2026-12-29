@@ -19,6 +19,7 @@
 package io.openmessages.common.journal
 
 import android.database.sqlite.SQLiteException
+import android.os.Build
 import android.system.ErrnoException
 import android.system.OsConstants
 
@@ -35,13 +36,22 @@ internal fun describe(error: Throwable, frames: Int = FRAMES): String =
         val message = one.message?.lineSequence()?.first()?.take(200)
         val words = when (one) {
             is ErrnoException -> OsConstants.errnoName(one.errno)
-            is SecurityException, is NullPointerException, is IndexOutOfBoundsException,
+            // The rest of it may name a folder the user picked
+            is SecurityException ->
+                message?.let { Permission.findAll(it).joinToString(" ") { found -> found.value } }?.ifEmpty { null }
+            is NullPointerException, is IndexOutOfBoundsException,
             is ClassCastException, is LinkageError -> message
             is IllegalStateException, is IllegalArgumentException, is SQLiteException -> message?.substringBefore(':')
             else -> null
         }?.let { " \"${plainWords(it)}\"" }.orEmpty()
-        one.javaClass.name.substringAfterLast('.') + words + " at " + frames(one, frames)
+        one.javaClass.name.substringAfterLast('.') + words + frames(one, frames).let { if (it.isEmpty()) "" else " at $it" }
     }
+
+/** What was logged along with [error], without the error's own words and frames, which Timber puts after it or in its place */
+internal fun said(message: String, error: Throwable?): String = when (error) {
+    null -> message
+    else -> message.lineSequence().first().takeUnless { it.startsWith(error.javaClass.name) }.orEmpty()
+}
 
 /** The first [count] frames, and past them the first one of the app's own code */
 private fun frames(error: Throwable, count: Int): String {
@@ -53,30 +63,39 @@ private fun frames(error: Throwable, count: Int): String {
 
 // The rows of the phone's own message store are told by their number, which names nobody
 private val Address =
-    Regex("""\b(?!content://(?:sms|mms)(?:/[a-z]+)*/?\d*(?![\w/]))(tel|smsto|sms|mmsto|mailto|content|file|https?):[^\s"',)\]}]+""")
+    Regex("""\b(?!content://(?:sms|mms)(?:/[a-z]+)*/?\d*(?![\w/]))(tel|sip|smsto|sms|mmsto|mailto|geo|market|content|file|ftp|https?):[^\s"',)\]}]+""")
 private val Quoted = Regex(""""[^"]*"|'[^']*'|“[^”]*”""")
 private val Email = Regex("""[^\s@<>()]+@[^\s@<>()]+\.[^\s@<>()]+""")
 private val FilePath = Regex("""(?<![\w.])/(data|storage|sdcard|mnt|document|tree)/\S+""")
-private val LongNumber = Regex("""\+?\d[\d ()./-]{4,}\d""")
-private val IpAddress = Regex("""\b\d{1,3}(\.\d{1,3}){3}\b""")
+private val LongNumber = Regex("""\+?\d[\d\p{Zs}\p{Pd}()./_]{4,}\d""")
+private val Website = Regex("""\bwww\.\S+""")
+private val IpAddress = Regex("""\b\d{1,3}(\.\d{1,3}){3}\b|\b[0-9a-fA-F]{1,4}(:[0-9a-fA-F]{0,4}){3,7}""")
+private val Permission = Regex("""\b[a-z][\w.]*\.[A-Z][A-Z_]{3,}\b""")
+private val NamedFile = Regex(
+    """\S+\.(jpe?g|png|gif|webp|heic|mp4|3gp|m4a|mp3|amr|ogg|pdf|vcf|txt|zip|json|smil?|docx?)\b""", RegexOption.IGNORE_CASE
+)
 
 /** [text] without what could name someone: addresses, paths and long numbers */
 internal fun masked(text: String): String = text
     .replace(Address) { it.groupValues[1] + ":…" }
     .replace(Email, "…@…")
+    .replace(Website, "www…")
     .replace(IpAddress, "#")
     .replace(FilePath) { "/${it.groupValues[1]}/…" }
     .replace(LongNumber) { if (it.value.count(Char::isDigit) < 7) it.value else "#" }
 
 private val Word = Regex("""[\p{L}\p{N}]+""")
 
-// Words of the journal itself that a contact may well be called
-private val OwnWords = setOf("SMS", "MMS", "SIM", "Android", "phone", "mobile", "app")
+// Words of the journal itself that a contact may well be called: missing, they would tell there is one
+private val OwnWords = setOf("SMS", "MMS", "SIM", "SIMs", "Android", "Wi", "Fi", "Bluetooth", "Open", "Messages",
+    "Do", "Not", "Disturb", "Call", "Blocker", "Control", "Should", "Answer", "phone", "mobile", "app") +
+        Word.findAll("${Build.MANUFACTURER} ${Build.MODEL}").map { it.value }
 
-/** [text] without any word of the names in [people]: contacts, titles and senders, as they are written there */
+/** [text] without any word of the names in [people]: contacts, titles and senders, in capitals or not */
 internal fun withoutPeople(text: String, people: List<String>): String {
     val words = people.flatMap { name -> Word.findAll(name).map { it.value } }
         .filter { word -> word.length > 1 && !(word.length < 4 && word.all(Char::isDigit)) }
+        .flatMap { word -> if (word.length < 3) listOf(word) else listOf(word, word.lowercase(), word.uppercase()) }
         .toSet() - OwnWords
     return if (words.isEmpty()) text else text.replace(Word) { if (it.value in words) "…" else it.value }
 }
@@ -86,14 +105,14 @@ internal fun withoutPeople(text: String, people: List<String>): String {
  * and the names Android and the code give to things. The rest is left out.
  */
 internal fun plainWords(message: String): String =
-    masked(message).replace(Quoted, "…").split(' ').filter(String::isNotEmpty)
+    masked(message).replace(Quoted, "…").replace(NamedFile, "…").split(' ').filter(String::isNotEmpty)
         .mapIndexed { index, word ->
             if (PlainWord.matches(word) || index == 0 && FirstWord.matches(word)) word else "…"
         }
         .joinToString(" ").replace(Repeated, "…")
 
 private val PlainWord = Regex(
-    """\(?([a-z]+|[a-z]+(_[a-z]+)+|[A-Z]+(_[A-Z]+)+|\d{1,4}|[A-Za-z]*[a-z][A-Z][A-Za-z]*(\.\w+)?|(android|androidx|io\.openmessages|com\.android|java|kotlin)\.[\w.$]+|…)[.,;:)]*"""
+    """\(?([a-z]+|[a-z]+(_[a-z]+)+|[A-Z]+(_[A-Z]+)+|-?\d{1,4}|[A-Za-z]*[a-z][A-Z][A-Za-z]*(\.\w+)?|(android|androidx|io\.openmessages|com\.android|java|kotlin)\.[\w.$]+|content://(sms|mms)(/[a-z]+)*(/\d+)?|…)[.,;:)]*"""
 )
 
 // A message of Android starts with one of these. Any other capital may be a name's.
@@ -117,3 +136,8 @@ internal fun setting(key: String, value: Any?): String {
     }
     return "${key.replace(Regex("""_\d+$"""), "_…")}=$shown"
 }
+
+private val OfHiding = Regex("""(un)?hide|hidden_.*""")
+
+/** Whether [name], of a button or of a text of the app, would tell which conversations are hidden */
+internal fun tellsHiding(name: String): Boolean = OfHiding.matches(name)

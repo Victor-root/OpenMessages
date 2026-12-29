@@ -2,6 +2,7 @@ package io.openmessages.repository
 
 import io.openmessages.database.AppDatabase
 import io.openmessages.model.ScheduledMessage
+import io.openmessages.util.note
 import io.reactivex.rxjava3.android.schedulers.AndroidSchedulers
 import io.reactivex.rxjava3.core.Completable
 import io.reactivex.rxjava3.core.Observable
@@ -68,7 +69,7 @@ class ScheduledMessageRepositoryImpl @Inject constructor(
             .subscribeOn(Schedulers.io()) // Run on a background thread and switch to main if needed
             .observeOn(AndroidSchedulers.mainThread())
             .subscribe({
-                Timber.v("Successfully deleted scheduled messages.")
+                note { "scheduled message $id deleted" }
             }, {
                 Timber.e("Deleting scheduled messages failed.")
             })

@@ -29,6 +29,7 @@ import android.provider.ContactsContract.DeletedContacts
 import io.openmessages.manager.PermissionManager
 import io.openmessages.model.Contact
 import io.openmessages.model.PhoneNumber
+import io.openmessages.util.note
 import javax.inject.Inject
 
 class CursorToContactImpl @Inject constructor(
@@ -80,7 +81,10 @@ class CursorToContactImpl @Inject constructor(
     }
 
     override fun getCompanies(): Map<String, String> {
-        if (!permissionManager.hasContacts()) return emptyMap()
+        if (!permissionManager.hasContacts()) {
+            note { "companies not read: no permission to read contacts" }
+            return emptyMap()
+        }
         return context.contentResolver.query(
             Data.CONTENT_URI, arrayOf(Data.LOOKUP_KEY, Organization.COMPANY),
             "${Data.MIMETYPE} = ?", arrayOf(Organization.CONTENT_ITEM_TYPE), null
@@ -96,7 +100,10 @@ class CursorToContactImpl @Inject constructor(
     }
 
     override fun changedSince(time: Long): Boolean {
-        if (!permissionManager.hasContacts()) return false
+        if (!permissionManager.hasContacts()) {
+            note { "contact changes not checked: no permission to read contacts" }
+            return false
+        }
         fun anySince(uri: Uri, column: String) = context.contentResolver
             .query(uri, arrayOf(column), "$column >= ?", arrayOf(time.toString()), null)
             ?.use { cursor -> cursor.count > 0 } == true
@@ -107,7 +114,10 @@ class CursorToContactImpl @Inject constructor(
     override fun getContactsCursor(): Cursor? {
         return when (permissionManager.hasContacts()) {
             true -> context.contentResolver.query(URI, PROJECTION, null, null, null)
-            false -> null
+            false -> {
+                note { "contacts not read: no permission" }
+                null
+            }
         }
     }
 

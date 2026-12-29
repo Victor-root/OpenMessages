@@ -19,6 +19,7 @@
 package io.openmessages.interactor
 
 import io.openmessages.repository.MessageRepository
+import io.openmessages.util.note
 import io.reactivex.rxjava3.core.Flowable
 import javax.inject.Inject
 
@@ -29,6 +30,7 @@ class MarkUnread @Inject constructor(
 
     override fun buildObservable(params: List<Long>): Flowable<*> {
         return Flowable.just(params)
+            .doOnNext { threadIds -> note { "marking unread ${threadIds.size} conversations" } }
             .doOnNext { threadIds -> messageRepo.markUnread(threadIds) }
             .flatMap { updateBadge.buildObservable(Unit) } // Update the badge
     }

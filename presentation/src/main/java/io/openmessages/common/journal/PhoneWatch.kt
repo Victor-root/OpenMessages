@@ -75,7 +75,7 @@ internal object PhoneWatch {
 
     fun start(application: Application) {
         app = application
-        Journal.write("=== app started, ${BuildConfig.VERSION_NAME} (${BuildConfig.VERSION_CODE}) ===")
+        Journal.write("=== app started, ${BuildConfig.VERSION_NAME} ===")
         handler.post {
             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) noteEarlierEnds()
             Journal.write("phone: network ${PhoneReport.network(app)}")

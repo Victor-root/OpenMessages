@@ -21,8 +21,8 @@ package io.openmessages.interactor
 import io.openmessages.repository.ConversationRepository
 import io.openmessages.repository.MessageRepository
 import io.openmessages.util.Preferences
+import io.openmessages.util.note
 import io.reactivex.rxjava3.core.Flowable
-import timber.log.Timber
 import javax.inject.Inject
 
 class DeleteOldMessages @Inject constructor(
@@ -32,10 +32,16 @@ class DeleteOldMessages @Inject constructor(
 ) : Interactor<Unit>() {
 
     override fun buildObservable(params: Unit): Flowable<*> = Flowable.fromCallable {
-        val maxAge = prefs.autoDelete.get().takeIf { it > 0 } ?: return@fromCallable
+        val maxAge = prefs.autoDelete.get().takeIf { it > 0 } ?: run {
+            note { "no old message deleted: automatic deletion is off" }
+            return@fromCallable
+        }
         val counts = messageRepo.getOldMessageCounts(maxAge)
 
-        Timber.d("Deleting ${counts.values.sum()} old messages from ${counts.keys.size} conversations")
+        note {
+            "Deleting ${counts.values.sum()} messages older than $maxAge days " +
+                    "from ${counts.keys.size} conversations"
+        }
         messageRepo.deleteOldMessages(maxAge)
         conversationRepo.updateConversations(counts.keys)
     }

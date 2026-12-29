@@ -23,7 +23,7 @@ import android.content.Context
 import android.content.Intent
 import dagger.android.AndroidInjection
 import io.openmessages.interactor.DeleteMessages
-import timber.log.Timber
+import io.openmessages.util.note
 import javax.inject.Inject
 
 class DeleteMessagesReceiver : BroadcastReceiver() {
@@ -32,7 +32,7 @@ class DeleteMessagesReceiver : BroadcastReceiver() {
     override fun onReceive(context: Context, intent: Intent) {
         AndroidInjection.inject(this, context)
 
-        Timber.v("received")
+        note { "delete asked from a notification" }
 
         intent.getLongExtra("threadId", 0).takeIf { it > 0 }?.let { threadId ->
             intent.getLongArrayExtra("messageIds")?.let { messageIds ->
@@ -40,8 +40,8 @@ class DeleteMessagesReceiver : BroadcastReceiver() {
                 deleteMessages.execute(DeleteMessages.Params(messageIds.toList(), threadId)) {
                     pendingResult.finish()
                 }
-            }
-        }
+            } ?: note { "nothing deleted: no message ids given for thread $threadId" }
+        } ?: note { "nothing deleted: no valid thread id" }
     }
 
 }

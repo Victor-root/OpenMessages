@@ -27,6 +27,7 @@ import android.content.SharedPreferences
 import android.net.Uri
 import android.os.Build
 import android.os.Environment
+import android.os.SystemClock
 import android.provider.DocumentsContract
 import android.provider.MediaStore
 import android.provider.Telephony
@@ -40,7 +41,6 @@ import com.squareup.moshi.JsonAdapter
 import com.squareup.moshi.Moshi
 import io.openmessages.common.util.extensions.now
 import io.openmessages.compat.TelephonyCompat
-import io.openmessages.data.BuildConfig
 import io.openmessages.database.AppDatabase
 import io.openmessages.database.ConversationWithRelations
 import io.openmessages.extensions.resourceExists
@@ -53,6 +53,9 @@ import io.openmessages.model.MessageContentFilterData
 import io.openmessages.model.MmsPart
 import io.openmessages.util.PhoneNumberUtils
 import io.openmessages.util.Preferences
+import io.openmessages.util.kb
+import io.openmessages.util.mime
+import io.openmessages.util.note
 import io.reactivex.rxjava3.core.Observable
 import io.reactivex.rxjava3.subjects.BehaviorSubject
 import io.reactivex.rxjava3.subjects.Subject
@@ -317,7 +320,11 @@ class BackupRepositoryImpl @Inject constructor(
         return prefs.backupDirectory.get()
                 .takeIf { uri -> uri != Uri.EMPTY }
                 ?.let { uri -> DocumentFile.fromTreeUri(context, uri) }
-                ?.takeIf { dir -> dir.exists() && dir.canRead() && dir.canWrite() }
+                ?.takeIf { dir ->
+                    (dir.exists() && dir.canRead() && dir.canWrite()).also { usable ->
+                        if (!usable) note { "the picked backup folder can't be reached or written, so it is not used" }
+                    }
+                }
     }
 
     override fun getBackupPathUriForPicker(): Uri {
@@ -337,13 +344,17 @@ class BackupRepositoryImpl @Inject constructor(
                 Intent.FLAG_GRANT_READ_URI_PERMISSION or Intent.FLAG_GRANT_WRITE_URI_PERMISSION)
         prefs.backupDirectory.set(directory)
 
-        Timber.v("Updated backup directory: $directory")
+        note { "backup folder picked by the user, access to it kept" }
     }
 
     override fun performBackup(categories: Set<BackupCategory>): Boolean = writeBackup(categories) != null
 
     override fun performAutomaticBackup(): Boolean {
-        val name = writeBackup(BackupCategory.values().toSet()) ?: return false
+        note { "automatic backup starting" }
+        val name = writeBackup(BackupCategory.values().toSet()) ?: run {
+            note { "automatic backup not made" }
+            return false
+        }
         prefs.automaticBackups.set(prefs.automaticBackups.get() + name)
 
         val keep = prefs.backupKeep.get()
@@ -352,7 +363,10 @@ class BackupRepositoryImpl @Inject constructor(
             getManagedBackups()
                     .filter { backup -> backup.name in automatic }
                     .drop(keep - 1)
+                    .also { old -> note { "keeping $keep automatic backups: ${old.size} older to delete" } }
                     .forEach(::deleteBackup)
+        } else {
+            note { "every automatic backup is kept, none deleted" }
         }
         return true
     }
@@ -360,8 +374,16 @@ class BackupRepositoryImpl @Inject constructor(
     /** Writes a backup of [categories] and returns its name, or null when it could not be made */
     private fun writeBackup(categories: Set<BackupCategory>): String? {
         // If a backup or restore is already running, or nothing was selected, don't do anything
-        if (isBackupOrRestoreRunning() || categories.isEmpty()) return null
+        if (isBackupOrRestoreRunning() || categories.isEmpty()) {
+            note {
+                if (categories.isEmpty()) "backup not started: nothing was selected"
+                else "backup not started: a backup or a restore is already running"
+            }
+            return null
+        }
 
+        note { "backup started: $categories, as a zip=${prefs.backupZip.get()}" }
+        val startedAt = SystemClock.elapsedRealtime()
         val createdAt = now()
         val folderName = SimpleDateFormat("yyyy-MM-dd_HH-mm-ss", Locale.getDefault()).format(createdAt)
 
@@ -402,10 +424,16 @@ class BackupRepositoryImpl @Inject constructor(
                         backupProgress.onNext(BackupRepository.Progress.Running(total, smsCount + index))
                         messageToBackupMms(message, recipientsOf(message.threadId), destination)
                     }
+                    note {
+                        val parts = mms.flatMap { message -> message.parts }
+                        "backup messages: ${sms.size} of $smsCount SMS, ${mms.size} of $mmsCount MMS, " +
+                                "${parts.count { it.dataFile != null }} attachments saved"
+                    }
                     Backup(sms.size, sms, mms.size, mms)
                 }
 
                 val bytes = moshi.adapter(Backup::class.java).indent("\t").toJson(backup).toByteArray()
+                note { "backup messages file: ${kb(bytes.size)}" }
                 payloads[BackupCategory.MESSAGES] = "messages.json" to bytes
                 counts[BackupCategory.MESSAGES.name] = backup.messageCount + backup.mmsCount
             }
@@ -415,6 +443,7 @@ class BackupRepositoryImpl @Inject constructor(
                 val bytes = moshi.adapter(SettingsBackup::class.java).indent("\t").toJson(settings).toByteArray()
                 payloads[BackupCategory.SETTINGS] = "settings.json" to bytes
                 counts[BackupCategory.SETTINGS.name] = settings.total()
+                note { "backup settings: ${settings.total()}" }
             }
 
             if (BackupCategory.BLOCKING in categories) {
@@ -427,6 +456,10 @@ class BackupRepositoryImpl @Inject constructor(
                 payloads[BackupCategory.BLOCKING] = "blocking.json" to bytes
                 counts[BackupCategory.BLOCKING.name] =
                         blocking.blockedNumbers.size + blocking.contentFilters.size
+                note {
+                    "backup blocking: ${blocking.blockedNumbers.size} blocked numbers, " +
+                            "${blocking.contentFilters.size} content filters"
+                }
             }
 
             if (BackupCategory.CONVERSATIONS in categories) {
@@ -460,6 +493,7 @@ class BackupRepositoryImpl @Inject constructor(
                         .toJson(ConversationsBackup(conversations)).toByteArray()
                 payloads[BackupCategory.CONVERSATIONS] = "conversations.json" to bytes
                 counts[BackupCategory.CONVERSATIONS.name] = conversations.size
+                note { "backup conversations: ${conversations.size} with something of their own to keep" }
             }
 
             if (BackupCategory.SCHEDULED in categories) {
@@ -477,6 +511,11 @@ class BackupRepositoryImpl @Inject constructor(
                         .toJson(ScheduledBackup(scheduled)).toByteArray()
                 payloads[BackupCategory.SCHEDULED] = "scheduled.json" to bytes
                 counts[BackupCategory.SCHEDULED.name] = scheduled.size
+                note {
+                    "backup scheduled messages: ${scheduled.size}, " +
+                            "${scheduled.sumOf { it.attachmentFiles.orEmpty().size }} of " +
+                            "${scheduled.sumOf { it.attachments.size }} attachments saved"
+                }
             }
 
             // Update the status, and set the progress to be indeterminate since we can no longer calculate progress
@@ -507,6 +546,7 @@ class BackupRepositoryImpl @Inject constructor(
             return null
         }
 
+        note { "backup done in ${SystemClock.elapsedRealtime() - startedAt} ms" }
         // Mark the task finished, and set it as Idle a second later
         backupProgress.onNext(BackupRepository.Progress.Finished())
         Timer().schedule(1000) { backupProgress.onNext(BackupRepository.Progress.Idle()) }
@@ -551,6 +591,14 @@ class BackupRepositoryImpl @Inject constructor(
      */
     private fun createBackupDestination(folderName: String): BackupDestination {
         val tree = getBackupDocumentTree()
+        note {
+            val place = when {
+                tree != null -> "the folder picked by the user"
+                Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q -> "Documents through the media store"
+                else -> "Documents through file access"
+            }
+            "backup written to $place"
+        }
         if (prefs.backupZip.get()) {
             return ZipBackupDestination(openBackupFileStream(tree, "$folderName.zip", "application/zip"))
         }
@@ -691,20 +739,23 @@ class BackupRepositoryImpl @Inject constructor(
         return try {
             val stream = context.contentResolver.openInputStream(file.uri)
             if (stream == null) {
-                Timber.w("readJson: no input stream for ${file.uri}")
+                Timber.w("readJson: no input stream for a file of the backup")
                 return null
             }
             stream.source().buffer().use(adapter::fromJson)
         } catch (e: Exception) {
             // Some third-party file-manager SAF providers hand back URIs we are not allowed to read
             // (SecurityException). Skip the file instead of letting the restore screen crash.
-            Timber.w(e, "readJson: failed to read ${file.uri}")
+            Timber.w(e, "readJson: failed to read a file of the backup")
             null
         }
     }
 
     private fun <T> readJson(tree: DocumentFile, fileName: String, adapter: JsonAdapter<T>): T? {
-        val file = tree.findFile(fileName) ?: return null
+        val file = tree.findFile(fileName) ?: run {
+            note { "a file looked for in the backup is not there" }
+            return null
+        }
         return readJson(file, adapter)
     }
 
@@ -827,7 +878,10 @@ class BackupRepositoryImpl @Inject constructor(
             context.contentResolver.openInputStream(uri)?.use { input ->
                 destination.openAttachment(fileName).use { output -> input.copyTo(output) }
                 true
-            } ?: false
+            } ?: run {
+                note { "an attachment could not be opened, left out of the backup" }
+                false
+            }
         } catch (e: Exception) {
             Timber.w(e)
             false
@@ -856,6 +910,8 @@ class BackupRepositoryImpl @Inject constructor(
             if (dir.exists()) dir.deleteRecursively()
             dir.mkdirs()
 
+            var unpacked = 0
+            var refused = 0
             context.contentResolver.openInputStream(zip)?.use { input ->
                 ZipInputStream(BufferedInputStream(input)).use { zin ->
                     var entry = zin.nextEntry
@@ -866,13 +922,17 @@ class BackupRepositoryImpl @Inject constructor(
                             if (outFile.canonicalPath.startsWith(dir.canonicalPath + File.separator)) {
                                 outFile.parentFile?.mkdirs()
                                 outFile.outputStream().use { output -> zin.copyTo(output) }
+                                unpacked++
+                            } else {
+                                refused++
                             }
                         }
                         zin.closeEntry()
                         entry = zin.nextEntry
                     }
                 }
-            }
+            } ?: note { "the picked zip could not be opened" }
+            note { "zip backup unpacked: $unpacked files, $refused refused for pointing outside of it" }
             DocumentFile.fromFile(dir).uri
         } catch (e: Exception) {
             Timber.w(e)
@@ -894,7 +954,7 @@ class BackupRepositoryImpl @Inject constructor(
         return try {
             val tree = documentTree(folder)
             if (tree == null) {
-                Timber.w("listBackups: no document tree for $folder")
+                Timber.w("listBackups: no document tree for the picked folder")
                 return emptyList()
             }
             val adapter = moshi.adapter(BackupManifest::class.java)
@@ -902,7 +962,8 @@ class BackupRepositoryImpl @Inject constructor(
             // If the user picked a single backup sub-folder directly, it holds the manifest itself.
             tree.findFile("manifest.json")?.let { manifest ->
                 val backup = toBackupFolder(manifest, folderName = "", adapter)
-                if (backup == null) Timber.w("listBackups: unusable manifest in ${manifest.uri}")
+                if (backup == null) Timber.w("listBackups: unusable manifest in the picked folder")
+                else note { "the picked folder is one backup, holding ${backup.categories}" }
                 return listOfNotNull(backup)
             }
 
@@ -921,12 +982,13 @@ class BackupRepositoryImpl @Inject constructor(
                     }
                     .sortedByDescending { backup -> backup.date }
             if (backups.isEmpty()) {
-                Timber.w("listBackups: no backup set under $folder, among ${entries.size} entries " +
+                Timber.w("listBackups: no backup set in the picked folder, among ${entries.size} entries " +
                         "(${entries.count { it.isDirectory }} folders)")
             }
+            note { "backups to restore from in the picked folder: ${backups.size}" }
             backups
         } catch (e: Exception) {
-            Timber.w(e, "listBackups: failed on $folder")
+            Timber.w(e, "listBackups: failed")
             emptyList()
         }
     }
@@ -941,7 +1003,7 @@ class BackupRepositoryImpl @Inject constructor(
                 .mapNotNull { categoryName -> BackupCategory.values().firstOrNull { it.name == categoryName } }
                 .toSet()
         if (categories.isEmpty()) {
-            Timber.w("toBackupFolder: manifest names no known category, keys were ${manifest.files.keys}")
+            Timber.w("toBackupFolder: manifest names no known category among ${manifest.files.size}")
             return null
         }
         return BackupFolder(folderName, manifest.createdAt, categories)
@@ -949,8 +1011,16 @@ class BackupRepositoryImpl @Inject constructor(
 
     override fun performRestore(folder: Uri, folderName: String, categories: Set<BackupCategory>) {
         // If a backup or restore is already running, or nothing was selected, don't do anything
-        if (isBackupOrRestoreRunning() || categories.isEmpty()) return
+        if (isBackupOrRestoreRunning() || categories.isEmpty()) {
+            note {
+                if (categories.isEmpty()) "restore not started: nothing was selected"
+                else "restore not started: a backup or a restore is already running"
+            }
+            return
+        }
 
+        note { "restore started: $categories" }
+        val startedAt = SystemClock.elapsedRealtime()
         // A stop asked of an earlier restore past its messages would otherwise end this one at once
         stopFlag = false
         restoreProgress.onNext(BackupRepository.Progress.Parsing())
@@ -963,6 +1033,10 @@ class BackupRepositoryImpl @Inject constructor(
         }
         val manifest = backupDir?.let { readJson(it, "manifest.json", moshi.adapter(BackupManifest::class.java)) }
         if (backupDir == null || manifest == null) {
+            note {
+                if (backupDir == null) "restore not done: the backup folder can't be opened"
+                else "restore not done: the backup's manifest is missing or unreadable"
+            }
             restoreProgress.onNext(BackupRepository.Progress.Idle())
             return
         }
@@ -985,6 +1059,7 @@ class BackupRepositoryImpl @Inject constructor(
         var outcome = BackupRepository.Progress.Finished()
         if (BackupCategory.MESSAGES in categories) {
             val fileName = manifest.files[BackupCategory.MESSAGES.name]
+            if (fileName == null) note { "restore MESSAGES skipped: this backup has none" }
             if (fileName != null) {
                 val restored = try {
                     restoreMessages(backupDir, fileName)
@@ -1012,6 +1087,7 @@ class BackupRepositoryImpl @Inject constructor(
             restoreCategory(BackupCategory.SCHEDULED, manifest) { fileName -> restoreScheduled(backupDir, fileName) }
         }
 
+        note { "restore done in ${SystemClock.elapsedRealtime() - startedAt} ms" }
         // Mark the task finished, and set it as Idle a second later
         restoreProgress.onNext(outcome)
         Timer().schedule(1000) { restoreProgress.onNext(BackupRepository.Progress.Idle()) }
@@ -1032,6 +1108,7 @@ class BackupRepositoryImpl @Inject constructor(
             return
         }
         try {
+            note { "restoring ${category.name}" }
             restore(fileName)
         } catch (e: Exception) {
             Timber.w(e, "Failed to restore ${category.name}")
@@ -1041,7 +1118,12 @@ class BackupRepositoryImpl @Inject constructor(
     /** Re-applies backed-up preferences. Returns silently if the file is missing. */
     private fun restoreSettings(tree: DocumentFile, fileName: String) {
         val settings = readJson(tree, fileName, moshi.adapter(SettingsBackup::class.java))
-                ?: return
+                ?: run {
+                    note { "settings not restored: their file can't be read" }
+                    return
+                }
+
+        note { "restoring ${settings.total()} settings, those of this device only are left out" }
 
         putSettings(settings) { key -> key.takeIf(::travelsAsSetting) }
     }
@@ -1060,7 +1142,13 @@ class BackupRepositoryImpl @Inject constructor(
 
     /** Restores the blocklist and content filters through their repositories (idempotent). */
     private fun restoreBlocking(dir: DocumentFile, fileName: String) {
-        val blocking = readJson(dir, fileName, moshi.adapter(BlockingBackup::class.java)) ?: return
+        val blocking = readJson(dir, fileName, moshi.adapter(BlockingBackup::class.java)) ?: run {
+            note { "blocking not restored: its file can't be read" }
+            return
+        }
+        note {
+            "restoring ${blocking.blockedNumbers.size} blocked numbers, ${blocking.contentFilters.size} content filters"
+        }
 
         if (blocking.blockedNumbers.isNotEmpty()) {
             blockingRepo.blockNumber(*blocking.blockedNumbers.toTypedArray())
@@ -1077,10 +1165,15 @@ class BackupRepositoryImpl @Inject constructor(
      * this device are skipped.
      */
     private fun restoreConversations(dir: DocumentFile, fileName: String) {
-        val backup = readJson(dir, fileName, moshi.adapter(ConversationsBackup::class.java)) ?: return
+        val backup = readJson(dir, fileName, moshi.adapter(ConversationsBackup::class.java)) ?: run {
+            note { "conversations not restored: their file can't be read" }
+            return
+        }
 
+        var matched = 0
         backup.conversations.forEach { conversation ->
             val existing = conversationRepo.getConversation(conversation.addresses) ?: return@forEach
+            matched++
             val threadId = existing.id
 
             if (conversation.archived) conversationRepo.markArchived(threadId)
@@ -1101,6 +1194,10 @@ class BackupRepositoryImpl @Inject constructor(
                         ?.let { recipient -> prefs.theme(recipient.id).set(color) }
             }
         }
+        note {
+            "conversations restored: $matched of ${backup.conversations.size}, " +
+                    "${backup.conversations.size - matched} skipped as not on this phone"
+        }
     }
 
     /**
@@ -1109,12 +1206,21 @@ class BackupRepositoryImpl @Inject constructor(
      * it sends at its time; the conversation link is re-resolved by recipient address.
      */
     private fun restoreScheduled(dir: DocumentFile, fileName: String) {
-        val backup = readJson(dir, fileName, moshi.adapter(ScheduledBackup::class.java)) ?: return
+        val backup = readJson(dir, fileName, moshi.adapter(ScheduledBackup::class.java)) ?: run {
+            note { "scheduled messages not restored: their file can't be read" }
+            return
+        }
 
         val attachmentsDir = dir.findFile(ATTACHMENTS_DIR)
         val scheduled = scheduledMessageRepo.getScheduledMessagesSnapshot()
         backup.messages
                 .filter { message -> message.date > now() }
+                .also { future ->
+                    note {
+                        "scheduled messages: ${backup.messages.size} in the backup, " +
+                                "${backup.messages.size - future.size} skipped as their time has passed"
+                    }
+                }
                 // One already scheduled is not scheduled again, so restoring a backup twice leaves the same messages
                 .filterNot { message ->
                     scheduled.any { existing ->
@@ -1122,6 +1228,7 @@ class BackupRepositoryImpl @Inject constructor(
                                 existing.body == message.body && existing.sendAsGroup == message.sendAsGroup
                     }
                 }
+                .also { new -> note { "scheduled messages to restore, those already there left out: ${new.size}" } }
                 .forEach { message ->
                     val conversationId = conversationRepo.getConversation(message.recipients)?.id ?: 0
                     val files = message.attachmentFiles.orEmpty().mapIndexedNotNull { index, attachment ->
@@ -1151,6 +1258,10 @@ class BackupRepositoryImpl @Inject constructor(
                 ?.let { file -> context.contentResolver.openInputStream(file.uri) }
                 ?.use { input -> copy.outputStream().use { output -> input.copyTo(output) } }
                 ?.let { copy.toUri() }
+                ?: run {
+                    note { "an attachment of a scheduled message is not in the backup or can't be opened" }
+                    null
+                }
     } catch (e: Exception) {
         Timber.w(e)
         null
@@ -1186,7 +1297,10 @@ class BackupRepositoryImpl @Inject constructor(
                             keys.add(smsKey(cursor.getString(0), cursor.getLong(1), cursor.getInt(2), cursor.getString(3)))
                         }
                         keys
-                    } ?: HashSet()
+                    } ?: run {
+                        note { "the system gave no list of SMS, restoring without duplicate checks" }
+                        HashSet()
+                    }
         } catch (e: Exception) {
             // Without the list we simply restore everything, which is the previous behaviour.
             Timber.w(e, "Could not list existing SMS, restoring without duplicate checks")
@@ -1206,7 +1320,10 @@ class BackupRepositoryImpl @Inject constructor(
                             keys[key] = (keys[key] ?: 0) + 1
                         }
                         keys
-                    } ?: HashMap()
+                    } ?: run {
+                        note { "the system gave no list of MMS, restoring without duplicate checks" }
+                        HashMap()
+                    }
         } catch (e: Exception) {
             Timber.w(e, "Could not list existing MMS, restoring without duplicate checks")
             HashMap()
@@ -1219,7 +1336,10 @@ class BackupRepositoryImpl @Inject constructor(
      */
     private fun restoreMessages(tree: DocumentFile, fileName: String): BackupRepository.Progress.Finished? {
         val backup = readJson(tree, fileName, moshi.adapter(Backup::class.java))
-                ?: return BackupRepository.Progress.Finished()
+                ?: run {
+                    note { "messages not restored: their file can't be read" }
+                    return BackupRepository.Progress.Finished()
+                }
 
         // MMS attachment binaries live alongside messages.json in this sub-folder (absent if none)
         val attachmentsDir = tree.findFile(ATTACHMENTS_DIR)
@@ -1234,10 +1354,15 @@ class BackupRepositoryImpl @Inject constructor(
         // clean device; the MMS ones, less precise, only stand for what was there.
         val existingSms = existingSmsKeys()
         val existingMms = existingMmsKeys()
+        note {
+            "restoring ${backup.messages.size} SMS and ${backup.mms.size} MMS; on the phone: ${existingSms.size} " +
+                    "different SMS, ${existingMms.values.sum()} MMS; subscription ids kept=${prefs.canUseSubId.get()}"
+        }
 
         backup.messages.chunked(SMS_BATCH_SIZE).forEachIndexed { index, batch ->
             if (stopFlag) {
                 stopFlag = false
+                note { "restore stopped by the user after ${index * SMS_BATCH_SIZE} of $total messages" }
                 return null
             }
 
@@ -1251,6 +1376,7 @@ class BackupRepositoryImpl @Inject constructor(
         backup.mms.forEachIndexed { index, mms ->
             if (stopFlag) {
                 stopFlag = false
+                note { "restore stopped by the user after ${backup.messages.size + index} of $total messages" }
                 return null
             }
 
@@ -1267,8 +1393,9 @@ class BackupRepositoryImpl @Inject constructor(
         if (errorCount > 0) {
             Timber.w(Exception("Failed to restore $errorCount/$total messages"))
         }
-        if (skippedCount > 0) {
-            Timber.i("Skipped %d/%d messages already on the device", skippedCount, total)
+        note {
+            "messages restored: $total in the backup, $skippedCount skipped as already on the device or stray " +
+                    "group copies (${backup.messages.count(::isStrayGroupCopy)} of these), $errorCount failed"
         }
 
         syncRestoredMessages()
@@ -1293,7 +1420,9 @@ class BackupRepositoryImpl @Inject constructor(
 
         return try {
             val values = messages.map(::smsValues).toTypedArray()
-            messages.size - context.contentResolver.bulkInsert(Telephony.Sms.CONTENT_URI, values)
+            val inserted = context.contentResolver.bulkInsert(Telephony.Sms.CONTENT_URI, values)
+            if (inserted < values.size) note { "a batch of SMS: only $inserted of ${values.size} written" }
+            messages.size - inserted
         } catch (e: Exception) {
             Timber.w(e)
             val written = existingSmsKeys()
@@ -1448,7 +1577,10 @@ class BackupRepositoryImpl @Inject constructor(
                     put(Telephony.Mms.Part.TEXT, part.text ?: "")
                 }
             }
-            val insertedPart = context.contentResolver.insert(partUri, partValues) ?: return@forEach
+            val insertedPart = context.contentResolver.insert(partUri, partValues) ?: run {
+                note { "the system refused a part of type ${mime(part.type)} of content://mms/$mmsId" }
+                return@forEach
+            }
             part.dataFile?.let { dataFile ->
                 streamAttachmentInto(attachmentsDir, dataFile, insertedPart)
             }
@@ -1474,7 +1606,10 @@ class BackupRepositoryImpl @Inject constructor(
      */
     @SuppressLint("Recycle") // streams closed by use{}
     private fun streamAttachmentInto(attachmentsDir: DocumentFile?, fileName: String, partUri: Uri) {
-        val file = attachmentsDir?.findFile(fileName) ?: return
+        val file = attachmentsDir?.findFile(fileName) ?: run {
+            note { "an attachment is not in the backup, its MMS part stays empty" }
+            return
+        }
         try {
             context.contentResolver.openInputStream(file.uri)?.use { input ->
                 context.contentResolver.openOutputStream(partUri)?.use { output -> input.copyTo(output) }
@@ -1487,6 +1622,7 @@ class BackupRepositoryImpl @Inject constructor(
     override fun getRestoreProgress(): Observable<BackupRepository.Progress> = restoreProgress
 
     override fun stopRestore() {
+        note { "stop of the restore asked" }
         stopFlag = true
     }
 
@@ -1504,6 +1640,9 @@ class BackupRepositoryImpl @Inject constructor(
                 Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q -> listMediaStoreBackups()
                 else -> listLegacyBackups()
             }.sortedByDescending { backup -> backup.date }
+                    .also { backups ->
+                        note { "saved backups found: ${backups.size}, of which zip: ${backups.count { it.isZip }}" }
+                    }
         } catch (e: Exception) {
             Timber.w(e)
             emptyList()
@@ -1512,18 +1651,30 @@ class BackupRepositoryImpl @Inject constructor(
 
     override fun renameBackup(item: BackupItem, newName: String): Boolean {
         val safeName = newName.replace(UNSAFE_NAME_CHARACTERS, "-").trim { it.isWhitespace() || it == '.' }
-        if (safeName == item.name) return true
-        if (safeName.isEmpty()) return false
+        if (safeName == item.name) {
+            note { "backup not renamed: the name is the same" }
+            return true
+        }
+        if (safeName.isEmpty()) {
+            note { "backup not renamed: nothing usable left of the new name" }
+            return false
+        }
         // The files of one backup would end up among those of the other
         val others = getManagedBackups() - item
-        if (others.any { it.isZip == item.isZip && it.name.equals(safeName, ignoreCase = true) }) return false
+        if (others.any { it.isZip == item.isZip && it.name.equals(safeName, ignoreCase = true) }) {
+            note { "backup not renamed: another one already has that name" }
+            return false
+        }
         val tree = getBackupDocumentTree()
         return try {
             when {
                 tree != null -> renameSafBackup(tree, item, safeName)
                 Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q -> renameMediaStoreBackup(item, safeName)
                 else -> renameLegacyBackup(item, safeName)
-            }.also { renamed -> if (renamed) forgetAutomaticBackup(item) }
+            }.also { renamed ->
+                note { "backup renamed=$renamed, zip=${item.isZip}" }
+                if (renamed) forgetAutomaticBackup(item)
+            }
         } catch (e: Exception) {
             Timber.w(e)
             false
@@ -1537,7 +1688,10 @@ class BackupRepositoryImpl @Inject constructor(
                 tree != null -> deleteSafBackup(tree, item)
                 Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q -> deleteMediaStoreBackup(item)
                 else -> deleteLegacyBackup(item)
-            }.also { deleted -> if (deleted) forgetAutomaticBackup(item) }
+            }.also { deleted ->
+                note { "backup deleted=$deleted, zip=${item.isZip}" }
+                if (deleted) forgetAutomaticBackup(item)
+            }
         } catch (e: Exception) {
             Timber.w(e)
             false
@@ -1638,7 +1792,7 @@ class BackupRepositoryImpl @Inject constructor(
         val folder = File(Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_DOCUMENTS), "$BACKUP_DIR/$name")
         // Attachments sit a level down; a folder still holding anything is kept
         folder.listFiles()?.filter(File::isDirectory)?.forEach(File::delete)
-        if (!folder.delete() && BuildConfig.DEBUG) Timber.d("backup folder left in place")
+        if (!folder.delete()) note { "backup folder left in place" }
     }
 
     @RequiresApi(Build.VERSION_CODES.Q)
@@ -1650,7 +1804,10 @@ class BackupRepositoryImpl @Inject constructor(
                     "${MediaStore.MediaColumns.RELATIVE_PATH}=? AND ${MediaStore.MediaColumns.DISPLAY_NAME}=?",
                     arrayOf("$basePath/", "${item.name}.zip"), null)
                     ?.use { cursor -> if (cursor.moveToFirst()) cursor.getLong(0) else null }
-                    ?: return false
+                    ?: run {
+                        note { "backup not renamed: the media store no longer finds its zip" }
+                        return false
+                    }
             val values = ContentValues().apply { put(MediaStore.MediaColumns.DISPLAY_NAME, "$newName.zip") }
             return context.contentResolver.update(
                     ContentUris.withAppendedId(mediaStoreCollection(), id), values, null, null) > 0

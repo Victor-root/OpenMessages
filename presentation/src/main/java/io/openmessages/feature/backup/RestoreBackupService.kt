@@ -33,6 +33,7 @@ import io.openmessages.common.util.extensions.getLabel
 import io.openmessages.manager.NotificationManager
 import io.openmessages.model.BackupCategory
 import io.openmessages.repository.BackupRepository
+import io.openmessages.util.note
 import io.reactivex.rxjava3.core.Observable
 import io.reactivex.rxjava3.schedulers.Schedulers
 import timber.log.Timber
@@ -76,6 +77,7 @@ class RestoreBackupService : Service() {
         when (intent?.action) {
             "${baseContext.packageName}.${ACTION_START}" -> start(intent)
             "${baseContext.packageName}.${ACTION_STOP}" -> stop()
+            else -> note { "started with nothing to do" }
         }
 
         // A restore cut short by the app being killed can't take up where it stopped, so the
@@ -117,12 +119,14 @@ class RestoreBackupService : Service() {
                 val categories = (i.getStringArrayExtra("${baseContext.packageName}.$EXTRA_CATEGORIES") ?: emptyArray())
                     .mapNotNull { name -> BackupCategory.values().firstOrNull { it.name == name } }
                     .toSet()
+                note { "restore started: $categories" }
                 Triple(folder, folderName, categories)
             }
             .subscribeOn(Schedulers.io())
             .subscribe({ (folder, folderName, categories) ->
                 try {
                     backupRepo.performRestore(folder, folderName, categories)
+                    note { "restore call returned" }
                 } finally {
                     // Restoring from a .zip unpacks it into the cache first. Drop that copy however
                     // the restore ended — finished, cancelled or failed — instead of leaving a second
@@ -135,7 +139,10 @@ class RestoreBackupService : Service() {
     /**
      * Android 15 stops waiting on a data sync after 6 hours, and the service has to stop then
      */
-    override fun onTimeout(startId: Int, fgsType: Int) = stop()
+    override fun onTimeout(startId: Int, fgsType: Int) {
+        note { "stopped by the system, out of time (service type $fgsType)" }
+        stop()
+    }
 
     private fun stop() {
         ServiceCompat.stopForeground(this, ServiceCompat.STOP_FOREGROUND_REMOVE)

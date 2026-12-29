@@ -22,6 +22,7 @@ import autodispose2.androidx.lifecycle.scope
 import autodispose2.autoDispose
 import io.openmessages.common.base.BaseViewModel
 import io.openmessages.util.Preferences
+import io.openmessages.util.note
 import io.reactivex.rxjava3.android.schedulers.AndroidSchedulers
 import io.reactivex.rxjava3.kotlin.plusAssign
 import io.reactivex.rxjava3.schedulers.Schedulers
@@ -39,7 +40,10 @@ class TemplatesViewModel @Inject constructor(
             .map(::parse)
             .subscribeOn(Schedulers.io())
             .observeOn(AndroidSchedulers.mainThread())
-            .subscribe { templates -> newState { copy(templates = templates) } }
+            .subscribe { templates ->
+                note { "templates listed: ${templates.size}" }
+                newState { copy(templates = templates) }
+            }
     }
 
     override fun bindView(view: TemplatesView) {
@@ -60,6 +64,7 @@ class TemplatesViewModel @Inject constructor(
         view.templateClicksIntent
             .autoDispose(view.scope())
             .subscribe { template ->
+                note { "template chosen, for the open conversation=$pick" }
                 if (pick) view.returnTemplate(template.body)
                 else view.pickRecipientForTemplate(template.body)
             }
@@ -85,7 +90,10 @@ class TemplatesViewModel @Inject constructor(
 
     private fun saveTemplate(id: Long?, title: String, body: String) {
         val trimmedBody = body.trim()
-        if (trimmedBody.isEmpty()) return
+        if (trimmedBody.isEmpty()) {
+            note { "template not saved: its message is empty" }
+            return
+        }
         val trimmedTitle = title.trim()
         val current = parse(prefs.templates.get())
         val updated = when (id) {
@@ -94,10 +102,12 @@ class TemplatesViewModel @Inject constructor(
                 if (it.id == id) it.copy(title = trimmedTitle, body = trimmedBody) else it
             }
         }
+        note { "template saved, new=${id == null}, now ${updated.size}" }
         persist(updated)
     }
 
     private fun deleteTemplate(id: Long) {
+        note { "template deleted" }
         persist(parse(prefs.templates.get()).filterNot { it.id == id })
     }
 

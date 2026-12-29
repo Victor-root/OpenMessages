@@ -21,9 +21,12 @@ package io.openmessages.receiver
 import android.content.Context
 import android.net.Uri
 import com.android.mms.transaction.PushReceiver
+import io.openmessages.util.note
 import io.openmessages.worker.WatchMmsDownloadWorker
 
 class MmsWapPushReceiver : PushReceiver() {
-    override fun onDownloadAsked(context: Context, notificationUri: Uri, location: String, subId: Int) =
+    override fun onDownloadAsked(context: Context, notificationUri: Uri, location: String, subId: Int) {
+        note { "mms announced as $notificationUri, subscription $subId, download asked of Android" }
         WatchMmsDownloadWorker.start(context, notificationUri, location, subId)
+    }
 }

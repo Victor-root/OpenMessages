@@ -25,8 +25,8 @@ import android.provider.Telephony.Threads
 import io.openmessages.manager.PermissionManager
 import io.openmessages.model.Conversation
 import io.openmessages.model.Recipient
-import io.openmessages.data.BuildConfig
-import timber.log.Timber
+import io.openmessages.util.note
+import io.openmessages.util.noteFailure
 import javax.inject.Inject
 
 class CursorToConversationImpl @Inject constructor(
@@ -82,6 +82,7 @@ class CursorToConversationImpl @Inject constructor(
 
     override fun getConversationsCursor(): Cursor? {
         if (!permissionManager.hasReadSms()) {
+            note { "conversations not read: no permission to read SMS" }
             return null
         }
 
@@ -99,9 +100,10 @@ class CursorToConversationImpl @Inject constructor(
                 return context.contentResolver.query(URI, PROJECTION, null, null, SORT_ORDER)
             } catch (e: Exception) {
                 archivedColumnPresent = false
-                if (BuildConfig.DEBUG)
-                    Timber.i(e, "the conversations provider has no ${Threads.ARCHIVED} column, so " +
-                            "a conversation archived in another app is not recognised as archived here")
+                noteFailure(e) {
+                    "the conversations provider has no ${Threads.ARCHIVED} column, so " +
+                            "a conversation archived in another app is not recognised as archived here"
+                }
             }
         }
 

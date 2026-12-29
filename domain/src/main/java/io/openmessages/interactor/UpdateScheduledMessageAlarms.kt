@@ -20,6 +20,7 @@ package io.openmessages.interactor
 
 import io.openmessages.manager.AlarmManager
 import io.openmessages.repository.ScheduledMessageRepository
+import io.openmessages.util.note
 import io.reactivex.rxjava3.core.Flowable
 import javax.inject.Inject
 
@@ -33,11 +34,13 @@ class UpdateScheduledMessageAlarms @Inject constructor(
         return Flowable.just(params)
                 .map { scheduledMessageRepo.getScheduledMessagesSnapshot() } // Get all the scheduled messages
                 .map { it.map { message -> Pair(message.id, message.date) } } // Keep only what the alarms need
+                .doOnNext { messages -> note { "${messages.size} scheduled message alarms to set" } }
                 .flatMap { messages -> Flowable.fromIterable(messages) } // Turn the list into a stream
                 .doOnNext { (id, date) ->
                     alarmManager.setAlarm(date, alarmManager.getScheduledMessageIntent(id)) // Create alarm
                 }
                 .filter { (_, date) -> date < System.currentTimeMillis() } // Filter messages that should have already been sent
+                .doOnNext { (id, _) -> note { "scheduled message $id is overdue, sending it now" } }
                 .flatMap { (id, _) -> sendScheduledMessage.buildObservable(id) } // Send them
     }
 

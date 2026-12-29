@@ -25,6 +25,7 @@ import io.openmessages.database.MessageWithRelations
 import io.openmessages.model.EmojiReaction
 import io.openmessages.model.Message
 import io.openmessages.util.EmojiPatternStrings
+import io.openmessages.util.note
 import timber.log.Timber
 import javax.inject.Inject
 
@@ -65,7 +66,7 @@ class EmojiReactionRepositoryImpl @Inject constructor(
                 Timber.w(e, "Failed to load asset patterns for locale: $localeTag")
             }
         }
-        Timber.i("Loaded emoji reaction patterns for locales: ${assetEntries.map { it.first }}")
+        note { "Loaded emoji reaction patterns for locales: ${assetEntries.map { it.first }}" }
     }
 
     private fun addPatternsForLocaleStrings(
@@ -106,7 +107,7 @@ class EmojiReactionRepositoryImpl @Inject constructor(
             }
         }
 
-        Timber.d("Loaded emoji regex patterns for $localeTag from assets")
+        note { "Loaded emoji regex patterns for $localeTag from assets" }
     }
 
     private fun loadEmojiPatternEntriesFromAssets(): List<Pair<String, EmojiPatternStrings>> {
@@ -123,7 +124,7 @@ class EmojiReactionRepositoryImpl @Inject constructor(
                     val data = parseEmojiPatternsJson(json)
                     localeTag to data
                 } catch (e: Exception) {
-                    Timber.w(e, "Failed parsing emoji patterns asset: $filename")
+                    Timber.w(e, "Failed parsing emoji patterns asset of locale $localeTag")
                     null
                 }
             }
@@ -142,7 +143,7 @@ class EmojiReactionRepositoryImpl @Inject constructor(
             val match = pattern.find(body) ?: continue
             val result = parser(match) ?: continue
 
-            Timber.d("Reaction found")
+            note { "Reaction found" }
             return result
         }
 
@@ -154,7 +155,7 @@ class EmojiReactionRepositoryImpl @Inject constructor(
             val match = pattern.find(body) ?: continue
             val result = parser(match) ?: continue
 
-            Timber.d("Removal found")
+            note { "Removal found" }
             return result
         }
 
@@ -183,7 +184,7 @@ class EmojiReactionRepositoryImpl @Inject constructor(
         val startTime = System.currentTimeMillis()
         val messages = getMessagesNewestFirst(threadId)
         val endTime = System.currentTimeMillis()
-        Timber.d("Found ${messages.size} messages as potential emoji targets in ${endTime - startTime}ms")
+        note { "Found ${messages.size} messages as potential emoji targets in ${endTime - startTime}ms" }
 
         return findTargetMessage(messages, originalMessageText)
     }
@@ -197,7 +198,7 @@ class EmojiReactionRepositoryImpl @Inject constructor(
             originalMessageRegex.matches(message.getText(false).trim())
         }
         if (match != null) {
-            Timber.d("Found match for reaction target: message ID ${match.id}")
+            note { "Found match for reaction target: message ID ${match.id}" }
             return match
         }
 
@@ -226,7 +227,7 @@ class EmojiReactionRepositoryImpl @Inject constructor(
 
         if (existingReaction != null) {
             reactionDao.delete(listOf(existingReaction.id))
-            Timber.d("Removed emoji reaction to message ${targetMessage.id}")
+            note { "Removed emoji reaction to message ${targetMessage.id}" }
         } else {
             Timber.w("No existing emoji reaction found to remove from message ${targetMessage.id}")
         }
@@ -264,7 +265,7 @@ class EmojiReactionRepositoryImpl @Inject constructor(
             markEmojiReaction(reactionMessage)
             reactionDao.delete(priorFromSender.map { it.id })
 
-            Timber.i("Saved emoji reaction to message ${targetMessage.id}")
+            note { "Saved emoji reaction to message ${targetMessage.id}" }
         } else {
             Timber.w("No target message, cannot save emoji reaction")
         }
@@ -312,7 +313,7 @@ class EmojiReactionRepositoryImpl @Inject constructor(
         }
 
         val endTime = System.currentTimeMillis()
-        Timber.d("Deleted and reparsed all emoji reactions in ${endTime - startTime}ms")
+        note { "Deleted and reparsed all emoji reactions in ${endTime - startTime}ms" }
     }
 
 }

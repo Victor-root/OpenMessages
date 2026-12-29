@@ -21,7 +21,6 @@ package io.openmessages.feature.main
 import androidx.recyclerview.widget.ItemTouchHelper
 import autodispose2.androidx.lifecycle.scope
 import autodispose2.autoDispose
-import io.openmessages.BuildConfig
 import io.openmessages.R
 import io.openmessages.common.Navigator
 import io.openmessages.common.base.BaseViewModel
@@ -49,6 +48,7 @@ import io.openmessages.repository.MessageRepository
 import io.openmessages.repository.ScheduledMessageRepository
 import io.openmessages.repository.SyncRepository
 import io.openmessages.util.Preferences
+import io.openmessages.util.note
 import io.reactivex.rxjava3.android.schedulers.AndroidSchedulers
 import io.reactivex.rxjava3.core.Completable
 import io.reactivex.rxjava3.core.Maybe
@@ -60,7 +60,6 @@ import io.reactivex.rxjava3.subjects.BehaviorSubject
 import io.reactivex.rxjava3.subjects.Subject
 import java.util.concurrent.TimeUnit
 import javax.inject.Inject
-import timber.log.Timber
 
 class MainViewModel @Inject constructor(
     contactAddedListener: ContactAddedListener,
@@ -126,6 +125,9 @@ class MainViewModel @Inject constructor(
                 }.map { conversations -> list to conversations }
             }
             .subscribe { (list, conversations) ->
+                if (list != ConversationList.HIDDEN) {
+                    note { "conversation list $list: ${conversations.size} conversations" }
+                }
                 newState {
                     if (page is Listing && page.list == list) copy(page = page.copy(data = conversations)) else this
                 }
@@ -156,7 +158,12 @@ class MainViewModel @Inject constructor(
                 // the case when upgrading from 2.7.3, or if the app's data was cleared
                 if (!syncRepository.hasSyncedMessages() && permissionManager.isDefaultSms() &&
                     permissionManager.hasReadSms() && permissionManager.hasContacts()) {
+                    note { "first message sync started" }
                     syncMessages.execute(Unit)
+                } else {
+                    note {
+                        "no first sync at startup: already synced, or not default SMS app, or permission missing"
+                    }
                 }
 
                 // This is only used when we update to a version that newly supports emoji reactions
@@ -168,10 +175,12 @@ class MainViewModel @Inject constructor(
         // Sync contacts when we detect a change
         if (permissionManager.hasContacts()) {
             disposables += contactAddedListener.listen()
-                    .doOnNext { if (BuildConfig.DEBUG) Timber.d("contacts changed") }
+                    .doOnNext { note { "contacts changed" } }
                     .debounce(1, TimeUnit.SECONDS)
                     .subscribeOn(Schedulers.io())
                     .subscribe { syncContacts.execute(Unit) }
+        } else {
+            note { "contact changes not watched: no contacts permission" }
         }
 
         ratingManager.addSession()
@@ -236,15 +245,24 @@ class MainViewModel @Inject constructor(
             .skip(1)
             .filter { hasAllPermissions -> hasAllPermissions }
             .autoDispose(view.scope())
-            .subscribe { syncMessages.execute(Unit) }
+            .subscribe {
+                note { "all SMS permissions now granted, syncing" }
+                syncMessages.execute(Unit)
+            }
 
         // Launch screen from intent
         view.onNewIntentIntent
                 .autoDispose(view.scope())
                 .subscribe { intent ->
                     when (intent.getStringExtra("screen")) {
-                        "compose" -> navigator.showConversation(intent.getLongExtra("threadId", 0))
-                        "blocking" -> navigator.showBlockedConversations()
+                        "compose" -> {
+                            note { "main screen asked to open thread ${intent.getLongExtra("threadId", 0)}" }
+                            navigator.showConversation(intent.getLongExtra("threadId", 0))
+                        }
+                        "blocking" -> {
+                            note { "main screen asked to open blocking" }
+                            navigator.showBlockedConversations()
+                        }
                         "hidden" -> {
                             // Once only, not again on every rotation
                             intent.removeExtra("screen")
@@ -274,7 +292,10 @@ class MainViewModel @Inject constructor(
                 .observeOn(Schedulers.io())
                 .map(conversationRepo::searchConversations)
                 .autoDispose(view.scope())
-                .subscribe { data -> newState { copy(page = Searching(loading = false, data = data)) } }
+                .subscribe { data ->
+                    note { "search: ${data.size} results" }
+                    newState { copy(page = Searching(loading = false, data = data)) }
+                }
 
         view.activityResumedIntent
                 .filter { resumed -> !resumed }
@@ -579,6 +600,10 @@ class MainViewModel @Inject constructor(
                     val action =
                         if (direction == ItemTouchHelper.RIGHT) prefs.swipeRight.get()
                         else prefs.swipeLeft.get()
+                    note {
+                        val side = if (direction == ItemTouchHelper.RIGHT) "right" else "left"
+                        "conversation swiped $side: ${swipeName(action)}"
+                    }
                     when (action) {
                         // Swiped in the archive, it goes back to the inbox
                         Preferences.SWIPE_ACTION_ARCHIVE -> when (state.shows(ConversationList.ARCHIVED)) {
@@ -605,6 +630,7 @@ class MainViewModel @Inject constructor(
                                 }
                                 .subscribeOn(Schedulers.io())
                                 .observeOn(AndroidSchedulers.mainThread())
+                                .doOnComplete { note { "swipe call: no number found" } }
                                 .autoDispose(view.scope())
                                 .subscribe(navigator::makePhoneCall)
                         Preferences.SWIPE_ACTION_READ -> markRead.execute(listOf(threadId))
@@ -623,6 +649,7 @@ class MainViewModel @Inject constructor(
                 .autoDispose(view.scope())
                 .subscribe {
                     val (threadIds, archived) = lastArchiving
+                    note { "undo of the last ${if (archived) "archiving" else "unarchiving"}" }
                     if (archived) markUnarchived.execute(threadIds) else markArchived.execute(threadIds)
                     lastArchiving = emptyList<Long>() to true
                 }
@@ -646,6 +673,10 @@ class MainViewModel @Inject constructor(
                 .autoDispose(view.scope())
                 .subscribe()
     }
+
+    private fun swipeName(action: Int) = listOf(
+        "nothing", "archive", "delete", "block", "call", "mark read", "mark unread", "read aloud", "toggle read"
+    ).getOrElse(action) { "unknown" }
 
     private fun showConversations(list: ConversationList) {
         newState { copy(page = Listing(list)) }

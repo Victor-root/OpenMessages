@@ -20,8 +20,6 @@ package io.openmessages.interactor
 
 import io.openmessages.repository.SyncRepository
 import io.reactivex.rxjava3.core.Flowable
-import timber.log.Timber
-import java.util.concurrent.TimeUnit
 import javax.inject.Inject
 
 class SyncMessages @Inject constructor(
@@ -30,11 +28,8 @@ class SyncMessages @Inject constructor(
 ) : Interactor<Unit>() {
 
     override fun buildObservable(params: Unit): Flowable<*> {
-        return Flowable.just(System.currentTimeMillis())
+        return Flowable.just(params)
                 .doOnNext { syncManager.syncMessages() }
-                .map { startTime -> System.currentTimeMillis() - startTime }
-                .map { elapsed -> TimeUnit.MILLISECONDS.toSeconds(elapsed) }
-                .doOnNext { seconds -> Timber.v("Completed sync in $seconds seconds") }
                 .flatMap { updateBadge.buildObservable(Unit) } // Update the badge
     }
 

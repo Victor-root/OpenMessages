@@ -45,16 +45,19 @@ import com.klinker.android.send_message.MmsIntents.EXTRA_LOCATION_URL
 import com.klinker.android.send_message.MmsIntents.EXTRA_SUBSCRIPTION_ID
 import com.klinker.android.send_message.MmsIntents.EXTRA_URI
 import com.klinker.android.send_message.Utils
+import io.openmessages.util.kb
+import io.openmessages.util.note
 import io.openmessages.worker.ReceiveMmsWorker
-import timber.log.Timber
 import java.io.File
 
 class MmsReceivedReceiver : BroadcastReceiver() {
     override fun onReceive(context: Context, intent: Intent) {
         val size = intent.getStringExtra(EXTRA_FILE_PATH)?.let { path -> File(path).length() }
-        Timber.v("mms download answered: ${describeSmsResult(resultCode, true)}, " +
-                "http status ${intent.getIntExtra(SmsManager.EXTRA_MMS_HTTP_STATUS, 0)}, " +
-                "$size bytes written. create worker to process")
+        note {
+            "mms download answered: ${describeSmsResult(resultCode, true)}, " +
+                    "http status ${intent.getIntExtra(SmsManager.EXTRA_MMS_HTTP_STATUS, 0)}, " +
+                    "written ${size?.let { kb(it) }}"
+        }
 
         ReceiveMmsWorker.start(
             context,

@@ -20,16 +20,13 @@ package io.openmessages.interactor
 
 import io.openmessages.repository.SyncRepository
 import io.reactivex.rxjava3.core.Flowable
-import timber.log.Timber
 import javax.inject.Inject
 
 class SyncContacts @Inject constructor(private val syncManager: SyncRepository) : Interactor<Unit>() {
 
-    override fun buildObservable(params: Unit): Flowable<Long> {
-        return Flowable.just(System.currentTimeMillis())
+    override fun buildObservable(params: Unit): Flowable<*> {
+        return Flowable.just(params)
                 .doOnNext { syncManager.syncContacts() }
-                .map { startTime -> System.currentTimeMillis() - startTime }
-                .doOnNext { duration -> Timber.v("Completed sync in ${duration}ms") }
     }
 
 }

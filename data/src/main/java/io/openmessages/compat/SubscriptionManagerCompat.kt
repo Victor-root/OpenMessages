@@ -23,6 +23,8 @@ import android.os.Build
 import android.telephony.SubscriptionManager
 import androidx.core.content.ContextCompat
 import io.openmessages.manager.PermissionManager
+import io.openmessages.util.note
+import io.openmessages.util.noteFailure
 import javax.inject.Inject
 
 class SubscriptionManagerCompat @Inject constructor(
@@ -39,12 +41,17 @@ class SubscriptionManagerCompat @Inject constructor(
                 try {
                     subscriptionManager?.activeSubscriptionInfoList?.map {
                         SubscriptionInfoCompat(it)
-                    } ?: listOf()
+                    } ?: run {
+                        note { "no SIM listed: the system gave none" }
+                        listOf()
+                    }
                 } catch (e: SecurityException) {
                     // Handle exception if permission is not granted
+                    noteFailure(e) { "listing the SIMs" }
                     listOf()
                 }
             } else {
+                note { "no SIM listed: phone permission not granted" }
                 listOf()
             }
         }
@@ -54,7 +61,10 @@ class SubscriptionManagerCompat @Inject constructor(
     }
 
     fun addOnSubscriptionsChangedListener(listener: OnSubscriptionsChangedListener) {
-        val subscriptionManager = subscriptionManager ?: return
+        val subscriptionManager = subscriptionManager ?: run {
+            note { "SIM changes not watched: phone permission not granted, or no SIM service" }
+            return
+        }
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
             subscriptionManager.addOnSubscriptionsChangedListener(ContextCompat.getMainExecutor(context), listener.listener)
         } else {

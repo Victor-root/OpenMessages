@@ -20,7 +20,7 @@ package io.openmessages.common.journal
 
 import android.content.Context
 import android.provider.ContactsContract
-import io.openmessages.model.Contact
+import io.openmessages.repository.BlockingRepository
 import io.openmessages.repository.ContactRepository
 import io.openmessages.repository.ConversationRepository
 import io.openmessages.util.tryOrNull
@@ -29,12 +29,15 @@ import javax.inject.Inject
 /** Every name the phone knows, for the journal to be cleared of them before it is copied */
 class People @Inject constructor(
     private val context: Context,
+    private val blockingRepo: BlockingRepository,
     private val contactRepo: ContactRepository,
     private val conversationRepo: ConversationRepository
 ) {
     /** The contacts, the owner of the phone, whom they write to, and the titles they gave. Blocking. */
     fun names(): List<String> =
-        contactRepo.getUnmanagedAllContacts().map(Contact::name) +
+        contactRepo.getUnmanagedAllContacts().flatMap { contact -> listOf(contact.name, contact.company) } +
+                contactRepo.getUnmanagedContactGroups().blockingFirst(emptyList()).map { group -> group.title } +
+                blockingRepo.getBlockedNumbers().blockingFirst(emptyList()).map { number -> number.address } +
                 conversationRepo.getRecipients().map { recipient -> recipient.address } +
                 conversationRepo.getConversationNames() +
                 owner()

@@ -24,6 +24,7 @@ import android.os.Build
 import android.provider.Telephony.Carriers
 import android.telephony.TelephonyManager
 import androidx.core.content.getSystemService
+import io.openmessages.util.note
 import timber.log.Timber
 import java.net.InetSocketAddress
 import java.net.Proxy
@@ -34,7 +35,11 @@ internal object MmsProxies {
     private const val DEFAULT_PORT = 80
 
     fun of(context: Context, subscriptionId: Int): List<Proxy> = settings(context, subscriptionId)
-        .ifEmpty { known(context, subscriptionId) }
+        .ifEmpty {
+            known(context, subscriptionId).also {
+                note { "mms: no proxy read from the phone's settings, ${it.size} known for the carrier" }
+            }
+        }
         // Left for the network the MMS goes through to look up: its name may be unknown to any other
         .map { (host, port) -> Proxy(Proxy.Type.HTTP, InetSocketAddress.createUnresolved(host, port)) }
 

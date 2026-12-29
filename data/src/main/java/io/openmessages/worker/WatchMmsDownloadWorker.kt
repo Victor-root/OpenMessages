@@ -31,12 +31,11 @@ import androidx.work.WorkManager
 import androidx.work.WorkerParameters
 import androidx.work.workDataOf
 import com.android.mms.transaction.DownloadManager
-import io.openmessages.data.BuildConfig
 import io.openmessages.manager.NotificationManager
 import io.openmessages.mms.DirectMmsDownload
 import io.openmessages.mms.MmsNetworks
+import io.openmessages.util.note
 import kotlinx.coroutines.delay
-import timber.log.Timber
 import javax.inject.Inject
 
 /**
@@ -82,13 +81,22 @@ class WatchMmsDownloadWorker(appContext: Context, workerParams: WorkerParameters
     @Inject lateinit var notificationManager: NotificationManager
 
     override suspend fun doWork(): Result {
-        val notificationUri = inputData.getString(INPUT_DATA_NOTIFICATION_URI)?.toUri() ?: return Result.failure()
-        val location = inputData.getString(INPUT_DATA_LOCATION) ?: return Result.failure()
+        val notificationUri = inputData.getString(INPUT_DATA_NOTIFICATION_URI)?.toUri() ?: run {
+            note { "mms download not watched: no announcement given" }
+            return Result.failure()
+        }
+        val location = inputData.getString(INPUT_DATA_LOCATION) ?: run {
+            note { "download of $notificationUri not watched: no location given" }
+            return Result.failure()
+        }
         val subscriptionId = inputData.getInt(INPUT_DATA_SUBSCRIPTION_ID, -1)
+        note { "watching Android download $notificationUri, subscription $subscriptionId" }
 
         if (isStuck(location, subscriptionId)) {
-            if (BuildConfig.DEBUG) Timber.w("mms: no answer from Android, fetching it without")
+            note { "mms: no answer from Android for $notificationUri, fetching it without" }
             DirectMmsDownload(applicationContext, notificationUri, location, subscriptionId).run()
+        } else {
+            note { "Android is done with $notificationUri" }
         }
         return Result.success()
     }
@@ -104,13 +112,17 @@ class WatchMmsDownloadWorker(appContext: Context, workerParams: WorkerParameters
                 if (network != null && !up) {
                     up = true
                     since = now
+                    note { "mms: network up, mobile ${network.hasTransport(NetworkCapabilities.TRANSPORT_CELLULAR)}" }
                 }
                 val patience = when {
                     network == null -> NETWORK_PATIENCE_MS
                     network.hasTransport(NetworkCapabilities.TRANSPORT_CELLULAR) -> MOBILE_PATIENCE_MS
                     else -> WIFI_PATIENCE_MS
                 }
-                if (now - since > patience) return true
+                if (now - since > patience) {
+                    note { "mms: waited ${now - since} ms, network up $up" }
+                    return true
+                }
                 delay(LOOK_EVERY_MS)
             }
             false

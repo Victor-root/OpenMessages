@@ -48,9 +48,11 @@ import androidx.core.view.WindowCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.core.view.children
 import androidx.core.view.doOnLayout
+import androidx.core.view.iterator
 import androidx.core.view.marginBottom
 import androidx.core.widget.NestedScrollView
 import androidx.recyclerview.widget.RecyclerView
+import io.openmessages.BuildConfig
 import io.openmessages.R
 import io.openmessages.common.glass.GlassLook
 import io.openmessages.common.glass.GlassScreen
@@ -59,6 +61,7 @@ import io.openmessages.common.glass.glassLook
 import io.openmessages.common.glass.isGlassPossible
 import io.openmessages.common.glass.tintGlass
 import io.openmessages.common.hidden.HiddenAccess
+import io.openmessages.common.journal.tellsHiding
 import io.openmessages.common.util.Colors
 import io.openmessages.common.util.extensions.applyHeaderInset
 import io.openmessages.common.util.extensions.applyInsetBottomMargin
@@ -66,6 +69,7 @@ import io.openmessages.common.util.extensions.applyInsetPadding
 import io.openmessages.common.util.extensions.applyInsetTop
 import io.openmessages.common.util.extensions.resolveThemeColor
 import io.openmessages.util.Preferences
+import io.openmessages.util.note
 import io.reactivex.rxjava3.disposables.CompositeDisposable
 import io.reactivex.rxjava3.kotlin.plusAssign
 import io.reactivex.rxjava3.subjects.BehaviorSubject
@@ -561,6 +565,23 @@ abstract class BaseActivity : AppCompatActivity() {
     override fun setTitle(title: CharSequence?) {
         super.setTitle(title)
         toolbarTitle?.text = title
+    }
+
+    override fun onPrepareOptionsMenu(menu: Menu?): Boolean {
+        if (BuildConfig.DEBUG) menu?.let(::noteMenuPicks)
+        return super.onPrepareOptionsMenu(menu)
+    }
+
+    /** Has the entry picked in a toolbar menu noted, before the screen acts on it */
+    private fun noteMenuPicks(menu: Menu) {
+        menu.iterator().forEach { item ->
+            item.setOnMenuItemClickListener { picked ->
+                val name = if (picked.itemId == Menu.NONE) null else resources.getResourceEntryName(picked.itemId)
+                if (name != null && !tellsHiding(name)) note { "menu entry $name picked" }
+                false
+            }
+            item.subMenu?.let(::noteMenuPicks)
+        }
     }
 
     override fun onCreateOptionsMenu(menu: Menu?): Boolean {

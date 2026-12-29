@@ -32,8 +32,8 @@ import io.openmessages.interactor.SyncMessages
 import io.openmessages.repository.SyncRepository
 import io.openmessages.util.NightModeManager
 import io.openmessages.util.Preferences
+import io.openmessages.util.note
 import io.reactivex.rxjava3.kotlin.plusAssign
-import timber.log.Timber
 import java.util.Calendar
 import java.util.concurrent.TimeUnit
 import javax.inject.Inject
@@ -202,7 +202,7 @@ class SettingsPresenter @Inject constructor(
         view.preferenceClicks()
                 .autoDispose(view.scope())
                 .subscribe {
-                    Timber.v("Preference click: ${context.resources.getResourceName(it.id)}")
+                    note { "settings entry ${context.resources.getResourceEntryName(it.id)} picked" }
 
                     when (it.id) {
                         R.id.theme -> view.showThemePicker()
@@ -287,6 +287,7 @@ class SettingsPresenter @Inject constructor(
         view.aboutLongClicks()
                 .map { !prefs.logging.get() }
                 .doOnNext { enabled -> prefs.logging.set(enabled) }
+                .doOnNext { enabled -> note { "log file in Downloads: on=$enabled" } }
                 .autoDispose(view.scope())
                 .subscribe { enabled ->
                     context.makeToast(when (enabled) {

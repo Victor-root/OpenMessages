@@ -30,6 +30,7 @@ import io.openmessages.database.ContactWithNumbers
 import io.openmessages.model.Contact
 import io.openmessages.model.ContactGroup
 import io.openmessages.util.Preferences
+import io.openmessages.util.note
 import io.reactivex.rxjava3.core.Observable
 import java.text.Collator
 import javax.inject.Inject
@@ -78,6 +79,9 @@ class ContactRepositoryImpl @Inject constructor(
                                             .filter { number -> number.type.contains(mobileLabel, ignoreCase = true) }
                                 }
                                 .filter { contact -> contact.numbers.isNotEmpty() }
+                                .also { kept ->
+                                    note { "only mobile numbers: ${kept.size} of ${contacts.size} contacts have one" }
+                                }
                     } else {
                         contacts
                     }
@@ -98,6 +102,7 @@ class ContactRepositoryImpl @Inject constructor(
     }
 
     override fun setDefaultPhoneNumber(lookupKey: String, phoneNumberId: Long) {
+        note { "default number of a contact set to number row $phoneNumberId" }
         dao.setDefaultNumber(lookupKey, phoneNumberId)
     }
 
@@ -116,7 +121,10 @@ class ContactRepositoryImpl @Inject constructor(
             null
         )?.use { cursor ->
             cursor.count > 0
-        } ?: false
+        } ?: run {
+            note { "the contacts gave no answer, the sender counts as unknown" }
+            false
+        }
     }
 
 }

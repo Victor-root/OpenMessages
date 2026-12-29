@@ -21,6 +21,7 @@ package io.openmessages.interactor
 import io.openmessages.manager.NotificationManager
 import io.openmessages.repository.ConversationRepository
 import io.openmessages.repository.MessageRepository
+import io.openmessages.util.note
 import io.reactivex.rxjava3.core.Flowable
 import javax.inject.Inject
 
@@ -36,6 +37,7 @@ class DeleteMessages @Inject constructor(
     override fun buildObservable(params: Params): Flowable<*> {
         return Flowable.just(params.messageIds)
             .doOnNext { messageIds ->
+                note { "deleting ${messageIds.size} messages of thread ${params.threadId}" }
                 messageRepo.deleteMessages(messageIds)
 
                 conversationRepo.updateConversations(listOf(params.threadId))

@@ -29,6 +29,7 @@ import android.net.NetworkRequest
 import android.net.TelephonyNetworkSpecifier
 import android.os.Build
 import androidx.core.content.getSystemService
+import io.openmessages.util.note
 import timber.log.Timber
 import java.io.Closeable
 import java.util.concurrent.TimeUnit
@@ -65,7 +66,9 @@ internal class MmsNetworks(context: Context, private val subscriptionId: Int) : 
         fun mobile(network: Network, capabilities: NetworkCapabilities) =
             network != tried && capabilities.hasTransport(TRANSPORT_CELLULAR)
         val found = await(timeoutMs) { network, its -> mobile(network, its) && its.hasCapability(NET_CAPABILITY_MMS) }
-        return (found ?: await(0, ::mobile))?.first
+        val network = (found ?: await(0, ::mobile))?.first
+        note { "mms: mobile network asked for, got ${network != null}, with mms ${found != null}" }
+        return network
     }
 
     override fun close() = callbacks.forEach(connectivity::unregisterNetworkCallback)

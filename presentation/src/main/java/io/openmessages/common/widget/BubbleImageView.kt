@@ -23,7 +23,12 @@ import android.graphics.Canvas
 import android.graphics.Path
 import android.graphics.RectF
 import android.util.AttributeSet
+import com.bumptech.glide.load.DataSource
+import com.bumptech.glide.load.engine.GlideException
+import com.bumptech.glide.request.RequestListener
+import com.bumptech.glide.request.target.Target
 import io.openmessages.common.util.extensions.dpToPx
+import io.openmessages.util.noteFailure
 
 class BubbleImageView @JvmOverloads constructor(context: Context, attrs: AttributeSet? = null)
     : androidx.appcompat.widget.AppCompatImageView(context, attrs) {
@@ -106,4 +111,21 @@ class BubbleImageView @JvmOverloads constructor(context: Context, attrs: Attribu
         path.close()
     }
 
+}
+
+/** Notes why a picture did not load, and leaves Glide to show what it would */
+fun <T : Any> noteLoadFailure(what: () -> String) = object : RequestListener<T> {
+    override fun onLoadFailed(e: GlideException?, model: Any?, target: Target<T>, isFirstResource: Boolean): Boolean {
+        // Glide keeps what went wrong apart from the exception itself
+        e?.let { noteFailure(it.rootCauses.firstOrNull() ?: it, what) }
+        return false
+    }
+
+    override fun onResourceReady(
+        resource: T,
+        model: Any,
+        target: Target<T>?,
+        dataSource: DataSource,
+        isFirstResource: Boolean
+    ) = false
 }

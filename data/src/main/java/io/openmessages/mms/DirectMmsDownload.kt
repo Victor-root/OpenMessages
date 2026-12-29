@@ -33,7 +33,8 @@ import androidx.annotation.RequiresApi
 import androidx.core.content.getSystemService
 import com.klinker.android.send_message.SmsManagerFactory
 import com.klinker.android.send_message.Utils
-import io.openmessages.data.BuildConfig
+import io.openmessages.util.kb
+import io.openmessages.util.note
 import io.openmessages.worker.ReceiveMmsWorker
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
@@ -65,17 +66,21 @@ internal class DirectMmsDownload(
 ) {
     /** Fetches the MMS and has it taken in, false when it could not be fetched either. */
     suspend fun run(): Boolean = withContext(Dispatchers.IO) {
-        val file = MmsNetworks(context, subscriptionId).use(::fetch) ?: return@withContext false
+        val file = MmsNetworks(context, subscriptionId).use(::fetch) ?: run {
+            note { "mms: $notificationUri could not be fetched without Android either" }
+            return@withContext false
+        }
         ReceiveMmsWorker.start(context, notificationUri, location, file.path, subscriptionId)
         true
     }
 
     private fun fetch(networks: MmsNetworks): File? {
         val broughtUp = networks.broughtUp(BROUGHT_UP_WAIT_MS)?.first
+        note { "mms: fetching $notificationUri without Android, network brought up by it ${broughtUp != null}" }
         broughtUp?.let { from(it, "the network Android uses") }?.let { return it }
 
         val mobile = networks.askForMobile(tried = broughtUp, MOBILE_WAIT_MS)
-        if (mobile == null && BuildConfig.DEBUG) Timber.w("mms: no other network to fetch it from")
+        if (mobile == null) note { "mms: no other network to fetch it from" }
         return mobile?.let { from(it, "the mobile network") }
     }
 
@@ -85,8 +90,11 @@ internal class DirectMmsDownload(
 
     private fun from(network: Network, name: String, proxy: Proxy): File? = try {
         val pdu = download(network, proxy)
-        if (!pdu.isMms()) throw IOException("not an mms")
-        if (BuildConfig.DEBUG) Timber.v("mms: ${pdu.size} bytes fetched from $name, proxy ${proxy.type()}")
+        if (!pdu.isMms()) {
+            note { "mms: the answer of ${kb(pdu.size)} is not an mms" }
+            throw IOException("not an mms")
+        }
+        note { "mms: ${kb(pdu.size)} fetched from $name, proxy ${proxy.type()}" }
         File(context.cacheDir, "download.${UUID.randomUUID()}.dat").apply { writeBytes(pdu) }
     } catch (e: Exception) {
         // Not only of the network: an address may be no address, a header may hold what none can
@@ -107,9 +115,13 @@ internal class DirectMmsDownload(
         headers().forEach { (name, value) -> request.header(name, value) }
 
         return client.newCall(request.build()).execute().use { response ->
+            note { "mms: the server answered HTTP ${response.code}" }
             if (!response.isSuccessful) throw IOException("HTTP ${response.code}")
             response.body.source().run {
-                if (request(MAX_BYTES + 1)) throw IOException("too long for an mms")
+                if (request(MAX_BYTES + 1)) {
+                    note { "mms: the answer is larger than ${kb(MAX_BYTES)}, too long for an mms" }
+                    throw IOException("too long for an mms")
+                }
                 readByteArray()
             }
         }

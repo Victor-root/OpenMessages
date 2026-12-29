@@ -40,5 +40,11 @@ inline fun noteFailure(error: Throwable, what: () -> String) {
 /** Notes why [what] failed, if it did */
 inline fun <T> Result<T>.noted(what: () -> String): Result<T> = onFailure { error -> noteFailure(error, what) }
 
+private val MimeType = Regex("""[\w.+*-]+/[\w.+*-]+""")
+
+/** The kind of a file as the journal tells it: what follows a mime type may hold the name of the file */
+fun mime(type: String?): String =
+    type?.substringBefore(';')?.trim()?.takeIf(MimeType::matches) ?: "of unknown type"
+
 /** A size as the journal tells it: in bytes, a longer one would look like a phone number and be masked */
 fun kb(bytes: Number): String = "${(bytes.toLong() + 1023) / 1024} KB"

@@ -28,6 +28,7 @@ import androidx.work.WorkManager
 import androidx.work.workDataOf
 import dagger.android.AndroidInjection
 import io.openmessages.repository.MessageRepository
+import io.openmessages.util.note
 import io.openmessages.worker.ReceiveSmsWorker
 import io.openmessages.worker.ReceiveSmsWorker.Companion.INPUT_DATA_KEY_CONTENT_ID
 import io.reactivex.rxjava3.core.Single
@@ -49,7 +50,7 @@ class SmsReceivedReceiver : BroadcastReceiver() {
             Single.just(messages)
                 .observeOn(Schedulers.io())
                 .map {
-                    Timber.v("onReceive() new sms")  // here so runs on io thread
+                    note { "sms received, subscription ${intent.extras?.getInt("subscription", -1)}" }
 
                     messageRepo.insertReceivedSms(
                         intent.extras?.getInt("subscription", -1) ?: -1,
@@ -63,6 +64,7 @@ class SmsReceivedReceiver : BroadcastReceiver() {
                     if (contentId == 0L) {
                         Timber.e("the system refused the sms")
                     } else {
+                        note { "content://sms/$contentId written, handed to the worker" }
                         WorkManager.getInstance(context).enqueue(
                             OneTimeWorkRequestBuilder<ReceiveSmsWorker>()
                                 .setInputData(workDataOf(INPUT_DATA_KEY_CONTENT_ID to contentId))
@@ -75,7 +77,7 @@ class SmsReceivedReceiver : BroadcastReceiver() {
                     Timber.e(error, "error receiving new sms")
                     pendingResult.finish()
                 })
-        }
+        } ?: note { "sms broadcast ignored: it holds no message" }
     }
 
 }

@@ -23,6 +23,7 @@ import android.content.Context
 import android.content.Intent
 import dagger.android.AndroidInjection
 import io.openmessages.interactor.SyncMessage
+import io.openmessages.util.note
 import javax.inject.Inject
 
 /**
@@ -45,7 +46,12 @@ class SmsProviderChangedReceiver : BroadcastReceiver() {
 
         // Sync the message to our database
         val pendingResult = goAsync()
-        syncMessage.execute(SyncMessage.Params(intent.data ?: return)) {
+        val uri = intent.data ?: run {
+            note { "change in the system's messages ignored: it names none" }
+            return
+        }
+        note { "another app changed ${uri.authority}/${uri.lastPathSegment?.toLongOrNull()}" }
+        syncMessage.execute(SyncMessage.Params(uri)) {
             pendingResult.finish()
         }
     }

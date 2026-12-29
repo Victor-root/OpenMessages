@@ -23,6 +23,7 @@ import android.content.ClipboardManager
 import android.content.Context
 import android.widget.Toast
 import io.openmessages.R
+import io.openmessages.util.noteFailure
 
 class ClipboardUtils {
     companion object {
@@ -31,6 +32,7 @@ class ClipboardUtils {
                 (context.getSystemService(Context.CLIPBOARD_SERVICE) as ClipboardManager)
                     .setPrimaryClip(ClipData.newPlainText("SMS", string))
             } catch (e: Exception) {
+                noteFailure(e) { "copying to the clipboard" }
                 Toast.makeText(
                     context,
                     if ((e is RuntimeException) &&

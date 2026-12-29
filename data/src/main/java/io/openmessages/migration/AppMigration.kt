@@ -24,6 +24,7 @@ import io.openmessages.common.util.extensions.versionCode
 import io.openmessages.repository.ConversationRepository
 import io.openmessages.util.Preferences
 import io.openmessages.util.RxSharedPreferences
+import io.openmessages.util.note
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.launch
 import javax.inject.Inject
@@ -48,6 +49,7 @@ class AppMigration @Inject constructor(
             // Once, whatever the version: build numbers no longer say when this was done
             val paletteMatched = rxPrefs.getBoolean("paletteVFiles")
             if (!paletteMatched.get()) {
+                note { "moving the chosen colours to the new palette" }
                 matchVFilesPalette()
                 paletteMatched.set(true)
             }
@@ -73,6 +75,7 @@ class AppMigration @Inject constructor(
         if (sia.get()) {
             prefs.blockingManager.set(Preferences.BLOCKING_MANAGER_SIA)
             sia.delete()
+            note { "old Should I Answer setting moved to the blocking app setting" }
         }
 
         // Migrate blocked conversations into the built-in blocking client
@@ -81,6 +84,7 @@ class AppMigration @Inject constructor(
                 .map { recipient -> recipient.address }
                 .distinct()
 
+        note { "upgrade from version code below 2199: ${addresses.size} blocked numbers moved to the blocklist" }
         builtInBlockingClient.block(addresses).blockingAwait()
     }
 

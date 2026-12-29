@@ -13,6 +13,7 @@ import io.openmessages.common.Navigator
 import io.openmessages.common.base.BasePresenter
 import io.openmessages.repository.ConversationRepository
 import io.openmessages.util.Preferences
+import io.openmessages.util.note
 import io.reactivex.rxjava3.android.schedulers.AndroidSchedulers
 import io.reactivex.rxjava3.core.Observable
 import io.reactivex.rxjava3.kotlin.plusAssign
@@ -64,6 +65,7 @@ class BlockingManagerPresenter @Inject constructor(
         view.builtInClicked()
                 .observeOn(Schedulers.io())
                 .map { getAddressesToBlock(builtIn) }
+                .doOnNext { numbers -> note { "back to the built-in blocking, ${numbers.size} numbers to copy" } }
                 .switchMap { numbers -> builtIn.block(numbers).andThen(Observable.just(Unit)) } // Hack
                 .autoDispose(view.scope())
                 .subscribe {
@@ -74,6 +76,7 @@ class BlockingManagerPresenter @Inject constructor(
                 .filter {
                     val installed = callBlocker.isAvailable()
                     if (!installed) {
+                        note { "Call Blocker not installed, opening its store page" }
                         navigator.installCallBlocker()
                     }
 
@@ -89,6 +92,7 @@ class BlockingManagerPresenter @Inject constructor(
                 .filter {
                     val installed = callControl.isAvailable()
                     if (!installed) {
+                        note { "Call Control not installed, opening its store page" }
                         navigator.installCallControl()
                     }
 
@@ -109,6 +113,7 @@ class BlockingManagerPresenter @Inject constructor(
                 .filter { it }
                 .observeOn(Schedulers.io())
                 .map { getAddressesToBlock(callControl) } // This sucks. Can't wait to use coroutines
+                .doOnNext { numbers -> note { "copying ${numbers.size} blocked numbers to Call Control" } }
                 .switchMap { numbers -> callControl.block(numbers).andThen(Observable.just(Unit)) } // Hack
                 .autoDispose(view.scope())
                 .subscribe {
@@ -120,6 +125,7 @@ class BlockingManagerPresenter @Inject constructor(
                 .filter {
                     val installed = shouldIAnswer.isAvailable()
                     if (!installed) {
+                        note { "Should I Answer not installed, opening its store page" }
                         navigator.installSia()
                     }
 

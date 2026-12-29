@@ -8,9 +8,11 @@ import com.bumptech.glide.Glide
 import io.openmessages.R
 import io.openmessages.common.base.BaseAdapter
 import io.openmessages.common.base.BaseViewHolder
+import io.openmessages.common.widget.noteLoadFailure
 import io.openmessages.databinding.ConversationMediaListItemBinding
 import io.openmessages.extensions.isVideo
 import io.openmessages.model.MmsPart
+import io.openmessages.util.mime
 import io.reactivex.rxjava3.subjects.PublishSubject
 import io.reactivex.rxjava3.subjects.Subject
 import javax.inject.Inject
@@ -37,6 +39,7 @@ class ConversationMediaAdapter @Inject constructor(
         Glide.with(context)
                 .load(part.getUri())
                 .fitCenter()
+                .listener(noteLoadFailure { "loading the thumbnail of part ${part.id}, ${mime(part.type)}" })
                 .into(binding.thumbnail)
 
         binding.video.isVisible = part.isVideo()

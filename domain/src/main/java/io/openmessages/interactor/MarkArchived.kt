@@ -19,6 +19,7 @@
 package io.openmessages.interactor
 
 import io.openmessages.repository.ConversationRepository
+import io.openmessages.util.note
 import io.reactivex.rxjava3.core.Flowable
 import javax.inject.Inject
 
@@ -29,6 +30,7 @@ class MarkArchived @Inject constructor(
 
     override fun buildObservable(params: List<Long>): Flowable<*> {
         return Flowable.just(params.toLongArray())
+                .doOnNext { threadIds -> note { "archiving ${threadIds.size} conversations" } }
                 .doOnNext { threadIds -> conversationRepo.markArchived(*threadIds) }
                 .flatMap { markRead.buildObservable(params) }
     }

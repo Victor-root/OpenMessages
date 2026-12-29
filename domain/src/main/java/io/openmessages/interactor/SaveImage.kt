@@ -19,6 +19,7 @@
 package io.openmessages.interactor
 
 import io.openmessages.repository.MessageRepository
+import io.openmessages.util.note
 import io.reactivex.rxjava3.core.Flowable
 import javax.inject.Inject
 
@@ -28,6 +29,7 @@ class SaveImage @Inject constructor(
 
     override fun buildObservable(params: Long): Flowable<*> {
         return Flowable.just(params)
+                .doOnNext { partId -> note { "saving the attachment of MMS part $partId" } }
                 .doOnNext { partId -> messageRepo.savePart(partId) }
     }
 

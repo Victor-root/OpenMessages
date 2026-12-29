@@ -23,6 +23,7 @@ import android.content.Context
 import android.content.Intent
 import dagger.android.AndroidInjection
 import io.openmessages.interactor.UpdateScheduledMessageAlarms
+import io.openmessages.util.note
 import javax.inject.Inject
 
 class BootReceiver : BroadcastReceiver() {
@@ -32,6 +33,7 @@ class BootReceiver : BroadcastReceiver() {
     override fun onReceive(context: Context, intent: Intent?) {
         AndroidInjection.inject(this, context)
 
+        note { "${intent?.action?.substringAfterLast('.')} received: setting the scheduled message alarms again" }
         val result = goAsync()
         updateScheduledMessageAlarms.execute(Unit) { result.finish() }
     }

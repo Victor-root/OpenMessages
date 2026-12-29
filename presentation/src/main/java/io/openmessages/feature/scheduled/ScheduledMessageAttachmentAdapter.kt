@@ -30,6 +30,7 @@ import io.openmessages.extensions.getName
 import io.openmessages.feature.extensions.LoadBestIconIntoImageView
 import io.openmessages.feature.extensions.loadBestIconIntoImageView
 import io.openmessages.databinding.ScheduledMessageImageListItemBinding
+import io.openmessages.util.note
 import javax.inject.Inject
 
 
@@ -48,6 +49,7 @@ class ScheduledMessageAttachmentAdapter @Inject constructor(
         // set best image and text to use for icon
         when (getItem(position).loadBestIconIntoImageView(context, holder.binding.thumbnail)) {
             LoadBestIconIntoImageView.Missing -> {
+                note { "attachment of a scheduled message is missing, its file cannot be read" }
                 holder.binding.fileName.text = context.getString(R.string.attachment_missing)
                 holder.binding.fileName.visibility = View.VISIBLE
             }

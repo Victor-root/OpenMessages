@@ -25,6 +25,7 @@ import dagger.android.AndroidInjection
 import io.openmessages.interactor.MarkArchived
 import io.openmessages.interactor.MarkSeen
 import io.openmessages.interactor.MarkRead
+import io.openmessages.util.note
 import timber.log.Timber
 import javax.inject.Inject
 
@@ -42,11 +43,12 @@ class MessageMarkReceiver : BroadcastReceiver() {
     override fun onReceive(context: Context, intent: Intent) {
         AndroidInjection.inject(this, context)
 
-        Timber.v("received")
+        note { "mark asked from a notification" }
 
         intent.getLongExtra("threadId", 0).takeIf { it > 0 }?.let { threadId ->
             intent.getIntExtra("type", -1).takeIf { it >= 0 }?.let { type ->
                 val pendingResult = goAsync()
+                note { "marking thread $threadId: ${MarkType.values().getOrNull(type)}" }
                 when (type) {
                     MarkType.Seen.ordinal -> markSeen.execute(threadId) {
                         pendingResult.finish()

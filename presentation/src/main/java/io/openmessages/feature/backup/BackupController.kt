@@ -60,6 +60,7 @@ import io.openmessages.repository.BackupRepository
 import io.openmessages.databinding.BackupControllerBinding
 import io.openmessages.databinding.BackupListDialogBinding
 import io.openmessages.util.Preferences
+import io.openmessages.util.note
 import io.reactivex.rxjava3.core.Observable
 import io.reactivex.rxjava3.subjects.PublishSubject
 import io.reactivex.rxjava3.subjects.Subject
@@ -169,17 +170,17 @@ class BackupController : BaseController<BackupControllerBinding, BackupView, Bac
     override fun onContextAvailable(context: Context) {
         openDirectory = themedActivity!!
             .registerForActivityResult(ActivityResultContracts.OpenDocumentTree()) { uri ->
-                uri?.let(documentTreeSelectedSubject::onNext)
+                uri?.let(documentTreeSelectedSubject::onNext) ?: note { "backup folder picker closed, none chosen" }
             }
 
         openRestoreDirectory = themedActivity!!
             .registerForActivityResult(ActivityResultContracts.OpenDocumentTree()) { uri ->
-                uri?.let(restoreFolderSelectedSubject::onNext)
+                uri?.let(restoreFolderSelectedSubject::onNext) ?: note { "restore folder picker closed, none chosen" }
             }
 
         openRestoreZip = themedActivity!!
             .registerForActivityResult(OpenBackupFile()) { uri ->
-                uri?.let(restoreZipSelectedSubject::onNext)
+                uri?.let(restoreZipSelectedSubject::onNext) ?: note { "restore file picker closed, none chosen" }
             }
 
         // Fires when the user returns from the exact-alarm settings, so restore can start only then
@@ -317,7 +318,10 @@ class BackupController : BaseController<BackupControllerBinding, BackupView, Bac
     override fun applyIconAndClose(color: Int) {
         // Capture the activity now: commitIconForColor answers a moment later, once the launcher has
         // repainted, and the controller may already be detached by then.
-        val host = activity ?: return
+        val host = activity ?: run {
+            note { "launcher icon not applied, screen gone" }
+            return
+        }
         launcherIconManager.commitIconForColor(color) { host.finishAffinity() }
     }
 
@@ -539,7 +543,10 @@ class BackupController : BaseController<BackupControllerBinding, BackupView, Bac
 
     override fun showRestoreCategoryPicker(folder: Uri, folderName: String, available: Set<BackupCategory>, dateLabel: String) {
         val categories = BackupCategory.values().filter { it in available }
-        if (categories.isEmpty()) return
+        if (categories.isEmpty()) {
+            note { "nothing to restore: the backup holds no known category" }
+            return
+        }
 
         val labels = categories.map { activity!!.getString(categoryLabel(it)) }.toTypedArray()
         val checked = BooleanArray(categories.size) { true }

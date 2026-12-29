@@ -21,6 +21,7 @@ package io.openmessages.interactor
 import android.content.Context
 import io.openmessages.repository.ScheduledMessageRepository
 import io.openmessages.util.Constants
+import io.openmessages.util.note
 import io.reactivex.rxjava3.core.Flowable
 import timber.log.Timber
 import java.io.File
@@ -34,6 +35,7 @@ class DeleteScheduledMessages @Inject constructor(
     override fun buildObservable(params: List<Long>): Flowable<*> {
         return Flowable.just(Unit)
             .doOnNext {
+                note { "deleting ${params.size} scheduled messages" }
                 try {
                     // for each message id to delete
                     params.forEach { scheduledMessageId ->

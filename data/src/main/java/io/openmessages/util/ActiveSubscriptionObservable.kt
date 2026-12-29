@@ -29,7 +29,9 @@ class ActiveSubscriptionObservable(
 ) : Observable<List<SubscriptionInfoCompat>>() {
 
     override fun subscribeActual(observer: Observer<in List<SubscriptionInfoCompat>>) {
-        observer.onNext(subscriptionManager.activeSubscriptionInfoList)
+        observer.onNext(subscriptionManager.activeSubscriptionInfoList.also { active ->
+            note { "active SIMs: ${active.size}" }
+        })
 
         val listener = Listener(subscriptionManager, observer)
         observer.onSubscribe(listener)
@@ -45,7 +47,9 @@ class ActiveSubscriptionObservable(
 
         override fun onSubscriptionsChanged() {
             if (!isDisposed) {
-                observer.onNext(subscriptionManager.activeSubscriptionInfoList)
+                observer.onNext(subscriptionManager.activeSubscriptionInfoList.also { active ->
+                    note { "SIM cards changed, active: ${active.size}" }
+                })
             }
         }
 

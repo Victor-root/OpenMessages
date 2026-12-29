@@ -53,6 +53,7 @@ import io.openmessages.feature.compose.editing.ComposeItem
 import io.openmessages.feature.compose.editing.ComposeItemAdapter
 import io.openmessages.feature.compose.editing.PhoneNumberAction
 import io.openmessages.feature.compose.editing.PhoneNumberPickerAdapter
+import io.openmessages.util.note
 import io.reactivex.rxjava3.core.Observable
 import io.reactivex.rxjava3.subjects.PublishSubject
 import io.reactivex.rxjava3.subjects.Subject
@@ -224,6 +225,7 @@ class ContactsActivity : ThemedActivity(), ContactsContract {
     }
 
     override fun finish(result: HashMap<String, String?>) {
+        note { "recipient picker done with ${result.size} numbers" }
         binding.search.hideKeyboard()
         val intent = Intent().putExtra(CHIPS_KEY, result)
         setResult(Activity.RESULT_OK, intent)

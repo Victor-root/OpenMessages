@@ -28,6 +28,7 @@ import androidx.work.Worker
 import androidx.work.WorkerParameters
 import io.openmessages.blocking.BlockingListDownloader
 import io.openmessages.util.Preferences
+import io.openmessages.util.note
 import timber.log.Timber
 import java.util.concurrent.TimeUnit
 import javax.inject.Inject
@@ -44,6 +45,7 @@ class PhishingListWorker(appContext: Context, workerParams: WorkerParameters)
         private const val INTERVAL_DAYS = 7L
 
         fun register(context: Context) {
+            note { "phishing list refresh planned every $INTERVAL_DAYS days" }
             WorkManager.getInstance(context).enqueueUniquePeriodicWork(
                 WORKER_TAG,
                 ExistingPeriodicWorkPolicy.KEEP,
@@ -63,6 +65,7 @@ class PhishingListWorker(appContext: Context, workerParams: WorkerParameters)
         }
 
         fun cancel(context: Context) {
+            note { "no phishing list refresh: the source is off" }
             WorkManager.getInstance(context).cancelUniqueWork(WORKER_TAG)
         }
     }
@@ -73,10 +76,12 @@ class PhishingListWorker(appContext: Context, workerParams: WorkerParameters)
     override fun doWork(): Result {
         return try {
             val count = downloader.updatePhishing().blockingGet()
+            note { "phishing list refreshed: $count domains" }
             if (prefs.blockSourcePhishing.get()) {
                 prefs.blockPhishingCount.set(count)
             } else {
                 // Turned off while the list was on its way
+                note { "phishing source turned off meanwhile, list not kept" }
                 downloader.clearPhishing()
             }
             Result.success()

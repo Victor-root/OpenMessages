@@ -35,7 +35,7 @@ import io.openmessages.repository.MessageContentFilterRepository
 import io.openmessages.repository.MessageRepository
 import io.openmessages.repository.SyncRepository
 import io.openmessages.util.Preferences
-import timber.log.Timber
+import io.openmessages.util.note
 import javax.inject.Inject
 
 class ReceiveSmsWorker(appContext: Context, workerParams: WorkerParameters)
@@ -58,18 +58,22 @@ class ReceiveSmsWorker(appContext: Context, workerParams: WorkerParameters)
     @Inject lateinit var linkSpamFilter: LinkSpamFilter
 
     override fun doWork(): Result {
-        Timber.v("started")
-
         val contentId = inputData.getLong(INPUT_DATA_KEY_CONTENT_ID, -1)
         if (contentId <= 0) {
-            Timber.v("failed. content id was $contentId")
+            note { "received sms not taken in: content id was $contentId" }
             return Result.failure(inputData)
         }
+
+        note { "taking in the received content://sms/$contentId, attempt ${runAttemptCount + 1}" }
 
         // Written to the app's database here rather than when the message arrived, as that waits
         // for a sync running just now, which is fine for a worker
         val message = syncRepo.syncMessage(ContentUris.withAppendedId(Telephony.Sms.CONTENT_URI, contentId))
-            ?: return Result.failure(inputData)
+            ?: run {
+                note { "content://sms/$contentId could not be taken into the app: not shown, not notified" }
+                return Result.failure(inputData)
+            }
+        note { "received sms is message ${message.id} on thread ${message.threadId}" }
 
         val baseAction = blockingClient.shouldBlock(message.address).blockingGet()
 
@@ -84,19 +88,24 @@ class ReceiveSmsWorker(appContext: Context, workerParams: WorkerParameters)
             else -> baseAction
         }
 
+        note {
+            "message ${message.id}: blocking says ${baseAction.javaClass.simpleName}, " +
+                    "blocked for a phishing link ${action !== baseAction}"
+        }
+
         // Handle the "delete and bail" cases first, before the conversation row is created below.
         // A dropped message must not leave a conversation behind in either the inbox or the blocked
         // list, so these have to run before getOrCreateConversation().
         if ((action is BlockingClient.Action.Block) && prefs.drop.get()) {
             // blocked and 'drop blocked' remove from db and don't continue
-            Timber.v("address is blocked and drop blocked is on. dropped")
+            note { "message ${message.id} dropped: sender blocked and dropping blocked messages is on" }
             messageRepo.deleteMessages(listOf(message.id))
             return Result.failure(inputData)
         }
 
         val messageFilterAction = filterRepo.isBlocked(message.getText(), message.address, contactsRepo)
         if (messageFilterAction) {
-            Timber.v("message dropped based on content filters")
+            note { "message ${message.id} dropped: it matches a content filter" }
             messageRepo.deleteMessages(listOf(message.id))
             return Result.failure(inputData)
         }
@@ -117,12 +126,15 @@ class ReceiveSmsWorker(appContext: Context, workerParams: WorkerParameters)
                 created.blockingClient = prefs.blockingManager.get()
                 created.blockReason = action.reason
             }
-        } ?: return Result.failure(inputData)
+        } ?: run {
+            note { "message ${message.id}: no conversation for thread ${message.threadId}, not notified" }
+            return Result.failure(inputData)
+        }
 
         when {
             action is BlockingClient.Action.Block -> {
                 // blocked
-                Timber.v("address is blocked")
+                note { "thread ${message.threadId} marked as blocked and read" }
                 messageRepo.markRead(listOf(message.threadId))
                 conversationRepo.markBlocked(
                     listOf(message.threadId),
@@ -133,7 +145,7 @@ class ReceiveSmsWorker(appContext: Context, workerParams: WorkerParameters)
 
             action is BlockingClient.Action.Unblock -> {
                 // unblock
-                Timber.v("unblock conversation if blocked")
+                note { "thread ${message.threadId} unblocked if it was blocked" }
                 conversationRepo.markUnblocked(message.threadId)
             }
         }
@@ -141,30 +153,28 @@ class ReceiveSmsWorker(appContext: Context, workerParams: WorkerParameters)
         // Re-read the freshly-applied state rather than the conversation we fetched before the
         // block decision: don't notify (continue) for blocked conversations.
         if (conversationRepo.getConversation(message.threadId)?.blocked == true) {
-            Timber.v("no notifications for blocked")
+            note { "message ${message.id} not notified: its conversation is blocked" }
             return Result.failure(inputData)
         }
 
         // unarchive conversation if necessary
         if (conversation.archived) {
-            Timber.v("conversation unarchived")
+            note { "thread ${conversation.id} unarchived" }
             conversationRepo.markUnarchived(listOf(conversation.id))
         }
 
         // update/create notification
-        Timber.v("update/create notification")
+        note { "message ${message.id}: updating the notification of thread ${conversation.id}" }
         notificationManager.update(conversation.id)
 
         // update shortcuts
-        Timber.v("update shortcuts")
         shortcutManager.updateShortcuts()
         shortcutManager.getOrCreateShortcut(conversation.id)
 
         // update the badge and widget
-        Timber.v("update badge and widget")
         updateBadge.execute(Unit)
 
-        Timber.v("finished")
+        note { "message ${message.id} taken in" }
 
         return Result.success()
     }

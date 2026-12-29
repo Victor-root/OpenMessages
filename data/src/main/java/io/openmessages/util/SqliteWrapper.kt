@@ -43,6 +43,7 @@ object SqliteWrapper {
         } catch (e: SQLiteException) {
             if (logError) {
                 Timber.e(e)
+                note { "query of ${uri.authority} failed, nothing read" }
             }
             null
         }

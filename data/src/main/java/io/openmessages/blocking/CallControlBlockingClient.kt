@@ -26,6 +26,7 @@ import androidx.core.database.getStringOrNull
 import com.callcontrol.datashare.CallControl
 import io.openmessages.common.util.extensions.isInstalled
 import io.openmessages.extensions.map
+import io.openmessages.util.note
 import io.reactivex.rxjava3.core.Completable
 import io.reactivex.rxjava3.core.Single
 import timber.log.Timber
@@ -69,12 +70,14 @@ class CallControlBlockingClient @Inject constructor(
     }
 
     override fun block(addresses: List<String>): Completable = Completable.fromCallable {
+        note { "asking Call Control to block ${addresses.size} numbers" }
         val reports = addresses.map { CallControl.Report(it) }
         val reportsArrayList = arrayListOf<CallControl.Report>().apply { addAll(reports) }
         CallControl.addRule(context, reportsArrayList, Intent.FLAG_ACTIVITY_NEW_TASK)
     }
 
     override fun unblock(addresses: List<String>): Completable = Completable.fromCallable {
+        note { "asking Call Control to unblock ${addresses.size} numbers" }
         val reports = addresses.map { CallControl.Report(it, null, false) }
         val reportsArrayList = arrayListOf<CallControl.Report>().apply { addAll(reports) }
         CallControl.addRule(context, reportsArrayList, Intent.FLAG_ACTIVITY_NEW_TASK)

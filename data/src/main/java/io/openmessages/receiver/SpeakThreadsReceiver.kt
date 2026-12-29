@@ -24,6 +24,7 @@ import android.content.Intent
 import dagger.android.AndroidInjection
 import io.openmessages.interactor.SpeakThreads
 import io.openmessages.repository.ConversationRepository
+import io.openmessages.util.note
 import io.reactivex.rxjava3.schedulers.Schedulers
 import javax.inject.Inject
 
@@ -47,6 +48,7 @@ class SpeakThreadsReceiver : BroadcastReceiver() {
                 else -> listOf(threadId)
             }
 
+            note { "read aloud asked for $threadId (-1 unseen, -2 unread): ${threads.size} conversations" }
             speakThread.execute(threads) { pendingResult.finish() }
         }
     }

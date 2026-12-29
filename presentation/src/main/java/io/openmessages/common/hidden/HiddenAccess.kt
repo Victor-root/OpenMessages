@@ -21,6 +21,7 @@ package io.openmessages.common.hidden
 import android.os.SystemClock
 import androidx.lifecycle.DefaultLifecycleObserver
 import androidx.lifecycle.LifecycleOwner
+import io.openmessages.common.journal.Journal
 import io.openmessages.manager.NotificationManager
 import io.reactivex.rxjava3.core.Observable
 import io.reactivex.rxjava3.subjects.BehaviorSubject
@@ -48,11 +49,15 @@ class HiddenAccess @Inject constructor(
     private var leftAt: Long? = null
 
     fun open() {
+        Journal.isHushed = true
         access.onNext(true)
         notificationManager.cancelHidden()
     }
 
-    fun close() = access.onNext(false)
+    fun close() {
+        access.onNext(false)
+        Journal.isHushed = false
+    }
 
     /** A screen is leaving for another app to bring something back, such as a photo to send */
     fun onAwaitingResult() {
@@ -65,11 +70,19 @@ class HiddenAccess @Inject constructor(
     }
 
     override fun onStop(owner: LifecycleOwner) {
-        if (awaitsResult) leftAt = SystemClock.elapsedRealtime() else close()
+        if (awaitsResult) {
+            leftAt = SystemClock.elapsedRealtime()
+        } else {
+            close()
+        }
     }
 
     override fun onStart(owner: LifecycleOwner) {
-        leftAt?.let { left -> if (SystemClock.elapsedRealtime() - left > MAX_WAIT_MILLIS) close() }
+        leftAt?.let { left ->
+            if (SystemClock.elapsedRealtime() - left > MAX_WAIT_MILLIS) {
+                close()
+            }
+        }
     }
 
     private companion object {

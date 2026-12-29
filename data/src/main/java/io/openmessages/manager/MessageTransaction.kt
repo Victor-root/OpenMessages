@@ -67,7 +67,8 @@ import com.klinker.android.send_message.MmsIntents
 import com.klinker.android.send_message.SmsManagerFactory
 import com.klinker.android.send_message.StripAccents
 import com.klinker.android.send_message.Utils
-import io.openmessages.data.BuildConfig
+import io.openmessages.util.kb
+import io.openmessages.util.note
 import timber.log.Timber
 import java.io.ByteArrayOutputStream
 import java.io.File
@@ -112,11 +113,14 @@ object MessageTransaction {
         longAsMms: Boolean,
         stripUnicode: Boolean
     ): Uri {
-        Timber.v("creating message")
-
         val text = outgoingText(body, signature, stripUnicode)
 
-        if (checkMMS(text, toAddresses.size, parts.size, asGroup, longAsMms, stripUnicode)) {
+        val asMms = checkMMS(text, toAddresses.size, parts.size, asGroup, longAsMms, stripUnicode)
+        note {
+            "writing an ${if (asMms) "mms" else "sms"}: thread $threadId, subscription $subscriptionId, " +
+                    "${toAddresses.size} recipient(s), ${parts.size} part(s), group $asGroup, long as mms $longAsMms"
+        }
+        if (asMms) {
             return createMmsMessage(context, subscriptionId, threadId, text, toAddresses, parts)
         }
 
@@ -136,7 +140,7 @@ object MessageTransaction {
     }
 
     fun explodeMessage(context: Context, messageUri: Uri, asGroup: Boolean): Collection<Uri> {
-        Timber.v("exploding message uri $messageUri")
+        note { "exploding $messageUri, group $asGroup" }
 
         if (asGroup)
             return listOf(messageUri)
@@ -148,7 +152,7 @@ object MessageTransaction {
 
     fun sendMessage(context: Context, messageUri: Uri, sentIntent: Intent, deliveryIntent: Intent?
     ): Boolean {
-        Timber.v("sending message uri $messageUri")
+        note { "sending $messageUri" }
 
         return if (messageUri.toString().startsWith(Telephony.Mms.CONTENT_URI.toString()))
             sendMmsMessage(context, messageUri, sentIntent)
@@ -277,6 +281,8 @@ object MessageTransaction {
             return retVal
         }
 
+        note { "one sms for each of the ${addresses.size} recipients of $messageUri" }
+
         // create individual messages
         for (address in addresses)
             retVal.add(createSmsMessage(context, subscriptionId, 0, body, arrayOf(address)))
@@ -350,11 +356,12 @@ object MessageTransaction {
             if (deliveredPI != null) dPI.add(deliveredPI)
         }
 
-        Timber.v("send sms message uri $messageUri")
+        note { "handing $messageUri to Android, subscription $subscriptionId" }
         try {
             smsManager.sendMultipartTextMessage(
                 address, null, parts, sPI, dPI.ifEmpty { null }
             )
+            note { "Android took $messageUri, its report is awaited" }
         } catch (e: Exception) {
             Timber.e(e, "send sms exception")
         }
@@ -393,6 +400,7 @@ object MessageTransaction {
                 )
             }
 
+            note { "mms written as $messageUri" }
             return messageUri
         } catch (e: Exception) {
             Timber.e(e, "failed to create mms message")
@@ -404,7 +412,6 @@ object MessageTransaction {
     private fun explodeMmsMessage(context: Context, messageUri: Uri): Collection<Uri> {
         val retVal: MutableCollection<Uri> = ArrayList()
 
-        Timber.v("explode mms message $messageUri")
 
         // load message from provider db as a generic pdu
         val pdu: GenericPdu
@@ -421,7 +428,7 @@ object MessageTransaction {
 
         // if one recipient in thread, return original message only
         if (encodedTos.size == 1) {
-            Timber.v("single recipient thread")
+            note { "$messageUri has a single recipient, sent as it is" }
             retVal.add(messageUri)
             return retVal
         }
@@ -444,6 +451,8 @@ object MessageTransaction {
                 Timber.e("sub id provider db query failed")
                 return retVal
             }
+
+        note { "one mms for each of the ${encodedTos.size} recipients of $messageUri" }
 
         // create individual messages
         for (encodedTo in encodedTos) {
@@ -482,11 +491,13 @@ object MessageTransaction {
      * is that same SIM.
      */
     private fun Int.orDefaultSubscription(): Int =
-        takeIf { it > 0 } ?: Utils.getDefaultSubscriptionId()
+        takeIf { it > 0 } ?: Utils.getDefaultSubscriptionId().also {
+            note { "the mms names no subscription, using the default one, $it" }
+        }
 
     private fun sendMmsMessage(context: Context, messageUri: Uri, sentIntent: Intent): Boolean {
         try {
-            Timber.v("send mms message uri $messageUri")
+            note { "preparing $messageUri to be sent" }
 
             // update message status to outbox in provider
             if (SqliteWrapper.update(
@@ -497,7 +508,7 @@ object MessageTransaction {
                 ),
                 null, null
             ) <= 0)
-                Timber.v("failed to update $messageUri to mms outbox")
+                note { "failed to update $messageUri to mms outbox" }
 
             // get mms id and subscription id from provider
             var id = -1
@@ -533,8 +544,6 @@ object MessageTransaction {
             val fileName = "send." + UUID.randomUUID() + ".dat"
             val mSendFile = File(context.cacheDir, fileName)
 
-            Timber.v("using file name $fileName")
-
             val contentUri = try {
                 FileOutputStream(mSendFile).use {
                     it.write(PduComposer(context, sendPdu).make())
@@ -542,8 +551,7 @@ object MessageTransaction {
 
                 // The two things a refused MMS is usually traced back to: how big it ended up once
                 // composed, against whatever ceiling the carrier enforces, and which SIM carried it.
-                if (BuildConfig.DEBUG)
-                    Timber.v("mms composed: ${mSendFile.length()} bytes, subscription $subscriptionId")
+                note { "mms composed: ${kb(mSendFile.length())}, subscription $subscriptionId" }
 
                 (Uri.Builder())
                     .authority(context.packageName + ".MmsFileProvider")
@@ -572,6 +580,7 @@ object MessageTransaction {
                 Bundle().apply { putBoolean(SmsManager.MMS_CONFIG_GROUP_MMS_ENABLED, true) },
                 pendingIntent
             )
+            note { "Android took $messageUri, its report is awaited" }
         } catch (e: Exception) {
             Timber.e(e, "failed sending mms")
             return false

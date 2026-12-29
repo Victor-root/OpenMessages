@@ -27,6 +27,8 @@ import io.openmessages.extensions.getResourceBytes
 import io.openmessages.repository.ScheduledMessageRepository
 import io.openmessages.util.Constants
 import io.openmessages.util.FileUtils
+import io.openmessages.util.note
+import io.openmessages.util.noteFailure
 import io.reactivex.rxjava3.core.Flowable
 import java.util.UUID
 import javax.inject.Inject
@@ -50,6 +52,12 @@ class AddScheduledMessage @Inject constructor(
     override fun buildObservable(params: Params): Flowable<*> {
         // have to 3-step save scheduled message
         return Flowable.just(params)
+            .doOnNext {
+                note {
+                    "scheduling a message: ${it.recipients.size} recipient(s), as a group=${it.sendAsGroup}, " +
+                            "sub ${it.subId}, ${it.attachments.size} attachment(s)"
+                }
+            }
             .map {  // step 1 - save, without attachments, to db to get primary key id which is
                     // needed for building the save file location dir name in step 2
                 scheduledMessageRepo.saveScheduledMessage(
@@ -82,12 +90,14 @@ class AddScheduledMessage @Inject constructor(
 
                         localUri.toString()
                     } catch (e: Exception) {
+                        noteFailure(e) { "copying an attachment of scheduled message ${scheduledMessage.id}" }
                         attachmentUri.toString()  // on any error, use original uri string
                     }
                 }
 
                 // step 3 - update scheduled message with new attachment uris
                 scheduledMessageRepo.updateScheduledMessage(scheduledMessage)
+                note { "scheduled message ${scheduledMessage.id} saved" }
             }
             .flatMap { updateScheduledMessageAlarms.buildObservable(Unit) }
     }

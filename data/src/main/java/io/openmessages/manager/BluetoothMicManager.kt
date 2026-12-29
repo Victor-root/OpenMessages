@@ -28,8 +28,8 @@ import android.media.AudioManager.GET_DEVICES_INPUTS
 import android.os.Build
 import androidx.annotation.RequiresApi
 import androidx.core.content.ContextCompat
-import io.openmessages.data.BuildConfig
-import timber.log.Timber
+import io.openmessages.util.note
+import io.openmessages.util.noteFailure
 
 
 // this class is, by design, as simplistic it can be to support easy and fast connection
@@ -72,6 +72,7 @@ class BluetoothMicManager(
         if (closed)
             return
         closed = true
+        note { "bluetooth mic: closed" }
 
         device = null
         link.close()
@@ -108,11 +109,13 @@ class BluetoothMicManager(
 
         // if no usable device found, callback to caller and return
         if (device == null) {
+            note { "bluetooth mic: no usable headset among ${allAudioInputDevices.size} inputs" }
             callbacks.onNoDeviceFound()
             return
         }
 
         // callback that a sco capable bluetooth device was found
+        note { "bluetooth mic: headset found, opening the link, Android ${Build.VERSION.SDK_INT}" }
         callbacks.onDeviceFound(device)
 
         link.open()
@@ -140,7 +143,9 @@ class BluetoothMicManager(
             try {    // see https://stackoverflow.com/a/26929741 for try-catch reason
                 audioManager.startBluetoothSco()
             }
-            catch (e: Exception) { /* nothing */ }
+            catch (e: Exception) {
+                noteFailure(e) { "bluetooth mic: starting the SCO link" }
+            }
 
             // if sco device is already on (maybe by another app?) callback now
             if (audioManager.isBluetoothScoOn)
@@ -161,6 +166,9 @@ class BluetoothMicManager(
             // if sco connection state has changed
             val action = intent.action ?: return
             if (action == AudioManager.ACTION_SCO_AUDIO_STATE_UPDATED) {
+                note {
+                    "bluetooth mic: SCO state ${intent.getIntExtra(AudioManager.EXTRA_SCO_AUDIO_STATE, -1)}"
+                }
                 when (intent.getIntExtra(AudioManager.EXTRA_SCO_AUDIO_STATE, -1)) {
                     AudioManager.SCO_AUDIO_STATE_CONNECTED -> callbacks.onConnected(device)
                     AudioManager.SCO_AUDIO_STATE_CONNECTING -> callbacks.onConnecting(device)
@@ -193,7 +201,7 @@ class BluetoothMicManager(
             audioManager.addOnCommunicationDeviceChangedListener(ContextCompat.getMainExecutor(context), this)
             listening = true
             val selected = headset != null && audioManager.setCommunicationDevice(headset)
-            if (BuildConfig.DEBUG) Timber.d("bluetooth mic: headset $headset, selected $selected")
+            note { "bluetooth mic: headset there=${headset != null}, selected $selected" }
 
             when {
                 // Recording goes on without it, through the phone's own microphone
@@ -217,7 +225,7 @@ class BluetoothMicManager(
         }
 
         override fun onCommunicationDeviceChanged(device: AudioDeviceInfo?) {
-            if (BuildConfig.DEBUG) Timber.d("bluetooth mic: communication device now ${device?.type}")
+            note { "bluetooth mic: communication device now ${device?.type}" }
             if (device?.type == AudioDeviceInfo.TYPE_BLUETOOTH_SCO) {
                 connect()
             } else if (connected) {

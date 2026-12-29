@@ -32,6 +32,8 @@ import android.os.Looper
 import androidx.core.content.ContextCompat
 import androidx.core.content.edit
 import io.openmessages.util.Preferences
+import io.openmessages.util.note
+import io.openmessages.util.noted
 import io.reactivex.rxjava3.schedulers.Schedulers
 import javax.inject.Inject
 import javax.inject.Singleton
@@ -158,6 +160,7 @@ class LauncherIconManager @Inject constructor(
         val targetColor = nearestAliasColor(themeColor)
         val targetSuffix = ICON_ALIASES.first { it.first == targetColor }.second
         val pm = context.packageManager
+        note { "launcher icon: switching to $targetSuffix" }
 
         val handler = Handler(Looper.getMainLooper())
         var finished = false
@@ -177,6 +180,7 @@ class LauncherIconManager @Inject constructor(
         val receiver = object : BroadcastReceiver() {
             override fun onReceive(c: Context, intent: Intent) {
                 if (intent.data?.encodedSchemeSpecificPart == context.packageName) {
+                    note { "launcher icon: change confirmed by the system" }
                     handler.postDelayed({ finish() }, ICON_SETTLE_MS)
                 }
             }
@@ -205,7 +209,7 @@ class LauncherIconManager @Inject constructor(
                         PackageManager.DONT_KILL_APP
                     )
                 }
-                runCatching { pm.setComponentEnabledSettings(settings) }
+                runCatching { pm.setComponentEnabledSettings(settings) }.noted { "switching the launcher icons" }
             } else {
                 setAliasEnabled(pm, targetSuffix, true)
                 ICON_ALIASES.filter { it.second != targetSuffix }.forEach { (_, suffix) ->
@@ -223,7 +227,10 @@ class LauncherIconManager @Inject constructor(
         }
 
         // Safety net: if the broadcast never comes back, close anyway so we don't hang open.
-        handler.postDelayed({ finish() }, ICON_REFRESH_TIMEOUT_MS)
+        handler.postDelayed({
+            note { "launcher icon: no confirmation after $ICON_REFRESH_TIMEOUT_MS ms, going on" }
+            finish()
+        }, ICON_REFRESH_TIMEOUT_MS)
     }
 
     private fun aliasComponent(suffix: String) =
@@ -236,6 +243,6 @@ class LauncherIconManager @Inject constructor(
             PackageManager.COMPONENT_ENABLED_STATE_DISABLED
         runCatching {
             pm.setComponentEnabledSetting(aliasComponent(suffix), state, PackageManager.DONT_KILL_APP)
-        }
+        }.noted { "setting the launcher icon $suffix, enabled=$enabled" }
     }
 }

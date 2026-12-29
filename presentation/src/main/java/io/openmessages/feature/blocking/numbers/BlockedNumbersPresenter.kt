@@ -24,6 +24,7 @@ import io.openmessages.common.base.BasePresenter
 import io.openmessages.interactor.MarkUnblocked
 import io.openmessages.repository.BlockingRepository
 import io.openmessages.repository.ConversationRepository
+import io.openmessages.util.note
 import io.reactivex.rxjava3.kotlin.plusAssign
 import io.reactivex.rxjava3.schedulers.Schedulers
 import javax.inject.Inject
@@ -49,6 +50,7 @@ class BlockedNumbersPresenter @Inject constructor(
                     ?.let { address -> conversationRepo.getConversation(listOf(address)) }
                     ?.let { conversation -> markUnblocked.execute(listOf(conversation.id)) }
             }
+            .doOnNext { id -> note { "blocked number $id removed from the list" } }
             .doOnNext(blockingRepo::unblockNumber)
             .subscribeOn(Schedulers.io())
             .autoDispose(view.scope())
@@ -62,7 +64,10 @@ class BlockedNumbersPresenter @Inject constructor(
             .observeOn(Schedulers.io())
             .subscribeOn(Schedulers.io())
             .autoDispose(view.scope())
-            .subscribe { address -> blockingRepo.blockNumber(address) }
+            .subscribe { address ->
+                note { "a number added to the blocked list" }
+                blockingRepo.blockNumber(address)
+            }
     }
 
 }

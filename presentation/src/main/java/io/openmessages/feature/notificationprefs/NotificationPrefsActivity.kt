@@ -42,6 +42,7 @@ import io.openmessages.common.util.extensions.launchOrTell
 import io.openmessages.common.util.extensions.setVisible
 import io.openmessages.common.widget.PreferenceView
 import io.openmessages.databinding.NotificationPrefsActivityBinding
+import io.openmessages.util.note
 import io.reactivex.rxjava3.core.Observable
 import io.reactivex.rxjava3.subjects.PublishSubject
 import io.reactivex.rxjava3.subjects.Subject
@@ -151,6 +152,8 @@ class NotificationPrefsActivity : ThemedActivity(), NotificationPrefsView {
                 IntentCompat.getParcelableExtra(data, RingtoneManager.EXTRA_RINGTONE_PICKED_URI, Uri::class.java)
             }
             ringtoneSelectedIntent.onNext(uri?.toString() ?: "")
+        } else {
+            note { "sound picker closed without choosing, result code ${result.resultCode}" }
         }
     }
 

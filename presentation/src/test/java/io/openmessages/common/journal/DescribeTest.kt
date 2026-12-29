@@ -63,4 +63,49 @@ class DescribeTest {
         assertEquals("signature=set", setting("signature", "Alice"))
         assertEquals("theme_…=3", setting("theme_12", 3))
     }
+
+    @Test
+    fun linesOfLibrariesKeepNoNames() {
+        val told = plainWords("Parsing part Holidays with Alice.jpg from Zebulon Quirrel at 0600000000 failed with code 12")
+        listOf("Holidays", "Alice", "Zebulon", "Quirrel", "0600").forEach { word -> assertFalse(told, word in told) }
+        assertEquals(true, told.endsWith("failed with code 12"))
+    }
+
+    @Test
+    fun peopleAreTakenOutWhereverTheyStand() {
+        val journal = "MainActivity: tapped Zebulon (text zebulon), written to 36179 by Orange, SMS 1234 of thread 12"
+        assertEquals(
+            "MainActivity: tapped … (text …), written to … by …, SMS 1234 of thread 12",
+            withoutPeople(journal, listOf("Zebulon Main", "36179", "Orange", "SMS", "12"))
+        )
+    }
+
+    @Test
+    fun wordsOfTheJournalStayEvenIfAContactBearsThem() {
+        assertEquals("Do Not Disturb off, … in", withoutPeople("Do Not Disturb off, Linh in", listOf("Linh Do")))
+    }
+
+    @Test
+    fun addressesOfMachinesAreMasked() {
+        assertEquals("through # and rmnet0", masked("through 10.123.45.67 and rmnet0"))
+        assertEquals("through # and", masked("through 2a01:cb00:1234:5678:9abc:def0:1234:5678 and"))
+        assertEquals("14:28:31 at www…", masked("14:28:31 at www.example.com/page"))
+    }
+
+    @Test
+    fun aRefusedFolderIsNotNamed() {
+        val refused = SecurityException("Document holidays/with alice is not a descendant of holidays")
+        assertFalse(describe(refused), "holidays" in describe(refused) || "alice" in describe(refused))
+        assertEquals(true, "android.permission.SEND_SMS" in describe(SecurityException("requires android.permission.SEND_SMS")))
+    }
+
+    @Test
+    fun libraryLinesKeepTheRowTheySpeakOf() {
+        assertEquals("content://mms/inbox/145 … deleted", plainWords("content://mms/inbox/145 Photo.jpg deleted"))
+    }
+
+    @Test
+    fun hidingIsNotTold() {
+        assertEquals(listOf(true, true, true, false), listOf("hide", "unhide", "hidden_hide", "archive").map(::tellsHiding))
+    }
 }

@@ -21,7 +21,6 @@ package io.openmessages.repository
 import android.content.ContentUris
 import android.content.Context
 import io.openmessages.compat.TelephonyCompat
-import io.openmessages.data.BuildConfig
 import io.openmessages.database.AppDatabase
 import io.openmessages.database.ContactWithNumbers
 import io.openmessages.database.ConversationWithRelations
@@ -36,11 +35,11 @@ import io.openmessages.model.Conversation
 import io.openmessages.model.Recipient
 import io.openmessages.model.SearchResult
 import io.openmessages.util.PhoneNumberUtils
+import io.openmessages.util.note
 import io.openmessages.util.tryOrNull
 import io.reactivex.rxjava3.core.Completable
 import io.reactivex.rxjava3.core.Observable
 import io.reactivex.rxjava3.schedulers.Schedulers
-import timber.log.Timber
 import java.util.concurrent.TimeUnit
 import javax.inject.Inject
 
@@ -83,7 +82,10 @@ class ConversationRepositoryImpl @Inject constructor(
     override fun getConversationNames(): List<String> = dao.getNames()
 
     override fun setConversationName(id: Long, name: String) =
-        Completable.fromAction { dao.setName(id, name) }
+        Completable.fromAction {
+            dao.setName(id, name)
+            note { "conversation $id: a name of its own set=${name.isNotBlank()}" }
+        }
             .subscribeOn(Schedulers.io()) // Ensure the operation is performed on a background thread
 
     override fun searchConversations(query: CharSequence): List<SearchResult> {
@@ -186,6 +188,7 @@ class ConversationRepositoryImpl @Inject constructor(
 
     override fun createConversation(addresses: Collection<String>, sendAsGroup: Boolean) =
         TelephonyCompat.getOrCreateThreadId(context, addresses.toSet())
+            .also { if (it == 0L) note { "no conversation made: the phone gave no thread" } }
             .takeIf { it != 0L }
             ?.let { providerThreadId ->
                 createConversationFromCp(providerThreadId, sendAsGroup) ?:
@@ -204,13 +207,17 @@ class ConversationRepositoryImpl @Inject constructor(
         getConversation(addresses) ?: createConversation(addresses, sendAsGroup)
 
     override fun getConversationToSendIn(threadId: Long): Conversation? {
-        val conversation = getOrCreateConversation(threadId) ?: return null
+        val conversation = getOrCreateConversation(threadId) ?: run {
+            note { "no conversation to send in: thread $threadId can't be found or made" }
+            return null
+        }
         if (conversation.lastMessage != null) return conversation
 
         val addresses = conversation.recipients.map { recipient -> recipient.address }
         val providerThreadId = TelephonyCompat.getOrCreateThreadId(context, addresses.toSet())
         if (providerThreadId == 0L || providerThreadId == threadId) return conversation
 
+        note { "empty conversation $threadId goes on as $providerThreadId, the thread the phone gives now" }
         return createConversationFromCp(providerThreadId, conversation.sendAsGroup)
             ?: createEmptyConversation(providerThreadId, addresses, conversation.sendAsGroup)
     }
@@ -221,7 +228,7 @@ class ConversationRepositoryImpl @Inject constructor(
     override fun updateConversations(threadIds: Collection<Long>) {
         // This is what gives a conversation the last message the list requires to show it, so
         // an empty set here means whatever was just sent leaves its conversation invisible.
-        if (BuildConfig.DEBUG) Timber.v("refreshing the last message of conversations $threadIds")
+        note { "refreshing the last message of conversations $threadIds" }
 
         dao.updateLastMessage(threadIds)
     }
@@ -236,12 +243,18 @@ class ConversationRepositoryImpl @Inject constructor(
 
     override fun setHidden(threadIds: Collection<Long>, hidden: Boolean) = dao.setHidden(threadIds, hidden)
 
-    override fun markBlocked(threadIds: Collection<Long>, blockingClient: Int, blockReason: String?) =
+    override fun markBlocked(threadIds: Collection<Long>, blockingClient: Int, blockReason: String?) {
+        note { "conversations $threadIds marked blocked by blocking client $blockingClient" }
         dao.markBlocked(threadIds, blockingClient, blockReason)
+    }
 
-    override fun markUnblocked(vararg threadIds: Long) = dao.markUnblocked(threadIds.toList())
+    override fun markUnblocked(vararg threadIds: Long) {
+        note { "conversations ${threadIds.toList()} marked unblocked" }
+        dao.markUnblocked(threadIds.toList())
+    }
 
     override fun deleteConversations(vararg threadIds: Long) {
+        note { "deleting ${threadIds.size} conversations here and in the phone's store" }
         dao.delete(threadIds.toList(), messageDao, keepHidden = true)
 
         threadIds.forEach {
@@ -308,12 +321,17 @@ class ConversationRepositoryImpl @Inject constructor(
 
                     // The list only shows a conversation that has recipients and a last
                     // message, so both counts decide whether it is ever seen.
-                    if (BuildConfig.DEBUG) Timber.v("conversation $threadId built from the provider: " +
-                            "${conversation.recipients.size} recipient(s), " +
-                            "last message ${conversation.lastMessage?.id ?: "none"}, " +
-                            "archived ${conversation.archived}")
+                    note {
+                        "conversation $threadId built from the provider: " +
+                                "${conversation.recipients.size} recipient(s), " +
+                                "last message ${conversation.lastMessage?.id ?: "none"}, " +
+                                "archived ${conversation.archived}"
+                    }
 
                     insertNew(conversation)
+                } ?: run {
+                    note { "conversation $threadId is not in the provider's list" }
+                    null
                 }
         }
 
@@ -351,8 +369,10 @@ class ConversationRepositoryImpl @Inject constructor(
                 if (recipients.size <= 1) false
                 else sendAsGroup
         }
-        if (BuildConfig.DEBUG) Timber.v("conversation $threadId was not in the provider, built from the addresses " +
-                "given: ${matchedRecipients.size} recipient(s)")
+        note {
+            "conversation $threadId was not in the provider, built from the addresses " +
+                    "given: ${matchedRecipients.size} recipient(s)"
+        }
 
         insertNew(conversation)
         return conversation
@@ -375,6 +395,9 @@ class ConversationRepositoryImpl @Inject constructor(
             conversation.draft = previous.draft
             conversation.draftDate = previous.draftDate
             conversation.sendAsGroup = previous.sendAsGroup
+        }
+        if (emptied.isNotEmpty()) {
+            note { "conversation ${conversation.id} takes over from emptied ones with the same people" }
         }
         conversation.hidden = emptied.any { empty -> empty.hidden }
 

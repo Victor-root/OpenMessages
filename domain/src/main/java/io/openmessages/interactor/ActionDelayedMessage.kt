@@ -20,6 +20,7 @@ package io.openmessages.interactor
 
 import io.openmessages.repository.ConversationRepository
 import io.openmessages.repository.MessageRepository
+import io.openmessages.util.note
 import io.reactivex.rxjava3.core.Flowable
 import timber.log.Timber
 import javax.inject.Inject
@@ -39,6 +40,8 @@ class ActionDelayedMessage @Inject constructor(
     override fun buildObservable(params: Params): Flowable<*> =
         Flowable.just(params).doOnNext {
             val updateConversations = mutableListOf<Long>()
+
+            note { "delayed message ${params.messageId}: ${params.action}" }
 
             // cancel the timer before doing anything else
             messageRepo.cancelDelayedSmsAlarm(params.messageId)

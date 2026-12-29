@@ -120,6 +120,7 @@ import io.openmessages.databinding.MainSyncingBinding
 import io.openmessages.feature.conversations.ConversationItemTouchCallback
 import io.openmessages.feature.conversations.ConversationsAdapter
 import io.openmessages.repository.SyncRepository
+import io.openmessages.util.note
 import io.reactivex.rxjava3.android.schedulers.AndroidSchedulers
 import io.reactivex.rxjava3.core.Observable
 import io.reactivex.rxjava3.core.Single
@@ -902,6 +903,7 @@ class MainActivity : ThemedActivity(), MainView {
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU)
             permissions += Manifest.permission.POST_NOTIFICATIONS
 
+        note { "asking for ${permissions.size} permissions, Android ${Build.VERSION.SDK_INT}" }
         ActivityCompat.requestPermissions(this, permissions.toTypedArray(), 0)
     }
 

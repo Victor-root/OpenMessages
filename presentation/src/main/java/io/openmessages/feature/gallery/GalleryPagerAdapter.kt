@@ -25,17 +25,23 @@ import android.view.MotionEvent
 import android.view.View
 import android.view.ViewGroup
 import androidx.media3.common.MediaItem
+import androidx.media3.common.PlaybackException
+import androidx.media3.common.Player
 import androidx.media3.exoplayer.ExoPlayer
 import com.bumptech.glide.Glide
 import com.google.android.mms.pdu_alt.ContentType
 import io.openmessages.R
 import io.openmessages.common.base.BaseAdapter
 import io.openmessages.common.base.BaseViewHolder
+import io.openmessages.common.widget.noteLoadFailure
 import io.openmessages.databinding.GalleryImagePageBinding
 import io.openmessages.databinding.GalleryVideoPageBinding
 import io.openmessages.extensions.isImage
 import io.openmessages.extensions.isVideo
 import io.openmessages.model.MmsPart
+import io.openmessages.util.mime
+import io.openmessages.util.note
+import io.openmessages.util.noteFailure
 import io.reactivex.rxjava3.subjects.PublishSubject
 import io.reactivex.rxjava3.subjects.Subject
 import java.util.*
@@ -84,7 +90,10 @@ class GalleryPagerAdapter @Inject constructor(private val context: Context) : Ba
                 .apply { setOnClickListener(clicks::onNext) }
 
             else -> inflater.inflate(R.layout.gallery_invalid_page, parent, false)
-                .apply { setOnClickListener(clicks::onNext) }
+                .apply {
+                    note { "gallery: a part that is neither picture nor video, shown as unreadable" }
+                    setOnClickListener(clicks::onNext)
+                }
         })
     }
 
@@ -98,11 +107,13 @@ class GalleryPagerAdapter @Inject constructor(private val context: Context) : Ba
                     ContentType.IMAGE_GIF -> Glide.with(context)
                             .asGif()
                             .load(part.getUri())
+                            .listener(noteLoadFailure { "loading the animation of part ${part.id}" })
                             .into(binding.image)
 
                     else -> Glide.with(context)
                             .asBitmap()
                             .load(part.getUri())
+                            .listener(noteLoadFailure { "loading the picture of part ${part.id}, ${mime(part.type)}" })
                             .into(binding.image)
                 }
             }
@@ -113,6 +124,10 @@ class GalleryPagerAdapter @Inject constructor(private val context: Context) : Ba
                 val exoPlayer = ExoPlayer.Builder(context).build()
                 binding.video.player = exoPlayer
                 exoPlayers.add(exoPlayer)
+                exoPlayer.addListener(object : Player.Listener {
+                    override fun onPlayerError(error: PlaybackException) =
+                        noteFailure(error) { "playing video part ${part.id}, ${error.errorCodeName}" }
+                })
 
                 exoPlayer.setMediaItem(MediaItem.fromUri(part.getUri()))
                 exoPlayer.prepare()

@@ -32,6 +32,7 @@ import androidx.core.view.ViewCompat
 import com.google.android.mms.pdu_alt.ContentType
 import io.openmessages.common.util.TextViewStyler
 import io.openmessages.injection.appComponent
+import io.openmessages.util.note
 import io.reactivex.rxjava3.subjects.PublishSubject
 import io.reactivex.rxjava3.subjects.Subject
 import javax.inject.Inject
@@ -111,6 +112,7 @@ class AppEditText @JvmOverloads constructor(context: Context, attrs: AttributeSe
 
         val split = payload.partition { item -> item.uri != null }
         split.first?.clip?.let { clip ->
+            note { "pictures given by the keyboard or dropped in the message box: ${clip.itemCount}" }
             (0 until clip.itemCount).mapNotNull { i -> clip.getItemAt(i).uri }.forEach(inputContentSelected::onNext)
         }
         return split.second

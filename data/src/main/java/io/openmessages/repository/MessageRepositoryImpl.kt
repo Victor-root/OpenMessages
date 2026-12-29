@@ -66,9 +66,12 @@ import io.openmessages.util.ImageUtils
 import io.openmessages.util.PhoneNumberUtils
 import io.openmessages.util.Preferences
 import io.openmessages.util.VideoUtils
+import io.openmessages.util.kb
+import io.openmessages.util.mime
+import io.openmessages.util.note
+import io.openmessages.util.noteFailure
 import io.openmessages.util.sha256
 import io.openmessages.util.tryOrNull
-import io.openmessages.data.BuildConfig
 import io.reactivex.rxjava3.core.Flowable
 import io.reactivex.rxjava3.core.Observable
 import io.reactivex.rxjava3.subjects.BehaviorSubject
@@ -168,7 +171,10 @@ open class MessageRepositoryImpl @Inject constructor(
             .map { parts -> parts.map(PartWithMessages::toModel) }
 
     override fun savePart(id: Long): Uri? {
-        val part = getPart(id) ?: return null
+        val part = getPart(id) ?: run {
+            note { "part $id not saved: it is not in the database" }
+            return null
+        }
 
         val fileName = if (part.isImage() || part.isVideo()) {
             val subtype = part.type.substringAfterLast('/')
@@ -207,15 +213,18 @@ open class MessageRepositoryImpl @Inject constructor(
         }
 
         val uri = context.contentResolver.insert(contentUri, values)
-        Timber.v("Saving a part (${part.type}) to $uri")
+        note {
+            if (uri == null) "part $id (${mime(part.type)}) not saved: the system gave no place for it"
+            else "saving part $id (${mime(part.type)})"
+        }
 
         uri?.let {
             context.contentResolver.openOutputStream(uri)?.use { outputStream ->
                 context.contentResolver.openInputStream(part.getUri())?.use { inputStream ->
                     inputStream.copyTo(outputStream, 1024)
-                }
-            }
-            Timber.v("Saved a part (${part.type}) to $uri")
+                } ?: note { "part $id has nothing to read" }
+            } ?: note { "part $id not written: its new place cannot be opened" }
+            note { "part $id: writing over" }
 
             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
                 context.contentResolver.update(
@@ -224,7 +233,7 @@ open class MessageRepositoryImpl @Inject constructor(
                     null,
                     null
                 )
-                Timber.v("Marked $uri as not pending")
+                note { "part $id marked as not pending" }
             }
         }
 
@@ -300,6 +309,8 @@ open class MessageRepositoryImpl @Inject constructor(
             }
         }
 
+        note { "seen $seen, read $read for ${threadIds.size} thread(s): $countUpdated system row(s) changed" }
+
         return countUpdated  // a mix of convo and message updates, so not overly useful. meh
     }
 
@@ -332,6 +343,7 @@ open class MessageRepositoryImpl @Inject constructor(
 
         // Only the last message, as above: marking the whole conversation unread in the system's
         // messages would have the next sync count every one of them
+        note { "marking the last message of ${threadIds.size} thread(s) unread" }
         return dao.getLastMessages(threadIds).sumOf { message ->
             tryOrNull(true) {
                 context.contentResolver.update(
@@ -349,14 +361,14 @@ open class MessageRepositoryImpl @Inject constructor(
             // Returning null here loses the message to the app while leaving it in the provider,
             // so it still goes out and simply never appears. Worth saying out loud.
             else -> {
-                if (BuildConfig.DEBUG) Timber.w("sync back: $uri names neither sms nor mms")
+                note { "sync back: the provider uri names neither sms nor mms, message left out" }
                 return null
             }
         }
 
         // if uri doesn't have a valid id, fail
         val contentId = tryOrNull(false) { ContentUris.parseId(uri) } ?: run {
-            if (BuildConfig.DEBUG) Timber.w("sync back: no id to read in $uri")
+            note { "sync back: no id to read in the provider uri, message left out" }
             return null
         }
 
@@ -370,8 +382,7 @@ open class MessageRepositoryImpl @Inject constructor(
         )?.use { cursor ->
             // if there are no rows, return null. else, move to the first row
             if (!cursor.moveToFirst()) {
-                if (BuildConfig.DEBUG)
-                    Timber.w("sync back: $stableUri was written but reads back with no row")
+                note { "sync back: $stableUri was written but reads back with no row" }
                 return null
             }
 
@@ -384,8 +395,7 @@ open class MessageRepositoryImpl @Inject constructor(
                         .orEmpty()
                 }
 
-                if (BuildConfig.DEBUG)
-                    Timber.v("sync back: $stableUri is message id $id on thread $threadId")
+                note { "sync back: $stableUri is message id $id on thread $threadId" }
 
                 // The provider decides which thread a message ends up on, and it is free to pick
                 // one other than the thread the conversation was opened against: the addresses are
@@ -400,7 +410,7 @@ open class MessageRepositoryImpl @Inject constructor(
                 dao.upsert(this)
             }
         } ?: run {
-            if (BuildConfig.DEBUG) Timber.w("sync back: $stableUri was written but cannot be queried")
+            note { "sync back: $stableUri was written but cannot be queried" }
             null
         }
     }
@@ -425,7 +435,10 @@ open class MessageRepositoryImpl @Inject constructor(
     override fun outgoingSmsPreview(subId: Int, threadId: Long, address: String, body: String): Message? {
         val stripUnicode = prefs.unicode.get()
         val text = MessageTransaction.outgoingText(body, prefs.signature.get(), stripUnicode)
-        if (MessageTransaction.checkMMS(text, 1, 0, false, prefs.longAsMms.get(), stripUnicode)) return null
+        if (MessageTransaction.checkMMS(text, 1, 0, false, prefs.longAsMms.get(), stripUnicode)) {
+            note { "no preview of the message being sent: it goes as an mms" }
+            return null
+        }
 
         return Message(
             threadId = threadId, address = address, boxId = Sms.MESSAGE_TYPE_OUTBOX,
@@ -444,12 +457,14 @@ open class MessageRepositoryImpl @Inject constructor(
         subId: Int, threadId: Long, toAddresses: Collection<String>, body: String, signature: String,
         attachments: Collection<Attachment>, sendAsGroup: Boolean, delayMs: Int
     ): Collection<Message> {
-        Timber.v("sending message(s)")
+        note {
+            "sending: thread $threadId, subscription $subId, ${toAddresses.size} recipient(s), " +
+                    "${attachments.size} attachment(s), group $sendAsGroup, delay $delayMs ms"
+        }
 
         val parts = mutableListOf<com.google.android.mms.MMSPart>()
 
         if (attachments.isNotEmpty()) {
-            Timber.v("has attachments")
             val smsManager = SmsManagerFactory.createSmsManager(context, subId)
 
             // A carrier config answers 0 for anything it doesn't carry, which is what a device
@@ -469,19 +484,20 @@ open class MessageRepositoryImpl @Inject constructor(
                 ?: Int.MAX_VALUE
 
             var remainingBytes = getMmsBudget(smsManager)
+            note { "mms budget ${kb(remainingBytes)} (size setting ${prefs.mmsSize.get()})" }
 
             remainingBytes -= body.takeIf { it.isNotEmpty() }?.toByteArray()?.size ?: 0
 
             // What the message is allowed to weigh and what is being asked to fit in it. Only
             // images and videos are ever shrunk, so an attachment reported as anything else goes
             // in whole however large it is, and the type below is what decides that.
-            if (BuildConfig.DEBUG) Timber.v("mms budget ${remainingBytes.toInt()} bytes (size setting " +
-                    "${prefs.mmsSize.get()}), attachments: " +
-                    attachments.joinToString { attachment ->
-                        "${attachment.getType(context)} ${attachment.getSize(context)} bytes" +
-                                if (attachment.isImage(context) || attachment.isVideo(context)) " (shrinkable)"
-                                else " (as is)"
-                    })
+            note {
+                "attachments: " + attachments.joinToString { attachment ->
+                    "${mime(attachment.getType(context))} ${kb(attachment.getSize(context))}" +
+                            if (attachment.isImage(context) || attachment.isVideo(context)) " (shrinkable)"
+                            else " (as is)"
+                }
+            }
 
             // Attach those that can't be compressed (ie. everything but images and videos)
             parts += attachments
@@ -521,6 +537,10 @@ open class MessageRepositoryImpl @Inject constructor(
                 val bytes = scaled ?: video.getResourceBytes(context)
                 remainingBytes -= bytes.size
                 video.releaseResourceBytes()
+                note {
+                    "video of ${kb(size)} for a share of ${kb(videoShare)}: " +
+                            if (scaled != null) "re-encoded to ${kb(scaled.size)}" else "sent as it is"
+                }
 
                 com.google.android.mms.MMSPart().apply {
                     MimeType = if (scaled != null) ContentType.VIDEO_MP4 else video.getType(context)
@@ -636,13 +656,10 @@ open class MessageRepositoryImpl @Inject constructor(
                             )
                         }
 
-                        Timber.d(
-                            "Compression attempt $attempts: ${
-                                scaledBytes.size / 1024
-                            }/${maxBytes.toInt() / 1024}Kb ($width*$height -> $newWidth*${
-                                newHeight
-                            })"
-                        )
+                        note {
+                            "compression attempt $attempts: ${kb(scaledBytes.size)}/${kb(maxBytes.toInt())} " +
+                                    "($width*$height -> $newWidth*$newHeight)"
+                        }
 
                         // How far off it landed is how far the next guess has to move.
                         scale *= maxBytes / scaledBytes.size * 0.9
@@ -653,13 +670,10 @@ open class MessageRepositoryImpl @Inject constructor(
 
                     val compressedBytes = scaledBytes
 
-                    Timber.v(
-                        "Compressed ${originalSize / 1024}Kb to ${
-                            compressedBytes.size / 1024
-                        }Kb with a target size of ${
-                            maxBytes.toInt() / 1024
-                        }Kb in $attempts attempts"
-                    )
+                    note {
+                        "compressed ${kb(originalSize)} to ${kb(compressedBytes.size)} with a target of " +
+                                "${kb(maxBytes.toInt())} in $attempts attempts"
+                    }
                     imageBytesByAttachment[attachment] = compressedBytes
                 }
             }
@@ -677,10 +691,10 @@ open class MessageRepositoryImpl @Inject constructor(
 
         // What actually goes out, after any shrinking. Against the budget logged above, this says
         // whether the message was brought down to size or simply never was.
-        if (BuildConfig.DEBUG) Timber.v("mms parts ready: ${parts.size} part(s), " +
-                "${parts.sumOf { part -> part.Data?.size ?: 0 }} bytes")
-
-        Timber.v("create os provider message")
+        note {
+            "parts ready: ${parts.size} for ${attachments.size} attachment(s), " +
+                    kb(parts.sumOf { part -> part.Data?.size ?: 0 })
+        }
 
         // 3 stage sending process - stage 1, create records in os provider
         val group = (sendAsGroup && (toAddresses.size > 1))
@@ -691,17 +705,17 @@ open class MessageRepositoryImpl @Inject constructor(
         )
 
         if (messageUri == Uri.EMPTY) {
-            Timber.v("create os provider message failed")
+            note { "nothing sent: the message could not be written in the system's messages" }
             return listOf()
         }
 
         val message = syncProviderMessage(messageUri, group)
         if (message == null) {
-            Timber.v("sync message failed for uri $messageUri")
+            note { "nothing sent: $messageUri was written but could not be taken into the app" }
             return listOf()
         }
 
-        Timber.v("created message id ${message.id} from uri $messageUri")
+        note { "created message id ${message.id} on thread ${message.threadId} from $messageUri" }
 
         if (delayMs > 0) {  // if delaying
             val sendTime = (now() + delayMs)
@@ -716,7 +730,7 @@ open class MessageRepositoryImpl @Inject constructor(
                     AlarmManager.RTC_WAKEUP, sendTime, getIntentForDelayedSms(message.id)
                 )
 
-            Timber.v("set ${delayMs}ms delay for message id ${message.id}")
+            note { "message ${message.id} held back, alarm set in $delayMs ms" }
 
             return listOf(message)
         }
@@ -733,6 +747,7 @@ open class MessageRepositoryImpl @Inject constructor(
             val explodedMessages = MessageTransaction.explodeMessage(
                 context, message.getUri(), message.sendAsGroup
             ).filter { explodedMessageUri -> (explodedMessageUri != Uri.EMPTY) }
+            note { "message ${message.id}: ${explodedMessages.size} message(s) to send" }
 
             // if multiple messages to send, create each and recurse to send
             if (explodedMessages.size > 1) {
@@ -743,7 +758,7 @@ open class MessageRepositoryImpl @Inject constructor(
                     val copy = syncProviderMessage(explodedMessageUri, message.sendAsGroup)
                     if (copy == null) Timber.e("sync failed for uri $explodedMessageUri")
                     copy?.apply {
-                        Timber.v("created message id $id from uri $explodedMessageUri")
+                        note { "created message id $id from $explodedMessageUri, copy of ${message.id}" }
                         parentId = message.id
                         dao.setParentId(id, message.id)
                     }
@@ -764,6 +779,11 @@ open class MessageRepositoryImpl @Inject constructor(
                             .putExtra(MessageDeliveredReceiver.EXTRA_OPENMESSAGES_MESSAGE_ID, message.id)
                     else null
 
+                note {
+                    "handing message ${message.id} to smsmms, subscription ${message.subId}, " +
+                            "delivery report asked ${deliveryIntent != null}"
+                }
+
                 // use values from os provider to resend the message, except subId
                 if (!MessageTransaction.sendMessage(context, message.getUri(), sentIntent, deliveryIntent))
                     Timber.e("message id ${message.id} not sent by smsmms")
@@ -776,12 +796,16 @@ open class MessageRepositoryImpl @Inject constructor(
     }
 
     override fun sendMessage(messageId: Long): Collection<Message> {
-        val message = getMessage(messageId) ?: return listOf()
+        val message = getMessage(messageId) ?: run {
+            note { "message $messageId not sent: it is not in the database" }
+            return listOf()
+        }
 
         // A message sent to each recipient separately went out as copies, and sending it again
         // means sending again the copies that failed, not a new copy to everyone
         val failedCopies = dao.getCopies(messageId).filter(Message::isFailedMessage)
         if (failedCopies.isNotEmpty()) {
+            note { "message $messageId: sending again its ${failedCopies.size} failed copies" }
             markSending(messageId)
             return failedCopies.flatMap { copy -> sendMessage(copy.id) }
         }
@@ -801,8 +825,7 @@ open class MessageRepositoryImpl @Inject constructor(
                 .orEmpty()
 
             if (attachments.isNotEmpty() && addresses.isNotEmpty()) {
-                if (BuildConfig.DEBUG) Timber.v("rebuilding failed message $messageId from " +
-                        "${attachments.size} attachment(s) before retrying")
+                note { "rebuilding failed message $messageId from ${attachments.size} attachment(s) before retrying" }
 
                 // Its text was signed when it was first written
                 val rebuilt = sendNewMessages(message.subId, message.threadId, addresses,
@@ -819,8 +842,12 @@ open class MessageRepositoryImpl @Inject constructor(
                     return rebuilt
                 }
 
-                if (BuildConfig.DEBUG)
-                    Timber.w("rebuilding message $messageId produced nothing, sending it as it stands")
+                note { "rebuilding message $messageId produced nothing, sending it as it stands" }
+            } else {
+                note {
+                    "failed mms $messageId sent as it stands: ${attachments.size} attachment(s), " +
+                            "${addresses.size} recipient(s) found"
+                }
             }
         }
 
@@ -829,9 +856,11 @@ open class MessageRepositoryImpl @Inject constructor(
 
     override fun getCopies(messageId: Long) = dao.getCopies(messageId)
 
-    override fun cancelDelayedSmsAlarm(messageId: Long) =
+    override fun cancelDelayedSmsAlarm(messageId: Long) {
+        note { "cancelling the delayed send alarm of message $messageId" }
         (context.getSystemService(Context.ALARM_SERVICE) as AlarmManager)
             .cancel(getIntentForDelayedSms(messageId))
+    }
 
     private fun getIntentForDelayedSms(messageId: Long) =
         PendingIntent.getBroadcast(
@@ -861,9 +890,14 @@ open class MessageRepositoryImpl @Inject constructor(
         if (prefs.canUseSubId.get())
             values.put(Sms.SUBSCRIPTION_ID, subId)
 
-        return context.contentResolver.insert(Sms.Inbox.CONTENT_URI, values)
+        val contentId: Long = context.contentResolver.insert(Sms.Inbox.CONTENT_URI, values)
             ?.let { insertedUri -> ContentUris.parseId(insertedUri) }
             ?: 0
+        note {
+            "received sms written as content://sms/$contentId (0: refused), thread $threadId, " +
+                    "subscription $subId, already read $read"
+        }
+        return contentId
     }
 
     override fun markAsSendingNow(messageId: Long) = dao.setDate(messageId, System.currentTimeMillis())
@@ -872,7 +906,11 @@ open class MessageRepositoryImpl @Inject constructor(
      * Marks the message as sending, in case we need to retry sending it
      */
     override fun markSending(messageId: Long) {
-        val message = getMessage(messageId) ?: return
+        val message = getMessage(messageId) ?: run {
+            note { "message $messageId not marked as sending: it is not in the database" }
+            return
+        }
+        note { "message $messageId marked as sending" }
 
         // Update the message in the database
         dao.setSending(message.id, when (message.isSms()) {
@@ -896,13 +934,19 @@ open class MessageRepositoryImpl @Inject constructor(
     }
 
     override fun markSent(messageId: Long) {
-        Timber.v("mark message id $messageId as sent")
+        note { "mark message id $messageId as sent" }
 
-        val message = getMessage(messageId) ?: return
+        val message = getMessage(messageId) ?: run {
+            note { "message $messageId not marked as sent: it is not in the database" }
+            return
+        }
 
         // A long SMS reports each of its parts: one that failed leaves the message failed, whatever
         // the parts after it say. Every new attempt marks it sending again first.
-        if (message.isSms() && message.boxId == Sms.MESSAGE_TYPE_FAILED) return
+        if (message.isSms() && message.boxId == Sms.MESSAGE_TYPE_FAILED) {
+            note { "message $messageId stays failed: an earlier part of it failed" }
+            return
+        }
 
         if (message.isSms()) {
             // update the message in the database
@@ -941,16 +985,23 @@ open class MessageRepositoryImpl @Inject constructor(
         when {
             failed != null -> markFailed(parentId, failed.errorCode)
             copies.none(Message::isSending) -> markSent(parentId)
+            else -> note { "message $parentId waits for the rest of its ${copies.size} copies" }
         }
     }
 
     override fun markFailed(messageId: Long, resultCode: Int): Boolean {
-        Timber.v("mark message id $messageId as failed. code $resultCode")
+        note { "mark message id $messageId as failed, code $resultCode" }
 
-        val message = getMessage(messageId) ?: return false
+        val message = getMessage(messageId) ?: run {
+            note { "message $messageId not marked as failed: it is not in the database" }
+            return false
+        }
 
         if (message.isSms()) {
-            if (message.boxId == Sms.MESSAGE_TYPE_FAILED) return false
+            if (message.boxId == Sms.MESSAGE_TYPE_FAILED) {
+                note { "sms $messageId was already marked as failed" }
+                return false
+            }
 
             // Update the message in the database
             dao.setFailed(message.id, Sms.MESSAGE_TYPE_FAILED, resultCode)
@@ -966,7 +1017,10 @@ open class MessageRepositoryImpl @Inject constructor(
                 null
             )
         } else {  // mms
-            if (message.boxId == Mms.MESSAGE_BOX_FAILED) return false
+            if (message.boxId == Mms.MESSAGE_BOX_FAILED) {
+                note { "mms $messageId was already marked as failed" }
+                return false
+            }
 
             // Update the message in the database
             dao.setFailed(message.id, Mms.MESSAGE_BOX_FAILED, resultCode)
@@ -1000,12 +1054,18 @@ open class MessageRepositoryImpl @Inject constructor(
     }
 
     override fun markDelivered(messageId: Long) {
-        Timber.v("mark message id $messageId as delivered")
+        note { "mark message id $messageId as delivered" }
 
-        val message = getMessage(messageId) ?: return
+        val message = getMessage(messageId) ?: run {
+            note { "message $messageId not marked as delivered: it is not in the database" }
+            return
+        }
 
         // Each part of a long SMS has its own report: one that never arrived leaves it undelivered
-        if (message.isDeliveryFailed()) return
+        if (message.isDeliveryFailed()) {
+            note { "message $messageId stays undelivered: an earlier part of it was not delivered" }
+            return
+        }
 
         // Read the clock once: the two stores must record the same instant, not two
         // readings a few milliseconds apart (see insertReceivedSms).
@@ -1028,9 +1088,12 @@ open class MessageRepositoryImpl @Inject constructor(
     }
 
     override fun markDeliveryFailed(messageId: Long, resultCode: Int) {
-        Timber.v("mark message id $messageId as delivery failed result code $resultCode")
+        note { "mark message id $messageId as delivery failed, result code $resultCode" }
 
-        val message = getMessage(messageId) ?: return
+        val message = getMessage(messageId) ?: run {
+            note { "message $messageId not marked as undelivered: it is not in the database" }
+            return
+        }
 
         // Same single clock reading as markDelivered above.
         val failedTime = System.currentTimeMillis()
@@ -1054,6 +1117,7 @@ open class MessageRepositoryImpl @Inject constructor(
 
     override fun deleteMessages(messageIds: Collection<Long>) {
         val messages = dao.get(messageIds)
+        note { "deleting ${messages.size} message(s) of ${messageIds.size} asked" }
 
         messages.forEach { message ->
             val uri = message.message.getUri()
@@ -1072,6 +1136,7 @@ open class MessageRepositoryImpl @Inject constructor(
         val messages = dao.getOlderThan(now() - TimeUnit.DAYS.toMillis(maxAgeDays.toLong()))
 
         val uris = messages.map { it.getUri() }
+        note { "deleting ${messages.size} message(s) older than $maxAgeDays days" }
 
         dao.delete(messages.map { message -> message.id })
 
@@ -1083,6 +1148,7 @@ open class MessageRepositoryImpl @Inject constructor(
     override fun deduplicateMessages(): Flowable<MessageRepository.DeduplicationResult> =
         Flowable.fromCallable {
             val duplicates = findDuplicateMessages()
+            note { "deduplication found ${duplicates.size} duplicate(s)" }
             if (duplicates.isEmpty()) {
                 MessageRepository.DeduplicationResult.NoDuplicates
             } else {
@@ -1093,7 +1159,10 @@ open class MessageRepositoryImpl @Inject constructor(
                 MessageRepository.DeduplicationResult.Success
             }
         }
-        .onErrorReturn { MessageRepository.DeduplicationResult.Failure(it) }
+        .onErrorReturn {
+            noteFailure(it) { "removing duplicate messages" }
+            MessageRepository.DeduplicationResult.Failure(it)
+        }
         .doFinally {
             deduplicationProgress.onNext(MessageRepository.DeduplicationProgress.Idle)
         }

@@ -32,6 +32,9 @@ class SetHidden @Inject constructor(
     private val updateBadge: UpdateBadge
 ) : Interactor<SetHidden.Params>() {
 
+    // It would give away which conversation is hidden, after the lines about the one on screen
+    override val isTold: Boolean get() = false
+
     data class Params(val threadIds: List<Long>, val hidden: Boolean)
 
     override fun buildObservable(params: Params): Flowable<*> = Flowable.just(params)

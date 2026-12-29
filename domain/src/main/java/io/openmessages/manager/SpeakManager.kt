@@ -9,6 +9,7 @@ import android.speech.tts.TextToSpeech
 import android.speech.tts.UtteranceProgressListener
 import android.text.format.DateFormat
 import io.openmessages.model.Conversation
+import io.openmessages.util.note
 import kotlinx.coroutines.runBlocking
 import java.text.SimpleDateFormat
 import java.util.Calendar
@@ -44,6 +45,8 @@ class SpeakManager @Inject constructor (private val context: Context) {
         if (tts !== null)
             return tts
 
+        note { "starting the speech engine, Android ${Build.VERSION.SDK_INT}" }
+
         val audioAttributes = AudioAttributes.Builder(). run {
             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O)
                 setUsage(AudioAttributes.USAGE_ASSISTANT)
@@ -59,7 +62,10 @@ class SpeakManager @Inject constructor (private val context: Context) {
                 // init audio manager and audio focus request first time through only
                 localAudioManager =
                     context.getSystemService(Context.AUDIO_SERVICE) as? AudioManager
-                        ?: return null
+                        ?: run {
+                            note { "no speech: no audio service" }
+                            return null
+                        }
 
                 localAudioFocusRequest =
                     AudioFocusRequest.Builder(AudioManager.AUDIOFOCUS_GAIN_TRANSIENT)
@@ -68,8 +74,10 @@ class SpeakManager @Inject constructor (private val context: Context) {
                             setAcceptsDelayedFocusGain(false)
                             build()
                         }
-                if (localAudioFocusRequest === null)
+                if (localAudioFocusRequest === null) {
+                    note { "no speech: no audio focus request could be made" }
                     return null
+                }
             }
 
             // blocking to allow waiting for tts engine response in a synchronous manner
@@ -91,8 +99,10 @@ class SpeakManager @Inject constructor (private val context: Context) {
             }
 
             // system TextToSpeech not able to be initialised, return failure
-            if (tts == null)
+            if (tts == null) {
+                note { "no speech: the speech engine failed to start" }
                 return null
+            }
 
             // old-school setting of audio attribute. > Build.VERSION_CODES.O uses audio focus
             tts.setAudioAttributes(audioAttributes)
@@ -125,6 +135,7 @@ class SpeakManager @Inject constructor (private val context: Context) {
                 }
 
                 override fun onError(utteranceId: String, errorCode: Int) {
+                    note { "the speech engine reported error $errorCode" }
                     currentSessionId = null
 
                     // abandon audio focus
@@ -189,14 +200,18 @@ class SpeakManager @Inject constructor (private val context: Context) {
     fun startSpeakSession(sessionId: String? = null, toggle: Boolean = true) {
         // get or init system TextToSpeech engine
         val tts = getSystemTtsEngine()
-        if (tts === null)
+        if (tts === null) {
+            note { "nothing read aloud: no speech engine" }
             return
+        }
 
         this.sessionId = sessionId
 
         // do not output any speech in this session
         sessionStopped =
             (this.sessionId !== null) && (toggle) && (currentSessionId == sessionId)
+
+        if (sessionStopped) note { "same reading asked again: it is stopped, not repeated" }
 
         // stop any current speech immediately
         stopSpeaking()
@@ -230,6 +245,7 @@ class SpeakManager @Inject constructor (private val context: Context) {
         if (tts === null)
             return
 
+        note { "handing a text to the speech engine" }
         tts.speak(
             utterance,
             TextToSpeech.QUEUE_ADD,
@@ -250,14 +266,18 @@ class SpeakManager @Inject constructor (private val context: Context) {
 
         // no conversation?, fail
         val conversation = conversationAndSender.first
-        if (conversation === null)
+        if (conversation === null) {
+            note { "nothing read: no conversation" }
             return false
+        }
 
         // no text in conversation's last message?, ditch
         val conversationLastSms = conversation.lastMessage
         val conversationLastSmsText = conversationLastSms?.getText()
-        if (conversationLastSmsText === null)
+        if (conversationLastSmsText === null) {
+            note { "nothing read: conversation ${conversation.id} has no last message" }
             return false
+        }
 
         val utterance = StringBuilder()
 

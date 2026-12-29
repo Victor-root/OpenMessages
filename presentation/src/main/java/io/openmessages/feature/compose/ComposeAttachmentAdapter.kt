@@ -35,6 +35,8 @@ import io.openmessages.feature.extensions.LoadBestIconIntoImageView
 import io.openmessages.feature.extensions.loadBestIconIntoImageView
 import io.openmessages.model.Attachment
 import ezvcard.Ezvcard
+import io.openmessages.util.note
+import io.openmessages.util.noteFailure
 import io.reactivex.rxjava3.subjects.PublishSubject
 import io.reactivex.rxjava3.subjects.Subject
 import javax.inject.Inject
@@ -80,6 +82,7 @@ class ComposeAttachmentAdapter @Inject constructor(
                 binding.name.text = displayName
                 binding.name.isVisible = displayName.isNotEmpty()
             } catch (e: Exception) {
+                noteFailure(e) { "reading the contact card to attach" }
                 // npe from Ezvcard first() call above can be thrown if resource bytes cannot
                 // be retrieved from contact resource provider
                 binding.vCardAvatar.setImageResource(android.R.drawable.ic_delete)
@@ -93,6 +96,7 @@ class ComposeAttachmentAdapter @Inject constructor(
         // set best image and text to use for icon
         when (attachment.uri.loadBestIconIntoImageView(context, binding.thumbnail)) {
             LoadBestIconIntoImageView.Missing -> {
+                note { "attachment to send is missing, its file cannot be read" }
                 binding.fileName.text = context.getString(R.string.attachment_missing)
                 binding.fileName.visibility = View.VISIBLE
             }

@@ -19,6 +19,7 @@
 package io.openmessages.interactor
 
 import io.openmessages.repository.MessageRepository
+import io.openmessages.util.note
 import io.reactivex.rxjava3.core.Flowable
 import javax.inject.Inject
 
@@ -26,6 +27,7 @@ class MarkSeen @Inject constructor(private val messageRepo: MessageRepository) :
 
     override fun buildObservable(params: Long): Flowable<Unit> {
         return Flowable.just(Unit)
+            .doOnNext { note { "marking thread $params seen" } }
             .doOnNext { messageRepo.markSeen(listOf(params)) }
     }
 

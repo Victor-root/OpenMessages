@@ -21,6 +21,7 @@ package io.openmessages.repository
 import io.openmessages.database.AppDatabase
 import io.openmessages.model.BlockedNumber
 import io.openmessages.util.PhoneNumberUtils
+import io.openmessages.util.note
 import io.reactivex.rxjava3.core.Observable
 import javax.inject.Inject
 
@@ -40,6 +41,9 @@ class BlockingRepositoryImpl @Inject constructor(
 
             val maxId = dao.getMaxId() ?: -1
 
+            note {
+                "blocklist: ${newAddresses.size} added, ${addresses.size - newAddresses.size} already there"
+            }
             dao.insert(newAddresses.mapIndexed { index, address ->
                 BlockedNumber(maxId + 1 + index, address)
             })
@@ -59,6 +63,7 @@ class BlockingRepositoryImpl @Inject constructor(
     }
 
     override fun unblockNumber(id: Long) {
+        note { "blocklist: entry $id removed" }
         dao.delete(listOf(id))
     }
 
@@ -70,6 +75,7 @@ class BlockingRepositoryImpl @Inject constructor(
                     }
                     .map { number -> number.id }
 
+            note { "blocklist: ${ids.size} entries removed for ${addresses.size} numbers" }
             dao.delete(ids)
         }
     }

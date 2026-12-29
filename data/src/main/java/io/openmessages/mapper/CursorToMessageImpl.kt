@@ -31,6 +31,7 @@ import io.openmessages.manager.PermissionManager
 import io.openmessages.model.Message
 import io.openmessages.util.Preferences
 import io.openmessages.util.SqliteWrapper
+import io.openmessages.util.note
 import io.openmessages.util.tryOrNull
 import javax.inject.Inject
 import androidx.core.net.toUri
@@ -141,6 +142,7 @@ class CursorToMessageImpl @Inject constructor(
             }
 
             preferences.canUseSubId.set(canUseSubId ?: false)
+            note { "the system's messages name the subscription: ${canUseSubId ?: false}" }
         }
 
         val projection = when (preferences.canUseSubId.get()) {
@@ -154,7 +156,10 @@ class CursorToMessageImpl @Inject constructor(
             // next batch begins with the last row of the previous one, and the oldest message is
             // never reached.
             true -> SqliteWrapper.query(context, uri, projection, sortOrder = "normalized_date asc")
-            false -> null
+            false -> {
+                note { "system's messages not read: permission to read sms not granted" }
+                null
+            }
         }
     }
 

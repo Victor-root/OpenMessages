@@ -31,6 +31,7 @@ import dagger.android.AndroidInjector
 import dagger.android.DispatchingAndroidInjector
 import dagger.android.HasAndroidInjector
 import io.openmessages.R
+import io.openmessages.common.glass.isGlassPossible
 import io.openmessages.common.journal.Journal
 import io.openmessages.common.hidden.HiddenAccess
 import io.openmessages.common.util.FileLoggingTree
@@ -43,6 +44,7 @@ import io.openmessages.migration.AppMigration
 import io.openmessages.service.AutoDeleteService
 import io.openmessages.util.NightModeManager
 import io.openmessages.util.Preferences
+import io.openmessages.util.note
 import io.openmessages.worker.AutoBackupWorker
 import io.openmessages.worker.HousekeepingWorker
 import io.openmessages.worker.PhishingListWorker
@@ -83,6 +85,9 @@ class OpenMessagesApplication : Application(), HasAndroidInjector {
         // configure timber logging
         Timber.plant(Timber.DebugTree(), fileLoggingTree)
         Journal.start(this)
+        note {
+            "app process started, glass effect possible=$isGlassPossible, on=${prefs.glassEffect.get()}"
+        }
 
         // configure emoji compatibility with bundled package
         // (bundled library works with no play-services/gsm os versions)
@@ -90,7 +95,7 @@ class OpenMessagesApplication : Application(), HasAndroidInjector {
             .registerInitCallback(object: EmojiCompat.InitCallback() {
                 override fun onInitialized() {
                     super.onInitialized()
-                    Timber.v("bundled emojicompat initialized")
+                    note { "bundled emojicompat initialized" }
                 }
 
                 override fun onFailed(throwable: Throwable?) {
@@ -119,6 +124,7 @@ class OpenMessagesApplication : Application(), HasAndroidInjector {
         // An MMS left waiting by an earlier run, or by the app that had the messages before this one
         Dispatchers.IO.asExecutor().execute {
             if (permissionManager.isDefaultSms()) RetryMmsDownloadWorker.scheduleWaiting(this)
+            else note { "waiting MMS not retried: not the default SMS app" }
         }
 
         // register, or re-register, housekeeping work manager

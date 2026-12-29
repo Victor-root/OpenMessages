@@ -63,6 +63,9 @@ internal object PhoneReport {
         SmsManager.MMS_CONFIG_HTTP_SOCKET_TIMEOUT
     )
 
+    // The login of whoever built the system, on a homemade one
+    private val Builder = Regex("""\beng\.[^.\s]+""")
+
     fun build(context: Context): String = buildString {
         // Each part by itself: a phone that refuses one still gives the others
         fun part(name: String, content: () -> String) {
@@ -74,7 +77,7 @@ internal object PhoneReport {
         }
         part("phone") {
             "${Build.MANUFACTURER} ${Build.MODEL}, Android ${Build.VERSION.RELEASE} (${Build.VERSION.SDK_INT}), " +
-                    "${Build.DISPLAY}, security ${Build.VERSION.SECURITY_PATCH}"
+                    "${Build.DISPLAY.replace(Builder, "eng.…")}, security ${Build.VERSION.SECURITY_PATCH}"
         }
         part("display") { display(context.resources.configuration) }
         part("allowed") {

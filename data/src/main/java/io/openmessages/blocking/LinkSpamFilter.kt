@@ -20,6 +20,7 @@ package io.openmessages.blocking
 
 import android.net.Uri
 import android.util.Patterns
+import io.openmessages.util.note
 import javax.inject.Inject
 import javax.inject.Singleton
 
@@ -36,7 +37,10 @@ class LinkSpamFilter @Inject constructor(
     fun firstBlockedDomain(body: String?): String? {
         if (body.isNullOrBlank()) return null
         val domains = store.domains()
-        if (domains.isEmpty()) return null
+        if (domains.isEmpty()) {
+            note { "links not checked: no phishing list" }
+            return null
+        }
 
         val matcher = Patterns.WEB_URL.matcher(body)
         while (matcher.find()) {
@@ -45,7 +49,10 @@ class LinkSpamFilter @Inject constructor(
             // (e.g. login.evil.com matches a listed "evil.com").
             var candidate: String? = host
             while (candidate != null) {
-                if (domains.contains(candidate)) return candidate
+                if (domains.contains(candidate)) {
+                    note { "a link of the message is on the phishing list" }
+                    return candidate
+                }
                 val dot = candidate.indexOf('.')
                 candidate = if (dot in 0 until candidate.length - 1) candidate.substring(dot + 1) else null
             }

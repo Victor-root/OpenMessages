@@ -27,11 +27,13 @@ import io.openmessages.common.util.Colors
 import io.openmessages.common.util.extensions.resolveThemeColor
 import io.openmessages.common.util.extensions.setVisible
 import io.openmessages.common.widget.BubbleImageView
+import io.openmessages.common.widget.noteLoadFailure
 import io.openmessages.databinding.MmsImagePreviewListItemBinding
 import io.openmessages.extensions.isImage
 import io.openmessages.extensions.isVideo
 import io.openmessages.model.Message
 import io.openmessages.model.MmsPart
+import io.openmessages.util.mime
 import io.openmessages.util.tryOrNull
 import javax.inject.Inject
 
@@ -65,6 +67,7 @@ class ImageBinder @Inject constructor(colors: Colors, private val context: Conte
             Glide.with(context)
                 .load(part.getUri())
                 .fitCenter()
+                .listener(noteLoadFailure { "loading the picture of part ${part.id}, ${mime(part.type)}" })
                 // A picture that can't be read, in the grey it also has among the media
                 .error(ColorDrawable(holder.itemView.context.resolveThemeColor(android.R.attr.divider)))
                 .into(binding.thumbnail)

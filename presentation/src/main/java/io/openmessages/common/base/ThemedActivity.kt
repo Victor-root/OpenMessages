@@ -41,6 +41,8 @@ import io.openmessages.repository.ConversationRepository
 import io.openmessages.repository.MessageRepository
 import io.openmessages.util.PhoneNumberUtils
 import io.openmessages.util.Preference
+import io.openmessages.util.note
+import io.openmessages.util.noted
 import io.reactivex.rxjava3.android.schedulers.AndroidSchedulers
 import io.reactivex.rxjava3.core.Observable
 import io.reactivex.rxjava3.subjects.BehaviorSubject
@@ -208,9 +210,12 @@ abstract class ThemedActivity : BaseActivity() {
     private fun recreateWithCrossfade() {
         if (window.decorView.isShown) {
             themeSnapshot?.takeIf { !it.isRecycled }?.recycle()
-            themeSnapshot = runCatching { findViewById<View>(android.R.id.content)?.drawToBitmap() }.getOrNull()
+            themeSnapshot = runCatching { findViewById<View>(android.R.id.content)?.drawToBitmap() }
+                .noted { "keeping a picture of the screen for the theme change" }
+                .getOrNull()
             themeSnapshotOwner = if (themeSnapshot != null) javaClass.name else null
         }
+        note { "screen rebuilt to apply a setting: ${javaClass.simpleName}" }
         recreate()
     }
 

@@ -24,6 +24,7 @@ import android.content.Context
 import android.content.Intent
 import com.klinker.android.send_message.BroadcastUtils
 import io.openmessages.util.Preferences
+import io.openmessages.util.note
 import io.reactivex.rxjava3.android.schedulers.AndroidSchedulers
 import io.reactivex.rxjava3.disposables.Disposable
 import java.util.concurrent.TimeUnit
@@ -65,7 +66,11 @@ class WidgetManagerImpl @Inject constructor(private val context: Context, prefs:
                 )
             )
 
-        if (ids.isEmpty()) return
+        if (ids.isEmpty()) {
+            note { "no widget placed, none to redraw" }
+            return
+        }
+        note { "redrawing ${ids.size} widgets" }
 
         val intent = Intent().putExtra(AppWidgetManager.EXTRA_APPWIDGET_IDS, ids)
 

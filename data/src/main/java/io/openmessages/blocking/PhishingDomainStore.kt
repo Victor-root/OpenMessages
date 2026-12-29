@@ -19,6 +19,7 @@
 package io.openmessages.blocking
 
 import android.content.Context
+import io.openmessages.util.note
 import timber.log.Timber
 import java.io.File
 import java.io.IOException
@@ -85,6 +86,7 @@ class PhishingDomainStore @Inject constructor(
             Timber.w(e, "Failed to parse phishing domain list")
         }
 
+        note { "phishing list read: ${domains.size} domains" }
         cache = domains
         return domains
     }

@@ -23,6 +23,8 @@ import android.content.Context
 import android.content.Intent
 import android.os.Build
 import io.openmessages.receiver.SendScheduledMessageReceiver
+import io.openmessages.util.note
+import io.openmessages.util.noteFailure
 import javax.inject.Inject
 
 class AlarmManagerImpl @Inject constructor(private val context: Context) : AlarmManager {
@@ -39,6 +41,7 @@ class AlarmManagerImpl @Inject constructor(private val context: Context) : Alarm
         // setExactAndAllowWhileIdle throws a SecurityException. Fall back to an inexact wake-up so the
         // scheduled message still fires (a little late) instead of crashing the caller (e.g. restore).
         val canExact = Build.VERSION.SDK_INT < Build.VERSION_CODES.S || alarmManager.canScheduleExactAlarms()
+        note { "alarm in ${(date - System.currentTimeMillis()) / 1000} s, exact allowed=$canExact" }
         try {
             if (canExact) {
                 alarmManager.setExactAndAllowWhileIdle(android.app.AlarmManager.RTC_WAKEUP, date, intent)
@@ -46,6 +49,7 @@ class AlarmManagerImpl @Inject constructor(private val context: Context) : Alarm
                 alarmManager.setAndAllowWhileIdle(android.app.AlarmManager.RTC_WAKEUP, date, intent)
             }
         } catch (e: SecurityException) {
+            noteFailure(e) { "setting an exact alarm, an inexact one is set" }
             alarmManager.setAndAllowWhileIdle(android.app.AlarmManager.RTC_WAKEUP, date, intent)
         }
     }

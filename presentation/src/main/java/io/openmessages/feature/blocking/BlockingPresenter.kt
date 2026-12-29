@@ -26,6 +26,7 @@ import io.openmessages.blocking.BlockingClient
 import io.openmessages.blocking.BlockingListDownloader
 import io.openmessages.common.base.BasePresenter
 import io.openmessages.util.Preferences
+import io.openmessages.util.note
 import io.reactivex.rxjava3.android.schedulers.AndroidSchedulers
 import io.reactivex.rxjava3.disposables.Disposable
 import io.reactivex.rxjava3.kotlin.plusAssign
@@ -67,6 +68,7 @@ class BlockingPresenter @Inject constructor(
         // list behind it — a download that failed on an older build, or a restore onto a device the
         // list was never fetched on — and the switch would then claim a protection that isn't there.
         if (prefs.blockSourcePhishing.get() && !downloader.phishingDownloaded()) {
+            note { "phishing source was on without its list, turned off" }
             prefs.blockSourcePhishing.set(false)
         }
 
@@ -87,6 +89,7 @@ class BlockingPresenter @Inject constructor(
                         // TODO: This is a hack, get rid of it once we implement AndroidX navigation
                         view.openBlockedNumbers()
                     } else {
+                        note { "blocked numbers are handled by the other blocking app, opening it" }
                         blockingClient.openSettings()
                     }
                 }
@@ -120,11 +123,13 @@ class BlockingPresenter @Inject constructor(
         prefs.blockSourcePhishing.set(enabling)
         phishingDownload?.dispose()
         if (enabling) {
+            note { "phishing list download started" }
             newState { copy(phishingSummary = context.getString(R.string.blocking_source_status_updating)) }
             val download = downloader.updatePhishing()
                     .subscribeOn(Schedulers.io())
                     .observeOn(AndroidSchedulers.mainThread())
                     .subscribe({ count ->
+                        note { "phishing list downloaded: $count entries" }
                         prefs.blockPhishingCount.set(count)
                         newState { copy(phishingSummary = context.getString(R.string.blocking_source_status_updated, count)) }
                     }, { error ->
@@ -140,6 +145,7 @@ class BlockingPresenter @Inject constructor(
             // Several megabytes that nothing matches against any more: drop the list rather than
             // leave it on the device. Turning the source back on downloads a fresh one, so the
             // stored count goes with it instead of describing a list that is gone.
+            note { "phishing source off, list dropped" }
             downloader.clearPhishing()
             prefs.blockPhishingCount.set(0)
             newState { copy(phishingSummary = phishingSummary()) }

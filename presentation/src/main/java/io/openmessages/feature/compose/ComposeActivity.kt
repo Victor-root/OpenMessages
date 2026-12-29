@@ -139,6 +139,8 @@ import io.openmessages.databinding.ComposeActivityBinding
 import io.openmessages.databinding.ComposeAttachSheetBinding
 import io.openmessages.util.DisplayNames
 import io.openmessages.util.Preferences
+import io.openmessages.util.note
+import io.openmessages.util.noteFailure
 import io.openmessages.util.tryOrNull
 import io.reactivex.rxjava3.android.schedulers.AndroidSchedulers
 import io.reactivex.rxjava3.core.Observable
@@ -405,6 +407,7 @@ class ComposeActivity : ThemedActivity(), ComposeView {
     private val speechRecognizer = launcher { data ->
         // check returned results are good
         val match = data?.getStringArrayListExtra(RecognizerIntent.EXTRA_RESULTS)
+        note { "speech recognition gave text=${!match?.firstOrNull().isNullOrEmpty()}" }
         if ((match !== null) && (match.size > 0) && (!match[0].isNullOrEmpty())) {
             // populate message box with data returned by STT, set cursor to end, and focus
             binding.message.append(match[0])
@@ -416,17 +419,23 @@ class ComposeActivity : ThemedActivity(), ComposeView {
     private val hiddenUnlock = DeviceUnlock(this) { unlocked -> hiddenUnlockedIntent.onNext(unlocked) }
 
     private val camera = registerForActivityResult(StartActivityForResult()) { result ->
-        val destination = cameraDestination ?: return@registerForActivityResult
+        val destination = cameraDestination ?: run {
+            note { "camera closed but there is no place for the photo, nothing attached" }
+            return@registerForActivityResult
+        }
+        note { "camera closed with result ${result.resultCode}" }
         if (result.resultCode == Activity.RESULT_OK) attachAnyFileSelectedIntent.onNext(destination)
         // The entry made for a photo never taken would stay in the phone's gallery, empty
         else tryOrNull { contentResolver.delete(destination, null, null) }
     }
 
     private val recordAudioPermission = registerForActivityResult(RequestPermission()) { granted ->
+        note { "microphone permission granted=$granted" }
         if (granted) recordAudioFromSheet.onNext(Unit)
     }
 
     private val gallery = launcher { data ->
+        note { "files picked: ${data?.clipData?.itemCount ?: if (data?.data != null) 1 else 0}" }
         data?.clipData?.itemCount
             ?.let { count -> 0 until count }
             ?.mapNotNull { i -> data.clipData?.getItemAt(i)?.uri }
@@ -435,6 +444,7 @@ class ComposeActivity : ThemedActivity(), ComposeView {
     }
 
     private val templatePicker = launcher { data ->
+        note { "template picker returned a template=${data?.hasExtra(TemplatesActivity.EXTRA_BODY) == true}" }
         data?.getStringExtra(TemplatesActivity.EXTRA_BODY)?.let(::insertIntoMessage)
     }
 
@@ -450,6 +460,7 @@ class ComposeActivity : ThemedActivity(), ComposeView {
      */
     private fun launcher(onResult: (Intent?) -> Unit) = registerForActivityResult(StartActivityForResult()) { result ->
         if (result.resultCode == Activity.RESULT_OK) onResult(result.data)
+        else note { "picker closed with result ${result.resultCode}, nothing taken" }
     }
 
     private fun isSpeechRecognitionAvailable(): Boolean {
@@ -767,6 +778,7 @@ class ComposeActivity : ThemedActivity(), ComposeView {
 
     override fun render(state: ComposeState) {
         if (state.hasError) {
+            note { "closing the conversation screen" }
             finish()
             return
         }
@@ -991,6 +1003,8 @@ class ComposeActivity : ThemedActivity(), ComposeView {
         popup.animationStyle = R.style.ConversationMenuAnimation
 
         fun pick(action: ConversationMenuAction) {
+            // Hiding is left out, it would tell which conversations are hidden
+            if (action != ConversationMenuAction.Hide) note { "conversation menu: ${action.javaClass.simpleName}" }
             popup.dismiss()
             conversationMenuIntent.onNext(action)
         }
@@ -1010,6 +1024,7 @@ class ComposeActivity : ThemedActivity(), ComposeView {
             row.root.setOnClickListener { pick(ConversationMenuAction.Contact(recipient.id)) }
             row.root.setOnLongClickListener { pick(ConversationMenuAction.CopyAddress(recipient.id)); true }
             row.theme.setOnClickListener {
+                note { "conversation menu: theme" }
                 popup.dismiss()
                 // Opens on the conversation's colour as it stands, which may be an automatic one
                 ThemePickerDialog.newInstance(recipient.id, conversationColor.takeIf { it != 0 })
@@ -1092,8 +1107,11 @@ class ComposeActivity : ThemedActivity(), ComposeView {
             try {
                 speechRecognizer.launch(intent)
             } catch (e: ActivityNotFoundException) {
+                noteFailure(e) { "starting speech recognition" }
                 Toast.makeText(this, getString(R.string.error_stt_toast), Toast.LENGTH_SHORT).show()
             }
+        } else {
+            note { "speech recognition not available on this phone" }
         }
     }
 
@@ -1111,6 +1129,7 @@ class ComposeActivity : ThemedActivity(), ComposeView {
         cameraDestination = SimpleDateFormat("yyyyMMdd_HHmmss", Locale.getDefault()).format(Date())
             .let { timestamp -> ContentValues().apply { put(MediaStore.Images.Media.TITLE, timestamp) } }
             .let { cv -> contentResolver.insert(MediaStore.Images.Media.EXTERNAL_CONTENT_URI, cv) }
+        note { "asking the camera for a photo, place made for it=${cameraDestination != null}" }
 
         val intent = Intent(MediaStore.ACTION_IMAGE_CAPTURE)
             .putExtra(MediaStore.EXTRA_OUTPUT, cameraDestination)
@@ -1118,6 +1137,7 @@ class ComposeActivity : ThemedActivity(), ComposeView {
     }
 
     override fun requestGallery(mimeType: String) {
+        note { "asking for files of type $mimeType" }
         val intent = Intent(Intent.ACTION_PICK)
             .putExtra(Intent.EXTRA_ALLOW_MULTIPLE, true)
             .addFlags(Intent.FLAG_GRANT_PERSISTABLE_URI_PERMISSION)
@@ -1129,6 +1149,7 @@ class ComposeActivity : ThemedActivity(), ComposeView {
 
     // Picking is for media apps only; documents come from the system file picker
     override fun requestFile() {
+        note { "asking for any file" }
         val intent = Intent(Intent.ACTION_GET_CONTENT)
             .addCategory(Intent.CATEGORY_OPENABLE)
             .putExtra(Intent.EXTRA_ALLOW_MULTIPLE, true)
@@ -1185,6 +1206,7 @@ class ComposeActivity : ThemedActivity(), ComposeView {
     private fun View.swapShown(show: Boolean) {
         if (getTag(R.id.swapShown) == show) return
         setTag(R.id.swapShown, show)
+        note { "${resources.getResourceEntryName(id)} button shown=$show" }
         animate().cancel()
 
         if (!isLaidOut) {
@@ -1232,7 +1254,10 @@ class ComposeActivity : ThemedActivity(), ComposeView {
     /** Inserts [text] into the message field at the cursor, replacing any selection. */
     private fun insertIntoMessage(text: String) {
         val field = binding.message
-        val editable = field.text ?: return
+        val editable = field.text ?: run {
+            note { "template not inserted: the message box has no text to edit" }
+            return
+        }
         val start = field.selectionStart.coerceIn(0, editable.length)
         val end = field.selectionEnd.coerceIn(0, editable.length)
         editable.replace(minOf(start, end), maxOf(start, end), text)
@@ -1288,7 +1313,9 @@ class ComposeActivity : ThemedActivity(), ComposeView {
                 // A number on a tablet without a dialer, or an address without a mail app
                 try {
                     startActivity(Intent(Intent.ACTION_VIEW).setData(spec.uri))
+                    note { "link opened, kind ${spec.uri.scheme}" }
                 } catch (e: ActivityNotFoundException) {
+                    noteFailure(e) { "opening a link of kind ${spec.uri.scheme}, no app for it" }
                     Toast.makeText(this, R.string.messageLinkHandling_no_app, Toast.LENGTH_SHORT).show()
                 }
             }
@@ -1356,6 +1383,7 @@ class ComposeActivity : ThemedActivity(), ComposeView {
 
     override fun onContextItemSelected(item: MenuItem): Boolean {
         super.onContextItemSelected(item)
+        note { "attachment menu: ${resources.getResourceEntryName(item.itemId)}" }
         contextItemIntent.onNext(item)
         return true
     }

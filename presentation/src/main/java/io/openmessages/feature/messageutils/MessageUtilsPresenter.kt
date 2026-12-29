@@ -8,6 +8,7 @@ import io.openmessages.interactor.DeduplicateMessages
 import io.openmessages.interactor.DeleteOldMessages
 import io.openmessages.repository.MessageRepository
 import io.openmessages.util.Preferences
+import io.openmessages.util.note
 import io.reactivex.rxjava3.android.schedulers.AndroidSchedulers
 import io.reactivex.rxjava3.kotlin.plusAssign
 import io.reactivex.rxjava3.schedulers.Schedulers
@@ -44,15 +45,18 @@ class MessageUtilsPresenter @Inject constructor(
             .observeOn(Schedulers.io())
             .autoDispose(view.scope())
             .subscribe {
+                note { "deduplication started" }
                 deduplicateMessages.buildObservable(Unit)
                     .observeOn(AndroidSchedulers.mainThread())
                     .subscribe { result ->
                         when (result) {
                             is MessageRepository.DeduplicationResult.Success -> {
+                                note { "deduplication finished, duplicates removed" }
                                 view.handleDeduplicationResult(R.string.deduplicating_messages_finished)
                             }
 
                             is MessageRepository.DeduplicationResult.NoDuplicates -> {
+                                note { "deduplication finished, no duplicate found" }
                                 view.handleDeduplicationResult(R.string.deduplicating_messages_no_messages)
                             }
 
@@ -80,11 +84,13 @@ class MessageUtilsPresenter @Inject constructor(
                 }
 
                 val counts = messageRepo.getOldMessageCounts(maxAge)
+                note { "automatic deletion after $maxAge days: ${counts.values.sum()} messages already older" }
                 if (counts.values.sum() == 0) {
                     return@filter true
                 }
 
                 runBlocking { view.showAutoDeleteWarningDialog(counts.values.sum()) }
+                    .also { confirmed -> note { "automatic deletion warning confirmed=$confirmed" } }
             }
             // Set first: the deletion reads the age it deletes from
             .doOnNext(prefs.autoDelete::set)

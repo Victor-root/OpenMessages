@@ -26,6 +26,7 @@ import androidx.work.WorkManager
 import androidx.work.Worker
 import androidx.work.WorkerParameters
 import io.openmessages.repository.BackupRepository
+import io.openmessages.util.note
 import timber.log.Timber
 import java.util.concurrent.TimeUnit
 import javax.inject.Inject
@@ -44,6 +45,9 @@ class AutoBackupWorker(appContext: Context, workerParams: WorkerParameters)
 
         /** Schedules (or reschedules) the automatic backup every [frequencyDays], or cancels it at 0. */
         fun register(context: Context, frequencyDays: Int) {
+            note {
+                if (frequencyDays <= 0) "automatic backup off" else "automatic backup every $frequencyDays days"
+            }
             if (frequencyDays <= 0) {
                 cancel(context)
                 return
@@ -72,6 +76,7 @@ class AutoBackupWorker(appContext: Context, workerParams: WorkerParameters)
     @Inject lateinit var backupRepo: BackupRepository
 
     override fun doWork(): Result {
+        note { "automatic backup due, attempt ${runAttemptCount + 1}" }
         return try {
             // A failure here is usually transient (no space left, the backup folder temporarily
             // unavailable), so ask to be retried rather than recording a success that never happened.

@@ -11,6 +11,7 @@ import io.openmessages.interactor.DeleteScheduledMessages
 import io.openmessages.interactor.SendScheduledMessage
 import io.openmessages.repository.ContactRepository
 import io.openmessages.repository.ScheduledMessageRepository
+import io.openmessages.util.note
 import io.reactivex.rxjava3.android.schedulers.AndroidSchedulers
 import io.reactivex.rxjava3.kotlin.plusAssign
 import io.reactivex.rxjava3.kotlin.withLatestFrom
@@ -35,7 +36,10 @@ class ScheduledViewModel @Inject constructor(
             scheduledMessageRepo.getScheduledMessages()
 
         disposables += messages
-            .subscribe { messages -> newState { copy(scheduledMessages = messages) } }
+            .subscribe { messages ->
+                note { "scheduled messages listed: ${messages.size}" }
+                newState { copy(scheduledMessages = messages) }
+            }
 
         disposables += contactRepo.observeContacts()
             .subscribe { contacts -> newState { copy(contacts = contacts) } }
@@ -75,6 +79,7 @@ class ScheduledViewModel @Inject constructor(
                 state.scheduledMessages.orEmpty()  // same order as messages on screen
                     .filter { it.id in selectedMessageIds }
                     .let { scheduledMessages ->
+                        note { "copying ${scheduledMessages.size} scheduled messages" }
                         ClipboardUtils.copy(
                             context,
                             when (scheduledMessages.size) {
@@ -113,6 +118,7 @@ class ScheduledViewModel @Inject constructor(
         view.deleteScheduledMessages
             .autoDispose(view.scope())
             .subscribe { selectedMessagesIds ->
+                note { "deleting ${selectedMessagesIds.size} scheduled messages" }
                 deleteScheduledMessagesInteractor.execute(selectedMessagesIds.toList())
                 view.clearSelection()
             }
@@ -121,6 +127,7 @@ class ScheduledViewModel @Inject constructor(
         view.sendScheduledMessages
             .autoDispose(view.scope())
             .subscribe { selectedMessagesIds ->
+                note { "sending ${selectedMessagesIds.size} scheduled messages now" }
                 selectedMessagesIds.forEach { selectedMessagesId ->
                     sendScheduledMessageInteractor.execute(selectedMessagesId)
                 }
@@ -134,9 +141,10 @@ class ScheduledViewModel @Inject constructor(
             .doOnNext { selectedMessageId ->
                 scheduledMessageRepo.getScheduledMessage(selectedMessageId)
                     ?.let { scheduledMessage ->
+                        note { "editing scheduled message $selectedMessageId: to the composer, off the schedule" }
                         navigator.showCompose(scheduledMessage)
                         scheduledMessageRepo.deleteScheduledMessage(scheduledMessage.id)
-                    }
+                    } ?: note { "scheduled message $selectedMessageId not found, nothing to edit" }
             }
             .observeOn(AndroidSchedulers.mainThread())
             .autoDispose(view.scope())

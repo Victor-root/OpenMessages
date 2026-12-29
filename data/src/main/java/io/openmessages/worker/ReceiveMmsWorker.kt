@@ -61,6 +61,8 @@ import io.openmessages.repository.MessageContentFilterRepository
 import io.openmessages.repository.MessageRepository
 import io.openmessages.repository.SyncRepository
 import io.openmessages.util.Preferences
+import io.openmessages.util.kb
+import io.openmessages.util.note
 import timber.log.Timber
 import java.io.File
 import java.io.FileOutputStream
@@ -121,8 +123,6 @@ class ReceiveMmsWorker(appContext: Context, workerParams: WorkerParameters)
     @Inject lateinit var linkSpamFilter: LinkSpamFilter
 
     override fun doWork(): Result {
-        Timber.v("started")
-
         val subscriptionId = inputData.getInt(INPUT_DATA_SUBSCRIPTION_ID, -1)
         val filePath = inputData.getString(INPUT_DATA_EXTRA_FILE_PATH) ?: ""
         val locationUrl = inputData.getString(INPUT_DATA_EXTRA_LOCATION_URL) ?: ""
@@ -143,11 +143,15 @@ class ReceiveMmsWorker(appContext: Context, workerParams: WorkerParameters)
             return Result.failure(inputData)
         }
 
-        Timber.v(filePath)
+        note {
+            "taking in the download of $extraUri, subscription $subscriptionId, " +
+                    "http status ${inputData.getInt(INPUT_DATA_EXTRA_MMS_HTTP_STATUS, 0)}, " +
+                    "attempt ${runAttemptCount + 1}"
+        }
 
         val downloadFile = File(filePath)
         if (DownloadManager.isDownloaded(locationUrl)) {
-            Timber.v("already received")
+            note { "download of $extraUri ignored: that mms was already received" }
             downloadFile.delete()
             DownloadManager.finishDownload(locationUrl)
             return Result.success()
@@ -157,7 +161,7 @@ class ReceiveMmsWorker(appContext: Context, workerParams: WorkerParameters)
             // empty or absent when it could not be downloaded
             val mmsData = if (downloadFile.exists()) downloadFile.readBytes() else ByteArray(0)
 
-            Timber.v("response buffered length: ${mmsData.size}")
+            note { "downloaded: ${kb(mmsData.size)}, is an mms ${mmsData.isMms()}" }
 
             if (mmsData.isMms()) {
                 // build notification ind (beware this must be done prior to DownloadedMms.persist)
@@ -188,7 +192,11 @@ class ReceiveMmsWorker(appContext: Context, workerParams: WorkerParameters)
 
                     // Sync the message
                     val message = syncRepo.syncMessage(messageUri)
-                        ?: return Result.failure(inputData)
+                        ?: run {
+                            note { "$messageUri could not be taken into the app: not shown, not notified" }
+                            return Result.failure(inputData)
+                        }
+                    note { "received mms $messageUri is message ${message.id} on thread ${message.threadId}" }
 
                     // TODO: Ideally this is done when we're saving the MMS to ContentResolver
                     // This change can be made once we move the MMS storing code to the Data module
@@ -214,14 +222,18 @@ class ReceiveMmsWorker(appContext: Context, workerParams: WorkerParameters)
                     }
 
                     val shouldDrop = prefs.drop.get()
-                    Timber.v("block=$action, drop=$shouldDrop")
+                    note {
+                        "message ${message.id}: blocking says ${baseAction.javaClass.simpleName}, " +
+                                "blocked for a phishing link ${action !== baseAction}, drop blocked $shouldDrop"
+                    }
 
                     if (action is BlockingClient.Action.Block && shouldDrop) {
+                        note { "message ${message.id} dropped: sender blocked and dropping blocked messages is on" }
                         messageRepo.deleteMessages(listOf(message.id))
                     } else {
                         val messageFilterAction = filterRepo.isBlocked(message.getText(), message.address, contactsRepo)
                         if (messageFilterAction) {
-                            Timber.v("message dropped based on content filters")
+                            note { "message ${message.id} dropped: it matches a content filter" }
                             messageRepo.deleteMessages(listOf(message.id))
                             return Result.failure(inputData)
                         }
@@ -242,7 +254,10 @@ class ReceiveMmsWorker(appContext: Context, workerParams: WorkerParameters)
                                     created.blockingClient = prefs.blockingManager.get()
                                     created.blockReason = action.reason
                                 }
-                            } ?: return Result.failure(inputData)
+                            } ?: run {
+                                note { "message ${message.id}: no conversation for its thread, not notified" }
+                                return Result.failure(inputData)
+                            }
 
                         when (action) {
                             is BlockingClient.Action.Block -> {
@@ -263,30 +278,29 @@ class ReceiveMmsWorker(appContext: Context, workerParams: WorkerParameters)
                         // don't notify (continue) for blocked conversations. Re-read the freshly
                         // applied state rather than the row we fetched before the block decision.
                         if (conversationRepo.getConversation(message.threadId)?.blocked == true) {
-                            Timber.v("no notifications for blocked")
+                            note { "message ${message.id} not notified: its conversation is blocked" }
                             return Result.success(inputData)
                         }
 
                         // unarchive conversation if necessary
                         if (conversation.archived) {
-                            Timber.v("conversation unarchived")
+                            note { "thread ${conversation.id} unarchived" }
                             conversationRepo.markUnarchived(listOf(conversation.id))
                         }
 
                         // update/create notification
-                        Timber.v("update/create notification")
+                        note { "message ${message.id}: updating the notification of thread ${conversation.id}" }
                         notificationManager.update(conversation.id)
 
                         // update shortcuts
-                        Timber.v("update shortcuts")
                         shortcutManager.updateShortcuts()
                         shortcutManager.getOrCreateShortcut(conversation.id)
 
                         // update the badge and widget
-                        Timber.v("update badge and widget")
                         updateBadge.execute(Unit)
                     }
                 } else {
+                    note { "the downloaded mms of $extraUri could not be written in the system's messages" }
                     tryAgainLater(extraUri, subscriptionId)
                 }
             } else {
@@ -302,7 +316,7 @@ class ReceiveMmsWorker(appContext: Context, workerParams: WorkerParameters)
             DownloadManager.finishDownload(locationUrl)
         }
 
-        Timber.v("finished")
+        note { "download of $extraUri dealt with" }
 
         return Result.success()
     }
@@ -315,6 +329,7 @@ class ReceiveMmsWorker(appContext: Context, workerParams: WorkerParameters)
     private fun handleHttpError(context: Context, mmsHttpStatus: Int, locationUrl: String) {
         if ((mmsHttpStatus == 404) || (mmsHttpStatus == 400)) {
             // Delete the corresponding NotificationInd
+            note { "http status $mmsHttpStatus: deleting the announcement of the mms, it will not be retried" }
             SqliteWrapper.delete(
                 context, context.contentResolver, Telephony.Mms.CONTENT_URI,
                 LOCATION_SELECTION,
@@ -343,14 +358,12 @@ class ReceiveMmsWorker(appContext: Context, workerParams: WorkerParameters)
             FileOutputStream(file).use { outputStream ->
                 outputStream.write(pduBytes)
             }
-            Timber.v("notify send file $fileName")
         } catch (e: Exception) {
             Timber.e(e, "error writing notify send file")
         }
 
         val useWapMmsc = MmsConfig.getNotifyWapMMSC()
-        if (useWapMmsc)
-            Timber.v("using content location for wap mmsc")
+        note { "handing the answer to the carrier to Android, subscription $subscriptionId, wap mmsc $useWapMmsc" }
 
         SmsManagerFactory.createSmsManager(context, subscriptionId).sendMultimediaMessage(
             context, contentUri,
@@ -370,7 +383,7 @@ class ReceiveMmsWorker(appContext: Context, workerParams: WorkerParameters)
     private fun sendAcknowledgeInd(
         context: Context, subscriptionId: Int, notificationInd: NotificationInd
     ) {
-        Timber.v("create m-acknowledge.ind")
+        note { "create m-acknowledge.ind, asked for ${notificationInd.transactionId != null}" }
 
         try {
             // if the Transaction-ID isn't set in the M-Retrieve.conf, it means
@@ -396,7 +409,7 @@ class ReceiveMmsWorker(appContext: Context, workerParams: WorkerParameters)
     private fun sendNotifyRespInd(
         context: Context, subscriptionId: Int, notificationInd: NotificationInd
     ) {
-        Timber.v("create m-notifyresp.ind")
+        note { "create m-notifyresp.ind, asked for ${notificationInd.transactionId != null}" }
 
         try {
             if (notificationInd.transactionId != null) {

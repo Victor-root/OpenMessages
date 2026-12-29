@@ -25,6 +25,7 @@ import android.content.Context
 import android.database.Cursor
 import android.net.Uri
 import android.os.ParcelFileDescriptor
+import io.openmessages.util.note
 import java.io.FileNotFoundException
 
 
@@ -48,7 +49,10 @@ class MmsPartProvider : ContentProvider() {
         }
 
         private fun getUnderlyingUriFromUri(uri: Uri): Uri {
-            val partId = getMmsPartIdFromUri(uri) ?: return Uri.EMPTY
+            val partId = getMmsPartIdFromUri(uri) ?: run {
+                note { "an MMS attachment asked for by an address that is too short" }
+                return Uri.EMPTY
+            }
             return Uri
                 .Builder()
                 .scheme(ContentResolver.SCHEME_CONTENT)
@@ -123,6 +127,7 @@ class MmsPartProvider : ContentProvider() {
 
     @Throws(FileNotFoundException::class)
     override fun openFile(uri: Uri, mode: String): ParcelFileDescriptor? {
+        note { "MMS part ${getMmsPartIdFromUri(uri)?.toLongOrNull()} opened through the app, mode $mode" }
         return context?.contentResolver?.openFileDescriptor(
             getUnderlyingUriFromUri(uri),
             mode)

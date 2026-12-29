@@ -23,6 +23,7 @@ import android.database.Cursor
 import android.provider.Telephony.CanonicalAddressesColumns
 import io.openmessages.manager.PermissionManager
 import io.openmessages.model.Recipient
+import io.openmessages.util.note
 import javax.inject.Inject
 import androidx.core.net.toUri
 
@@ -55,7 +56,10 @@ class CursorToRecipientImpl @Inject constructor(
     override fun getRecipientCursor(): Cursor? {
         return when (permissionManager.hasReadSms()) {
             true -> context.contentResolver.query(URI, PROJECTION, null, null, null)
-            false -> null
+            false -> {
+                note { "recipients not read: no permission to read SMS" }
+                null
+            }
         }
     }
 

@@ -20,6 +20,7 @@ package io.openmessages.interactor
 
 import io.openmessages.manager.NotificationManager
 import io.openmessages.repository.MessageRepository
+import io.openmessages.util.note
 import io.reactivex.rxjava3.core.Flowable
 import javax.inject.Inject
 
@@ -34,6 +35,8 @@ class MarkFailed @Inject constructor(
             .doOnNext {
                 if (messageRepo.markFailed(params.messageId, params.resultCode))
                     notificationManager.notifyFailed(params.messageId)
+                else
+                    note { "no failure notification for message ${params.messageId}: nothing newly failed" }
             }
 
 }

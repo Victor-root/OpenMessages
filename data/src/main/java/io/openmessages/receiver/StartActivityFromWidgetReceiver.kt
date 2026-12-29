@@ -23,6 +23,7 @@ import android.content.Context
 import android.content.Intent
 import android.content.Intent.FLAG_ACTIVITY_NEW_TASK
 import dagger.android.AndroidInjection
+import io.openmessages.util.note
 
 class StartActivityFromWidgetReceiver : BroadcastReceiver() {
     // why does this shim class exist rather than the widget launching activities more directly?
@@ -47,8 +48,12 @@ class StartActivityFromWidgetReceiver : BroadcastReceiver() {
         activityToStartName = when (activityToStartName) {
             COMPOSE_ACTIVITY -> activityToStartName
             MAIN_ACTIVITY -> activityToStartName
-            else -> return
+            else -> {
+                note { "nothing opened: the widget asked for an unknown screen" }
+                return
+            }
         }
+        note { "opening from the widget, thread ${intent.getLongExtra("threadId", 0L)}" }
 
         context.startActivity(
             Intent(context, Class.forName(context.packageName + activityToStartName))

@@ -35,6 +35,7 @@ import io.openmessages.repository.ConversationRepository
 import io.openmessages.repository.MessageRepository
 import io.openmessages.util.ActiveSubscriptionObservable
 import io.openmessages.util.DisplayNames
+import io.openmessages.util.note
 import io.reactivex.rxjava3.android.schedulers.AndroidSchedulers
 import io.reactivex.rxjava3.core.Observable
 import io.reactivex.rxjava3.functions.BiFunction
@@ -96,6 +97,7 @@ class QuickReplyViewModel @Inject constructor(
                     messages
                 }
                 .filter { it.isEmpty() }
+                .doOnNext { note { "quick reply: no message left to show, closing" } }
                 .subscribe { newState { copy(hasError = true) } }
 
         disposables += conversation
@@ -110,6 +112,7 @@ class QuickReplyViewModel @Inject constructor(
         val subscriptions = ActiveSubscriptionObservable(subscriptionManager)
         disposables += Observable.combineLatest(latestSubId, subscriptions) { subId, subs ->
             val sub = if (subs.size > 1) subs.firstOrNull { it.subscriptionId == subId } ?: subs[0] else null
+            note { "quick reply SIM: subscription ${sub?.subscriptionId}, active ${subs.size}, last message on $subId" }
             newState { copy(subscription = sub) }
         }.subscribe()
     }
@@ -139,6 +142,10 @@ class QuickReplyViewModel @Inject constructor(
             .mapNotNull { (_, state, conversation) ->
                 state.data?.second?.lastOrNull { !it.isMe() }?.address // most recent non-me msg address
                     ?: conversation.recipients.firstOrNull()?.address  // first recipient in convo
+                    ?: run {
+                        note { "call: no number in this conversation" }
+                        null
+                    }
             }
             .doOnNext { navigator.makePhoneCall(it) }
             .autoDispose(view.scope())
@@ -167,6 +174,7 @@ class QuickReplyViewModel @Inject constructor(
                 .filter { id -> id == R.id.delete }
                 .observeOn(Schedulers.io())
                 .map { messageRepo.getUnreadMessages(threadId).map { it.id } }
+                .doOnNext { note { "quick reply: deleting ${it.size} unread messages" } }
                 .map { messages -> DeleteMessages.Params(messages, threadId) }
                 .autoDispose(view.scope())
                 .subscribe { deleteMessages.execute(it) { newState { copy(hasError = true) } } }
@@ -221,6 +229,10 @@ class QuickReplyViewModel @Inject constructor(
                         subIndex < subs.size - 1 -> subs[subIndex + 1]
                         else -> subs[0]
                     }
+                    note {
+                        "quick reply SIM switch: from subscription ${state.subscription?.subscriptionId} " +
+                            "to ${subscription?.subscriptionId}, active ${subs.size}"
+                    }
                     newState { copy(subscription = subscription) }
                 })
                 .autoDispose(view.scope())
@@ -231,6 +243,10 @@ class QuickReplyViewModel @Inject constructor(
                 .withLatestFrom(view.textChangedIntent, BiFunction { _, body -> body })
                 .map { body -> body.toString() }
                 .withLatestFrom(state, conversation, Function3 { body, state, conversation ->
+                    note {
+                        "quick reply sending: subscription ${state.subscription?.subscriptionId}, " +
+                            "recipients=${conversation.recipients.size}, group=${conversation.sendAsGroup}"
+                    }
                     sendNewMessage.execute(SendNewMessage.Params(
                         state.subscription?.subscriptionId ?: -1, 0,
                         conversation.recipients.map { it.address }, body, conversation.sendAsGroup

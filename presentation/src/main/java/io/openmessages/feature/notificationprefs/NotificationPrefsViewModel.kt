@@ -32,6 +32,7 @@ import io.openmessages.manager.NotificationManager
 import io.openmessages.repository.ConversationRepository
 import io.openmessages.util.DisplayNames
 import io.openmessages.util.Preferences
+import io.openmessages.util.note
 import io.reactivex.rxjava3.android.schedulers.AndroidSchedulers
 import io.reactivex.rxjava3.core.Flowable
 import io.reactivex.rxjava3.kotlin.plusAssign
@@ -169,7 +170,10 @@ class NotificationPrefsViewModel @Inject constructor(
 
         view.ringtoneSelectedIntent
                 .autoDispose(view.scope())
-                .subscribe { ringtone -> this.ringtone.set(ringtone) }
+                .subscribe { ringtone ->
+                    note { "notification sound of thread $threadId (0: all) set, silent=${ringtone.isEmpty()}" }
+                    this.ringtone.set(ringtone)
+                }
 
         view.actionsSelectedIntent
                 .withLatestFrom(view.preferenceClickIntent) { action, preference ->

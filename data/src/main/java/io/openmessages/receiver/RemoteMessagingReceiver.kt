@@ -29,6 +29,7 @@ import io.openmessages.interactor.SendNewMessage
 import io.openmessages.manager.NotificationManager
 import io.openmessages.repository.ConversationRepository
 import io.openmessages.repository.MessageRepository
+import io.openmessages.util.note
 import io.reactivex.rxjava3.schedulers.Schedulers
 import javax.inject.Inject
 
@@ -43,11 +44,18 @@ class RemoteMessagingReceiver : BroadcastReceiver() {
     override fun onReceive(context: Context, intent: Intent) {
         AndroidInjection.inject(this, context)
 
-        val remoteInput = RemoteInput.getResultsFromIntent(intent) ?: return
-        val bundle = intent.extras ?: return
+        val remoteInput = RemoteInput.getResultsFromIntent(intent) ?: run {
+            note { "reply from the notification ignored: nothing was typed in" }
+            return
+        }
+        val bundle = intent.extras ?: run {
+            note { "reply from the notification ignored: no extras" }
+            return
+        }
 
         val threadId = bundle.getLong("threadId")
         val body = remoteInput.getCharSequence("body").toString()
+        note { "reply from the notification of thread $threadId" }
 
         // Marking it read cancels the notification, which the system refuses after a reply
         markRead.execute(listOf(threadId)) { notificationManager.dismissReplied(threadId) }
@@ -59,6 +67,7 @@ class RemoteMessagingReceiver : BroadcastReceiver() {
             val lastMessage = messageRepo.getMessagesSync(threadId).lastOrNull()
             val conversation = conversationRepo.getConversation(threadId)
             if (conversation == null) {
+                note { "reply not sent: no conversation for thread $threadId" }
                 pendingResult.finish()
                 return@scheduleDirect
             }

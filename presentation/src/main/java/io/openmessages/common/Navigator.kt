@@ -48,6 +48,9 @@ import io.openmessages.manager.PermissionManager
 import io.openmessages.model.ScheduledMessage
 import javax.inject.Inject
 import javax.inject.Singleton
+import io.openmessages.util.mime
+import io.openmessages.util.note
+import io.openmessages.util.noteFailure
 
 @Singleton
 class Navigator @Inject constructor(
@@ -58,6 +61,8 @@ class Navigator @Inject constructor(
 
     private fun startActivity(intent: Intent) {
         intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+        // Only the intents meant for other apps or the system have an action
+        intent.action?.let { action -> note { "opening outside the app: $action" } }
         context.startActivity(intent)
     }
 
@@ -65,6 +70,7 @@ class Navigator @Inject constructor(
         if (intent.resolveActivity(context.packageManager) != null) {
             startActivity(intent)
         } else {
+            note { "no app found for ${intent.action}, showing the chooser" }
             startActivity(Intent.createChooser(intent, null))
         }
     }
@@ -73,6 +79,7 @@ class Navigator @Inject constructor(
      * This won't work unless we use startActivityForResult
      */
     fun showDefaultSmsDialog(context: Activity) {
+        note { "asking to become the default SMS app, Android ${Build.VERSION.SDK_INT}" }
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
             val roleManager = context.getSystemService(RoleManager::class.java) as RoleManager
             val intent = roleManager.createRequestRoleIntent(RoleManager.ROLE_SMS)
@@ -110,6 +117,9 @@ class Navigator @Inject constructor(
                 if (it.resourceExists(context)) it
                 else null
             }
+            ?.also { kept ->
+                note { "new message: ${kept.size} of ${attachments.orEmpty().size} attachments still readable" }
+            }
             ?.let { intent.putParcelableArrayListExtra(Intent.EXTRA_STREAM, ArrayList(it)) }
 
         startActivity(intent)
@@ -138,6 +148,12 @@ class Navigator @Inject constructor(
                 val uri = Uri.parse(it)
                 if (uri.resourceExists(context)) uri
                 else null
+            }
+            ?.also { kept ->
+                note {
+                    "scheduled message opened: ${kept.size} of ${scheduledMessage.attachments.size} " +
+                            "attachments still readable"
+                }
             }
             ?.let { intent.putParcelableArrayListExtra(Intent.EXTRA_STREAM, ArrayList(it)) }
 
@@ -237,6 +253,7 @@ class Navigator @Inject constructor(
         try {
             startActivityExternal(intent)
         } catch (e: ActivityNotFoundException) {
+            noteFailure(e) { "opening the rating page" }
             val url = "https://github.com/victor-root/openmessages"
             startActivityExternal(Intent(Intent.ACTION_VIEW, Uri.parse(url)))
         }
@@ -277,6 +294,7 @@ class Navigator @Inject constructor(
     fun showInvite() = shareText("https://github.com/victor-root/openmessages/releases/latest")
 
     fun shareText(text: String) {
+        note { "sharing a text" }
         Intent(Intent.ACTION_SEND)
                 .setType("text/plain")
                 .putExtra(Intent.EXTRA_TEXT, text)
@@ -300,6 +318,7 @@ class Navigator @Inject constructor(
     }
 
     fun viewFile(uri: Uri, mimeType: String) {
+        note { "opening a file of type ${mime(mimeType)}" }
         val intent = Intent(Intent.ACTION_VIEW)
                 .setDataAndType(uri, mimeType.lowercase())
                 .addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
@@ -309,6 +328,7 @@ class Navigator @Inject constructor(
     }
 
     fun shareFile(uri: Uri, mimeType: String) {
+        note { "sharing a file of type ${mime(mimeType)}" }
         val intent = Intent(Intent.ACTION_SEND)
                 .setType(mimeType.lowercase())
                 .putExtra(Intent.EXTRA_STREAM, uri)

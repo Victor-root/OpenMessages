@@ -58,6 +58,7 @@ import io.openmessages.feature.settings.swipe.SwipeActionsController
 import io.openmessages.injection.appComponent
 import io.openmessages.repository.SyncRepository
 import io.openmessages.util.Preferences
+import io.openmessages.util.note
 import io.reactivex.rxjava3.core.Observable
 import io.reactivex.rxjava3.subjects.PublishSubject
 import io.reactivex.rxjava3.subjects.Subject
@@ -334,7 +335,7 @@ class SettingsController : BaseController<SettingsControllerBinding, SettingsVie
             setVolume(volume / 100f, volume / 100f)
             setOnCompletionListener { release() }
             start()
-        }
+        } ?: note { "send sound preview: tone $id could not be played" }
     }
 
     override fun showSignatureDialog(signature: String) =

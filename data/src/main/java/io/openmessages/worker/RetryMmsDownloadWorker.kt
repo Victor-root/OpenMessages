@@ -35,8 +35,8 @@ import com.android.mms.transaction.DownloadManager
 import com.android.mms.transaction.PushReceiver
 import com.google.android.mms.pdu_alt.MmsException
 import com.google.android.mms.pdu_alt.PduHeaders
-import io.openmessages.data.BuildConfig
 import io.openmessages.mms.DirectMmsDownload
+import io.openmessages.util.note
 import timber.log.Timber
 import java.util.concurrent.TimeUnit
 
@@ -57,6 +57,7 @@ class RetryMmsDownloadWorker(appContext: Context, workerParams: WorkerParameters
 
         /** The notification is the one that announced the MMS, which is there until it is downloaded */
         fun schedule(context: Context, notificationUri: Uri, subscriptionId: Int) {
+            note { "$notificationUri to be downloaded again, unless already planned, subscription $subscriptionId" }
             WorkManager.getInstance(context).enqueueUniqueWork(
                 notificationUri.toString(),
                 ExistingWorkPolicy.KEEP,
@@ -89,7 +90,8 @@ class RetryMmsDownloadWorker(appContext: Context, workerParams: WorkerParameters
                     while (cursor.moveToNext()) {
                         schedule(context, ContentUris.withAppendedId(Mms.Inbox.CONTENT_URI, cursor.getLong(0)), cursor.getInt(1))
                     }
-                }
+                    note { "${cursor.count} announced mms still to download" }
+                } ?: note { "could not look for the mms still to download: no answer from the system" }
             } catch (e: RuntimeException) {
                 Timber.w(e, "could not look for the mms still to download")
             }
@@ -97,12 +99,15 @@ class RetryMmsDownloadWorker(appContext: Context, workerParams: WorkerParameters
     }
 
     override suspend fun doWork(): Result {
-        val notificationUri = inputData.getString(INPUT_DATA_NOTIFICATION_URI)?.toUri() ?: return Result.failure()
+        val notificationUri = inputData.getString(INPUT_DATA_NOTIFICATION_URI)?.toUri() ?: run {
+            note { "mms not downloaded again: no announcement given" }
+            return Result.failure()
+        }
 
         val location = try {
             PushReceiver.getContentLocation(applicationContext, notificationUri)
         } catch (e: MmsException) {
-            Timber.v("mms downloaded since, or deleted")
+            note { "$notificationUri downloaded since, or deleted" }
             return Result.success()
         } catch (e: SecurityException) {
             // Not the default SMS app for now: failing here would drop the message for good
@@ -115,12 +120,16 @@ class RetryMmsDownloadWorker(appContext: Context, workerParams: WorkerParameters
             return Result.failure()
         }
 
-        if (BuildConfig.DEBUG) Timber.v("downloading the mms again, attempt ${runAttemptCount + 1}")
         val subscriptionId = inputData.getInt(INPUT_DATA_SUBSCRIPTION_ID, -1)
+        note { "downloading $notificationUri again, attempt ${runAttemptCount + 1}, subscription $subscriptionId" }
         // Android has failed at it already
-        if (DirectMmsDownload(applicationContext, notificationUri, location, subscriptionId).run()) return Result.retry()
+        if (DirectMmsDownload(applicationContext, notificationUri, location, subscriptionId).run()) {
+            note { "$notificationUri fetched without Android, to be taken in" }
+            return Result.retry()
+        }
 
         try {
+            note { "asking Android to download $notificationUri" }
             MmsConfig.init(applicationContext)
             DownloadManager.getInstance().downloadMultimediaMessage(
                 applicationContext, location, notificationUri, subscriptionId

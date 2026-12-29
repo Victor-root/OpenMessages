@@ -22,6 +22,7 @@ import android.net.Uri
 import io.openmessages.extensions.mapNotNull
 import io.openmessages.repository.ConversationRepository
 import io.openmessages.repository.SyncRepository
+import io.openmessages.util.note
 import io.reactivex.rxjava3.core.Flowable
 import javax.inject.Inject
 
@@ -35,7 +36,12 @@ class SyncMessage @Inject constructor(
 
     override fun buildObservable(params: Params): Flowable<*> {
         return Flowable.just(params)
-            .mapNotNull { syncManager.syncMessage(it.uri, it.messageId) }
+            .mapNotNull {
+                syncManager.syncMessage(it.uri, it.messageId).also { message ->
+                    if (message == null) note { "nothing taken in from the changed message" }
+                    else note { "changed message taken in as ${message.id} on thread ${message.threadId}" }
+                }
+            }
             .doOnNext { message ->
                 conversationRepo.getOrCreateConversation(message.threadId)
                 conversationRepo.updateConversations(listOf(message.threadId))

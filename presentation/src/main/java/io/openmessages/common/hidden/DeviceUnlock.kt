@@ -33,6 +33,7 @@ import androidx.core.content.getSystemService
 import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.withResumed
 import io.openmessages.R
+import io.openmessages.util.note
 import kotlinx.coroutines.launch
 
 /** Whether the phone has a screen lock to ask for */
@@ -45,6 +46,7 @@ val Context.hasScreenLock: Boolean get() = getSystemService<KeyguardManager>()?.
 class DeviceUnlock(private val activity: AppCompatActivity, private val onResult: (Boolean) -> Unit) {
 
     private val lockScreen = activity.registerForActivityResult(StartActivityForResult()) { result ->
+        note { "screen lock closed with result ${result.resultCode}, -1 when passed" }
         onResult(result.resultCode == Activity.RESULT_OK)
     }
 
@@ -54,9 +56,18 @@ class DeviceUnlock(private val activity: AppCompatActivity, private val onResult
     }
 
     private fun askNow() = when {
-        !activity.hasScreenLock -> onResult(true)
-        Build.VERSION.SDK_INT >= Build.VERSION_CODES.R -> showPrompt()
-        else -> showLockScreen()
+        !activity.hasScreenLock -> {
+            note { "no screen lock on the phone, let through" }
+            onResult(true)
+        }
+        Build.VERSION.SDK_INT >= Build.VERSION_CODES.R -> {
+            note { "screen lock asked, by the biometric prompt" }
+            showPrompt()
+        }
+        else -> {
+            note { "screen lock asked, by the lock screen" }
+            showLockScreen()
+        }
     }
 
     @RequiresApi(Build.VERSION_CODES.R)
@@ -66,8 +77,15 @@ class DeviceUnlock(private val activity: AppCompatActivity, private val onResult
         .setConfirmationRequired(false)
         .build()
         .authenticate(CancellationSignal(), activity.mainExecutor, object : BiometricPrompt.AuthenticationCallback() {
-            override fun onAuthenticationSucceeded(result: BiometricPrompt.AuthenticationResult) = onResult(true)
-            override fun onAuthenticationError(errorCode: Int, message: CharSequence) = onResult(false)
+            override fun onAuthenticationSucceeded(result: BiometricPrompt.AuthenticationResult) {
+                note { "screen lock passed" }
+                onResult(true)
+            }
+
+            override fun onAuthenticationError(errorCode: Int, message: CharSequence) {
+                note { "screen lock refused or cancelled, error $errorCode" }
+                onResult(false)
+            }
         })
 
     /** The only way to accept the code as well as a fingerprint before Android 11 */
@@ -75,6 +93,11 @@ class DeviceUnlock(private val activity: AppCompatActivity, private val onResult
     private fun showLockScreen() {
         val intent = activity.getSystemService<KeyguardManager>()
             ?.createConfirmDeviceCredentialIntent(activity.getString(R.string.hidden_unlock), null)
-        if (intent == null) onResult(false) else lockScreen.launch(intent)
+        if (intent == null) {
+            note { "the phone gave no lock screen to show, refused" }
+            onResult(false)
+        } else {
+            lockScreen.launch(intent)
+        }
     }
 }

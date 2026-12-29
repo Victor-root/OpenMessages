@@ -23,6 +23,7 @@ import io.openmessages.interactor.MarkBlocked
 import io.openmessages.interactor.MarkUnblocked
 import io.openmessages.repository.ConversationRepository
 import io.openmessages.util.Preferences
+import io.openmessages.util.note
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.launch
 import javax.inject.Inject
@@ -61,9 +62,14 @@ class BlockingDialog @Inject constructor(
                 .distinct()
 
         if (addresses.isEmpty()) {
+            note { "block=$block not applied: no number in ${conversationIds.size} conversations" }
             return@launch
         }
 
+        note {
+            "block=$block on ${conversationIds.size} conversations, ${addresses.size} numbers, " +
+                    "blocking manager=${prefs.blockingManager.get()}"
+        }
         if (block) {
             markBlocked.execute(MarkBlocked.Params(conversationIds, prefs.blockingManager.get(), null)) { onComplete?.invoke() }
             blockingManager.block(addresses).subscribe()

@@ -22,13 +22,13 @@ import android.annotation.SuppressLint
 import io.openmessages.extensions.map
 import io.openmessages.mapper.CursorToContactImpl
 import io.openmessages.util.Preferences
+import io.openmessages.util.note
 import io.realm.DynamicRealm
 import io.realm.DynamicRealmObject
 import io.realm.FieldAttribute
 import io.realm.RealmList
 import io.realm.RealmMigration
 import io.realm.Sort
-import timber.log.Timber
 import javax.inject.Inject
 
 class LegacyRealmMigration @Inject constructor(
@@ -148,7 +148,10 @@ class LegacyRealmMigration @Inject constructor(
                 ?.use { it.map(cursorToContact::map) }
                 ?.distinctBy { contact -> contact.numbers.firstOrNull()?.id } // Each row has only one number
                 ?.groupBy { contact -> contact.lookupKey }
-                ?: mapOf()
+                ?: run {
+                    note { "no contacts to read for the old database: no permission or no answer" }
+                    mapOf()
+                }
 
             realm.schema.get("Contact")
                 ?.addField("starred", Boolean::class.java, FieldAttribute.REQUIRED)
@@ -324,7 +327,7 @@ class LegacyRealmMigration @Inject constructor(
         }
 
         // else
-        Timber.d("Realm migration from v$oldVersion to v$newVersion succeeded")
+        note { "Realm migration from v$oldVersion to v$newVersion succeeded" }
     }
 
 }

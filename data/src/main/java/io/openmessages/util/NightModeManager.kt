@@ -54,6 +54,7 @@ class NightModeManager @Inject constructor(
             Preferences.NIGHT_MODE_AUTO -> if (prefs.night.get()) AppCompatDelegate.MODE_NIGHT_YES else AppCompatDelegate.MODE_NIGHT_NO
             else -> AppCompatDelegate.MODE_NIGHT_NO
         })
+        note { "theme applied: night mode ${prefs.nightMode.get()}, night=${isNight()}" }
         widgetManager.updateTheme()
 
         scheduleNextSwitch(automatic)
@@ -107,6 +108,7 @@ class NightModeManager @Inject constructor(
         val next = listOf(prefs.nightStart.get(), prefs.nightEnd.get()).minOf { time ->
             getPreviousInstanceOfTime(time).apply { add(Calendar.DAY_OF_YEAR, 1) }.timeInMillis
         }
+        note { "next day or night switch in ${(next - System.currentTimeMillis()) / 60000} min" }
         alarmManager.setWindow(AlarmManager.RTC, next, TimeUnit.MINUTES.toMillis(10), intent)
     }
 
@@ -132,7 +134,10 @@ class NightModeManager @Inject constructor(
             // Parse the legacy timestamp format (<=3.1.3)
             SimpleDateFormat("h:mm a", Locale.US).parse(time)
                 ?.let { parsedTime -> Calendar.getInstance().apply { this.time = parsedTime } }
-        } ?: Calendar.getInstance().apply { set(Calendar.HOUR_OF_DAY, 18) }
+        } ?: run {
+            note { "a night time setting can't be read, 18 h used" }
+            Calendar.getInstance().apply { set(Calendar.HOUR_OF_DAY, 18) }
+        }
     }
 
     /**

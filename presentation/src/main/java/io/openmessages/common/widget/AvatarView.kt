@@ -114,6 +114,7 @@ class AvatarView @JvmOverloads constructor(
         photoUri?.let { photoUri ->
             Glide.with(layout.photo)
                     .load(photoUri)
+                    .listener(noteLoadFailure { "loading a contact photo" })
                     .into(layout.photo)
         }
     }

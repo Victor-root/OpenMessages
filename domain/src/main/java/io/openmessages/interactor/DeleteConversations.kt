@@ -20,6 +20,7 @@ package io.openmessages.interactor
 
 import io.openmessages.manager.NotificationManager
 import io.openmessages.repository.ConversationRepository
+import io.openmessages.util.note
 import io.reactivex.rxjava3.core.Flowable
 import javax.inject.Inject
 
@@ -31,6 +32,7 @@ class DeleteConversations @Inject constructor(
 
     override fun buildObservable(params: List<Long>): Flowable<*> {
         return Flowable.just(params.toLongArray())
+                .doOnNext { threadIds -> note { "deleting ${threadIds.size} conversations" } }
                 .doOnNext { threadIds -> conversationRepo.deleteConversations(*threadIds) }
                 .doOnNext { threadIds -> threadIds.forEach(notificationManager::update) }
                 // or its notification settings would stay listed in the system's, under its name

@@ -20,6 +20,7 @@ package io.openmessages.interactor
 
 import io.openmessages.manager.NotificationManager
 import io.openmessages.repository.MessageRepository
+import io.openmessages.util.note
 import io.reactivex.rxjava3.core.Flowable
 import javax.inject.Inject
 
@@ -31,6 +32,7 @@ class MarkRead @Inject constructor(
 
     override fun buildObservable(params: List<Long>): Flowable<*> {
         return Flowable.just(params)
+            .doOnNext { threadIds -> note { "marking read ${threadIds.size} conversations" } }
             .doOnNext { threadIds -> messageRepo.markRead(threadIds) }
             .doOnNext { threadIds -> threadIds.forEach(notificationManager::update) }
             .flatMap { updateBadge.buildObservable(Unit) } // Update the badge

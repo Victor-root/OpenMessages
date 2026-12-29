@@ -26,6 +26,7 @@ import android.telephony.TelephonyManager
 import dagger.android.AndroidInjection
 import io.openmessages.interactor.SendNewMessage
 import io.openmessages.repository.ConversationRepository
+import io.openmessages.util.note
 import java.util.concurrent.Executors
 import javax.inject.Inject
 
@@ -63,17 +64,24 @@ class HeadlessSmsSendService : Service() {
     }
 
     private fun respond(intent: Intent?) {
-        if (intent?.action != TelephonyManager.ACTION_RESPOND_VIA_MESSAGE) return
+        if (intent?.action != TelephonyManager.ACTION_RESPOND_VIA_MESSAGE) {
+            note { "quick reply ignored: not the expected action" }
+            return
+        }
 
         intent.extras?.getString(Intent.EXTRA_TEXT)?.takeIf { it.isNotBlank() }?.let { body ->
-            val recipients = intent.data?.let(::getRecipients)?.split(";") ?: return@let
+            val recipients = intent.data?.let(::getRecipients)?.split(";") ?: run {
+                note { "quick reply to a call not sent: no recipient given" }
+                return@let
+            }
 
             val conversation = conversationRepo.getOrCreateConversation(recipients)
 
+            note { "quick reply to a call, ${recipients.size} recipient(s), thread ${conversation?.id}" }
             sendNewMessage.execute(SendNewMessage.Params(
                 -1, 0, recipients, body, conversation?.sendAsGroup ?: false
             ))
-        }
+        } ?: note { "quick reply to a call not sent: no text given" }
     }
 
     private fun getRecipients(uri: Uri): String {

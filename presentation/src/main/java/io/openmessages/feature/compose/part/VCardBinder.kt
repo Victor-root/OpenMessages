@@ -33,6 +33,7 @@ import io.openmessages.extensions.mapNotNull
 import io.openmessages.feature.compose.BubbleUtils
 import io.openmessages.model.Message
 import io.openmessages.model.MmsPart
+import io.openmessages.util.noteFailure
 import io.openmessages.util.tryOrNull
 import ezvcard.Ezvcard
 import io.reactivex.rxjava3.android.schedulers.AndroidSchedulers
@@ -67,6 +68,7 @@ class VCardBinder @Inject constructor(colors: Colors, private val context: Conte
                 .map { vcard -> vcard.getDisplayName() ?: "" }
                 .subscribeOn(Schedulers.computation())
                 .observeOn(AndroidSchedulers.mainThread())
+                .doOnError { e -> noteFailure(e) { "reading the contact card of part ${part.id}" } }
                 .subscribe { displayName ->
                     binding.name.text = displayName
                     binding.name.isVisible = displayName.isNotEmpty()

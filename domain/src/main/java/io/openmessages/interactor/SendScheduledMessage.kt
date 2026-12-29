@@ -24,6 +24,7 @@ import io.openmessages.compat.TelephonyCompat
 import io.openmessages.extensions.mapNotNull
 import io.openmessages.model.Attachment
 import io.openmessages.repository.ScheduledMessageRepository
+import io.openmessages.util.note
 import io.reactivex.rxjava3.core.Flowable
 import io.reactivex.rxjava3.kotlin.toFlowable
 import javax.inject.Inject
@@ -37,8 +38,16 @@ class SendScheduledMessage @Inject constructor(
 
     override fun buildObservable(params: Long): Flowable<*> {
         return Flowable.just(params)
-            .mapNotNull(scheduledMessageRepo::getScheduledMessage)
+            .mapNotNull { id ->
+                scheduledMessageRepo.getScheduledMessage(id).also { message ->
+                    if (message == null) note { "scheduled message $id not sent: it is not in the database" }
+                }
+            }
             .flatMap { message ->
+                note {
+                    "scheduled message $params: ${message.recipients.size} recipient(s), " +
+                            "${message.attachments.size} attachment(s), group ${message.sendAsGroup}"
+                }
                 if (message.sendAsGroup) {
                     listOf(message)
                 } else {

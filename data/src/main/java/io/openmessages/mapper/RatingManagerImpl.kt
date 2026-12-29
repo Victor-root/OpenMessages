@@ -20,6 +20,7 @@ package io.openmessages.mapper
 
 import io.openmessages.manager.RatingManager
 import io.openmessages.util.RxSharedPreferences
+import io.openmessages.util.note
 import io.reactivex.rxjava3.core.Observable
 import javax.inject.Inject
 
@@ -48,10 +49,12 @@ class RatingManagerImpl @Inject constructor(
     }
 
     override fun rate() {
+        note { "rating prompt: rate chosen" }
         rated.set(true)
     }
 
     override fun dismiss() {
+        note { "rating prompt dismissed" }
         dismissed.set(true)
     }
 

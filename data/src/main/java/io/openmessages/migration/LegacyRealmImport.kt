@@ -19,9 +19,11 @@
 package io.openmessages.migration
 
 import android.content.Context
+import android.os.SystemClock
 import androidx.room.RoomDatabase
 import androidx.sqlite.db.SupportSQLiteDatabase
 import io.openmessages.database.Converters
+import io.openmessages.util.note
 import io.realm.DynamicRealm
 import io.realm.DynamicRealmObject
 import io.realm.Realm
@@ -54,7 +56,12 @@ class LegacyRealmImport @Inject constructor(
     private var imported = false
 
     override fun onCreate(db: SupportSQLiteDatabase) {
-        if (!File(context.filesDir, Realm.DEFAULT_REALM_NAME).exists()) return
+        if (!File(context.filesDir, Realm.DEFAULT_REALM_NAME).exists()) {
+            note { "new database, no old Realm one to copy" }
+            return
+        }
+        note { "copying the old Realm database" }
+        val startedAt = SystemClock.elapsedRealtime()
 
         try {
             Realm.init(context)
@@ -68,11 +75,13 @@ class LegacyRealmImport @Inject constructor(
                 }
             }
             imported = true
+            note { "Realm database copied in ${SystemClock.elapsedRealtime() - startedAt} ms" }
         } catch (e: Throwable) {
             // Errors too, such as Realm's native library failing to load or the copy running out of
             // memory: whatever goes wrong here, Room must still end up with a database it can open,
             // or the app could never start again
             Timber.e(e, "Could not copy the Realm database into Room")
+            note { "new database emptied again, the old file is kept" }
             TABLES.forEach { table -> db.execSQL("DELETE FROM $table") }
         }
     }
@@ -83,6 +92,7 @@ class LegacyRealmImport @Inject constructor(
         imported = false
         try {
             Realm.deleteRealm(configuration())
+            note { "old Realm database deleted" }
         } catch (e: Exception) {
             Timber.e(e, "Could not delete the Realm database after copying it into Room")
         }
@@ -94,6 +104,7 @@ class LegacyRealmImport @Inject constructor(
 
     private fun migrate(realm: DynamicRealm) {
         val version = realm.version
+        note { "Realm database schema $version" }
         if (version < LegacyRealmMigration.SCHEMA_VERSION) {
             realmMigration.migrate(realm, version, LegacyRealmMigration.SCHEMA_VERSION)
         }
@@ -333,6 +344,7 @@ class LegacyRealmImport @Inject constructor(
         compileStatement(
             "INSERT OR REPLACE INTO $table (${columns.joinToString()}) VALUES (${columns.joinToString { "?" }})"
         ).use { statement ->
+            var copied = 0
             rows.forEach { values ->
                 statement.clearBindings()
                 values.forEachIndexed { index, value ->
@@ -346,7 +358,9 @@ class LegacyRealmImport @Inject constructor(
                     }
                 }
                 statement.executeInsert()
+                copied++
             }
+            note { "copied into $table: $copied rows" }
         }
     }
 

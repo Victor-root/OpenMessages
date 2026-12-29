@@ -33,7 +33,8 @@ import java.util.Locale
 
 // Android's codes in words, so that a journal reads by itself. One unknown here keeps its number.
 
-internal fun moment(at: Long): String = SimpleDateFormat("yyyy-MM-dd HH:mm:ss", Locale.ROOT).format(at)
+// The month in letters, or the whole would look like a phone number and be masked
+internal fun moment(at: Long): String = SimpleDateFormat("d MMMM yyyy, HH:mm:ss", Locale.ENGLISH).format(at)
 
 internal fun yes(yes: Boolean) = if (yes) "yes" else "NO"
 
@@ -119,6 +120,9 @@ internal fun exitReason(reason: Int) = when (reason) {
     ApplicationExitInfo.REASON_USER_STOPPED -> "the user's session stopped"
     ApplicationExitInfo.REASON_DEPENDENCY_DIED -> "something it depends on died"
     ApplicationExitInfo.REASON_OTHER -> "the phone ended it"
+    ApplicationExitInfo.REASON_FREEZER -> "it was frozen in the background"
+    ApplicationExitInfo.REASON_PACKAGE_STATE_CHANGE -> "it was turned off or on"
+    ApplicationExitInfo.REASON_PACKAGE_UPDATED -> "it was updated"
     else -> "reason $reason"
 }
 

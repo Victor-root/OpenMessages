@@ -64,6 +64,7 @@ import io.openmessages.util.DisplayNames
 import io.openmessages.util.OtpCodeExtractor
 import io.openmessages.util.PhoneNumberUtils
 import io.openmessages.util.Preferences
+import io.openmessages.util.note
 import io.openmessages.util.tryOrNull
 import timber.log.Timber
 import javax.inject.Inject
@@ -143,6 +144,10 @@ class NotificationManagerImpl @Inject constructor(
         // whether the conversation still notifies or not: it may have when this one was shown, and
         // a failed message is notified either way
         if (messages.isEmpty()) {
+            note {
+                "thread $threadId: no notification, nothing unread or unseen (conversation on screen: " +
+                        "${activeConversationManager.getActiveConversation() == threadId}), any shown one cleared"
+            }
             notificationManager.cancel(threadId.toInt())
             cancelFailed(threadId)
             return
@@ -150,6 +155,7 @@ class NotificationManagerImpl @Inject constructor(
 
         // If notifications are disabled, don't show any
         if (!prefs.notifications(threadId).get()) {
+            note { "thread $threadId: no notification, turned off in the settings" }
             return
         }
 
@@ -158,9 +164,12 @@ class NotificationManagerImpl @Inject constructor(
             return
         }
 
-        val conversation = conversationRepo.getConversation(threadId) ?: return
+        val conversation = conversationRepo.getConversation(threadId) ?: run {
+            note { "thread $threadId: no notification, no such conversation in the database" }
+            return
+        }
         if (conversation.hidden) {
-            notifyHidden(R.drawable.ic_notification, newMessagesText(messages.size))
+            notifyHidden(threadId, R.drawable.ic_notification, newMessagesText(messages.size))
             return
         }
 
@@ -217,9 +226,10 @@ class NotificationManagerImpl @Inject constructor(
                 .any { contactNumber ->
                     msgRecipientNumbers.any { phoneNumberUtils.compare(contactNumber, it) }
                 }
-        })
+        }) {
+            note { "thread $threadId: silent notification, nobody in it is in the contacts (setting on)" }
             notification.setSilent(true)
-        else
+        } else
             notification.setSound(ringtone)
 
     // Tell the notification if it's a group message
@@ -326,6 +336,7 @@ class NotificationManagerImpl @Inject constructor(
                 .distinct()
                 // A code comes from a sender nobody answers, and Reply would only crowd its buttons
                 .filterNot { action -> code != null && action == Preferences.NOTIFICATION_ACTION_REPLY }
+                .also { actions -> note { "thread $threadId: notification buttons ${actions.map(::actionName)}" } }
                 .mapNotNull { action ->
                     when (action) {
                         Preferences.NOTIFICATION_ACTION_ARCHIVE -> {
@@ -422,10 +433,17 @@ class NotificationManagerImpl @Inject constructor(
                     .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
 
             context.startActivity(intent)
+            note { "thread $threadId: quick reply window opened" }
         }
         val sc = shortcutManager.getOrCreateShortcut(threadId)
         notification.setShortcutInfo(sc)
         notificationManager.notify(threadId.toInt(), notification.build())
+        note {
+            "thread $threadId: notification posted, unread=${messages.size}, people=${conversation.recipients.size}, " +
+                    "previews=${previewName(prefs.notificationPreviews(threadId).get())}, sound picked=${ringtone != null}, " +
+                    "picture=${avatar != null}, copy code button=${code != null}, " +
+                    notificationState(getChannelIdForNotification(threadId))
+        }
 
         // Wake screen
         if (prefs.wakeScreen(threadId).get()) {
@@ -436,6 +454,7 @@ class NotificationManagerImpl @Inject constructor(
                     val flags = PowerManager.SCREEN_DIM_WAKE_LOCK or PowerManager.ACQUIRE_CAUSES_WAKEUP
                     val wakeLock = powerManager.newWakeLock(flags, context.packageName)
                     wakeLock.acquire(5000)
+                    note { "screen woken for the notification of thread $threadId" }
                 }
             }
         }
@@ -444,13 +463,34 @@ class NotificationManagerImpl @Inject constructor(
     private fun newMessagesText(count: Int): String =
         context.resources.getQuantityString(R.plurals.notification_new_messages, count, count)
 
+    private fun previewName(preview: Int) = listOf("all", "name", "none").getOrElse(preview) { "unknown" }
+
+    private fun actionName(action: Int) =
+        listOf("none", "archive", "delete", "block", "call", "read", "reply", "speak").getOrElse(action) { "unknown" }
+
+    /** What of the phone's own settings decides over the app's: a channel of importance 0 is blocked */
+    private fun notificationState(channelId: String): String {
+        val app = NotificationManagerCompat.from(context)
+        val allowed = "app allowed=${app.areNotificationsEnabled()}"
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.O) return allowed
+        val channel = notificationManager.getNotificationChannel(channelId)
+            ?: return "$allowed, channel $channelId missing"
+        return "$allowed, channel $channelId importance=${channel.importance}, sound=${channel.sound != null}, " +
+                "vibrate=${channel.shouldVibrate()}, do not disturb filter=" +
+                "${notificationManager.currentInterruptionFilter}"
+    }
+
     /**
      * Says something happened in a hidden conversation, if the user wants to be told at all, without
      * anything that gives away which. It is no messaging notification either, or a car or a watch
-     * would offer to read it out and answer it.
+     * would offer to read it out and answer it. The journal tells it as for any other conversation,
+     * with notifications off or without previews.
      */
-    private fun notifyHidden(@DrawableRes icon: Int, text: String) {
-        if (!prefs.hiddenNotifications.get() || !permissions.hasNotifications()) return
+    private fun notifyHidden(threadId: Long, @DrawableRes icon: Int, text: String) {
+        if (!prefs.hiddenNotifications.get() || !permissions.hasNotifications()) {
+            note { "thread $threadId: no notification, turned off in the settings" }
+            return
+        }
 
         val contentIntent = Intent(context, MainActivity::class.java)
             .putExtra("screen", "hidden")
@@ -471,23 +511,30 @@ class NotificationManagerImpl @Inject constructor(
             .setLights(Color.WHITE, 500, 2000)
             .setVibrate(if (prefs.vibration(0).get()) VIBRATE_PATTERN else longArrayOf(0))
             .build())
+        note { "thread $threadId: notification posted, previews=none, " + notificationState(DEFAULT_CHANNEL_ID) }
     }
 
     override fun notifyFailed(messageId: Long) {
         val message = messageRepo.getMessage(messageId)
 
         if (message == null || !message.isFailedMessage()) {
+            note { "failed message $messageId: no notification, gone or no longer failed" }
             return
         }
 
         // The conversation on screen already shows it failed, next to its button to send it again
         if (activeConversationManager.getActiveConversation() == message.threadId) {
+            note { "failed message $messageId: no notification, its conversation is on screen" }
             return
         }
 
-        val conversation = conversationRepo.getConversation(message.threadId) ?: return
+        val conversation = conversationRepo.getConversation(message.threadId) ?: run {
+            note { "failed message $messageId: no notification, no such conversation in the database" }
+            return
+        }
         if (conversation.hidden) {
-            notifyHidden(R.drawable.ic_notification_failed, context.getString(R.string.notification_message_failed_title))
+            notifyHidden(message.threadId, R.drawable.ic_notification_failed,
+                context.getString(R.string.notification_message_failed_title))
             return
         }
 
@@ -540,6 +587,10 @@ class NotificationManagerImpl @Inject constructor(
                 .setVibrate(if (prefs.vibration(threadId).get()) VIBRATE_PATTERN else longArrayOf(0))
 
         notificationManager.notify(failedNotificationId(threadId), notification.build())
+        note {
+            "thread $threadId: failed message $messageId notified, " +
+                    notificationState(getChannelIdForNotification(threadId))
+        }
     }
 
     /** A conversation's sound, or none if "None" was picked: as no preference can be null, it is stored empty */
@@ -621,6 +672,7 @@ class NotificationManagerImpl @Inject constructor(
 
         for (channel in channels)
             notificationManager.createNotificationChannel(channel)
+        if (threadId != 0L) note { "thread $threadId: own notification channel created" }
     }
 
     /**
@@ -718,10 +770,12 @@ class NotificationManagerImpl @Inject constructor(
                     .setTimeoutAfter(DIRECT_REPLY_DISMISS_DELAY_MS)
                     .build()
                 notificationManager.notify(id, expiring)
+                note { "thread $threadId: replied from the notification, posted again to expire" }
                 return
             }
         }
         notificationManager.cancel(id)
+        note { "thread $threadId: replied from the notification, cleared" }
     }
 
 }

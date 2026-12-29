@@ -27,6 +27,7 @@ import io.openmessages.blocking.BlockingClient
 import io.openmessages.interactor.MarkBlocked
 import io.openmessages.repository.ConversationRepository
 import io.openmessages.util.Preferences
+import io.openmessages.util.note
 import io.reactivex.rxjava3.core.Completable
 import io.reactivex.rxjava3.schedulers.Schedulers
 import timber.log.Timber
@@ -43,10 +44,9 @@ class BlockThreadReceiver : BroadcastReceiver() {
     override fun onReceive(context: Context, intent: Intent) {
         AndroidInjection.inject(this, context)
 
-        Timber.v("received")
-
         val pendingResult = goAsync()
         val threadId = intent.getLongExtra("threadId", 0)
+        note { "block asked from a notification, thread $threadId" }
 
         // Deferred, so that the conversation is read off the main thread, which the database does
         // not allow
@@ -56,7 +56,10 @@ class BlockThreadReceiver : BroadcastReceiver() {
                     conversationRepo.getConversation(threadId)
                         ?.recipients
                         ?.map { it.address }
-                        ?: listOf()
+                        ?: run {
+                            note { "thread $threadId not found, no number to add to the blocklist" }
+                            listOf()
+                        }
                 )
             }
             .andThen(

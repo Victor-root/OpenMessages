@@ -22,6 +22,7 @@ import io.openmessages.manager.SpeakManager
 import io.openmessages.extensions.mapNotNull
 import io.openmessages.repository.ConversationRepository
 import io.openmessages.repository.MessageRepository
+import io.openmessages.util.note
 import io.reactivex.rxjava3.core.Flowable
 import io.reactivex.rxjava3.core.Single
 import javax.inject.Inject
@@ -43,11 +44,13 @@ class SpeakThreads @Inject constructor(
     override fun buildObservable(params: List<Long>): Flowable<*> {
         if (params.isEmpty())
               return Single.just(0)
+                  .doOnSubscribe { note { "no conversation to read, saying so" } }
                   .doOnSubscribe { speakManager.startSpeakSession(noMessagesStr) }
                   .map { speakManager.speak(noMessagesStr) }
                   .doOnTerminate { speakManager.endSpeakSession() }
                   .toFlowable()
 
+        note { "reading ${params.size} conversations aloud" }
         return Flowable.fromIterable(params)
             .doOnSubscribe { speakManager.startSpeakSession("threads:" + params.sorted().joinToString()) }
             .mapNotNull { threadId -> conversationRepo.getConversationAndLastSenderContactName(threadId) }

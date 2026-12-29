@@ -109,6 +109,7 @@ object FileUtils {
 
             Pair(uri, null)
         } catch (e: Exception) {
+            noteFailure(e) { "creating a file of the app in $location" }
             Pair(Uri.EMPTY, e)
         }
 
@@ -146,6 +147,7 @@ object FileUtils {
             else {
                 val we = writeBytes(context, uri, bytes, "w")
                 if (we is Exception) {
+                    noteFailure(we) { "writing a new file of the app, deleted again" }
                     deleteFile(uri)
                     Pair(Uri.EMPTY, we)
                 }
@@ -159,10 +161,14 @@ object FileUtils {
             if (uri == Uri.EMPTY) false
             else uri.toFile().delete()
         }
-        catch (e: Exception) { false }
+        catch (e: Exception) {
+            noteFailure(e) { "deleting a file of the app" }
+            false
+        }
     }
 
     fun renameTo(fromUri: Uri, toUri: Uri) {
-        fromUri.toFile().renameTo(toUri.toFile())
+        val renamed = fromUri.toFile().renameTo(toUri.toFile())
+        if (!renamed) note { "a file of the app could not be renamed" }
     }
 }

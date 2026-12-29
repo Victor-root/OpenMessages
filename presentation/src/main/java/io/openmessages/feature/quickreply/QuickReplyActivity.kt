@@ -48,6 +48,7 @@ import io.openmessages.common.util.extensions.showKeyboard
 import io.openmessages.common.widget.AppEditText
 import io.openmessages.databinding.QuickReplyActivityBinding
 import io.openmessages.feature.compose.MessagesAdapter
+import io.openmessages.util.note
 import io.reactivex.rxjava3.subjects.PublishSubject
 import io.reactivex.rxjava3.subjects.Subject
 import javax.inject.Inject
@@ -73,18 +74,24 @@ class QuickReplyActivity : ThemedActivity(), QuickReplyView {
     private val viewModel by lazy { ViewModelProvider(this, viewModelFactory)[QuickReplyViewModel::class.java] }
 
     private val speechResultLauncher = registerForActivityResult(ActivityResultContracts.StartActivityForResult()) { result ->
-        if (result.resultCode != Activity.RESULT_OK)
+        if (result.resultCode != Activity.RESULT_OK) {
+            note { "speech recognition closed with result ${result.resultCode}, nothing taken" }
             return@registerForActivityResult
+        }
 
         // check returned results are good
         val match = result.data?.getStringArrayListExtra(RecognizerIntent.EXTRA_RESULTS)
-        if ((match === null) || (match.size < 1) || (match[0].isNullOrEmpty()))
+        if ((match === null) || (match.size < 1) || (match[0].isNullOrEmpty())) {
+            note { "speech recognition gave no text" }
             return@registerForActivityResult
+        }
 
         // get the edit text view
         val message = findViewById<AppEditText>(R.id.message)
-        if (message === null)
+        if (message === null) {
+            note { "speech recognition: no message box to fill" }
             return@registerForActivityResult
+        }
 
         // populate message box with data returned by STT, set cursor to end, and focus
         message.setText(match[0])

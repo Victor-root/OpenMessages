@@ -21,6 +21,8 @@ package io.openmessages.repository
 import io.openmessages.database.AppDatabase
 import io.openmessages.model.MessageContentFilter
 import io.openmessages.model.MessageContentFilterData
+import io.openmessages.util.note
+import io.openmessages.util.noted
 import io.reactivex.rxjava3.core.Observable
 import javax.inject.Inject
 
@@ -37,7 +39,14 @@ class MessageContentFilterRepositoryImpl @Inject constructor(
                 filter.value == data.value && filter.caseSensitive == data.caseSensitive &&
                         filter.isRegex == data.isRegex && filter.includeContacts == data.includeContacts
             }
-            if (alreadyThere) return@runInTransaction
+            if (alreadyThere) {
+                note { "content filter not added: the same one is already there" }
+                return@runInTransaction
+            }
+            note {
+                "content filter added: regex=${data.isRegex}, case sensitive=${data.caseSensitive}, " +
+                        "contacts too=${data.includeContacts}"
+            }
             val maxId = dao.getMaxId() ?: -1
             dao.insert(MessageContentFilter(maxId + 1, data.value, data.caseSensitive, data.isRegex, data.includeContacts))
         }
@@ -60,11 +69,13 @@ class MessageContentFilterRepositoryImpl @Inject constructor(
                 false
             } else if (filter.isRegex) {
                 // A pattern that does not compile can never match, and must not stop a message from arriving
-                runCatching { Regex(filter.value, options).containsMatchIn(messageBody) }.getOrDefault(false)
+                runCatching { Regex(filter.value, options).containsMatchIn(messageBody) }
+                        .noted { "content filter ${filter.id}: its pattern does not compile" }
+                        .getOrDefault(false)
             } else {
                 wholeWords(filter.value, options).containsMatchIn(messageBody)
             }
-        }
+        }.also { matched -> if (matched) note { "a content filter matched, sender in contacts=$isContact" } }
     }
 
     /**
@@ -79,6 +90,7 @@ class MessageContentFilterRepositoryImpl @Inject constructor(
     }
 
     override fun removeFilter(id: Long) {
+        note { "content filter $id removed" }
         dao.delete(id)
     }
 

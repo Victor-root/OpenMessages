@@ -1,6 +1,7 @@
 package io.openmessages.blocking
 
 import io.openmessages.util.Preferences
+import io.openmessages.util.note
 import io.reactivex.rxjava3.core.Completable
 import io.reactivex.rxjava3.core.Single
 import javax.inject.Inject
@@ -54,15 +55,20 @@ class BlockingManager @Inject constructor(
     ): Single<BlockingClient.Action> = Single.fromCallable {
         // The manual blocklist wins over everything.
         val manual = query(builtInBlockingClient).blockingGet()
-        if (manual is BlockingClient.Action.Block) return@fromCallable manual
+        if (manual is BlockingClient.Action.Block) {
+            note { "sender on the manual blocklist" }
+            return@fromCallable manual
+        }
 
         autoSources()
             .map { client -> query(client).blockingGet() }
             .firstOrNull { it is BlockingClient.Action.Block }
+            ?.also { note { "sender blocked by the other blocking app, kind ${prefs.blockingManager.get()}" } }
             ?: BlockingClient.Action.Unblock
     }
 
     override fun block(addresses: List<String>): Completable {
+        note { "blocking ${addresses.size} numbers, blocking app setting ${prefs.blockingManager.get()}" }
         // Blocking always lands in the manual blocklist.
         val operations = mutableListOf(builtInBlockingClient.block(addresses))
         // Best-effort sync to an external app that supports pushing numbers (not Should I Answer?).
@@ -73,6 +79,7 @@ class BlockingManager @Inject constructor(
     }
 
     override fun unblock(addresses: List<String>): Completable {
+        note { "unblocking ${addresses.size} numbers, blocking app setting ${prefs.blockingManager.get()}" }
         val operations = mutableListOf(builtInBlockingClient.unblock(addresses))
         externalApp()
             ?.takeIf { it.getClientCapability() != BlockingClient.Capability.CANT_BLOCK }

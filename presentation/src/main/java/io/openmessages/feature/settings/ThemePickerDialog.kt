@@ -52,6 +52,8 @@ import io.openmessages.common.util.LauncherIconManager
 import io.openmessages.injection.appComponent
 import io.openmessages.manager.WidgetManager
 import io.openmessages.util.Preferences
+import io.openmessages.util.note
+import io.openmessages.util.noteFailure
 import io.reactivex.rxjava3.disposables.Disposable
 import javax.inject.Inject
 
@@ -205,6 +207,7 @@ class ThemePickerDialog : DialogFragment() {
                     ) { selectColor(primary) }
                 }
             } catch (ignored: Exception) {
+                noteFailure(ignored) { "reading the wallpaper colours" }
                 binding.wallpaperSection.isVisible = false
             }
         }
@@ -316,7 +319,10 @@ class ThemePickerDialog : DialogFragment() {
         val color = launcherIconManager.desiredColor()
         // Nothing to do if the chosen icon colour already maps to the active alias — this is also what
         // keeps a plain theme tweak (icon left on a custom colour that didn't change) from closing the app.
-        if (!launcherIconManager.isIconChangeNeeded(color)) return
+        if (!launcherIconManager.isIconChangeNeeded(color)) {
+            note { "launcher icon unchanged, already the closest one" }
+            return
+        }
         // Capture the activity now: this dialog detaches as it dismisses, so getActivity() would be
         // null by the time anything below runs. The host outlives it.
         val host = activity ?: return
@@ -337,7 +343,7 @@ class ThemePickerDialog : DialogFragment() {
                     host.finishAffinity()
                 }
             }
-            .setNegativeButton(R.string.icon_change_later, null)
+            .setNegativeButton(R.string.icon_change_later) { _, _ -> note { "launcher icon change put off" } }
             .setCancelable(false)
             .create()
             .themeButtons(selectedColor)

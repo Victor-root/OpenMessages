@@ -34,14 +34,17 @@ abstract class Interactor<in Params> : Disposable {
 
     abstract fun buildObservable(params: Params): Flowable<*>
 
+    /** Whether the journal says when this runs */
+    protected open val isTold: Boolean get() = true
+
     fun execute(params: Params, onComplete: () -> Unit = {}) {
         val action = javaClass.simpleName
         val askedAt = SystemClock.elapsedRealtime()
-        note { "$action asked for" }
+        if (isTold) note { "$action asked for" }
         disposables += buildObservable(params)
                 .subscribeOn(Schedulers.io())
                 .observeOn(AndroidSchedulers.mainThread())
-                .doOnComplete { note { "$action done in ${SystemClock.elapsedRealtime() - askedAt} ms" } }
+                .doOnComplete { if (isTold) note { "$action done in ${SystemClock.elapsedRealtime() - askedAt} ms" } }
                 .doOnComplete(onComplete)
                 .subscribe({}, Timber::w)
     }

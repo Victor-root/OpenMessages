@@ -28,6 +28,7 @@ import androidx.work.WorkerParameters
 import io.openmessages.manager.MediaRecorderManager
 import io.openmessages.repository.ScheduledMessageRepository
 import io.openmessages.util.Constants
+import io.openmessages.util.note
 import java.io.File
 import java.util.concurrent.TimeUnit
 import javax.inject.Inject
@@ -95,6 +96,7 @@ class HousekeepingWorker(appContext: Context, workerParams: WorkerParameters)
             ?.filterNot {
                 it.name.substringAfterLast('-').toLongOrNull()?.let(scheduledMessageIds::contains) ?: true
             }
+            ?.also { orphans -> note { "housekeeping: ${orphans.size} orphaned scheduled message folders" } }
             // recursively delete orphan dir
             ?.forEach { it.deleteRecursively() }
     }
@@ -106,7 +108,8 @@ class HousekeepingWorker(appContext: Context, workerParams: WorkerParameters)
                     entry.name.startsWith(MediaRecorderManager.AUDIO_FILE_PREFIX) &&
                     entry.name.endsWith(MediaRecorderManager.AUDIO_FILE_SUFFIX) &&
                     (entry.lastModified() < removeOlderThan)
-        }?.forEach { it.delete() }  // delete recording file
+        }?.also { old -> note { "housekeeping: ${old.size} old recordings" } }
+            ?.forEach { it.delete() }  // delete recording file
 
     private fun removeSavedMessagesTexts(removeOlderThan: Long) =
         // find saved message text files in cache dir
@@ -114,7 +117,8 @@ class HousekeepingWorker(appContext: Context, workerParams: WorkerParameters)
             entry.isFile &&
                     entry.name.startsWith(Constants.SAVED_MESSAGE_TEXT_FILE_PREFIX) &&
                     (entry.lastModified() < removeOlderThan)
-        }?.forEach { it.delete() }  // delete message text file
+        }?.also { old -> note { "housekeeping: ${old.size} old saved message texts" } }
+            ?.forEach { it.delete() }  // delete message text file
 
     private fun removeOrphanedComposeDelayCancelledAttachments(removeOlderThan: Long) =
         // find dirs in cache dir
@@ -122,6 +126,7 @@ class HousekeepingWorker(appContext: Context, workerParams: WorkerParameters)
             entry.isDirectory &&
                     entry.name.startsWith(Constants.DELAY_CANCELLED_CACHED_ATTACHMENTS_FILE_PREFIX) &&
                     (entry.lastModified() < removeOlderThan)
-        }?.forEach { it.deleteRecursively() }  // recursively delete dir
+        }?.also { old -> note { "housekeeping: ${old.size} old cancelled send folders" } }
+            ?.forEach { it.deleteRecursively() }  // recursively delete dir
 
 }

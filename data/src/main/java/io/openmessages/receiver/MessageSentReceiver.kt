@@ -28,6 +28,7 @@ import dagger.android.AndroidInjection
 import io.openmessages.interactor.MarkFailed
 import io.openmessages.interactor.MarkSent
 import io.openmessages.repository.MessageRepository
+import io.openmessages.util.note
 import timber.log.Timber
 import java.io.File
 import javax.inject.Inject
@@ -45,17 +46,15 @@ class MessageSentReceiver : BroadcastReceiver() {
     override fun onReceive(context: Context?, intent: Intent) {
         AndroidInjection.inject(this, context)
 
-        Timber.v("received")
-
         // if have EXTRA_FILE_PATH then need to delete mms cache file
         val mmsFilePath = intent.extras?.getString(EXTRA_FILE_PATH)
         mmsFilePath?.let { filePath ->
-            Timber.v("delete mms temp file $filePath")
+            note { "delete mms temp file" }
             File(filePath).delete()
         }
 
         if (intent.extras?.getInt(EXTRA_IS_NOTIFY, -1) != -1) {
-            Timber.v("notify message sent resultcode $resultCode")
+            note { "answer to the carrier about a received mms sent, result code $resultCode" }
             return
         }
 
@@ -66,7 +65,10 @@ class MessageSentReceiver : BroadcastReceiver() {
                 // for.
                 val httpStatus = intent.getIntExtra(SmsManager.EXTRA_MMS_HTTP_STATUS, 0)
                 val httpStatusText = if (httpStatus != 0) ", http status $httpStatus" else ""
-                Timber.v("resultcode: ${describeSmsResult(resultCode, mmsFilePath != null)}$httpStatusText")
+                note {
+                    "send report of message $messageId: " +
+                            "${describeSmsResult(resultCode, mmsFilePath != null)}$httpStatusText"
+                }
 
                 val pendingResult = goAsync()
 

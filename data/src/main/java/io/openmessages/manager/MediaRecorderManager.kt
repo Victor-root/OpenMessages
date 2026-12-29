@@ -26,6 +26,8 @@ import android.os.Build
 import android.os.SystemClock
 import androidx.core.net.toFile
 import io.openmessages.util.FileUtils
+import io.openmessages.util.note
+import io.openmessages.util.noteFailure
 import java.util.UUID
 
 object MediaRecorderManager {
@@ -61,6 +63,7 @@ object MediaRecorderManager {
             if (isRecording) {
                 lastDuration = duration
                 recorder?.stop()
+                note { "recording stopped after $lastDuration ms" }
             }
 
             recorder?.reset()
@@ -69,6 +72,7 @@ object MediaRecorderManager {
             uri
         }
         catch (e: Exception) {
+            noteFailure(e) { "stopping the recording" }
             Uri.EMPTY
         }
     }
@@ -109,10 +113,12 @@ object MediaRecorderManager {
             recorder.start()
             startedAt = SystemClock.elapsedRealtime()
             recordingState = RecordingState.Recording
+            note { "recording started, a microphone asked for=${preferredAudioDevice != null}" }
 
             uri
         }
         catch (e: Exception) {
+            noteFailure(e) { "starting the recording, reached state $recordingState" }
             Uri.EMPTY
         }
     }

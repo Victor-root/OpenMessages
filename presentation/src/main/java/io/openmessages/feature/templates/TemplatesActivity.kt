@@ -46,6 +46,7 @@ import io.openmessages.common.util.extensions.styleDialogActions
 import io.openmessages.databinding.TemplateEditorDialogBinding
 import io.openmessages.feature.contacts.ContactsActivity
 import io.openmessages.databinding.TemplatesActivityBinding
+import io.openmessages.util.note
 import io.reactivex.rxjava3.subjects.PublishSubject
 import io.reactivex.rxjava3.subjects.Subject
 import javax.inject.Inject
@@ -74,7 +75,10 @@ class TemplatesActivity : ThemedActivity(), TemplatesView {
         // case we stay on Templates. A real pick hands off to the composer with the recipient(s).
         val addresses = ContactsActivity.getChips(result.data).keys.toList()
         if (result.resultCode == Activity.RESULT_OK && addresses.isNotEmpty()) {
+            note { "writing to ${addresses.size} recipients with the template" }
             navigator.showCompose(body = body, addresses = addresses)
+        } else {
+            note { "no recipient picked for the template, result ${result.resultCode}" }
         }
     }
 

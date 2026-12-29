@@ -20,6 +20,7 @@ package io.openmessages.interactor
 
 import io.openmessages.manager.ShortcutManager
 import io.openmessages.repository.ConversationRepository
+import io.openmessages.util.note
 import io.reactivex.rxjava3.core.Flowable
 import javax.inject.Inject
 
@@ -31,6 +32,7 @@ class MarkUnpinned @Inject constructor(
 
     override fun buildObservable(params: List<Long>): Flowable<*> {
         return Flowable.just(params.toLongArray())
+                .doOnNext { threadIds -> note { "unpinning ${threadIds.size} conversations" } }
                 .doOnNext { threadIds -> conversationRepo.markUnpinned(*threadIds) }
                 .doOnNext { shortcutManager.updateShortcuts() } // Update shortcuts
                 .flatMap { updateBadge.buildObservable(Unit) } // Update the badge and widget

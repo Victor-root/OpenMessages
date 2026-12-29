@@ -19,6 +19,7 @@
 package io.openmessages.interactor
 
 import io.openmessages.repository.ConversationRepository
+import io.openmessages.util.note
 import io.reactivex.rxjava3.core.Flowable
 import javax.inject.Inject
 
@@ -26,6 +27,7 @@ class MarkUnarchived @Inject constructor(private val conversationRepo: Conversat
     : Interactor<List<Long>>() {
     override fun buildObservable(params: List<Long>): Flowable<*> {
         return Flowable.just(params)
+            .doOnNext { threadIds -> note { "unarchiving ${threadIds.size} conversations" } }
             .doOnNext { threadIds -> conversationRepo.markUnarchived(threadIds) }
     }
 

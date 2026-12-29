@@ -27,6 +27,7 @@ import android.content.Intent
 import android.widget.RemoteViews
 import io.openmessages.R
 import io.openmessages.receiver.SpeakThreadsReceiver
+import io.openmessages.util.note
 
 class WidgetSpeakUnseenProvider : AppWidgetProvider() {
 
@@ -36,6 +37,7 @@ class WidgetSpeakUnseenProvider : AppWidgetProvider() {
 
     override fun onUpdate(context: Context, appWidgetManager: AppWidgetManager, appWidgetIds: IntArray) {
         super.onUpdate(context, appWidgetManager, appWidgetIds)
+        note { "read aloud widget update asked for ${appWidgetIds.size} widgets" }
 
         for (appWidgetId in appWidgetIds)
             updateWidget(context, appWidgetId)

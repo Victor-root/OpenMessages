@@ -25,6 +25,7 @@ import android.net.Uri
 import androidx.core.database.getStringOrNull
 import io.openmessages.common.util.extensions.isInstalled
 import io.openmessages.extensions.map
+import io.openmessages.util.note
 import io.reactivex.rxjava3.core.Completable
 import io.reactivex.rxjava3.core.Single
 import timber.log.Timber
@@ -70,12 +71,14 @@ class CallBlockerBlockingClient @Inject constructor(
         val intent = Intent("com.cuiet.blockCalls.ADD_NUMBERS")
         intent.putStringArrayListExtra("addresses", arrayList)
         intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+        note { "asking Call Blocker to add ${addresses.size} numbers" }
         context.startActivity(intent)
     }
 
     override fun unblock(addresses: List<String>): Completable = Completable.fromCallable {
         val arrayList = ArrayList<String>()
         arrayList.addAll(addresses)
+        note { "asking Call Blocker to remove ${addresses.size} numbers" }
         val intent = Intent("com.cuiet.blockCalls.REMOVE_NUMBERS")
         intent.putStringArrayListExtra("addresses", arrayList)
         intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)

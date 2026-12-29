@@ -18,10 +18,11 @@
  */
 package io.openmessages.blocking
 
+import io.openmessages.util.kb
+import io.openmessages.util.note
 import io.reactivex.rxjava3.core.Single
 import okhttp3.OkHttpClient
 import okhttp3.Request
-import timber.log.Timber
 import java.io.IOException
 import java.util.concurrent.TimeUnit
 import javax.inject.Inject
@@ -48,25 +49,32 @@ class BlockingListDownloader @Inject constructor(
     fun phishingDownloaded(): Boolean = phishingStore.hasDomains()
 
     /** Drops the stored phishing list, for when the user turns the source off. */
-    fun clearPhishing() = phishingStore.clear()
+    fun clearPhishing() {
+        note { "phishing list dropped" }
+        phishingStore.clear()
+    }
 
     /** Fetches the phishing domain list, stores it, and returns the number of domains. */
     fun updatePhishing(): Single<Int> = Single.fromCallable {
         val body = fetch(PHISHING_URL)
         val count = body.lineSequence().count { line -> line.isNotBlank() && !line.trimStart().startsWith("#") }
         // An empty answer must not take the place of a list that still works
-        if (count == 0) throw IOException("Empty list")
+        if (count == 0) {
+            note { "phishing list not replaced: the new one is empty" }
+            throw IOException("Empty list")
+        }
         phishingStore.save(body)
+        note { "phishing list saved: $count domains" }
         count
     }
 
     private fun fetch(url: String): String {
-        Timber.i("Fetching blocking list: %s", url)
+        note { "fetching the phishing list" }
         val request = Request.Builder().url(url).build()
         return client.newCall(request).execute().use { response ->
             if (!response.isSuccessful) throw IOException("HTTP ${response.code}")
             val body = response.body.string()
-            Timber.i("Fetched %s — HTTP %d, %d chars", url, response.code, body.length)
+            note { "phishing list fetched: HTTP ${response.code}, ${kb(body.length)}" }
             body
         }
     }

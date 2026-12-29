@@ -24,6 +24,7 @@ import android.net.Uri
 import android.os.Handler
 import android.os.Looper
 import android.provider.ContactsContract
+import io.openmessages.util.note
 import io.reactivex.rxjava3.core.Observable
 import io.reactivex.rxjava3.subjects.BehaviorSubject
 import javax.inject.Inject
@@ -57,6 +58,7 @@ class ContactAddedListenerImpl @Inject constructor(
         }
 
         override fun onChange(selfChange: Boolean, uri: Uri?) {
+            note { "the phone's contacts changed" }
             subject.onNext(Unit)
         }
 

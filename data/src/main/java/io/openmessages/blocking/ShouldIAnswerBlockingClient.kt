@@ -29,6 +29,7 @@ import android.os.IBinder
 import android.os.Message
 import android.os.Messenger
 import io.openmessages.common.util.extensions.isInstalled
+import io.openmessages.util.note
 import io.openmessages.util.tryOrNull
 import io.reactivex.rxjava3.core.Completable
 import io.reactivex.rxjava3.core.Single
@@ -106,8 +107,11 @@ class ShouldIAnswerBlockingClient @Inject constructor(
 
             // If the intent isn't null, bind the service and wait for a result. Otherwise, don't block
             if (intent != null) {
-                context.bindService(intent, this, Context.BIND_AUTO_CREATE)
+                if (!context.bindService(intent, this, Context.BIND_AUTO_CREATE)) {
+                    note { "Should I Answer could not be reached, no answer to expect" }
+                }
             } else {
+                note { "Should I Answer not found, sender not blocked by it" }
                 subject.onSuccess(false)
             }
 
@@ -122,6 +126,7 @@ class ShouldIAnswerBlockingClient @Inject constructor(
                 what = GET_NUMBER_RATING
                 data = Bundle().apply { putString("number", address) }
                 replyTo = Messenger(IncomingHandler { response ->
+                    note { "Should I Answer replied: rating ${response.rating}, wants a block=${response.wantBlock}" }
                     subject.onSuccess(response.rating == RATING_NEGATIVE || response.wantBlock)
 
                     // We're done, so unbind the service
@@ -135,6 +140,7 @@ class ShouldIAnswerBlockingClient @Inject constructor(
         }
 
         override fun onServiceDisconnected(className: ComponentName) {
+            note { "Should I Answer disconnected" }
             serviceMessenger = null
             isBound = false
         }

@@ -28,6 +28,7 @@ import androidx.activity.addCallback
 import androidx.activity.result.ActivityResultLauncher
 import com.bluelinelabs.conductor.Router
 import io.openmessages.R
+import io.openmessages.util.noteFailure
 
 fun Activity.dismissKeyboard() {
     window.currentFocus?.let { focus ->
@@ -60,6 +61,7 @@ fun <I> ActivityResultLauncher<I>.launchOrTell(context: Context, input: I) {
     try {
         launch(input)
     } catch (e: ActivityNotFoundException) {
+        noteFailure(e) { "opening the system file picker" }
         context.makeToast(R.string.no_app_found)
     }
 }

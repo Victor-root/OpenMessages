@@ -31,6 +31,8 @@ import android.provider.ContactsContract
 import android.provider.OpenableColumns
 import android.webkit.MimeTypeMap
 import androidx.core.net.toFile
+import io.openmessages.util.note
+import io.openmessages.util.noteFailure
 
 fun Uri.isEmpty() = this == Uri.EMPTY
 
@@ -49,6 +51,7 @@ fun Uri.getDuration(context: Context): Long? {
         retriever.setDataSource(context, this)
         retriever.extractMetadata(MediaMetadataRetriever.METADATA_KEY_DURATION)?.toLongOrNull()
     } catch (e: RuntimeException) {
+        noteFailure(e) { "reading the duration of a media file" }
         null
     } finally {
         retriever.release()
@@ -64,8 +67,14 @@ fun Uri.getResourceBytes(context: Context): ByteArray =
     try {
         context.contentResolver.openInputStream(this)?.use {
             it.readBytes()
-        } ?: ByteArray(0)
-    } catch (e: Exception) { ByteArray(0) }
+        } ?: run {
+            note { "a file could not be opened, read as empty" }
+            ByteArray(0)
+        }
+    } catch (e: Exception) {
+        noteFailure(e) { "reading a file, taken as empty" }
+        ByteArray(0)
+    }
 
 fun Uri.resourceExists(context: Context): Boolean {
     var retVal: Boolean? = null
@@ -78,7 +87,8 @@ fun Uri.resourceExists(context: Context): Boolean {
             }
             ContentResolver.SCHEME_FILE -> retVal = this.toFile().exists()
         }
-    } catch (e: Exception) { /* nothing */
+    } catch (e: Exception) {
+        noteFailure(e) { "checking that a file exists" }
     }
 
     return retVal ?: false
@@ -109,7 +119,9 @@ fun Uri.getName(context: Context): String? {
             }
             ContentResolver.SCHEME_FILE -> retVal = this.toFile().name
         }
-    } catch (e: Exception) { /* nothing */ }
+    } catch (e: Exception) {
+        noteFailure(e) { "reading the name of a file" }
+    }
 
     return retVal
 }
@@ -129,7 +141,8 @@ fun Uri.getSize(context: Context): Long {
             }
             ContentResolver.SCHEME_FILE -> retVal = this.toFile().length()
         }
-    } catch (e: Exception) { /* nothing */
+    } catch (e: Exception) {
+        noteFailure(e) { "reading the size of a file" }
     }
 
     return retVal ?: -1
@@ -148,6 +161,7 @@ fun Uri.contactToVCard(context: Context): Uri =
             }
         )
     } catch (e: Exception) {
+        noteFailure(e) { "making a vCard from a contact" }
         Uri.EMPTY
     }
 

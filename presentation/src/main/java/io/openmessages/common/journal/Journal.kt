@@ -65,6 +65,9 @@ object Journal {
     private var lastAt = 0L
     private var repeats = 0
 
+    /** While the hidden conversations are open, nothing is told of what is done there but what fails */
+    @Volatile var isHushed = false
+
     private lateinit var application: Application
 
     fun start(app: Application) {
@@ -88,19 +91,20 @@ object Journal {
 
         override fun log(priority: Int, tag: String?, message: String, t: Throwable?) {
             val source = tag.orEmpty().substringAfterLast('.')
-            if (source in chatty && priority < Log.WARN) return
-            // Timber puts the error's own words and frames after the message, or in its place
-            val said = when (t) {
-                null -> message
-                else -> message.lineSequence().first().takeUnless { it.startsWith(t.javaClass.name) }.orEmpty()
-            }.let { words -> if (tag.orEmpty().startsWith(OWN)) words else plainWords(words) }
+            if ((source in chatty || isHushed) && priority < Log.WARN) return
+            val said = said(message, t).let { words -> if (tag.orEmpty().startsWith(OWN)) words else plainWords(words) }
             val failure = t?.let { "FAILED: ${describe(it)}" }
             val level = if (priority >= Log.WARN) "(!) " else ""
-            write("$level$source: ${listOfNotNull(said.ifEmpty { null }, failure).joinToString(" ")}")
+            put("$level$source: ${listOfNotNull(said.ifEmpty { null }, failure).joinToString(" ")}")
         }
     }
 
+    /** What the phone does around the app, and what is touched */
     fun write(event: String) {
+        if (!isHushed) put(event)
+    }
+
+    private fun put(event: String) {
         if (!BuildConfig.DEBUG) return
         val at = System.currentTimeMillis()
         val line = masked(event)
@@ -137,19 +141,19 @@ object Journal {
         val today = day.format(at)
         if (today != lastDay) {
             lastDay = today
-            put("\n--- $today ---")
+            save("\n--- $today ---")
         }
-        put("\n${time.format(at)} $event")
+        save("\n${time.format(at)} $event")
         lastEvent = event
     }
 
     private fun settleRepeats() {
-        if (repeats > 0) put(" (${repeats + 1} times, last at ${time.format(lastAt)})")
+        if (repeats > 0) save(" (${repeats + 1} times, last at ${time.format(lastAt)})")
         repeats = 0
         lastEvent = ""
     }
 
-    private fun put(text: String) {
+    private fun save(text: String) {
         try {
             val file = file()
             if (file.length() > FILE_BYTES) file.renameTo(olderFile())
@@ -167,7 +171,7 @@ object Journal {
     private fun keepCrashes() {
         val system = Thread.getDefaultUncaughtExceptionHandler()
         Thread.setDefaultUncaughtExceptionHandler { thread, error ->
-            write("CRASH on the thread ${thread.name}: ${describe(error, CRASH_FRAMES)}")
+            put("CRASH on the thread ${thread.name}: ${describe(error, CRASH_FRAMES)}")
             try {
                 writer.submit {}.get(CRASH_WAIT_MS, TimeUnit.MILLISECONDS)
             } catch (e: TimeoutException) {

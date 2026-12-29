@@ -34,6 +34,8 @@ import io.openmessages.model.BackupFolder
 import io.openmessages.model.BackupItem
 import io.openmessages.repository.BackupRepository
 import io.openmessages.util.Preferences
+import io.openmessages.util.note
+import io.openmessages.util.noteFailure
 import io.reactivex.rxjava3.android.schedulers.AndroidSchedulers
 import io.reactivex.rxjava3.kotlin.plusAssign
 import io.reactivex.rxjava3.schedulers.Schedulers
@@ -68,6 +70,7 @@ class BackupPresenter @Inject constructor(
                 .ofType(BackupRepository.Progress.Finished::class.java)
                 .filter { progress -> progress.failed > 0 }
                 .subscribe { progress ->
+                    note { "restore incomplete: ${progress.failed} of ${progress.total} not restored" }
                     newState { copy(restoreIncomplete = progress.failed to progress.total) }
                 }
 
@@ -77,7 +80,10 @@ class BackupPresenter @Inject constructor(
         disposables += backupRepo.getRestoreProgress()
                 .filter { progress -> progress is BackupRepository.Progress.Finished }
                 .filter { launcherIconManager.isIconChangeNeeded(launcherIconManager.desiredColor()) }
-                .subscribe { newState { copy(showIconChangeDialog = true) } }
+                .subscribe {
+                    note { "restored settings ask for another launcher icon, offering it" }
+                    newState { copy(showIconChangeDialog = true) }
+                }
 
         disposables += prefs.backupFrequency.asObservable()
                 .subscribe { frequency -> newState { copy(autoBackupFrequency = frequency) } }
@@ -128,7 +134,10 @@ class BackupPresenter @Inject constructor(
                 .map { backupRepo.getManagedBackups() }
                 .observeOn(AndroidSchedulers.mainThread())
                 .autoDispose(view.scope())
-                .subscribe { backups -> view.showBackupManager(backups) }
+                .subscribe { backups ->
+                    note { "backup manager: ${backups.size} backups" }
+                    view.showBackupManager(backups)
+                }
 
         view.renameBackupSelected()
                 .observeOn(Schedulers.io())
@@ -138,6 +147,7 @@ class BackupPresenter @Inject constructor(
                 .observeOn(AndroidSchedulers.mainThread())
                 .autoDispose(view.scope())
                 .subscribe { (ok, backups) ->
+                    note { "backup renamed=$ok, ${backups.size} backups listed" }
                     if (!ok) context.makeToast(R.string.backup_manage_error)
                     view.showBackupManager(backups)
                 }
@@ -148,6 +158,7 @@ class BackupPresenter @Inject constructor(
                 .observeOn(AndroidSchedulers.mainThread())
                 .autoDispose(view.scope())
                 .subscribe { (ok, backups) ->
+                    note { "backup deleted=$ok, ${backups.size} backups left" }
                     if (!ok) context.makeToast(R.string.backup_manage_error)
                     view.showBackupManager(backups)
                 }
@@ -159,15 +170,29 @@ class BackupPresenter @Inject constructor(
 
         view.backupCategoriesSelected()
                 .autoDispose(view.scope())
-                .subscribe { categories -> performBackup.execute(categories) }
+                .subscribe { categories ->
+                    note { "backup asked: $categories" }
+                    performBackup.execute(categories)
+                }
 
         // Restore: refused while a backup or a restore is running, then pick the backup folder
         view.restoreClicks()
-                .filter { permissionManager.isDefaultSms().also { if (!it) view.requestDefaultSms() } }
+                .filter {
+                    permissionManager.isDefaultSms().also {
+                        if (!it) {
+                            note { "restore refused: not the default SMS app" }
+                            view.requestDefaultSms()
+                        }
+                    }
+                }
                 .withLatestFrom(
                         backupRepo.getBackupProgress(),
                         backupRepo.getRestoreProgress())
                 { _, backupProgress, restoreProgress ->
+                    note {
+                        "restore asked, backup running=${backupProgress.running}, " +
+                                "restore running=${restoreProgress.running}"
+                    }
                     when {
                         backupProgress.running -> context.makeToast(R.string.backup_restore_error_backup)
                         restoreProgress.running -> context.makeToast(R.string.backup_restore_error_restore)
@@ -184,7 +209,10 @@ class BackupPresenter @Inject constructor(
                 .observeOn(AndroidSchedulers.mainThread())
                 .autoDispose(view.scope())
                 .subscribe({ (uri, backups) -> onBackupsListed(view, uri, backups) },
-                        { newState { copy(showSelectedBackupError = true) } })
+                        { error ->
+                            noteFailure(error) { "listing the backups of the picked folder" }
+                            newState { copy(showSelectedBackupError = true) }
+                        })
 
         // A .zip was picked: extract it to a temp folder, then treat it exactly like a picked folder
         view.restoreZipSelected()
@@ -196,9 +224,14 @@ class BackupPresenter @Inject constructor(
                 .observeOn(AndroidSchedulers.mainThread())
                 .autoDispose(view.scope())
                 .subscribe({ (folder, backups) ->
-                    if (folder == null) newState { copy(showSelectedBackupError = true) }
-                    else onBackupsListed(view, folder, backups)
-                }, { newState { copy(showSelectedBackupError = true) } })
+                    if (folder == null) {
+                        note { "picked .zip could not be extracted" }
+                        newState { copy(showSelectedBackupError = true) }
+                    } else onBackupsListed(view, folder, backups)
+                }, { error ->
+                    noteFailure(error) { "reading the picked .zip" }
+                    newState { copy(showSelectedBackupError = true) }
+                })
 
         // Several backups in the folder: the user picked which one to restore from
         view.restoreSourceSelected()
@@ -213,6 +246,7 @@ class BackupPresenter @Inject constructor(
                 .subscribe { (folder, folderName, categories) ->
                     // Scheduled messages need the exact-alarm permission to fire on time; ask for it first
                     if (BackupCategory.SCHEDULED in categories && !permissionManager.hasExactAlarms()) {
+                        note { "restore held back: exact alarms not allowed, asking" }
                         pendingRestore = Triple(folder, folderName, categories)
                         newState { copy(showExactAlarmDialog = true) }
                     } else {
@@ -263,7 +297,10 @@ class BackupPresenter @Inject constructor(
         view.stopRestoreConfirmed()
                 .doOnNext { newState { copy(showStopRestoreDialog = false) } }
                 .autoDispose(view.scope())
-                .subscribe { backupRepo.stopRestore() }
+                .subscribe {
+                    note { "restore stop asked" }
+                    backupRepo.stopRestore()
+                }
 
         view.stopRestoreCancel()
                 .autoDispose(view.scope())
@@ -273,6 +310,7 @@ class BackupPresenter @Inject constructor(
         view.documentTreeSelected()
                 .autoDispose(view.scope())
                 .subscribe { uri ->
+                    note { "backup folder changed" }
                     backupRepo.persistBackupDirectory(uri)
                     newState { copy(backupLocation = backupRepo.getBackupLocationLabel()) }
                 }
@@ -280,6 +318,7 @@ class BackupPresenter @Inject constructor(
 
     /** Shows the right picker for the backup sets found in a source folder (or extracted .zip). */
     private fun onBackupsListed(view: BackupView, uri: Uri, backups: List<BackupFolder>) {
+        note { "restore source holds ${backups.size} backups" }
         when {
             backups.isEmpty() -> newState { copy(showSelectedBackupError = true) }
             backups.size == 1 -> backups.first().let { backup ->

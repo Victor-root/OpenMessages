@@ -23,6 +23,7 @@ import autodispose2.autoDispose
 import io.openmessages.common.Navigator
 import io.openmessages.common.base.BasePresenter
 import io.openmessages.repository.MessageRepository
+import io.openmessages.util.note
 import io.reactivex.rxjava3.kotlin.plusAssign
 import javax.inject.Inject
 import javax.inject.Named
@@ -37,7 +38,10 @@ class ConversationMediaPresenter @Inject constructor(
 
     init {
         disposables += messageRepo.getPartsForConversation(threadId)
-                .subscribe { parts -> newState { copy(media = parts) } }
+                .subscribe { parts ->
+                    note { "conversation media: ${parts.size} parts" }
+                    newState { copy(media = parts) }
+                }
     }
 
     override fun bindIntents(view: ConversationMediaView) {

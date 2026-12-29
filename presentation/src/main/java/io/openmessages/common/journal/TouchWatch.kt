@@ -144,7 +144,7 @@ internal object TouchWatch {
             WindowInspector.getGlobalWindowViews().filter { root -> root !in seen }.forEach { root ->
                 seen[root] = Unit
                 val texts = (root as? ViewGroup)?.descendants.orEmpty()
-                    .mapNotNull(::labelOf).distinct().take(LABELS_TOLD).joinToString()
+                    .filter(View::isShown).mapNotNull(::labelOf).distinct().take(LABELS_TOLD).joinToString()
                 Journal.write("window opened: ${texts.ifEmpty { "no text of the app's own" }}")
                 root.addOnAttachStateChangeListener(object : View.OnAttachStateChangeListener {
                     override fun onViewAttachedToWindow(view: View) = Unit
@@ -168,6 +168,7 @@ internal object TouchWatch {
 
     private fun nameOf(view: View): String {
         val name = idOf(view) ?: view.javaClass.simpleName
+        if (tellsHiding(name)) return "something not told"
         if (view is EditText) return "the text field $name"
         val label = labelOf(view) ?: (view as? ViewGroup)?.descendants?.firstNotNullOfOrNull(::labelOf)
         val state = listOfNotNull(
@@ -198,9 +199,12 @@ internal object TouchWatch {
     private var labelsLanguage = ""
 
     /** The name in the code of the app's own text on [view], if it is one */
-    private fun labelOf(view: View): String? =
-        (view as? TextView)?.takeIf { it !is EditText }?.let { labels[it.text.toString()] }
-            ?: view.contentDescription?.let { labels[it.toString()] }
+    private fun labelOf(view: View): String? {
+        // A message, a name or a title may be the very words of a button: "Yes", "This evening"
+        if (view is EditText || view.id == R.id.toolbarTitle || rowOf(view) != null) return null
+        return ((view as? TextView)?.let { labels[it.text.toString()] } ?: view.contentDescription?.let { labels[it.toString()] })
+            ?.takeUnless(::tellsHiding)
+    }
 
     /**
      * Reads every text of the app in [context]'s language, with its name in the code. Android numbers

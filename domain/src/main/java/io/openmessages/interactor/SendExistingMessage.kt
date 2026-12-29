@@ -21,6 +21,7 @@ package io.openmessages.interactor
 import io.openmessages.manager.NotificationManager
 import io.openmessages.repository.ConversationRepository
 import io.openmessages.repository.MessageRepository
+import io.openmessages.util.note
 import io.reactivex.rxjava3.core.Flowable
 import javax.inject.Inject
 
@@ -39,6 +40,7 @@ class SendExistingMessage @Inject constructor(
                 // An MMS is sent again as a new message in place of the failed one, which its
                 // conversation has to be pointed at to stay in the list
                 val sent = messageRepo.sendMessage(messageId)
+                note { "message $messageId sent again as ${sent.map { message -> message.id }}" }
                 conversationRepo.updateConversations(sent.map { message -> message.threadId }.distinct())
             }
 }

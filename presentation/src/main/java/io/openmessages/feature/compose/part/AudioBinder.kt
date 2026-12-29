@@ -39,6 +39,8 @@ import io.openmessages.extensions.resourceExists
 import io.openmessages.feature.compose.MessagesAdapter
 import io.openmessages.model.Message
 import io.openmessages.model.MmsPart
+import io.openmessages.util.note
+import io.openmessages.util.noteFailure
 import io.reactivex.rxjava3.android.schedulers.AndroidSchedulers
 import io.reactivex.rxjava3.core.Observable
 import io.reactivex.rxjava3.schedulers.Schedulers
@@ -129,6 +131,7 @@ class AudioBinder @Inject constructor(colors: Colors, private val context: Conte
             when (binding.playPause.tag) {
                 AppMediaPlayer.PlayingState.Playing -> {
                     if (audioState.partId == part.id) {
+                        note { "audio part ${part.id} paused" }
                         AppMediaPlayer.pause()
                         uiToPaused(binding)
                         audioState.state = AppMediaPlayer.PlayingState.Paused
@@ -139,6 +142,7 @@ class AudioBinder @Inject constructor(colors: Colors, private val context: Conte
                 }
                 AppMediaPlayer.PlayingState.Paused -> {
                     if (audioState.partId == part.id) {
+                        note { "audio part ${part.id} resumed" }
                         AppMediaPlayer.start()
                         uiToPlaying(binding)
                         audioState.state = AppMediaPlayer.PlayingState.Playing
@@ -154,6 +158,7 @@ class AudioBinder @Inject constructor(colors: Colors, private val context: Conte
                         AppMediaPlayer.setOnPreparedListener {
                             // start media playing
                             AppMediaPlayer.start()
+                            note { "audio part ${part.id} playing, ${AppMediaPlayer.duration} ms" }
 
                             uiToPlaying(binding)
 
@@ -168,7 +173,13 @@ class AudioBinder @Inject constructor(colors: Colors, private val context: Conte
                             startSeekBarUpdateTimer()
                         }
 
-                        AppMediaPlayer.setOnCompletionListener {   // also called on error because we don't have an onerrorlistener
+                        AppMediaPlayer.setOnErrorListener { _, what, extra ->
+                            note { "audio part ${part.id} failed to play: $what, $extra" }
+                            false
+                        }
+
+                        AppMediaPlayer.setOnCompletionListener {   // also called on error, after the error listener
+                            note { "audio part ${part.id} ended or stopped" }
                             audioState.apply {
                                 // if this part is currently active, set it to stopped and inactive
                                 if ((partId == part.id) && (viewHolder != null)) {
@@ -193,6 +204,8 @@ class AudioBinder @Inject constructor(colors: Colors, private val context: Conte
                         AppMediaPlayer.setDataSource(context, part.getUri())
 
                         AppMediaPlayer.prepareAsync()
+                    } else {
+                        note { "audio part ${part.id} not played: the file cannot be read" }
                     }
                 }
             }
@@ -236,7 +249,9 @@ class AudioBinder @Inject constructor(colors: Colors, private val context: Conte
                         setTextColor(primaryColor)
                     }
                 }
-            } catch (e: Exception) { /* nothing */ }
+            } catch (e: Exception) {
+                noteFailure(e) { "reading the length of audio part ${part.id}" }
+            }
             finally {
                 release()
             }

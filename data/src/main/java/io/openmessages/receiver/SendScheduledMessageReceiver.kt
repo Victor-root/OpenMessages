@@ -24,7 +24,7 @@ import android.content.Intent
 import dagger.android.AndroidInjection
 import io.openmessages.interactor.SendScheduledMessage
 import io.openmessages.repository.MessageRepository
-import timber.log.Timber
+import io.openmessages.util.note
 import javax.inject.Inject
 
 class SendScheduledMessageReceiver : BroadcastReceiver() {
@@ -35,12 +35,11 @@ class SendScheduledMessageReceiver : BroadcastReceiver() {
     override fun onReceive(context: Context, intent: Intent) {
         AndroidInjection.inject(this, context)
 
-        Timber.v("received")
-
         intent.getLongExtra("id", -1L).takeIf { it >= 0 }?.let { id ->
+            note { "scheduled message $id is due" }
             val result = goAsync()
             sendScheduledMessage.execute(id) { result.finish() }
-        }
+        } ?: note { "scheduled message alarm ignored: it names none" }
     }
 
 }
