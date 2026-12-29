@@ -723,7 +723,12 @@ class MainActivity : ThemedActivity(), MainView {
             is Searching -> {
                 showBackButton(true)
                 if (binding.recyclerView.adapter !== searchAdapter) binding.recyclerView.adapter = searchAdapter
+                val before = searchAdapter.data.firstOrNull()
                 searchAdapter.data = state.page.data ?: listOf()
+                // Another search starts from its first result
+                if (before != null && before.query != searchAdapter.data.firstOrNull()?.query) {
+                    binding.recyclerView.scrollToPosition(0)
+                }
                 itemTouchHelper.attachToRecyclerView(null)
                 binding.empty.setText(R.string.inbox_search_empty_text)
             }
