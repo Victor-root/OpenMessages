@@ -74,6 +74,7 @@ class GalleryActivity : BaseActivity(), GalleryView {
         binding = GalleryActivityBinding.inflate(layoutInflater)
         setContentView(binding.root)
         applySystemBars(Color.BLACK)
+        menuAccent = Color.WHITE
         shownPartId = savedInstanceState?.getLong(SHOWN_PART_KEY) ?: partId
         showBackButton(true)
         viewModel.bindView(this)

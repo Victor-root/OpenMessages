@@ -85,7 +85,7 @@
 
     <item
         android:id="@+id/share"
-        android:icon="@android:drawable/ic_menu_share"
+        android:icon="@drawable/ic_share_24dp"
         android:title="@string/compose_menu_share"
         android:visible="false"
         app:showAsAction="ifRoom" />
@@ -99,7 +99,7 @@
 
     <item
         android:id="@+id/show_status"
-        android:icon="@android:drawable/ic_menu_more"
+        android:icon="@drawable/ic_done_all_black_24dp"
         android:title="@string/compose_menu_show_status"
         android:visible="false"
         app:showAsAction="ifRoom" />

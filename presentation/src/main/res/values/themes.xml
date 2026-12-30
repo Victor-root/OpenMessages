@@ -76,6 +76,7 @@
         <item name="android:windowBackground">@color/backgroundLight</item>
         <item name="actionBarPopupTheme">@style/PopupTheme</item>
         <item name="bubbleColor">@color/bubbleLight</item>
+        <item name="cardColor">@color/cardLight</item>
         <item name="colorPrimary">@color/backgroundLight</item>
         <item name="colorPrimaryDark">@color/backgroundLight</item>
         <item name="selectableItemBackground">@drawable/ripple</item>
@@ -104,31 +105,15 @@
         <item name="fontFamily">@font/lato</item>
     </style>
 
-    <!-- Added to a screen's theme when its header is glass, for its dialogs and menus to be too -->
+    <!-- Added to a screen's theme when its header is glass, for its dialogs to be too -->
     <style name="ThemeOverlay.OpenMessages.Glass" parent="">
         <item name="alertDialogTheme">@style/AlertDialogTheme.Glass</item>
-        <item name="actionBarPopupTheme">@style/PopupTheme.Glass</item>
-        <item name="android:contextPopupMenuStyle">@style/GlassContextMenu</item>
         <item name="toolbarOverlay">@style/ThemeOverlay.AppCompat.DayNight.ActionBar</item>
         <item name="conversationToolbarOverlay">@style/ThemeOverlay.OpenMessages.CompactNavigation.Glass</item>
     </style>
 
     <style name="AlertDialogTheme.Glass">
         <item name="android:windowBackground">@drawable/glass_dialog</item>
-    </style>
-
-    <style name="PopupTheme.Glass" parent="ThemeOverlay.AppCompat.DayNight">
-        <item name="android:textColor">?android:attr/textColorPrimary</item>
-        <item name="actionOverflowMenuStyle">@style/GlassMenu</item>
-        <item name="popupMenuStyle">@style/GlassMenu</item>
-    </style>
-
-    <style name="GlassMenu" parent="Widget.AppCompat.PopupMenu.Overflow">
-        <item name="android:popupBackground">@drawable/glass_menu</item>
-    </style>
-
-    <style name="GlassContextMenu" parent="android:Widget.Material.PopupMenu">
-        <item name="android:popupBackground">@drawable/glass_menu</item>
     </style>
 
     <!-- Buttons in sentence case and bold, as the app's own dialogs and Material 3 -->
@@ -147,6 +132,7 @@
          view, a video's surface included, which then hid the video it should show -->
     <style name="AppTheme.Gallery" parent="Theme.AppCompat.NoActionBar">
         <item name="android:windowBackground">@color/black</item>
+        <item name="cardColor">@color/cardDark</item>
     </style>
 
     <!-- Pure-black mode only affects the dark theme; the real overrides live in values-night. In the

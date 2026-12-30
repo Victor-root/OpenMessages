@@ -17,21 +17,5 @@
   ~ You should have received a copy of the GNU General Public License
   ~ along with Open Messages.  If not, see <http://www.gnu.org/licenses/>.
   -->
-<!-- The conversation menu grows out of the ⋮ it opens from, at the top right -->
-<set xmlns:android="http://schemas.android.com/apk/res/android"
-    android:duration="200"
-    android:interpolator="@android:interpolator/decelerate_cubic">
-
-    <scale
-        android:fromXScale="0.8"
-        android:fromYScale="0.8"
-        android:pivotX="100%"
-        android:pivotY="0%"
-        android:toXScale="1"
-        android:toYScale="1" />
-
-    <alpha
-        android:fromAlpha="0"
-        android:toAlpha="1" />
-
-</set>
+<io.openmessages.common.widget.AppTextView xmlns:android="http://schemas.android.com/apk/res/android"
+    style="@style/MenuCardItem" />

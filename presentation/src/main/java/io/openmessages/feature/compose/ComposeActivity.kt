@@ -34,12 +34,10 @@ import android.provider.ContactsContract
 import android.provider.MediaStore
 import android.speech.RecognizerIntent
 import android.speech.SpeechRecognizer
-import android.view.ContextMenu
 import android.view.ContextThemeWrapper
 import android.view.DragEvent.ACTION_DRAG_ENDED
 import android.view.DragEvent.ACTION_DRAG_EXITED
 import android.view.DragEvent.ACTION_DROP
-import android.view.Gravity
 import android.view.Menu
 import android.view.MenuItem
 import android.view.View
@@ -47,7 +45,6 @@ import android.view.ViewGroup
 import android.view.WindowManager
 import android.view.animation.DecelerateInterpolator
 import android.view.animation.OvershootInterpolator
-import android.widget.PopupWindow
 import android.widget.SeekBar
 import android.widget.Toast
 import androidx.activity.addCallback
@@ -55,6 +52,7 @@ import androidx.activity.result.contract.ActivityResultContracts.RequestPermissi
 import androidx.activity.result.contract.ActivityResultContracts.StartActivityForResult
 import androidx.annotation.RequiresApi
 import androidx.appcompat.app.AlertDialog
+import androidx.appcompat.widget.PopupMenu
 import androidx.constraintlayout.widget.ConstraintLayout
 import androidx.constraintlayout.widget.ConstraintSet
 import androidx.core.app.ActivityCompat
@@ -63,6 +61,7 @@ import androidx.core.graphics.ColorUtils
 import androidx.core.os.BundleCompat
 import androidx.core.view.WindowCompat
 import androidx.core.view.isVisible
+import androidx.core.view.iterator
 import androidx.core.view.updateLayoutParams
 import androidx.core.widget.TextViewCompat
 import androidx.lifecycle.ViewModelProvider
@@ -117,7 +116,7 @@ import io.openmessages.common.util.extensions.setTint
 import io.openmessages.common.util.extensions.setVisible
 import io.openmessages.common.util.extensions.showKeyboard
 import io.openmessages.common.util.extensions.themeButtons
-import io.openmessages.common.widget.ContextMenuRecyclerView
+import io.openmessages.common.widget.MenuCard
 import io.openmessages.common.widget.MicInputCloudView
 import io.openmessages.common.widget.TextInputDialog
 import io.openmessages.databinding.ConversationMenuBinding
@@ -319,11 +318,10 @@ class ComposeActivity : ThemedActivity(), ComposeView {
     override val chipDeletedIntent: Subject<Recipient> by lazy { chipsAdapter.chipDeleted }
     override val menuReadyIntent: Observable<Unit> = menu.map { }
     override val optionsItemIntent: Subject<Int> = PublishSubject.create()
-    override val contextItemIntent: Subject<MenuItem> = PublishSubject.create()
+    override val attachmentMenuIntent: Subject<Pair<Int, MmsPart>> = PublishSubject.create()
     override val scheduleAction: Subject<Boolean> = PublishSubject.create()
     override val sendAsGroupIntent by lazy { binding.sendAsGroupSwitch.clicks() }
     override val messagePartClickIntent: Subject<Long> by lazy { messageAdapter.partClicks }
-    override val messagePartContextMenuRegistrar: Subject<View> by lazy { messageAdapter.partContextMenuRegistrar }
     override val messagesSelectedIntent by lazy { messageAdapter.selectionChanges }
     override val cancelDelayedIntent: Subject<Long> by lazy { messageAdapter.cancelSendingClicks }
     override val sendDelayedNowIntent: Subject<Long> by lazy { messageAdapter.sendNowClicks }
@@ -602,11 +600,9 @@ class ComposeActivity : ThemedActivity(), ComposeView {
                 .autoDispose(scope())
                 .subscribe()
 
-            // context menu registration for message parts
-            messagePartContextMenuRegistrar
-                .mapNotNull { it }
+            messageAdapter.partLongClicks
                 .autoDispose(scope())
-                .subscribe { registerForContextMenu(it) }
+                .subscribe { (attachment, part) -> showAttachmentMenu(attachment, part) }
 
             // drag drop handlers for speech-to-text icon
             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.N) {
@@ -995,17 +991,12 @@ class ComposeActivity : ThemedActivity(), ComposeView {
 
     override fun showConversationMenu(conversation: Conversation) {
         val menu = ConversationMenuBinding.inflate(layoutInflater)
-        val popup = PopupWindow(menu.root, ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT, true)
-        popup.elevation = 12.dpToPx(this).toFloat()
-        glassSource?.takeIf { isGlass }?.let { screen ->
-            menu.root.setGlassBackground(screen, GlassLook.text(24.dpToPx(this).toFloat()))
-        }
-        popup.animationStyle = R.style.ConversationMenuAnimation
+        val card = MenuCard(this, menu.root)
 
         fun pick(action: ConversationMenuAction) {
             // Hiding is left out, it would tell which conversations are hidden
             if (action != ConversationMenuAction.Hide) note { "conversation menu: ${action.javaClass.simpleName}" }
-            popup.dismiss()
+            card.dismiss()
             conversationMenuIntent.onNext(action)
         }
 
@@ -1025,7 +1016,7 @@ class ComposeActivity : ThemedActivity(), ComposeView {
             row.root.setOnLongClickListener { pick(ConversationMenuAction.CopyAddress(recipient.id)); true }
             row.theme.setOnClickListener {
                 note { "conversation menu: theme" }
-                popup.dismiss()
+                card.dismiss()
                 // Opens on the conversation's colour as it stands, which may be an automatic one
                 ThemePickerDialog.newInstance(recipient.id, conversationColor.takeIf { it != 0 })
                     .show(supportFragmentManager, "theme_picker")
@@ -1037,7 +1028,7 @@ class ComposeActivity : ThemedActivity(), ComposeView {
             menu.hide.setCompoundDrawablesRelativeWithIntrinsicBounds(R.drawable.ic_eye_24dp, 0, 0, 0)
         }
 
-        val accent = ColorStateList.valueOf(colors.readableOnBackground(this, conversationColor))
+        val accent = ColorStateList.valueOf(menuAccent)
         listOf(menu.media, menu.rename, menu.notifications, menu.markUnread, menu.archive, menu.hide, menu.block)
             .forEach { item -> TextViewCompat.setCompoundDrawableTintList(item, accent) }
         TextViewCompat.setCompoundDrawableTintList(menu.delete, ColorStateList.valueOf(getColorCompat(R.color.destructive)))
@@ -1058,9 +1049,7 @@ class ComposeActivity : ThemedActivity(), ComposeView {
         menu.block.setOnClickListener { pick(ConversationMenuAction.Block) }
         menu.delete.setOnClickListener { pick(ConversationMenuAction.Delete) }
 
-        // Over the toolbar, its top right corner on the ⋮ it grows out of
-        val anchor = binding.toolbar.findViewById<View>(R.id.info) ?: binding.toolbar
-        popup.showAsDropDown(anchor, -MENU_INSET_DP.dpToPx(this), -anchor.height + MENU_INSET_DP.dpToPx(this), Gravity.END)
+        card.showFrom(binding.toolbar.findViewById<View>(R.id.info) ?: binding.toolbar)
     }
 
     override fun unlockHidden() = hiddenUnlock.ask()
@@ -1366,26 +1355,17 @@ class ComposeActivity : ThemedActivity(), ComposeView {
         return super.getColoredMenuItems()
     }
 
-    override fun onCreateContextMenu(
-        menu: ContextMenu?,
-        v: View?,
-        menuInfo: ContextMenu.ContextMenuInfo?
-    ) {
-        super.onCreateContextMenu(menu, v, menuInfo)
+    /** Opens what can be done with the attachment held, from its corner */
+    private fun showAttachmentMenu(attachment: View, part: MmsPart) {
+        val menu = PopupMenu(this, attachment).menu
         menuInflater.inflate(R.menu.mms_part_menu, menu)
-
         // Only pictures and videos go to the gallery
-        val part = (menuInfo as? ContextMenuRecyclerView.ContextMenuInfo<*, *>)?.viewHolderValue as? MmsPart
-        if (part != null && !part.isImage() && !part.isVideo()) {
-            menu?.findItem(R.id.save)?.setTitle(R.string.button_save)
-        }
-    }
+        if (!part.isImage() && !part.isVideo()) menu.findItem(R.id.save)?.setTitle(R.string.button_save)
 
-    override fun onContextItemSelected(item: MenuItem): Boolean {
-        super.onContextItemSelected(item)
-        note { "attachment menu: ${resources.getResourceEntryName(item.itemId)}" }
-        contextItemIntent.onNext(item)
-        return true
+        MenuCard.of(this, menu.iterator().asSequence(), menuAccent) { entry ->
+            note { "attachment menu: ${resources.getResourceEntryName(entry.itemId)}" }
+            attachmentMenuIntent.onNext(entry.itemId to part)
+        }.showFrom(attachment)
     }
 
     override fun onSaveInstanceState(outState: Bundle) {
@@ -1417,8 +1397,6 @@ class ComposeActivity : ThemedActivity(), ComposeView {
         /** How many messages short of the oldest one loaded the next older page is asked for */
         private const val LOAD_OLDER_AHEAD = 40
         private const val SCROLL_ID_KEY = "scrollId"
-        /** How far the conversation menu sits in from the corner of the ⋮ it opens from */
-        private const val MENU_INSET_DP = 8
         /** How far the last message stays from the message bar */
         private const val BAR_TO_MESSAGES_DP = 12
         /** How the buttons at the end of the compose bar take each other's place, see swapShown */

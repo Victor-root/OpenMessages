@@ -19,13 +19,12 @@
 package io.openmessages.feature.compose
 
 import android.net.Uri
-import android.view.MenuItem
-import android.view.View
 import io.openmessages.common.AppMediaPlayer
 import io.openmessages.common.base.BaseView
 import io.openmessages.common.widget.MicInputCloudView
 import io.openmessages.model.Attachment
 import io.openmessages.model.Conversation
+import io.openmessages.model.MmsPart
 import io.openmessages.model.Recipient
 import io.reactivex.rxjava3.core.Observable
 import io.reactivex.rxjava3.subjects.Subject
@@ -41,10 +40,10 @@ interface ComposeView : BaseView<ComposeState> {
     val chipDeletedIntent: Subject<Recipient>
     val menuReadyIntent: Observable<Unit>
     val optionsItemIntent: Observable<Int>
-    val contextItemIntent: Observable<MenuItem>
+    /** What was picked in the menu of an attachment, and the attachment */
+    val attachmentMenuIntent: Observable<Pair<Int, MmsPart>>
     val sendAsGroupIntent: Observable<Unit>
     val messagePartClickIntent: Subject<Long>
-    val messagePartContextMenuRegistrar: Subject<View>
     val messagesSelectedIntent: Observable<List<Long>>
     val cancelDelayedIntent: Subject<Long>
     val sendDelayedNowIntent: Subject<Long>

@@ -41,6 +41,7 @@ import android.widget.TextView
 import androidx.annotation.ChecksSdkIntAtLeast
 import androidx.annotation.RequiresApi
 import androidx.appcompat.app.AppCompatActivity
+import androidx.appcompat.widget.ActionMenuView
 import androidx.appcompat.widget.Toolbar
 import androidx.core.graphics.ColorUtils
 import androidx.core.view.ViewCompat
@@ -68,6 +69,7 @@ import io.openmessages.common.util.extensions.applyInsetBottomMargin
 import io.openmessages.common.util.extensions.applyInsetPadding
 import io.openmessages.common.util.extensions.applyInsetTop
 import io.openmessages.common.util.extensions.resolveThemeColor
+import io.openmessages.common.widget.MenuCard
 import io.openmessages.util.Preferences
 import io.openmessages.util.note
 import io.reactivex.rxjava3.disposables.CompositeDisposable
@@ -553,6 +555,7 @@ abstract class BaseActivity : AppCompatActivity() {
         supportActionBar?.setDisplayShowTitleEnabled(false)
         supportActionBar?.setHomeAsUpIndicator(R.drawable.ic_chevron_back_24dp)
         title = title // The title may have been set before layout inflation
+        toolbar?.let { bar -> bar.addOnLayoutChangeListener { _, _, _, _, _, _, _, _, _ -> openOverflowAsCard(bar) } }
         if (drawsBehindSystemBars()) installEdgeToEdgeInsets()
         // The bars were first painted before the screen had anything to paint their bands on
         if (drawsOwnSystemBars) paintOwnSystemBars(systemBarColor)
@@ -570,6 +573,24 @@ abstract class BaseActivity : AppCompatActivity() {
     override fun onPrepareOptionsMenu(menu: Menu?): Boolean {
         if (BuildConfig.DEBUG) menu?.let(::noteMenuPicks)
         return super.onPrepareOptionsMenu(menu)
+    }
+
+    /** The icons of the menus' cards: the screen's colour, as it reads on them */
+    protected var menuAccent = 0
+
+    /** Has the ⋮ of [bar], which comes and goes with its entries, open the app's card rather than Android's menu */
+    private fun openOverflowAsCard(bar: Toolbar) {
+        val shown = bar.children.firstNotNullOfOrNull { it as? ActionMenuView } ?: return
+        val more = shown.children
+            .find { button -> (button.layoutParams as? ActionMenuView.LayoutParams)?.isOverflowButton == true } ?: return
+        // A click taken here never gets to Android's own, nor does a drag from the button
+        more.setOnTouchListener(null)
+        more.setOnClickListener {
+            val entries = bar.menu.iterator().asSequence()
+                .filter { entry -> entry.isVisible && shown.findViewById<View>(entry.itemId) == null }
+            MenuCard.of(this, entries, menuAccent) { entry -> bar.menu.performIdentifierAction(entry.itemId, 0) }
+                .showFrom(more)
+        }
     }
 
     /** Has the entry picked in a toolbar menu noted, before the screen acts on it */

@@ -21,9 +21,9 @@ package io.openmessages.feature.compose.part
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import io.openmessages.common.base.BaseAdapter
 import io.openmessages.common.base.BaseViewHolder
 import io.openmessages.common.util.Colors
-import io.openmessages.common.widget.ContextMenuRecyclerView
 import io.openmessages.databinding.MessageListItemInBinding
 import io.openmessages.databinding.MessageListItemOutBinding
 import io.openmessages.extensions.isSmil
@@ -33,6 +33,8 @@ import io.openmessages.feature.compose.MessagesAdapter
 import io.openmessages.model.Message
 import io.openmessages.model.MmsPart
 import io.reactivex.rxjava3.core.Observable
+import io.reactivex.rxjava3.subjects.PublishSubject
+import io.reactivex.rxjava3.subjects.Subject
 import javax.inject.Inject
 
 
@@ -42,7 +44,7 @@ class PartsAdapter @Inject constructor(
     imageBinder: ImageBinder,
     audioBinder: AudioBinder,
     vCardBinder: VCardBinder,
-) : ContextMenuRecyclerView.Adapter<Long, MmsPart, ContextMenuRecyclerView.ViewHolder<MmsPart>>() {
+) : BaseAdapter<MmsPart, BaseViewHolder>() {
 
     private val partBinders = listOf(audioBinder, imageBinder, vCardBinder, fileBinder)
 
@@ -53,6 +55,9 @@ class PartsAdapter @Inject constructor(
         }
 
     val clicks: Observable<Long> = Observable.merge(partBinders.map { it.clicks })
+
+    /** The attachments held, each with its view */
+    val longClicks: Subject<Pair<View, MmsPart>> = PublishSubject.create()
 
     private lateinit var message: Message
     private var previous: Message? = null
@@ -80,17 +85,19 @@ class PartsAdapter @Inject constructor(
         this.audioState = audioState
     }
 
-    override fun onCreateViewHolder(parent: ViewGroup, viewType: Int)
-        : ContextMenuRecyclerView.ViewHolder<MmsPart> {
+    override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): BaseViewHolder {
         val layout = partBinders.getOrNull(viewType)?.partLayout ?: 0
         val view = LayoutInflater.from(parent.context).inflate(layout, parent, false)
-        return ContextMenuRecyclerView.ViewHolder(view)
+        return BaseViewHolder(view)
     }
 
-    override fun onBindViewHolder(holder: ContextMenuRecyclerView.ViewHolder<MmsPart>, position: Int) {
+    override fun onBindViewHolder(holder: BaseViewHolder, position: Int) {
         val part = data[position]
 
-        holder.contextMenuValue = part
+        holder.itemView.setOnLongClickListener { view ->
+            longClicks.onNext(view to part)
+            true
+        }
 
         val canGroupWithPrevious = canGroup(message, previous) || position > 0
         val canGroupWithNext = canGroup(message, next) || position < itemCount - 1 || bodyVisible

@@ -113,7 +113,7 @@
                     android:paddingEnd="4dp"
                     android:paddingStart="4dp">
 
-                    <io.openmessages.common.widget.ContextMenuRecyclerViewLongMmsPart
+                    <androidx.recyclerview.widget.RecyclerView
                         android:id="@+id/parts"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"

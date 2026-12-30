@@ -28,7 +28,6 @@ import android.os.Build
 import android.os.VibrationEffect
 import android.os.Vibrator
 import android.telephony.SmsMessage
-import android.view.MenuItem
 import android.widget.Toast
 import androidx.core.content.FileProvider
 import androidx.core.content.getSystemService
@@ -54,7 +53,6 @@ import io.openmessages.common.util.extensions.makeToast
 import io.openmessages.common.util.sendSoundAudioAttributes
 import io.openmessages.common.util.sendSoundRes
 import io.openmessages.common.widget.MicInputCloudView
-import io.openmessages.common.widget.ContextMenuRecyclerView
 import io.openmessages.compat.SendingSim
 import io.openmessages.compat.SubscriptionManagerCompat
 import io.openmessages.extensions.Optional
@@ -79,7 +77,6 @@ import io.openmessages.manager.PermissionManager
 import io.openmessages.model.Attachment
 import io.openmessages.model.Conversation
 import io.openmessages.model.Message
-import io.openmessages.model.MmsPart
 import io.openmessages.model.Recipient
 import io.openmessages.model.getText
 import io.openmessages.repository.ContactRepository
@@ -828,9 +825,9 @@ class ComposeViewModel @Inject constructor(
                 .autoDispose(view.scope())
                 .subscribe { newState { copy(query = "", searchSelectionId = -1) } }
 
-        // message part context menu item selected - save
-        view.contextItemIntent
-            .filter { it.itemId == R.id.save }
+        // attachment menu - save
+        view.attachmentMenuIntent
+            .filter { (picked) -> picked == R.id.save }
             .filter {
                 permissionManager.hasStorage().also {
                     if (!it) {
@@ -840,56 +837,47 @@ class ComposeViewModel @Inject constructor(
                 }
             }
             .autoDispose(view.scope())
-            .subscribe { item ->
-                if (item.mmsPart == null) note { "no attachment under the menu" }
-                item.mmsPart?.let { part ->
-                    note { "saving attachment part ${part.id}, ${mime(part.type)}" }
-                    saveImage.execute(part.id) {
-                        context.makeToast(
-                            if (part.isImage() || part.isVideo()) R.string.gallery_toast_saved
-                            else R.string.save_toast_downloads
-                        )
-                    }
-                }
-            }
-
-        // message part context menu item selected - share
-        view.contextItemIntent
-            .filter { it.itemId == R.id.share }
-            .autoDispose(view.scope())
-            .subscribe { item ->
-                item.mmsPart?.let { part ->
-                    note { "sharing attachment part ${part.id}, ${mime(part.type)}" }
-                    navigator.shareFile(
-                        MmsPartProvider().getUriForMmsPartId(context, part.id, part.getBestFilename()),
-                        part.type
+            .subscribe { (_, part) ->
+                note { "saving attachment part ${part.id}, ${mime(part.type)}" }
+                saveImage.execute(part.id) {
+                    context.makeToast(
+                        if (part.isImage() || part.isVideo()) R.string.gallery_toast_saved
+                        else R.string.save_toast_downloads
                     )
                 }
             }
 
-        // message part context menu item selected - forward
-        view.contextItemIntent
-            .filter { it.itemId == R.id.forward }
+        // attachment menu - share
+        view.attachmentMenuIntent
+            .filter { (picked) -> picked == R.id.share }
             .autoDispose(view.scope())
-            .subscribe { item ->
-                item.mmsPart?.let { part ->
-                    note { "forwarding attachment part ${part.id}, ${mime(part.type)}" }
-                    navigator.showCompose("", listOf(part.getUri()))
-                }
+            .subscribe { (_, part) ->
+                note { "sharing attachment part ${part.id}, ${mime(part.type)}" }
+                navigator.shareFile(
+                    MmsPartProvider().getUriForMmsPartId(context, part.id, part.getBestFilename()),
+                    part.type
+                )
             }
 
-        // message part context menu item selected - open externally
-        view.contextItemIntent
-            .filter { it.itemId == R.id.openExternally }
+        // attachment menu - forward
+        view.attachmentMenuIntent
+            .filter { (picked) -> picked == R.id.forward }
             .autoDispose(view.scope())
-            .subscribe { item ->
-                item.mmsPart?.let { part ->
-                    note { "opening attachment part ${part.id} in another app, ${mime(part.type)}" }
-                    navigator.viewFile(
-                        MmsPartProvider().getUriForMmsPartId(context, part.id, part.getBestFilename()),
-                        part.type
-                    )
-                }
+            .subscribe { (_, part) ->
+                note { "forwarding attachment part ${part.id}, ${mime(part.type)}" }
+                navigator.showCompose("", listOf(part.getUri()))
+            }
+
+        // attachment menu - open externally
+        view.attachmentMenuIntent
+            .filter { (picked) -> picked == R.id.openExternally }
+            .autoDispose(view.scope())
+            .subscribe { (_, part) ->
+                note { "opening attachment part ${part.id} in another app, ${mime(part.type)}" }
+                navigator.viewFile(
+                    MmsPartProvider().getUriForMmsPartId(context, part.id, part.getBestFilename()),
+                    part.type
+                )
             }
 
         // toggle the group sending mode and update the conversation saved value
@@ -1810,12 +1798,6 @@ class ComposeViewModel @Inject constructor(
     private fun List<Message>.withIds(ids: Collection<Long>): List<Message> {
         return filter { message -> message.id in ids }
     }
-
-    /**
-     * The MMS part whose context menu this item belongs to
-     */
-    private val MenuItem.mmsPart: MmsPart?
-        get() = (menuInfo as? ContextMenuRecyclerView.ContextMenuInfo<*, *>)?.viewHolderValue as? MmsPart
 
     companion object {
         /** Messages loaded at a time: several screens of them, and cheap to read again on every change */

@@ -97,14 +97,14 @@
     </style>
 
     <!-- A block of preferences, see BlockLayout -->
-    <!-- A Material 3 text button in a dialog, its colour set in code -->
-    <style name="ConversationMenuAnimation">
-        <item name="android:windowEnterAnimation">@anim/conversation_menu_enter</item>
-        <item name="android:windowExitAnimation">@anim/conversation_menu_exit</item>
+    <!-- The card of a ⋮ menu coming and going, see MenuCard -->
+    <style name="MenuCardAnimation">
+        <item name="android:windowEnterAnimation">@anim/menu_card_enter</item>
+        <item name="android:windowExitAnimation">@anim/menu_card_exit</item>
     </style>
 
-    <!-- One action of the conversation's ⋮ menu: large, with its icon ahead of it -->
-    <style name="ConversationMenuItem">
+    <!-- One action of a ⋮ menu: large, with its icon ahead of it -->
+    <style name="MenuCardItem">
         <item name="android:layout_width">match_parent</item>
         <item name="android:layout_height">56dp</item>
         <item name="android:background">?android:attr/selectableItemBackground</item>
@@ -116,6 +116,7 @@
         <item name="textSize">primary</item>
     </style>
 
+    <!-- A Material 3 text button in a dialog, its colour set in code -->
     <style name="DialogTextButton">
         <item name="android:layout_width">wrap_content</item>
         <item name="android:layout_height">40dp</item>

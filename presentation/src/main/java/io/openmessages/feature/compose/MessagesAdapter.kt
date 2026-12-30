@@ -73,6 +73,7 @@ import io.openmessages.feature.compose.part.PartsAdapter
 import io.openmessages.feature.extensions.isEmojiOnly
 import io.openmessages.model.Conversation
 import io.openmessages.model.Message
+import io.openmessages.model.MmsPart
 import io.openmessages.model.Recipient
 import io.openmessages.databinding.MessageListItemInBinding
 import io.openmessages.databinding.MessageListItemOutBinding
@@ -118,7 +119,7 @@ class MessagesAdapter @Inject constructor(
     val cancelSendingClicks: Subject<Long> = PublishSubject.create()
     val sendNowClicks: Subject<Long> = PublishSubject.create()
     val resendClicks: Subject<Long> = PublishSubject.create()
-    val partContextMenuRegistrar: Subject<View> = PublishSubject.create()
+    val partLongClicks: Subject<Pair<View, MmsPart>> = PublishSubject.create()
     val reactionClicks: Subject<Long> = PublishSubject.create()
 
     /**
@@ -189,9 +190,6 @@ class MessagesAdapter @Inject constructor(
         }
 
         body.hyphenationFrequency = Layout.HYPHENATION_FREQUENCY_NONE
-
-        // register recycler view with compose activity for context menus
-        partContextMenuRegistrar.onNext(parts)
 
         // Tinted in the conversation's colour across the whole width while selected, see selectionTint
         view.background = ColorDrawable(Color.WHITE)
@@ -539,8 +537,8 @@ class MessagesAdapter @Inject constructor(
         parts.adapter = partsAdapterProvider.get().apply {
             this.theme = theme
             setData(message, previous, next, holder, audioState)
-            contextMenuValue = message.id
             clicks.subscribe(partClicks)    // part clicks gets passed back to compose view model
+            longClicks.subscribe(partLongClicks)
         }
 
         showEmojiReactions(reactions, reactionText, message)

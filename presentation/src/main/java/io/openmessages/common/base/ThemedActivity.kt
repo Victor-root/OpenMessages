@@ -171,6 +171,7 @@ abstract class ThemedActivity : BaseActivity() {
         headerTheme
             .autoDispose(scope(Lifecycle.Event.ON_DESTROY))
             .subscribe { theme ->
+                menuAccent = colors.readableOnBackground(this, theme.theme)
                 showThemeColor(theme.theme)
 
                 // The toolbar carries the same colour as the status bar above it, so its icons and

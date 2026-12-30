@@ -5,7 +5,7 @@
 A major update: this is a rewrite of the app's foundations more than a redesign. Until now it still rested on old code, patched over the years, which held back every improvement. Version 2 replaces it: a new database, today's build tools, Android 16 as its target, and no Google build plugins left. On top of that comes a new look throughout, and sending and opening conversations are much faster.
 
 ### ➕ Added
-- **Conversation menu in a floating card** under the ⋮ button, in place of the details page, with a "See all media" page.
+- **Menus in floating cards** with an icon for each action. The one of a conversation, under its ⋮ button, takes the place of the details page and adds a "See all media" page.
 - **New scheduling dialog:** times at hand (in 1 hour, this morning, this evening, tomorrow morning or afternoon) or any day on a calendar, and scheduled messages shown in their conversation.
 - **Time and sending state inside each bubble**, with day headings only when the day changes.
 - **Contacts grouped by initial**, with a letter rail to jump through them.

@@ -21,18 +21,22 @@
 
     <item
         android:id="@+id/save"
+        android:icon="@drawable/ic_file_download_black_24dp"
         android:title="@string/menu_mms_part_save" />
 
     <item
         android:id="@+id/share"
+        android:icon="@drawable/ic_share_24dp"
         android:title="@string/menu_mms_part_share" />
 
     <item
         android:id="@+id/forward"
+        android:icon="@drawable/ic_forward_black_24dp"
         android:title="@string/menu_mms_part_forward" />
 
     <item
         android:id="@+id/openExternally"
+        android:icon="@drawable/ic_open_in_new_24dp"
         android:title="@string/menu_mms_part_open" />
 
 </menu>
