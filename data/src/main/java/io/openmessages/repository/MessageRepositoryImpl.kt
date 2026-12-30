@@ -26,6 +26,7 @@ import android.content.Context
 import android.content.Intent
 import android.graphics.BitmapFactory
 import android.net.Uri
+import android.os.Bundle
 import android.os.Build
 import android.os.Environment
 import android.provider.MediaStore
@@ -419,12 +420,15 @@ open class MessageRepositoryImpl @Inject constructor(
         return VideoUtils.maxDuration(getMmsBudget(SmsManagerFactory.createSmsManager(context, subId)).toLong())
     }
 
+    /** What the carrier allows, empty where Android has nothing from it, as without a SIM */
+    private val SmsManager.carrierLimits: Bundle get() = carrierConfigValues ?: Bundle.EMPTY
+
     /**
      * What an MMS sent through [smsManager] may weigh
      */
     private fun getMmsBudget(smsManager: SmsManager): Double {
         return when (prefs.mmsSize.get()) {
-            -1 -> smsManager.carrierConfigValues.getInt(SmsManager.MMS_CONFIG_MAX_MESSAGE_SIZE)
+            -1 -> smsManager.carrierLimits.getInt(SmsManager.MMS_CONFIG_MAX_MESSAGE_SIZE)
                 .takeIf { it > 0 }
                 ?: (300 * 1024) // what Android settles on when a carrier states no maximum
             0 -> Int.MAX_VALUE
@@ -473,12 +477,12 @@ open class MessageRepositoryImpl @Inject constructor(
             // and as a budget it leaves no room for the message at all. Only a positive number
             // states a limit, so anything else is read as none being known, which is the same
             // position the app is in when the user set the size themselves.
-            val maxWidth = smsManager.carrierConfigValues
+            val maxWidth = smsManager.carrierLimits
                 .getInt(SmsManager.MMS_CONFIG_MAX_IMAGE_WIDTH)
                 .takeIf { prefs.mmsSize.get() == -1 && it > 0 }
                 ?: Int.MAX_VALUE
 
-            val maxHeight = smsManager.carrierConfigValues
+            val maxHeight = smsManager.carrierLimits
                 .getInt(SmsManager.MMS_CONFIG_MAX_IMAGE_HEIGHT)
                 .takeIf { prefs.mmsSize.get() == -1 && it > 0 }
                 ?: Int.MAX_VALUE

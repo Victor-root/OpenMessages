@@ -141,7 +141,9 @@ public class PushReceiver extends BroadcastReceiver {
                             nInd.getMessageSize(), subId, intent.hasExtra("subscription"));
 
                     Bundle configOverrides = SmsManagerFactory.createSmsManager(context, subId).getCarrierConfigValues();
-                    boolean appendTransactionId = configOverrides.getBoolean(SmsManager.MMS_CONFIG_APPEND_TRANSACTION_ID);
+                    // None where Android has nothing from the carrier
+                    boolean appendTransactionId = configOverrides != null
+                            && configOverrides.getBoolean(SmsManager.MMS_CONFIG_APPEND_TRANSACTION_ID);
 
                     if (appendTransactionId) {
                         Timber.v("appending the transaction ID, based on the SMS manager overrides");
