@@ -45,6 +45,7 @@ import io.openmessages.common.util.extensions.setTint
 import io.openmessages.common.util.extensions.showKeyboard
 import io.openmessages.common.glass.asGlassButton
 import io.openmessages.common.glass.wrapInGlassSource
+import io.openmessages.common.util.extensions.tintTextHandles
 import io.openmessages.common.widget.GroupHeadingDecoration
 import io.openmessages.common.widget.ListDialog
 import io.openmessages.databinding.ContactsActivityBinding
@@ -169,6 +170,7 @@ class ContactsActivity : ThemedActivity(), ContactsContract {
     private fun colorSearchField() {
         val content = headerContentColorOf(colors.theme().theme)
         binding.search.setTextColor(content)
+        binding.search.tintTextHandles(content)
         binding.search.setHintTextColor(ColorUtils.setAlphaComponent(content, 0xB3))
         binding.cancel.setTint(content)
     }

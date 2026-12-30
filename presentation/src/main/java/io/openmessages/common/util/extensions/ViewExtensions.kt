@@ -23,6 +23,7 @@ import android.content.Context
 import android.content.ContextWrapper
 import android.content.res.ColorStateList
 import android.graphics.Rect
+import android.os.Build
 import android.view.GestureDetector
 import android.view.GestureDetector.SimpleOnGestureListener
 import android.view.MotionEvent
@@ -257,3 +258,13 @@ fun View.screenTheme(colors: Colors): Observable<Colors.Theme> =
         .firstOrNull()
         ?.theme
         ?: colors.themeObservable()
+
+/**
+ * Gives [color] to the text cursor and to the drops that move it or hold the ends of a selection,
+ * from Android 10. Every field shares these drawables until they are mutated.
+ */
+fun TextView.tintTextHandles(color: Int) {
+    if (Build.VERSION.SDK_INT < Build.VERSION_CODES.Q) return
+    listOfNotNull(textCursorDrawable, textSelectHandle, textSelectHandleLeft, textSelectHandleRight)
+        .forEach { drawable -> drawable.mutate().setTint(color) }
+}

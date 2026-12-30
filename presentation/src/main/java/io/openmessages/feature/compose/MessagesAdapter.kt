@@ -25,7 +25,6 @@ import android.graphics.Color
 import android.graphics.Typeface
 import android.graphics.drawable.ColorDrawable
 import android.net.Uri
-import android.os.Build
 import android.text.Layout
 import android.text.Spannable
 import android.text.SpannableString
@@ -44,6 +43,7 @@ import android.view.ViewGroup
 import android.widget.ImageView
 import android.widget.TextView
 import androidx.core.content.ContextCompat
+import androidx.core.graphics.ColorUtils
 import androidx.core.net.toUri
 import androidx.recyclerview.widget.DiffUtil
 import io.openmessages.common.AppMediaPlayer
@@ -60,6 +60,7 @@ import io.openmessages.common.util.extensions.setBackgroundTint
 import io.openmessages.common.util.extensions.setPadding
 import io.openmessages.common.util.extensions.setTint
 import io.openmessages.common.util.extensions.setVisible
+import io.openmessages.common.util.extensions.tintTextHandles
 import io.openmessages.common.util.extensions.withAlpha
 import io.openmessages.common.widget.MessageBodyView
 import io.openmessages.compat.SubscriptionManagerCompat
@@ -350,11 +351,7 @@ class MessagesAdapter @Inject constructor(
                 // My bubbles are neutral, so the links in them take the conversation's colour
                 setLinkTextColor(colors.readableOnBackground(this.context, theme.theme))
                 highlightColor = theme.theme.withAlpha(0x5d)
-                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
-                    textSelectHandle?.setTint(theme.theme.withAlpha(0xad))
-                    textSelectHandleLeft?.setTint(theme.theme.withAlpha(0xad))
-                    textSelectHandleRight?.setTint(theme.theme.withAlpha(0xad))
-                }
+                tintTextHandles(colors.readableOnBackground(this.context, theme.theme))
             }
         } else {
             val binding = MessageListItemInBinding.bind(holder.itemView)
@@ -390,13 +387,9 @@ class MessagesAdapter @Inject constructor(
                 setTextColor(theme.textPrimary)
                 setBackgroundTint(theme.theme)
                 // The colour behind the attribute, not the attribute's own number
-                val bubbleColor = context.resolveThemeColor(R.attr.bubbleColor)
-                highlightColor = bubbleColor.withAlpha(0x5d)
-                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
-                    textSelectHandle?.setTint(bubbleColor.withAlpha(0x7d))
-                    textSelectHandleLeft?.setTint(bubbleColor.withAlpha(0x7d))
-                    textSelectHandleRight?.setTint(bubbleColor.withAlpha(0x7d))
-                }
+                highlightColor = context.resolveThemeColor(R.attr.bubbleColor).withAlpha(0x5d)
+                // Halfway to the text's colour, to show both on the bubble and past its edge
+                tintTextHandles(ColorUtils.blendARGB(theme.theme, theme.textPrimary, 0.5f))
             }
         }
 

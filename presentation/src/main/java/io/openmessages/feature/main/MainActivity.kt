@@ -111,6 +111,7 @@ import io.openmessages.common.util.extensions.showKeyboard
 import io.openmessages.common.util.extensions.themeButtons
 import io.openmessages.common.hidden.DeviceUnlock
 import io.openmessages.common.hidden.hideDialog
+import io.openmessages.common.util.extensions.tintTextHandles
 import io.openmessages.common.widget.GroupHeadingDecoration
 import io.openmessages.common.widget.TextInputDialog
 import io.openmessages.feature.blocking.BlockingDialog
@@ -528,9 +529,7 @@ class MainActivity : ThemedActivity(), MainView {
                     binding.searchClear.setTint(onToolbar)
                     binding.toolbarSearch.setTextColor(onToolbar)
                     binding.toolbarSearch.setHintTextColor(ColorUtils.setAlphaComponent(onToolbar, 0xB3))
-                    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
-                        binding.toolbarSearch.textCursorDrawable?.setTint(onToolbar)
-                    }
+                    binding.toolbarSearch.tintTextHandles(onToolbar)
 
                     // The drawer arrow / hamburger is drawn by ActionBarDrawerToggle, outside the
                     // toolbar's own icon tinting, so it needs the color applied here as well.

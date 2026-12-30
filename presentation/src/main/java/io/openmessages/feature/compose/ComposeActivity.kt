@@ -116,6 +116,7 @@ import io.openmessages.common.util.extensions.setTint
 import io.openmessages.common.util.extensions.setVisible
 import io.openmessages.common.util.extensions.showKeyboard
 import io.openmessages.common.util.extensions.themeButtons
+import io.openmessages.common.util.extensions.tintTextHandles
 import io.openmessages.common.widget.MenuCard
 import io.openmessages.common.widget.MicInputCloudView
 import io.openmessages.common.widget.TextInputDialog
@@ -571,9 +572,7 @@ class ComposeActivity : ThemedActivity(), ComposeView {
                     binding.recordAudioMsg.setBackgroundTint(it.theme); binding.recordAudioMsg.setTint(it.textPrimary)
 
                     // The text cursor too, rather than the app's colour it was given at inflation
-                    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
-                        binding.message.textCursorDrawable?.mutate()?.setTint(colors.readableOnBackground(this, it.theme))
-                    }
+                    binding.message.tintTextHandles(colors.readableOnBackground(this, it.theme))
 
                     // speech to text floating button
                     binding.speechToTextIconBorder.setBackgroundTint(it.theme)

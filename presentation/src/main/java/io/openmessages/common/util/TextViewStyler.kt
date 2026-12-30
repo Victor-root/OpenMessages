@@ -30,6 +30,7 @@ import io.openmessages.common.util.TextViewStyler.Companion.SIZE_SECONDARY
 import io.openmessages.common.util.TextViewStyler.Companion.SIZE_TERTIARY
 import io.openmessages.common.util.TextViewStyler.Companion.SIZE_TOOLBAR
 import io.openmessages.common.util.extensions.getColorCompat
+import io.openmessages.common.util.extensions.tintTextHandles
 import io.openmessages.common.widget.AppEditText
 import io.openmessages.common.widget.AppTextView
 import io.openmessages.util.Preferences
@@ -140,11 +141,10 @@ class TextViewStyler @Inject constructor(
         setTextSize(textView, textSizeAttr)
 
         if (textView is EditText) {
-            val drawable = ContextCompat.getDrawable(textView.context, R.drawable.cursor)!!
-                .apply { setTint(colors.readableOnBackground(textView.context, colors.theme().theme)) }
             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
-                textView.textCursorDrawable = drawable
+                textView.textCursorDrawable = ContextCompat.getDrawable(textView.context, R.drawable.cursor)
             }
+            textView.tintTextHandles(colors.readableOnBackground(textView.context, colors.theme().theme))
         }
     }
 
