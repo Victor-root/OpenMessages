@@ -153,6 +153,8 @@
     <string name="compose_menu_clear">Wissen</string>
     <string name="compose_details_title">Details van bericht</string>
     <string name="compose_reactions_title">Reacties</string>
+    <string name="reaction_you">U</string>
+    <string name="reaction_removed">%1$s verwijderd van ‘%2$s’</string>
     <string name="compose_details_type">Type: %s</string>
     <string name="compose_details_from">Van: %s</string>
     <string name="compose_details_to">Naar: %s</string>
@@ -371,6 +373,8 @@
     </string-array>
     <string name="settings_delivery_title">Afleverrapporten</string>
     <string name="settings_delivery_summary">Bevestig dat berichten met succes zijn verzonden</string>
+    <string name="settings_reactions_title">Emoji-reacties</string>
+    <string name="settings_reactions_summary">Houd een bericht ingedrukt om erop te reageren. Elke reactie wordt als bericht verzonden.</string>
     <string name="settings_send_sound_title">Geluid bij versturen</string>
     <string name="settings_send_sound_summary">Een kort geluid afspelen wanneer u een bericht verstuurt</string>
     <string name="settings_send_sound_volume_title">Volume</string>
@@ -584,6 +588,7 @@
     <string name="snippet_video">Video</string>
     <string name="snippet_audio">Audio</string>
     <string name="snippet_contact_card">Contactkaart</string>
+    <string name="snippet_reaction">%1$s op ‘%2$s’</string>
     <string name="search_group_conversations">Gesprekken</string>
     <string name="scheduled_menu_send_now">Zend nu</string>
     <string name="scheduled_menu_edit_message">Bewerk bericht</string>

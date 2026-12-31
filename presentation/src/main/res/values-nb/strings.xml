@@ -359,6 +359,8 @@
     </string-array>
     <string name="settings_delivery_title">Leveringsbekreftelse</string>
     <string name="settings_delivery_summary">Bekreft at melding ble sendt</string>
+    <string name="settings_reactions_title">Emoji-reaksjoner</string>
+    <string name="settings_reactions_summary">Hold på en melding for å reagere på den. Hver reaksjon sendes som en melding.</string>
     <string name="settings_send_sound_title">Lyd ved sending</string>
     <string name="settings_send_sound_summary">Spill av en kort tone når du sender en melding</string>
     <string name="settings_send_sound_volume_title">Volum</string>
@@ -559,6 +561,7 @@
     <string name="snippet_video">Video</string>
     <string name="snippet_audio">Lyd</string>
     <string name="snippet_contact_card">Kontaktkort</string>
+    <string name="snippet_reaction">%1$s til «%2$s»</string>
     <string name="search_group_conversations">Samtaler</string>
     <string name="scheduled_menu_send_now">Send nå</string>
     <string name="scheduled_menu_edit_message">Rediger melding</string>
@@ -575,6 +578,8 @@
     <string name="compose_send_group_summary_on">Mottakere og svar vil være synlige for alle</string>
     <string name="dialog_clear_compose_title">Slett melding</string>
     <string name="compose_reactions_title">Reaksjoner</string>
+    <string name="reaction_you">Du</string>
+    <string name="reaction_removed">Fjernet %1$s fra «%2$s»</string>
     <string name="compose_record_audio_msg_cd">Ta opp lydmelding</string>
     <string name="compose_record_audio_msg_abort_cd">Avbryt lydmelding</string>
     <string name="compose_message_cancel">Avbryt</string>

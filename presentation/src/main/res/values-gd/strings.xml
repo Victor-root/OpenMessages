@@ -77,6 +77,7 @@
     <string name="snippet_video">Video</string>
     <string name="snippet_audio">Fuaim</string>
     <string name="snippet_contact_card">Cairt neach-conaltraidh</string>
+    <string name="snippet_reaction">%1$s ri “%2$s”</string>
     <string name="search_group_conversations">Còmhraidhean</string>
     <string name="main_message_results_title">Toraidhean sna teachdaireachdan</string>
     <plurals name="main_message_results">
@@ -201,6 +202,8 @@
     <string name="compose_menu_clear">Falamhaich</string>
     <string name="compose_details_title">Fiosrachadh na teachdaireachd</string>
     <string name="compose_reactions_title">Freagairtean</string>
+    <string name="reaction_you">Sibhse</string>
+    <string name="reaction_removed">Air %1$s a thoirt air falbh o “%2$s”</string>
     <string name="compose_details_type">Seòrsa: %s</string>
     <string name="compose_details_from">O: %s</string>
     <string name="compose_details_to">Gu: %s</string>
@@ -458,6 +461,8 @@
     </string-array>
     <string name="settings_delivery_title">Dearbhaidhean lìbhrigidh</string>
     <string name="settings_delivery_summary">Dearbh gun deach na teachdaireachdan a chur gu soirbheachail</string>
+    <string name="settings_reactions_title">Freagairtean emoji</string>
+    <string name="settings_reactions_summary">Cumaibh sìos teachdaireachd gus freagairt dhi. Thèid gach freagairt a chur mar theachdaireachd.</string>
     <string name="settings_send_sound_title">Fuaim nuair a chuirear</string>
     <string name="settings_send_sound_summary">Cluich fuaim ghoirid nuair a chuireas tu teachdaireachd</string>
     <string name="settings_send_sound_volume_title">Àirde na fuaime</string>

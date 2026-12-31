@@ -77,6 +77,7 @@
     <string name="snippet_video">வீடியோ</string>
     <string name="snippet_audio">ஆடியோ</string>
     <string name="snippet_contact_card">தொடர்பு அட்டை</string>
+    <string name="snippet_reaction">%1$s எதிர்வினை: “%2$s”</string>
     <string name="search_group_conversations">உரையாடல்கள்</string>
     <string name="main_message_results_title">தகவல்களிலுள்ள முடிவுகள்</string>
     <plurals name="main_message_results">
@@ -189,6 +190,8 @@
     <string name="compose_menu_clear">அழி</string>
     <string name="compose_details_title">செய்தி விவரங்கள்</string>
     <string name="compose_reactions_title">எதிர்வினைகள்</string>
+    <string name="reaction_you">நீங்கள்</string>
+    <string name="reaction_removed">%1$s அகற்றப்பட்டது: “%2$s”</string>
     <string name="compose_details_type">தட்டு: %s</string>
     <string name="compose_details_from">அனுப்புநர்: %s</string>
     <string name="compose_details_to">பெறுநர்: %s</string>
@@ -440,6 +443,8 @@
     </string-array>
     <string name="settings_delivery_title">வழங்குதல் உறுதிப்படுத்தல்கள்</string>
     <string name="settings_delivery_summary">தகவல்கள் வெற்றிகரமாக அனுப்பப்பட்டதை உறுதிசெய்</string>
+    <string name="settings_reactions_title">ஈமோஜி எதிர்வினைகள்</string>
+    <string name="settings_reactions_summary">எதிர்வினையாற்ற ஒரு செய்தியை அழுத்திப் பிடிக்கவும். ஒவ்வொரு எதிர்வினையும் ஒரு செய்தியாக அனுப்பப்படும்.</string>
     <string name="settings_send_sound_title">அனுப்பும்போது ஒலி</string>
     <string name="settings_send_sound_summary">செய்தி அனுப்பும்போது ஒரு சிறிய ஒலியை இயக்கு</string>
     <string name="settings_send_sound_volume_title">ஒலியளவு</string>

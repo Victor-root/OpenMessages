@@ -90,6 +90,7 @@ import io.openmessages.extensions.getResourceBytes
 import io.openmessages.util.Constants.Companion.DELAY_CANCELLED_CACHED_ATTACHMENTS_FILE_PREFIX
 import io.openmessages.util.Constants.Companion.SAVED_MESSAGE_TEXT_FILE_PREFIX
 import io.openmessages.util.Preferences
+import io.openmessages.util.ReactionText
 import io.openmessages.util.kb
 import io.openmessages.util.mime
 import io.openmessages.util.note
@@ -1072,6 +1073,9 @@ class ComposeViewModel @Inject constructor(
         view.reactionClickIntent
             .withLatestFrom(messages, conversation) { messageId, messages, conv ->
                 messages.withIds(listOf(messageId)).flatMap { message -> message.emojiReactions }.map { reaction ->
+                    if (reaction.senderAddress.isEmpty()) {
+                        return@map "${reaction.emoji} ${context.getString(R.string.reaction_you)}"
+                    }
                     val contactName = conv.recipients
                         .firstOrNull { recipient ->
                             phoneNumberUtils.compare(recipient.address, reaction.senderAddress)
@@ -1086,6 +1090,40 @@ class ComposeViewModel @Inject constructor(
                 note { "showing ${reactions.size} reactions" }
                 newState { copy(dialog = ComposeDialog.Reactions(reactions)) }
             }
+
+        // Offer to react to the message selected
+        Observables
+            .combineLatest(prefs.reactions.asObservable(), view.messagesSelectedIntent, messages) { enabled, selected, messages ->
+                if (enabled) selected to messages else emptyList<Long>() to messages
+            }
+            .observeOn(AndroidSchedulers.mainThread())
+            .withLatestFrom(state) { (selected, messages), state -> Optional(reactable(selected, messages, state)) }
+            .distinctUntilChanged()
+            .autoDispose(view.scope())
+            .subscribe { (reactable) -> newState { copy(reactable = reactable) } }
+
+        // React to a message, or take back the reaction it already has
+        view.reactionPickedIntent
+            .withLatestFrom(state, conversation, messages) { emoji, state, conversation, messages ->
+                val target = messages.withIds(listOfNotNull(state.reactable?.id)).firstOrNull()
+                if (target == null || !canSend(view)) return@withLatestFrom
+                val addresses = conversation.recipients.map { it.address }
+                val removed = state.reactable?.reaction == emoji
+                val text = target.getText(false)
+                val body = when (removed) {
+                    true -> ReactionText.removed(context.getString(R.string.reaction_removed), emoji, text)
+                    false -> ReactionText.added(context.getString(R.string.snippet_reaction), emoji, text)
+                }
+                note { "reacting to message ${target.id}: taken back=$removed, recipients=${addresses.size}" }
+                sendNewMessage.execute(
+                    SendNewMessage.Params(state.subscription?.subscriptionId ?: -1, conversation.id, addresses, body,
+                        sendAsGroup = addresses.size > 1 && state.sendAsGroup, reactionTo = target.id)
+                )
+                playSentSound()
+                view.clearSelection()
+            }
+            .autoDispose(view.scope())
+            .subscribe()
 
         // Set the current conversation
         Observable
@@ -1561,17 +1599,7 @@ class ComposeViewModel @Inject constructor(
                 conversation,
                 selectedChips,
                 Function5 { _, body, state, conversation, chips ->
-                    if (!permissionManager.isDefaultSms()) {
-                        note { "not sent: not the default SMS app, asking to be" }
-                        view.requestDefaultSms()
-                        return@Function5 false
-                    }
-
-                    if (!permissionManager.hasSendSms()) {
-                        note { "not sent: no permission to send SMS, asking" }
-                        view.requestSmsPermission()
-                        return@Function5 false
-                    }
+                    if (!canSend(view)) return@Function5 false
 
                     val delay = when (prefs.sendDelay.get()) {
                         Preferences.SEND_DELAY_SHORT -> 3000
@@ -1722,6 +1750,31 @@ class ComposeViewModel @Inject constructor(
             })
             .autoDispose(view.scope())
             .subscribe()
+    }
+
+    /** Whether messages can be sent, asking for what is missing where they cannot */
+    private fun canSend(view: ComposeView): Boolean = when {
+        !permissionManager.isDefaultSms() -> {
+            note { "not sent: not the default SMS app, asking to be" }
+            view.requestDefaultSms()
+            false
+        }
+        !permissionManager.hasSendSms() -> {
+            note { "not sent: no permission to send SMS, asking" }
+            view.requestSmsPermission()
+            false
+        }
+        else -> true
+    }
+
+    /** [selected] where it is a single message to react to: one with a text to quote, and that has gone out */
+    private fun reactable(selected: List<Long>, messages: List<Message>, state: ComposeState): ReactableMessage? {
+        if (state.validRecipientNumbers == 0) return null
+        val message = messages.withIds(listOf(selected.singleOrNull() ?: return null)).firstOrNull()
+            ?.takeUnless { it.isSending() || it.isFailedMessage() || it.getText(false).isBlank() }
+            ?: return null
+        val reaction = message.emojiReactions.firstOrNull { it.senderAddress.isEmpty() }
+        return ReactableMessage(message.id, message.isMe(), reaction?.emoji)
     }
 
     private fun String.removeSignature(): String {

@@ -58,6 +58,7 @@
     <string name="snippet_video">Видео</string>
     <string name="snippet_audio">Аудио</string>
     <string name="snippet_contact_card">Визитка</string>
+    <string name="snippet_reaction">%1$s на „%2$s“</string>
     <string name="search_group_conversations">Разговори</string>
     <string name="main_message_results_title">Резултати в съобщенията</string>
     <plurals name="main_message_results">
@@ -420,6 +421,8 @@
     <string name="settings_swipe_actions_left">Плъзване на ляво</string>
     <string name="settings_delivery_title">Потвърждаване при изпращане</string>
     <string name="settings_delivery_summary">Потвърждаване на успешното изпращане на съобщението</string>
+    <string name="settings_reactions_title">Реакции с емоджи</string>
+    <string name="settings_reactions_summary">Задръжте съобщение, за да реагирате. Всяка реакция се изпраща като съобщение.</string>
     <string name="settings_send_sound_title">Звук при изпращане</string>
     <string name="settings_send_sound_summary">Кратък сигнал при изпращане на съобщение</string>
     <string name="settings_send_sound_volume_title">Сила на звука</string>
@@ -658,6 +661,8 @@
     <string name="template_new">Нов шаблон</string>
     <string name="template_edit">Редактиране на шаблона</string>
     <string name="compose_reactions_title">Емоции</string>
+    <string name="reaction_you">Вие</string>
+    <string name="reaction_removed">Премахнато %1$s от „%2$s“</string>
     <string name="about_developer">Група прекрасни хора от цял свят!</string>
     <string name="notification_foreground_worker_channel_name">Известия на нишката, получаваща съобщения</string>
     <string name="notification_me">Аз</string>

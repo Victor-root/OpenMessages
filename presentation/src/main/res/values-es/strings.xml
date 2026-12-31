@@ -361,6 +361,8 @@
     </string-array>
     <string name="settings_delivery_title">Confirmaciones de envío</string>
     <string name="settings_delivery_summary">Confirmar cuando los mensajes se envien con éxito</string>
+    <string name="settings_reactions_title">Reacciones con emojis</string>
+    <string name="settings_reactions_summary">Mantenga pulsado un mensaje para reaccionar. Cada reacción se envía como un mensaje.</string>
     <string name="settings_send_sound_title">Sonido al enviar</string>
     <string name="settings_send_sound_summary">Reproduce un tono breve al enviar un mensaje</string>
     <string name="settings_send_sound_volume_title">Volumen</string>
@@ -562,6 +564,7 @@
     <string name="snippet_video">Vídeo</string>
     <string name="snippet_audio">Audio</string>
     <string name="snippet_contact_card">Tarjeta de contacto</string>
+    <string name="snippet_reaction">%1$s a «%2$s»</string>
     <string name="search_group_conversations">Conversaciones</string>
     <string name="scheduled_menu_edit_message">Editar mensaje</string>
     <plurals name="dialog_delete_chat">
@@ -677,6 +680,8 @@
     <string name="template_new">Nueva plantilla</string>
     <string name="template_edit">Editar plantilla</string>
     <string name="compose_reactions_title">Reacciones</string>
+    <string name="reaction_you">Usted</string>
+    <string name="reaction_removed">Se quitó %1$s de «%2$s»</string>
     <string name="deduplicate_messages_category">Desduplicar mensajes</string>
     <string name="deduplicate_messages_title">Eliminar mensajes duplicados</string>
     <string name="deduplicate_messages_summary">Analiza a través de la base de datos de mensajes y elimina todos los mensajes que coinciden exactamente con los mensajes originales</string>

@@ -113,6 +113,9 @@ class SettingsPresenter @Inject constructor(
         disposables += prefs.delivery.asObservable()
             .subscribe { enabled -> newState { copy(deliveryEnabled = enabled) } }
 
+        disposables += prefs.reactions.asObservable()
+            .subscribe { enabled -> newState { copy(reactionsEnabled = enabled) } }
+
         val sendSoundLabels = context.resources.getStringArray(R.array.send_sound_labels)
         val sendSoundIds = context.resources.getIntArray(R.array.send_sound_ids)
         disposables += prefs.sendSoundId.asObservable()
@@ -245,6 +248,8 @@ class SettingsPresenter @Inject constructor(
                         R.id.delayed -> view.showDelayDurationDialog()
 
                         R.id.delivery -> prefs.delivery.set(!prefs.delivery.get())
+
+                        R.id.reactions -> prefs.reactions.set(!prefs.reactions.get())
 
                         R.id.sendSound -> {
                             sendSoundPreviewId = prefs.sendSoundId.get()

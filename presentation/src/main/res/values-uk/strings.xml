@@ -371,6 +371,8 @@
     </string-array>
     <string name="settings_delivery_title">Звіти про доставку</string>
     <string name="settings_delivery_summary">Підтвердження успішного надсилання повідомлень</string>
+    <string name="settings_reactions_title">Реакції з емодзі</string>
+    <string name="settings_reactions_summary">Утримуйте повідомлення, щоб відреагувати. Кожна реакція надсилається як повідомлення.</string>
     <string name="settings_send_sound_title">Звук надсилання</string>
     <string name="settings_send_sound_summary">Короткий сигнал під час надсилання повідомлення</string>
     <string name="settings_send_sound_volume_title">Гучність</string>
@@ -580,6 +582,7 @@
     <string name="snippet_video">Відео</string>
     <string name="snippet_audio">Аудіо</string>
     <string name="snippet_contact_card">Контакт</string>
+    <string name="snippet_reaction">%1$s на «%2$s»</string>
     <string name="search_group_conversations">Бесіди</string>
     <string name="scheduled_menu_send_now">Надіслати зараз</string>
     <string name="scheduled_menu_edit_message">Редагувати повідомлення</string>
@@ -621,6 +624,8 @@
     <string name="compose_no_valid_recipients">Неможливо надіслати іншим учасникам</string>
     <string name="compose_menu_show_status">Подивитись статус</string>
     <string name="compose_reactions_title">Реакції</string>
+    <string name="reaction_you">Ви</string>
+    <string name="reaction_removed">Прибрано %1$s з «%2$s»</string>
     <string name="compose_attach_file_cd">Прикріпити будь-який файл</string>
     <string name="compose_audio_message_cd">Записати аудіо-повідомлення</string>
     <string name="compose_schedule_cancel_cd">Скасувати розклад повідомлення</string>

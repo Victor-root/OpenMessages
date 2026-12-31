@@ -333,6 +333,8 @@
     </string-array>
     <string name="settings_delivery_title">هایشگ‌های رساندن</string>
     <string name="settings_delivery_summary">بِهایست که فرستادن پیام‌ها کامیاب بود</string>
+    <string name="settings_reactions_title">واکنش با ایموجی</string>
+    <string name="settings_reactions_summary">برای واکنش، پیام را نگه دارید. هر واکنش به صورت یک پیام ارسال می‌شود.</string>
     <string name="settings_send_sound_title">آوای فرستادن</string>
     <string name="settings_send_sound_summary">هنگام فرستادن پیام آوایی کوتاه پخش کن</string>
     <string name="settings_send_sound_volume_title">بلندی آوا</string>
@@ -576,6 +578,7 @@
     <string name="snippet_video">ویدیو</string>
     <string name="snippet_audio">آوا</string>
     <string name="snippet_contact_card">کارت همدرنگ</string>
+    <string name="snippet_reaction">%1$s به «%2$s»</string>
     <string name="search_group_conversations">گفتگوها</string>
     <string name="compose_no_valid_recipients">نمی‌توان آن را به دیگر هَنبازان فرستاد</string>
     <string name="compose_audio_message_cd">آوانگاری یک پیام</string>
@@ -670,6 +673,8 @@
     <string name="compose_send_group_summary_on">دریافت‌کننده‌ها اود پاسخ‌ها برای همه نمایان خواهند بود</string>
     <string name="main_sync_emojis">تجزیه واکنش دیمگ‌ها…</string>
     <string name="compose_reactions_title">واکنش‌ها</string>
+    <string name="reaction_you">شما</string>
+    <string name="reaction_removed">حذف %1$s از «%2$s»</string>
     <string name="deduplicate_messages_category">پیام‌های دو باره</string>
     <string name="deduplicate_messages_title">سِتُردن پیام‌های همسان</string>
     <string name="deduplicate_messages_summary">پایگاه داده پیام‌ها را می‌کاود و همه پیام‌هایی را که درست همانند پیام‌های اصلی هستند می‌سترد</string>

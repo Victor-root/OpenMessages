@@ -74,6 +74,7 @@
     <string name="snippet_video">動画</string>
     <string name="snippet_audio">音声</string>
     <string name="snippet_contact_card">連絡先カード</string>
+    <string name="snippet_reaction">%1$s リアクション：「%2$s」</string>
     <string name="search_group_conversations">会話</string>
     <string name="main_message_results_title">メッセージ内の検索結果</string>
     <plurals name="main_message_results">
@@ -180,6 +181,8 @@
     <string name="compose_menu_clear">消去</string>
     <string name="compose_details_title">メッセージの詳細</string>
     <string name="compose_reactions_title">リアクション</string>
+    <string name="reaction_you">あなた</string>
+    <string name="reaction_removed">%1$s を取り消しました：「%2$s」</string>
     <string name="compose_details_type">タイプ: %s</string>
     <string name="compose_details_from">差出人: %s</string>
     <string name="compose_details_to">宛先:%s</string>
@@ -428,6 +431,8 @@
     </string-array>
     <string name="settings_delivery_title">配信確認</string>
     <string name="settings_delivery_summary">メッセージが正常に送信されたことを確認します</string>
+    <string name="settings_reactions_title">絵文字リアクション</string>
+    <string name="settings_reactions_summary">メッセージを長押しするとリアクションできます。リアクションは 1 件ごとにメッセージとして送信されます。</string>
     <string name="settings_send_sound_title">送信音</string>
     <string name="settings_send_sound_summary">メッセージ送信時に短い音を鳴らします</string>
     <string name="settings_send_sound_volume_title">音量</string>

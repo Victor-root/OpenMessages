@@ -29,11 +29,20 @@ interface EmojiReactionDao {
     @Query("SELECT * FROM emoji_reaction WHERE targetMessageId = :messageId")
     fun getReactionsTo(messageId: Long): List<EmojiReaction>
 
+    @Query("SELECT * FROM emoji_reaction WHERE threadId = :threadId")
+    fun getIn(threadId: Long): List<EmojiReaction>
+
     @Insert
     fun insert(reaction: EmojiReaction)
 
     @Query("DELETE FROM emoji_reaction WHERE id IN (:ids)")
     fun delete(ids: Collection<Long>)
+
+    @Query("DELETE FROM emoji_reaction WHERE reactionMessageId = :messageId")
+    fun deleteSentAs(messageId: Long)
+
+    @Query("DELETE FROM emoji_reaction WHERE threadId = :threadId")
+    fun deleteIn(threadId: Long)
 
     @Query("DELETE FROM emoji_reaction")
     fun deleteAll()

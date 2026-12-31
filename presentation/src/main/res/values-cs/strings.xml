@@ -371,6 +371,8 @@
     </string-array>
     <string name="settings_delivery_title">Potvrzení o doručení</string>
     <string name="settings_delivery_summary">Potvrdit, že zprávy byly odeslány úspěšně</string>
+    <string name="settings_reactions_title">Reakce pomocí emodži</string>
+    <string name="settings_reactions_summary">Podržením zprávy na ni zareagujete. Každá reakce se odešle jako zpráva.</string>
     <string name="settings_send_sound_title">Zvuk při odeslání</string>
     <string name="settings_send_sound_summary">Přehrát krátký tón při odeslání zprávy</string>
     <string name="settings_send_sound_volume_title">Hlasitost</string>
@@ -579,6 +581,7 @@
     <string name="snippet_video">Video</string>
     <string name="snippet_audio">Zvuk</string>
     <string name="snippet_contact_card">Vizitka</string>
+    <string name="snippet_reaction">%1$s na „%2$s“</string>
     <string name="search_group_conversations">Konverzace</string>
     <string name="scheduled_menu_send_now">Odeslat nyní</string>
     <string name="scheduled_menu_edit_message">Upravit zprávu</string>
@@ -709,6 +712,8 @@
     <string name="deduplicating_messages_no_messages">Nebyly nalezeny žádné duplicitní zprávy.</string>
     <string name="deduplicating_messages_failed">Deduplikace zpráv se nezdařila, zkuste to znovu</string>
     <string name="compose_reactions_title">Reakce</string>
+    <string name="reaction_you">Vy</string>
+    <string name="reaction_removed">Odebráno %1$s z „%2$s“</string>
     <string name="about_developer">Skvělý tým lidí z celého světa!</string>
     <string name="notification_foreground_worker_channel_name">Oznámení pro pracovníka o přijetí zprávy</string>
     <string name="notification_me">Já</string>

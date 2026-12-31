@@ -76,6 +76,7 @@
     <string name="snippet_video">Videoclip</string>
     <string name="snippet_audio">Audio</string>
     <string name="snippet_contact_card">Fișă de contact</string>
+    <string name="snippet_reaction">%1$s la „%2$s”</string>
     <string name="search_group_conversations">Conversații</string>
     <string name="main_message_results_title">Rezultate în mesaje</string>
     <plurals name="main_message_results">
@@ -195,6 +196,8 @@
     <string name="compose_menu_clear">Curăță</string>
     <string name="compose_details_title">Detalii mesaj</string>
     <string name="compose_reactions_title">Reacții</string>
+    <string name="reaction_you">Dumneavoastră</string>
+    <string name="reaction_removed">S-a eliminat %1$s de la „%2$s”</string>
     <string name="compose_details_type">Tip: %s</string>
     <string name="compose_details_from">De la: %s</string>
     <string name="compose_details_to">Către: %s</string>
@@ -449,6 +452,8 @@
     </string-array>
     <string name="settings_delivery_title">Confirmare de livrare</string>
     <string name="settings_delivery_summary">Confirmare că mesajele au fost trimise cu succes</string>
+    <string name="settings_reactions_title">Reacții cu emoji</string>
+    <string name="settings_reactions_summary">Țineți apăsat pe un mesaj pentru a reacționa. Fiecare reacție este trimisă ca mesaj.</string>
     <string name="settings_send_sound_title">Sunet la trimitere</string>
     <string name="settings_send_sound_summary">Redă un sunet scurt când trimiți un mesaj</string>
     <string name="settings_send_sound_volume_title">Volum</string>

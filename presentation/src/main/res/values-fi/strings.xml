@@ -77,6 +77,7 @@
     <string name="snippet_video">Video</string>
     <string name="snippet_audio">Ääni</string>
     <string name="snippet_contact_card">Yhteystietokortti</string>
+    <string name="snippet_reaction">%1$s viestiin ”%2$s”</string>
     <string name="search_group_conversations">Keskustelut</string>
     <string name="main_message_results_title">Tuloksia viesteissä</string>
     <plurals name="main_message_results">
@@ -189,6 +190,8 @@
     <string name="compose_menu_clear">Tyhjennä</string>
     <string name="compose_details_title">Viestin tiedot</string>
     <string name="compose_reactions_title">Reaktiot</string>
+    <string name="reaction_you">Te</string>
+    <string name="reaction_removed">%1$s poistettu: ”%2$s”</string>
     <string name="compose_details_type">Tyyppi: %s</string>
     <string name="compose_details_from">Lähettäjä: %s</string>
     <string name="compose_details_to">Vastaanottaja: %s</string>
@@ -440,6 +443,8 @@
     </string-array>
     <string name="settings_delivery_title">Välitystiedot</string>
     <string name="settings_delivery_summary">Vahvista, että viestit lähetettiin onnistuneesti</string>
+    <string name="settings_reactions_title">Emoji-reaktiot</string>
+    <string name="settings_reactions_summary">Reagoi viestiin painamalla sitä pitkään. Jokainen reaktio lähetetään viestinä.</string>
     <string name="settings_send_sound_title">Lähetysääni</string>
     <string name="settings_send_sound_summary">Toista lyhyt ääni, kun lähetät viestin</string>
     <string name="settings_send_sound_volume_title">Äänenvoimakkuus</string>

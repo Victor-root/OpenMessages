@@ -70,6 +70,7 @@
     <string name="snippet_video">Video</string>
     <string name="snippet_audio">Ljud</string>
     <string name="snippet_contact_card">Kontaktkort</string>
+    <string name="snippet_reaction">%1$s på ”%2$s”</string>
     <string name="search_group_conversations">Konversationer</string>
     <string name="main_message_results_title">Resultat i meddelanden</string>
     <plurals name="main_message_results">
@@ -167,6 +168,8 @@
     <string name="compose_menu_clear">Rensa</string>
     <string name="compose_details_title">Meddelandedetaljer</string>
     <string name="compose_reactions_title">Reaktioner</string>
+    <string name="reaction_you">Du</string>
+    <string name="reaction_removed">Tog bort %1$s från ”%2$s”</string>
     <string name="compose_details_type">Typ: %s</string>
     <string name="compose_details_from">Från: %s</string>
     <string name="compose_details_to">Till: %s</string>
@@ -418,6 +421,8 @@
     </string-array>
     <string name="settings_delivery_title">Leveransrapporter</string>
     <string name="settings_delivery_summary">Bekräfta att meddelanden har skickats</string>
+    <string name="settings_reactions_title">Emoji-reaktioner</string>
+    <string name="settings_reactions_summary">Håll in ett meddelande för att reagera på det. Varje reaktion skickas som ett meddelande.</string>
     <string name="settings_send_sound_title">Ljud vid skickande</string>
     <string name="settings_send_sound_summary">Spela en kort ton när du skickar ett meddelande</string>
     <string name="settings_send_sound_volume_title">Volym</string>

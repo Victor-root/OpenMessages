@@ -77,6 +77,7 @@
     <string name="snippet_video">동영상</string>
     <string name="snippet_audio">오디오</string>
     <string name="snippet_contact_card">연락처 카드</string>
+    <string name="snippet_reaction">%1$s 반응: “%2$s”</string>
     <string name="search_group_conversations">대화</string>
     <string name="main_message_results_title">메시지 검색 결과</string>
     <plurals name="main_message_results">
@@ -183,6 +184,8 @@
     <string name="compose_menu_clear">삭제</string>
     <string name="compose_details_title">세부 정보</string>
     <string name="compose_reactions_title">반응</string>
+    <string name="reaction_you">나</string>
+    <string name="reaction_removed">%1$s 반응 삭제: “%2$s”</string>
     <string name="compose_details_type">종류: %s</string>
     <string name="compose_details_from">%s 가</string>
     <string name="compose_details_to">%s 에게</string>
@@ -431,6 +434,8 @@
     </string-array>
     <string name="settings_delivery_title">전송 확인</string>
     <string name="settings_delivery_summary">전송 성공을 확인합니다</string>
+    <string name="settings_reactions_title">이모지 반응</string>
+    <string name="settings_reactions_summary">메시지를 길게 누르면 반응할 수 있습니다. 반응은 각각 메시지로 전송됩니다.</string>
     <string name="settings_send_sound_title">전송음</string>
     <string name="settings_send_sound_summary">메시지를 보낼 때 짧은 소리를 재생합니다</string>
     <string name="settings_send_sound_volume_title">볼륨</string>

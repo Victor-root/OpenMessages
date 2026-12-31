@@ -359,6 +359,8 @@
     </string-array>
     <string name="settings_delivery_title">वितरण पुष्टि</string>
     <string name="settings_delivery_summary">पुष्टि करें कि संदेश सफलतापूर्वक भेजे गए थे</string>
+    <string name="settings_reactions_title">इमोजी प्रतिक्रियाएँ</string>
+    <string name="settings_reactions_summary">प्रतिक्रिया देने के लिए संदेश को दबाकर रखें। हर प्रतिक्रिया एक संदेश के रूप में भेजी जाती है।</string>
     <string name="settings_send_sound_title">भेजने पर ध्वनि</string>
     <string name="settings_send_sound_summary">संदेश भेजते समय एक छोटी ध्वनि बजाएँ</string>
     <string name="settings_send_sound_volume_title">वॉल्यूम</string>
@@ -560,6 +562,7 @@
     <string name="snippet_video">वीडियो</string>
     <string name="snippet_audio">ऑडियो</string>
     <string name="snippet_contact_card">संपर्क कार्ड</string>
+    <string name="snippet_reaction">%1$s प्रतिक्रिया: “%2$s”</string>
     <string name="search_group_conversations">बातचीत</string>
     <string name="scheduled_menu_send_now">अभी भेजें</string>
     <string name="scheduled_menu_edit_message">संदेश संपादित करें</string>
@@ -595,6 +598,8 @@
     <string name="compose_no_valid_recipients">अन्य प्रतिभागियों को नहीं भेजा जा सकता</string>
     <string name="compose_menu_show_status">स्थिति दिखाएँ</string>
     <string name="compose_reactions_title">प्रतिक्रियाएँ</string>
+    <string name="reaction_you">आप</string>
+    <string name="reaction_removed">%1$s हटाया गया: “%2$s”</string>
     <string name="compose_attach_file_cd">कोई भी फ़ाइल संलग्न करें</string>
     <string name="compose_audio_message_cd">ऑडियो संदेश रिकॉर्ड करें</string>
     <string name="compose_schedule_cancel_cd">संदेश का शेड्यूल रद्द करें</string>

@@ -93,6 +93,7 @@ open class MessageRepositoryImpl @Inject constructor(
     private val db: AppDatabase,
     private val phoneNumberUtils: PhoneNumberUtils,
     private val prefs: Preferences,
+    private val reactions: EmojiReactionRepository,
     private val syncRepository: SyncRepository,
     private val cursorToMessage: CursorToMessage,
     private val cursorToPart: CursorToPart,
@@ -453,13 +454,14 @@ open class MessageRepositoryImpl @Inject constructor(
 
     override fun sendNewMessages(
         subId: Int, threadId: Long, toAddresses: Collection<String>, body: String,
-        attachments: Collection<Attachment>, sendAsGroup: Boolean, delayMs: Int
+        attachments: Collection<Attachment>, sendAsGroup: Boolean, delayMs: Int, reactionTo: Long?
     ) = sendNewMessages(
-        subId, threadId, toAddresses, body, prefs.signature.get(), attachments, sendAsGroup, delayMs)
+        subId, threadId, toAddresses, body, if (reactionTo == null) prefs.signature.get() else "",
+        attachments, sendAsGroup, delayMs, reactionTo)
 
     private fun sendNewMessages(
         subId: Int, threadId: Long, toAddresses: Collection<String>, body: String, signature: String,
-        attachments: Collection<Attachment>, sendAsGroup: Boolean, delayMs: Int
+        attachments: Collection<Attachment>, sendAsGroup: Boolean, delayMs: Int, reactionTo: Long? = null
     ): Collection<Message> {
         note {
             "sending: thread $threadId, subscription $subId, ${toAddresses.size} recipient(s), " +
@@ -705,7 +707,8 @@ open class MessageRepositoryImpl @Inject constructor(
         val messageUri = MessageTransaction.createMessage(
             context, subId, threadId, body, signature,
             toAddresses.map(phoneNumberUtils::normalizeNumber).toTypedArray(),
-            parts, group, prefs.longAsMms.get(), prefs.unicode.get()
+            // A reaction quotes the message as it is, for the phone receiving it to find it
+            parts, group, prefs.longAsMms.get(), prefs.unicode.get() && reactionTo == null
         )
 
         if (messageUri == Uri.EMPTY) {
@@ -720,6 +723,8 @@ open class MessageRepositoryImpl @Inject constructor(
         }
 
         note { "created message id ${message.id} on thread ${message.threadId} from $messageUri" }
+
+        reactionTo?.let(::getMessage)?.let { target -> reactions.applyReaction(message, target) }
 
         if (delayMs > 0) {  // if delaying
             val sendTime = (now() + delayMs)
@@ -976,6 +981,9 @@ open class MessageRepositoryImpl @Inject constructor(
             )
         }
 
+        // One that had failed, or the copy of one in the conversation of each of its recipients
+        if (!message.isEmojiReaction) reactions.applyReaction(message)
+
         message.parentId?.let(::updateFromCopies)
     }
 
@@ -1051,6 +1059,9 @@ open class MessageRepositoryImpl @Inject constructor(
                 arrayOf(message.id.toString())
             )
         }
+
+        // Back among the messages, where it can be seen to have failed and be sent again
+        if (message.isEmojiReaction) reactions.reparseEmojiReactions(message.threadId)
 
         message.parentId?.let(::updateFromCopies)
 

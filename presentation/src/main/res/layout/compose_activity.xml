@@ -701,6 +701,12 @@
     </LinearLayout>
 
     <!-- Full-screen message editor, shown when the expand chevron in the bubble is tapped. -->
+    <io.openmessages.feature.compose.ReactionBar
+        android:id="@+id/reactionBar"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:elevation="6dp" />
+
     <LinearLayout
         android:id="@+id/fullscreenEditor"
         android:layout_width="0dp"

@@ -13,6 +13,7 @@ A major update: this is a rewrite of the app's foundations more than a redesign.
 - **Hidden conversations:** out of every list, the search, the widget, the shortcuts and the recent apps, without notifications, or with a bare "New message" if you prefer. A long press on the title of the inbox opens them, behind the phone's own lock. Android Auto, which reads SMS by itself, still shows them.
 - **Two SIM cards:** messages go out on the phone's default SIM, or on the one chosen in the settings. The SIM picked in a conversation is kept for it, and the details of a message name the one it used.
 - **Glass effect**, an option in the appearance settings, off by default: headers, message bar, side menu, dialogs and buttons float over the content like frosted glass, neutral or tinted with the theme color. Android 12 and later.
+- **Emoji reactions**, an option off by default: hold a message to react to it. Each one is sent as a message, which Google Messages and Open Messages show on the message itself, and other apps as a short text.
 - **A limit on automatic backups:** only the latest are kept, five by default. Those made by hand are never deleted.
 - **An undo bar after blocking** a conversation from the list.
 - **Translations completed** in every language the app ships.

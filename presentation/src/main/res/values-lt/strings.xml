@@ -77,6 +77,7 @@
     <string name="snippet_video">Vaizdo įrašas</string>
     <string name="snippet_audio">Garso įrašas</string>
     <string name="snippet_contact_card">Kontakto kortelė</string>
+    <string name="snippet_reaction">%1$s į „%2$s“</string>
     <string name="search_group_conversations">Pokalbiai</string>
     <string name="main_message_results_title">Rezultatai žinutėse</string>
     <plurals name="main_message_results">
@@ -201,6 +202,8 @@
     <string name="compose_menu_clear">Išvalyti</string>
     <string name="compose_details_title">Žinutės informacija</string>
     <string name="compose_reactions_title">Reakcijos</string>
+    <string name="reaction_you">Jūs</string>
+    <string name="reaction_removed">Pašalinta %1$s iš „%2$s“</string>
     <string name="compose_details_type">Tipas: %s</string>
     <string name="compose_details_from">Nuo: %s</string>
     <string name="compose_details_to">To: %s</string>
@@ -458,6 +461,8 @@
     </string-array>
     <string name="settings_delivery_title">Žinučių pristatymo patvirtinimai</string>
     <string name="settings_delivery_summary">Patvirtinti, kad pranešimai buvo sėkmingai išsiųsti</string>
+    <string name="settings_reactions_title">Reakcijos jaustukais</string>
+    <string name="settings_reactions_summary">Palaikykite žinutę, kad į ją sureaguotumėte. Kiekviena reakcija išsiunčiama kaip žinutė.</string>
     <string name="settings_send_sound_title">Garsas siunčiant</string>
     <string name="settings_send_sound_summary">Groti trumpą signalą, kai išsiunčiate žinutę</string>
     <string name="settings_send_sound_volume_title">Garsumas</string>

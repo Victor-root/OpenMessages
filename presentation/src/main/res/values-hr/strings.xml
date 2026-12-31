@@ -77,6 +77,7 @@
     <string name="snippet_video">Videozapis</string>
     <string name="snippet_audio">Zvuk</string>
     <string name="snippet_contact_card">Kartica kontakta</string>
+    <string name="snippet_reaction">%1$s na „%2$s”</string>
     <string name="search_group_conversations">Razgovori</string>
     <string name="main_message_results_title">Rezultati u porukama</string>
     <plurals name="main_message_results">
@@ -195,6 +196,8 @@
     <string name="compose_menu_clear">Očisti</string>
     <string name="compose_details_title">Detalji poruke</string>
     <string name="compose_reactions_title">Reakcije</string>
+    <string name="reaction_you">Vi</string>
+    <string name="reaction_removed">Uklonjeno %1$s s „%2$s”</string>
     <string name="compose_details_type">Vrsta: %s</string>
     <string name="compose_details_from">Od: %s</string>
     <string name="compose_details_to">Za: %s</string>
@@ -449,6 +452,8 @@
     </string-array>
     <string name="settings_delivery_title">Potvrde o dostavi</string>
     <string name="settings_delivery_summary">Budite sigurni da su se poruke uspješno poslale</string>
+    <string name="settings_reactions_title">Reakcije emojijima</string>
+    <string name="settings_reactions_summary">Zadržite poruku da biste reagirali na nju. Svaka se reakcija šalje kao poruka.</string>
     <string name="settings_send_sound_title">Zvuk pri slanju</string>
     <string name="settings_send_sound_summary">Reproduciraj kratak ton kad pošaljete poruku</string>
     <string name="settings_send_sound_volume_title">Glasnoća</string>

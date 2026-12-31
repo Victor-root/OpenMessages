@@ -371,6 +371,8 @@
     </string-array>
     <string name="settings_delivery_title">Conferme di recapito</string>
     <string name="settings_delivery_summary">Conferma che i messaggi siano stati inviati con successo</string>
+    <string name="settings_reactions_title">Reazioni con emoji</string>
+    <string name="settings_reactions_summary">Tenga premuto un messaggio per reagire. Ogni reazione viene inviata come messaggio.</string>
     <string name="settings_send_sound_title">Suono di invio</string>
     <string name="settings_send_sound_summary">Riproduci un breve suono quando invii un messaggio</string>
     <string name="settings_send_sound_volume_title">Volume</string>
@@ -588,6 +590,7 @@
     <string name="snippet_video">Video</string>
     <string name="snippet_audio">Audio</string>
     <string name="snippet_contact_card">Scheda contatto</string>
+    <string name="snippet_reaction">%1$s a “%2$s”</string>
     <string name="search_group_conversations">Conversazioni</string>
     <string name="attachment_missing">Mancante</string>
     <string name="message_content_filters_dialog_case_switch">Sensibile alle maiuscole</string>
@@ -688,6 +691,8 @@
     <string name="button_clear">Pulisci</string>
     <string name="notification_foreground_worker_title">Ricezione messaggio</string>
     <string name="compose_reactions_title">Reazioni</string>
+    <string name="reaction_you">Lei</string>
+    <string name="reaction_removed">Rimosso %1$s da “%2$s”</string>
     <string name="no_app_found">Nessuna app su questo telefono può eseguire l’operazione</string>
 
     <string name="hidden_hide">Nascondi</string>

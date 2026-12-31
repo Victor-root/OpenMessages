@@ -38,6 +38,7 @@ data class SettingsState(
     val sendDelaySummary: String = "",
     val sendDelayId: Int = 0,
     val deliveryEnabled: Boolean = false,
+    val reactionsEnabled: Boolean = false,
     val sendSoundSummary: String = "",
     val headerQuickActionSummary: String = "",
     val headerQuickActionId: Int = 0,

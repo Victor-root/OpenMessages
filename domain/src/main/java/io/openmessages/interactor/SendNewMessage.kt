@@ -44,7 +44,9 @@ class SendNewMessage @Inject constructor(
         val attachments: Collection<Attachment> = listOf(),
         val delay: Int = 0,
         /** False where the files are still needed afterwards, as a scheduled message's for its next recipient */
-        val removeAttachmentFiles: Boolean = true
+        val removeAttachmentFiles: Boolean = true,
+        /** The message [body] is a reaction to, if it is one */
+        val reactionTo: Long? = null
     )
 
     override fun buildObservable(params: Params): Flowable<*> = Flowable.just(Unit)
@@ -74,7 +76,7 @@ class SendNewMessage @Inject constructor(
             // send the message
             messageRepo.sendNewMessages(params.subId, conversation.id,
                 conversation.recipients.map { it.address }, params.body, params.attachments,
-                params.sendAsGroup, params.delay)
+                params.sendAsGroup, params.delay, params.reactionTo)
         }
         .map { messages ->
             // The thread ids below are what the refresh runs on, so nothing coming back means

@@ -157,6 +157,8 @@
     <string name="compose_menu_clear">清除</string>
     <string name="compose_details_title">信息详情</string>
     <string name="compose_reactions_title">表情回应</string>
+    <string name="reaction_you">您</string>
+    <string name="reaction_removed">已移除 %1$s：“%2$s”</string>
     <string name="compose_details_type">类型：%s</string>
     <string name="compose_details_from">来自：%s</string>
     <string name="compose_details_to">发送给：%s</string>
@@ -405,6 +407,8 @@
     </string-array>
     <string name="settings_delivery_title">送达确认</string>
     <string name="settings_delivery_summary">确认短信已成功送达</string>
+    <string name="settings_reactions_title">表情回应</string>
+    <string name="settings_reactions_summary">长按消息即可回应。每个回应都会作为一条消息发送。</string>
     <string name="settings_send_sound_title">发送提示音</string>
     <string name="settings_send_sound_summary">发送消息时播放短促的提示音</string>
     <string name="settings_send_sound_volume_title">音量</string>
@@ -649,6 +653,7 @@
     <string name="snippet_video">视频</string>
     <string name="snippet_audio">音频</string>
     <string name="snippet_contact_card">联系人名片</string>
+    <string name="snippet_reaction">%1$s 回应：“%2$s”</string>
     <string name="search_group_conversations">对话</string>
     <string name="scheduled_menu_send_now">立即发送</string>
     <string name="scheduled_menu_edit_message">编辑短信</string>

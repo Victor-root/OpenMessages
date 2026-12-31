@@ -25,6 +25,9 @@ import io.openmessages.model.Message
 import io.openmessages.model.Recipient
 import io.openmessages.model.ScheduledMessage
 
+/** The only message selected, and the emoji I reacted to it with if I did */
+data class ReactableMessage(val id: Long, val isMe: Boolean, val reaction: String?)
+
 data class ComposeState(
     val hasError: Boolean = false,
     val editingMode: Boolean = false,
@@ -42,6 +45,8 @@ data class ComposeState(
     val scheduledMessages: List<ScheduledMessage>? = null,
     val selectedMessages: Int = 0,
     val selectedMessagesHaveText: Boolean = false,
+    /** The message the emojis are offered for, if any */
+    val reactable: ReactableMessage? = null,
     val scheduled: Long = 0,
     val attachments: List<Attachment> = listOf(),
     val attaching: Boolean = false,

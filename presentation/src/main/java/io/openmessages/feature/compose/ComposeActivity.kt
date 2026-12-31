@@ -60,6 +60,7 @@ import androidx.core.content.ContextCompat
 import androidx.core.graphics.ColorUtils
 import androidx.core.os.BundleCompat
 import androidx.core.view.WindowCompat
+import androidx.core.view.children
 import androidx.core.view.isVisible
 import androidx.core.view.iterator
 import androidx.core.view.updateLayoutParams
@@ -212,6 +213,7 @@ class ComposeActivity : ThemedActivity(), ComposeView {
 
         sendAsGroupBackground.updateLayoutParams<ViewGroup.MarginLayoutParams> { setGlassBarMargins(context) }
         sendAsGroupBackground.setGlassBackground(messages, field, glassTint)
+        reactionBar.card.setGlassBackground(messages, GlassLook.text(24.dpToPx(context).toFloat()))
         sendAsGroupBackground.clipToOutline = true
         sendAsGroupShadow.background = null
         titleBarShadow.isVisible = false
@@ -232,14 +234,33 @@ class ComposeActivity : ThemedActivity(), ComposeView {
      * text typed, the attachments and the keyboard. False when they have to be laid out again first.
      */
     private fun leaveRoomForGlass(): Boolean = with(binding) {
-        val header = if (sendAsGroupBackground.isVisible) sendAsGroupBackground else toolbar
         val bar = listOf(messageBackground, noValidRecipients).firstOrNull { it.isVisible }
-        val top = header.bottom + GLASS_BAR_GAP_DP.dpToPx(root.context)
+        val top = headerBottom() + GLASS_BAR_GAP_DP.dpToPx(root.context)
         val bottom = if (bar == null) 0 else contentView.height - bar.top + BAR_TO_MESSAGES_DP.dpToPx(root.context)
         if (messageList.paddingTop == top && messageList.paddingBottom == bottom) return true
         messageList.setPadding(top = top, bottom = bottom)
         false
     }
+
+    private fun headerBottom() =
+        with(binding) { if (sendAsGroupBackground.isVisible) sendAsGroupBackground else toolbar }.bottom
+
+    /** Has the emojis follow the bubble they are for as it moves, out of sight along with it */
+    private fun placeReactionBar(): Boolean = with(binding) {
+        val message = shownReactable ?: return true
+        val body = messageList.children
+            .firstOrNull { row ->
+                val holder = messageList.getChildViewHolder(row)
+                holder.bindingAdapter === messageAdapter &&
+                        messageAdapter.getItemOrNull(holder.bindingAdapterPosition)?.id == message.id
+            }
+            ?.findViewById<View>(R.id.body)
+        if (body == null) reactionBar.leave()
+        else reactionBar.placeBy(body, message.isMe, headerBottom(), messageBackground.top)
+        true
+    }
+
+    private var shownReactable: ReactableMessage? = null
 
     @Inject lateinit var composeAttachmentAdapter: ComposeAttachmentAdapter
     @Inject lateinit var chipsAdapter: ChipsAdapter
@@ -352,6 +373,7 @@ class ComposeActivity : ThemedActivity(), ComposeView {
     override val clearCurrentMessageIntent: Subject<Boolean> = PublishSubject.create()
     override val messageLinkAskIntent: Subject<Uri> by lazy { messageAdapter.messageLinkClicks }
     override val reactionClickIntent: Subject<Long> by lazy { messageAdapter.reactionClicks }
+    override val reactionPickedIntent: Observable<String> by lazy { binding.reactionBar.picks }
     override val scheduledMessageClickIntent: Subject<Long> by lazy { scheduledMessagesAdapter.clicks }
     override val speechRecogniserIntent by lazy { binding.speechToTextIcon.clicks() }
     override val shadeIntent by lazy { binding.shadeBackground.clicks() }
@@ -517,6 +539,8 @@ class ComposeActivity : ThemedActivity(), ComposeView {
             // last without anything having to reorder when a message is sent in the meantime.
             binding.messageList.adapter = ConcatAdapter(messageAdapter, scheduledMessagesAdapter)
                 .apply { autoScrollToStart(binding.messageList) }
+
+            binding.contentView.viewTreeObserver.addOnPreDrawListener(::placeReactionBar)
 
             binding.messageAttachments.adapter = composeAttachmentAdapter
 
@@ -879,6 +903,8 @@ class ComposeActivity : ThemedActivity(), ComposeView {
             messageAdapter.data = messages
         }
         messageAdapter.highlight = state.searchSelectionId
+        shownReactable = state.reactable
+        binding.reactionBar.render(state.reactable, conversationColor)
         state.scheduledMessages?.let { scheduledMessagesAdapter.data = it }
         // Once both lists are in, or the scheduled ones would take the list back to its end
         if (state.messages != null) {

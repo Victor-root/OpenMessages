@@ -59,6 +59,7 @@
     <string name="snippet_video">വീഡിയോ</string>
     <string name="snippet_audio">ഓഡിയോ</string>
     <string name="snippet_contact_card">കോൺടാക്റ്റ് കാർഡ്</string>
+    <string name="snippet_reaction">%1$s പ്രതികരണം: “%2$s”</string>
     <string name="search_group_conversations">സംഭാഷണങ്ങൾ</string>
     <string name="main_message_results_title">സന്ദേശങ്ങളിലെ ഫലങ്ങൾ</string>
     <plurals name="main_message_results">
@@ -172,6 +173,8 @@
     <string name="compose_menu_clear">മായ്ക്കുക</string>
     <string name="compose_details_title">സന്ദേശ വിശദാംശങ്ങൾ</string>
     <string name="compose_reactions_title">പ്രതികരണങ്ങൾ</string>
+    <string name="reaction_you">നിങ്ങൾ</string>
+    <string name="reaction_removed">%1$s നീക്കി: “%2$s”</string>
     <string name="compose_details_type">തരം: %s</string>
     <string name="compose_details_from">അയച്ചത്: %s</string>
     <string name="compose_details_to">സ്വീകർത്താവ്: %s</string>
@@ -421,6 +424,8 @@
     <string name="settings_swipe_actions_change">മാറ്റുക</string>
     <string name="settings_delivery_title">ഡെലിവറി സ്ഥിരീകരണങ്ങൾ</string>
     <string name="settings_delivery_summary">സന്ദേശങ്ങൾ വിജയകരമായി അയച്ചുവെന്ന് സ്ഥിരീകരിക്കുക</string>
+    <string name="settings_reactions_title">ഇമോജി പ്രതികരണങ്ങൾ</string>
+    <string name="settings_reactions_summary">പ്രതികരിക്കാൻ ഒരു സന്ദേശം അമർത്തിപ്പിടിക്കുക. ഓരോ പ്രതികരണവും ഒരു സന്ദേശമായി അയയ്ക്കുന്നു.</string>
     <string name="settings_send_sound_title">അയയ്ക്കുമ്പോൾ ശബ്ദം</string>
     <string name="settings_send_sound_summary">സന്ദേശം അയയ്ക്കുമ്പോൾ ചെറിയൊരു ശബ്ദം പ്ലേ ചെയ്യുക</string>
     <string name="settings_send_sound_volume_title">വോളിയം</string>

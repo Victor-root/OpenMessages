@@ -383,6 +383,8 @@
     </string-array>
     <string name="settings_delivery_title">تأكيدات الإستلام</string>
     <string name="settings_delivery_summary">تأكيد أنه تم إرسال الرسائل بنجاح</string>
+    <string name="settings_reactions_title">التفاعل بالرموز التعبيرية</string>
+    <string name="settings_reactions_summary">اضغط مطولاً على رسالة للتفاعل معها. يُرسَل كل تفاعل كرسالة.</string>
     <string name="settings_send_sound_title">صوت عند الإرسال</string>
     <string name="settings_send_sound_summary">تشغيل نغمة قصيرة عند إرسال رسالة</string>
     <string name="settings_send_sound_volume_title">مستوى الصوت</string>
@@ -599,6 +601,7 @@
     <string name="snippet_video">فيديو</string>
     <string name="snippet_audio">صوت</string>
     <string name="snippet_contact_card">بطاقة جهة اتصال</string>
+    <string name="snippet_reaction">%1$s على “%2$s”</string>
     <string name="search_group_conversations">المحادثات</string>
     <string name="menu_mms_part_open">افتح خارجياً</string>
     <string name="scheduled_menu_send_now">أرسل الآن</string>
@@ -647,6 +650,8 @@
     <string name="compose_no_valid_recipients">لا يمكن إرسالها إلى المشاركين الآخرين</string>
     <string name="compose_menu_show_status">عرض الحالة</string>
     <string name="compose_reactions_title">الردود</string>
+    <string name="reaction_you">أنت</string>
+    <string name="reaction_removed">إزالة %1$s من “%2$s”</string>
     <string name="compose_attach_file_cd">أرفق أي ملف</string>
     <string name="compose_audio_message_cd">سجل الرسالة الصوتية</string>
     <string name="compose_schedule_cancel_cd">إلغاء الرسائل المجدولة</string>

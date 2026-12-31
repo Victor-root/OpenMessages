@@ -77,6 +77,7 @@
     <string name="snippet_video">影片</string>
     <string name="snippet_audio">音訊</string>
     <string name="snippet_contact_card">聯絡人名片</string>
+    <string name="snippet_reaction">%1$s 回應：「%2$s」</string>
     <string name="search_group_conversations">對話</string>
     <string name="main_message_results_title">信息中的結果</string>
     <plurals name="main_message_results">
@@ -183,6 +184,8 @@
     <string name="compose_menu_clear">清空</string>
     <string name="compose_details_title">訊息詳情</string>
     <string name="compose_reactions_title">表情回應</string>
+    <string name="reaction_you">您</string>
+    <string name="reaction_removed">已移除 %1$s：「%2$s」</string>
     <string name="compose_details_type">類型：%s</string>
     <string name="compose_details_from">來自：%s</string>
     <string name="compose_details_to">发送到：%s</string>
@@ -431,6 +434,8 @@
     </string-array>
     <string name="settings_delivery_title">送達確認</string>
     <string name="settings_delivery_summary">確認訊息已成功送達</string>
+    <string name="settings_reactions_title">表情符號回應</string>
+    <string name="settings_reactions_summary">長按訊息即可回應。每個回應都會以一則訊息傳送。</string>
     <string name="settings_send_sound_title">傳送音效</string>
     <string name="settings_send_sound_summary">傳送訊息時播放短促的提示音</string>
     <string name="settings_send_sound_volume_title">音量</string>

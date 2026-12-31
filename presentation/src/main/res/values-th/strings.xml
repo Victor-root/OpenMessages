@@ -77,6 +77,7 @@
     <string name="snippet_video">วิดีโอ</string>
     <string name="snippet_audio">เสียง</string>
     <string name="snippet_contact_card">นามบัตร</string>
+    <string name="snippet_reaction">%1$s ต่อ “%2$s”</string>
     <string name="search_group_conversations">การสนทนา</string>
     <string name="main_message_results_title">ผลลัพธ์ในข้อความ</string>
     <plurals name="main_message_results">
@@ -183,6 +184,8 @@
     <string name="compose_menu_clear">ล้าง</string>
     <string name="compose_details_title">รายละเอียดข้อความ</string>
     <string name="compose_reactions_title">รีแอคชัน</string>
+    <string name="reaction_you">คุณ</string>
+    <string name="reaction_removed">นำ %1$s ออกจาก “%2$s”</string>
     <string name="compose_details_type">ประเภท: %s</string>
     <string name="compose_details_from">จาก: %s</string>
     <string name="compose_details_to">ถึง: %s</string>
@@ -431,6 +434,8 @@
     </string-array>
     <string name="settings_delivery_title">ยืนยันการส่ง</string>
     <string name="settings_delivery_summary">ยืนยันว่า ส่งข้อความเรียบร้อยแล้ว</string>
+    <string name="settings_reactions_title">การแสดงความรู้สึกด้วยอีโมจิ</string>
+    <string name="settings_reactions_summary">กดข้อความค้างไว้เพื่อแสดงความรู้สึก แต่ละครั้งจะส่งเป็นข้อความ</string>
     <string name="settings_send_sound_title">เสียงเมื่อส่ง</string>
     <string name="settings_send_sound_summary">เล่นเสียงสั้นๆ เมื่อคุณส่งข้อความ</string>
     <string name="settings_send_sound_volume_title">ระดับเสียง</string>

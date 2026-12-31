@@ -238,6 +238,7 @@ class SettingsController : BaseController<SettingsControllerBinding, SettingsVie
         sendDelayDialog.adapter.selectedItem = state.sendDelayId
 
         binding.delivery.checkbox?.setChecked(state.deliveryEnabled, animate)
+        binding.reactions.checkbox?.setChecked(state.reactionsEnabled, animate)
 
         binding.sendSound.summary = state.sendSoundSummary
         // The sound dialog's tone and volume are deliberately not synced here; see showSendSoundDialog().

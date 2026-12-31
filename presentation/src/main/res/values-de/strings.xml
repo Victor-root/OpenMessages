@@ -359,6 +359,8 @@
     </string-array>
     <string name="settings_delivery_title">Zustellbestätigungen</string>
     <string name="settings_delivery_summary">Bestätigung, dass Nachrichten erfolgreich gesendet wurden</string>
+    <string name="settings_reactions_title">Emoji-Reaktionen</string>
+    <string name="settings_reactions_summary">Halten Sie eine Nachricht gedrückt, um darauf zu reagieren. Jede Reaktion wird als Nachricht gesendet.</string>
     <string name="settings_send_sound_title">Ton beim Senden</string>
     <string name="settings_send_sound_summary">Beim Senden einer Nachricht einen kurzen Ton abspielen</string>
     <string name="settings_send_sound_volume_title">Lautstärke</string>
@@ -559,6 +561,7 @@
     <string name="snippet_video">Video</string>
     <string name="snippet_audio">Audio</string>
     <string name="snippet_contact_card">Kontaktkarte</string>
+    <string name="snippet_reaction">%1$s auf „%2$s“</string>
     <string name="search_group_conversations">Unterhaltungen</string>
     <string name="scheduled_menu_send_now">Jetzt senden</string>
     <string name="scheduled_menu_edit_message">Nachricht bearbeiten</string>
@@ -679,6 +682,8 @@
     <string name="deduplicating_messages_no_messages">Keine doppelten Nachrichten gefunden.</string>
     <string name="deduplicating_messages_failed">Die Deduplizierung der Nachrichten ist fehlgeschlagen. Bitte versuche es erneut</string>
     <string name="compose_reactions_title">Reaktionen</string>
+    <string name="reaction_you">Sie</string>
+    <string name="reaction_removed">%1$s entfernt von „%2$s“</string>
     <string name="about_developer">Ein Team aus wunderbaren Menschen aus aller Welt!</string>
     <string name="no_app_found">Keine App auf diesem Telefon kann dies ausführen</string>
 

@@ -108,11 +108,12 @@ interface MessageRepository {
      * [threadId] is the conversation the message belongs to. It is stated rather than worked out
      * again from [toAddresses], because the provider does not always name the same thread twice for
      * the same recipient, and a message filed under a thread nobody is looking at is a message that
-     * never appears.
+     * never appears. [reactionTo] is the message [body] is a reaction to, if it is one: it then goes
+     * unsigned, and shows on that message.
      */
     fun sendNewMessages(
         subId: Int, threadId: Long, toAddresses: Collection<String>, body: String,
-        attachments: Collection<Attachment>, sendAsGroup: Boolean, delayMs: Int = 0
+        attachments: Collection<Attachment>, sendAsGroup: Boolean, delayMs: Int = 0, reactionTo: Long? = null
     ): Collection<Message>
 
     /**

@@ -215,6 +215,8 @@
     <string name="compose_menu_clear">Clear</string>
     <string name="compose_details_title">Message details</string>
     <string name="compose_reactions_title">Reactions</string>
+    <string name="reaction_you">You</string>
+    <string name="reaction_removed">Removed %1$s from “%2$s”</string>
     <string name="compose_details_type">Type: %s</string>
     <string name="compose_details_from">From: %s</string>
     <string name="compose_details_to">To: %s</string>
@@ -480,6 +482,8 @@
     </string-array>
     <string name="settings_delivery_title">Delivery confirmations</string>
     <string name="settings_delivery_summary">Confirm that messages were sent successfully</string>
+    <string name="settings_reactions_title">Emoji reactions</string>
+    <string name="settings_reactions_summary">Hold a message to react to it. Each reaction is sent as a message.</string>
     <string name="settings_send_sound_title">Sound on send</string>
     <string name="settings_send_sound_summary">Play a short tone when you send a message</string>
     <string name="settings_send_sound_volume_title">Volume</string>

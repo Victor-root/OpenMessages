@@ -25,9 +25,12 @@ import io.openmessages.database.MessageWithRelations
 import io.openmessages.model.EmojiReaction
 import io.openmessages.model.Message
 import io.openmessages.util.EmojiPatternStrings
+import io.openmessages.util.ReactionText
 import io.openmessages.util.note
 import timber.log.Timber
 import javax.inject.Inject
+
+private data class ParsedEmojiReaction(val emoji: String, val originalMessage: String, val isRemoval: Boolean = false)
 
 class EmojiReactionRepositoryImpl @Inject constructor(
     private val context: Context,
@@ -39,21 +42,11 @@ class EmojiReactionRepositoryImpl @Inject constructor(
 
     // We use an ordered map to make sure we can test tapback regexes before generic ones
     private val reactionPatterns: LinkedHashMap<Regex, (MatchResult) -> ParsedEmojiReaction?> = linkedMapOf(
-        Regex( // Google Messages
-            "(?s)^\u200a[^\u200b\u200a]*\u200b([^\u200b]*)\u200b[^\u200b\u200a]*\u200a(.*)\u200a[^\u200b\u200a]*\u200a\\Z"
-        ) to { match ->
-            ParsedEmojiReaction(
-            match.groupValues[1], match.groupValues[2]
-            )
-        }
+        ReactionText.ADDED to { match -> ParsedEmojiReaction(match.groupValues[1], match.groupValues[2]) }
     )
     private val removalPatterns: LinkedHashMap<Regex, (MatchResult) -> ParsedEmojiReaction?> = linkedMapOf(
-        Regex( // Google Messages
-            "(?s)^\u200a[^\u200c\u200a]*\u200c([^\u200c]*)\u200c[^\u200c\u200a]*\u200a(.*)\u200a[^\u200c\u200a]*\u200a\\Z"
-        ) to { match ->
-            ParsedEmojiReaction(
-                match.groupValues[1], match.groupValues[2], isRemoval = true
-            )
+        ReactionText.REMOVED to { match ->
+            ParsedEmojiReaction(match.groupValues[1], match.groupValues[2], isRemoval = true)
         }
     )
 
@@ -135,7 +128,7 @@ class EmojiReactionRepositoryImpl @Inject constructor(
         return requireNotNull(adapter.fromJson(json)) { "Invalid emoji patterns JSON" }
     }
 
-    override fun parseEmojiReaction(body: String): ParsedEmojiReaction? {
+    private fun parseEmojiReaction(body: String): ParsedEmojiReaction? {
         val removal = parseRemoval(body)
         if (removal != null) return removal
 
@@ -176,27 +169,30 @@ class EmojiReactionRepositoryImpl @Inject constructor(
         return Regex("^$regexPattern$", RegexOption.DOT_MATCHES_ALL)
     }
 
-    /**
-     * Search for messages in the same thread with matching text content
-     * We'll search recent messages first
-     */
-    override fun findTargetMessage(threadId: Long, originalMessageText: String): Message? {
-        val startTime = System.currentTimeMillis()
-        val messages = getMessagesNewestFirst(threadId)
-        val endTime = System.currentTimeMillis()
-        note { "Found ${messages.size} messages as potential emoji targets in ${endTime - startTime}ms" }
+    override fun applyReaction(message: Message, target: Message?) {
+        applyReaction(message) { original ->
+            target ?: findTargetMessage(getMessagesNewestFirst(message.threadId), original, message)
+        }
+    }
 
-        return findTargetMessage(messages, originalMessageText)
+    /** Whether [message] reads as a reaction, which [findTarget] gives the message of from the text it quotes */
+    private fun applyReaction(message: Message, findTarget: (String) -> Message?): Boolean {
+        if (message.isFailedMessage()) return false
+        val reaction = parseEmojiReaction(message.getText(false)) ?: return false
+        saveEmojiReaction(message, reaction, findTarget(reaction.originalMessage))
+        return true
     }
 
     private fun getMessagesNewestFirst(threadId: Long): List<Message> =
         messageDao.getMessagesNewestFirst(threadId).map(MessageWithRelations::toModel)
 
-    private fun findTargetMessage(messages: List<Message>, originalMessageText: String): Message? {
+    /** The message of [messages], newest first, with the text [reaction] quotes: the last one before it */
+    private fun findTargetMessage(messages: List<Message>, originalMessageText: String, reaction: Message): Message? {
         val originalMessageRegex = parseTruncatedMessages(originalMessageText)
-        val match = messages.find { message ->
+        val matches = messages.filter { message ->
             originalMessageRegex.matches(message.getText(false).trim())
         }
+        val match = matches.find { message -> message.date <= reaction.date } ?: matches.firstOrNull()
         if (match != null) {
             note { "Found match for reaction target: message ID ${match.id}" }
             return match
@@ -211,6 +207,8 @@ class EmojiReactionRepositoryImpl @Inject constructor(
         messageDao.setEmojiReaction(reactionMessage.id, true)
     }
 
+    private val Message.sender get() = if (isMe()) "" else address
+
     private fun removeEmojiReaction(
         reactionMessage: Message,
         reaction: ParsedEmojiReaction,
@@ -222,7 +220,7 @@ class EmojiReactionRepositoryImpl @Inject constructor(
         }
 
         val existingReaction = reactionDao.getReactionsTo(targetMessage.id).find { candidate ->
-            candidate.senderAddress == reactionMessage.address && candidate.emoji == reaction.emoji
+            candidate.senderAddress == reactionMessage.sender && candidate.emoji == reaction.emoji
         }
 
         if (existingReaction != null) {
@@ -235,11 +233,13 @@ class EmojiReactionRepositoryImpl @Inject constructor(
         markEmojiReaction(reactionMessage)
     }
 
-    override fun saveEmojiReaction(
+    private fun saveEmojiReaction(
         reactionMessage: Message,
         parsedReaction: ParsedEmojiReaction,
         targetMessage: Message?,
     ) = db.runInTransaction {
+        reactionDao.deleteSentAs(reactionMessage.id)
+
         if (parsedReaction.isRemoval) {
             removeEmojiReaction(reactionMessage, parsedReaction, targetMessage)
             return@runInTransaction
@@ -248,13 +248,13 @@ class EmojiReactionRepositoryImpl @Inject constructor(
         // Overwrite any previous reaction from this sender for this target
         val priorFromSender = targetMessage
             ?.let { reactionDao.getReactionsTo(it.id) }
-            ?.filter { it.senderAddress == reactionMessage.address }
+            ?.filter { it.senderAddress == reactionMessage.sender }
             .orEmpty()
 
         val reaction = EmojiReaction(
             reactionMessageId = reactionMessage.id,
             targetMessageId = targetMessage?.id,
-            senderAddress = reactionMessage.address,
+            senderAddress = reactionMessage.sender,
             emoji = parsedReaction.emoji,
             originalMessageText = parsedReaction.originalMessage,
             threadId = reactionMessage.threadId
@@ -283,37 +283,48 @@ class EmojiReactionRepositoryImpl @Inject constructor(
         // A reaction only ever points at a message of its own conversation, so the messages are read
         // one conversation at a time rather than all at once
         messageDao.getReactionCandidateThreadIds().forEach { threadId ->
-            // The messages a reaction can point at, read once the conversation turns out to have one
-            val targets by lazy { getMessagesNewestFirst(threadId) }
-
-            messageDao.getReactionCandidates(threadId).map(MessageWithRelations::toModel).forEach { message ->
-                val text = message.getText(false)
-                val parsedReaction = parseEmojiReaction(text)
-                if (parsedReaction != null) {
-                    val targetMessage = findTargetMessage(targets, parsedReaction.originalMessage)
-                    saveEmojiReaction(
-                        message,
-                        parsedReaction,
-                        targetMessage,
-                    )
-                    progress++
-                    // Update the progress every 25 messages, and then at completion
-                    // that way we don't spam the UI
-                    if (progress % 25 == 0 || progress == max) {
-                        onProgress(
-                            SyncRepository.SyncProgress.ParsingEmojis(
-                                max = max,
-                                progress = progress,
-                                indeterminate = false
-                            )
+            applyReactions(threadId) {
+                progress++
+                // Update the progress every 25 messages, and then at completion
+                // that way we don't spam the UI
+                if (progress % 25 == 0 || progress == max) {
+                    onProgress(
+                        SyncRepository.SyncProgress.ParsingEmojis(
+                            max = max,
+                            progress = progress,
+                            indeterminate = false
                         )
-                    }
+                    )
                 }
             }
         }
 
         val endTime = System.currentTimeMillis()
         note { "Deleted and reparsed all emoji reactions in ${endTime - startTime}ms" }
+    }
+
+    override fun reparseEmojiReactions(threadId: Long) = db.runInTransaction {
+        val known = reactionDao.getIn(threadId).associate { it.reactionMessageId to it.targetMessageId }
+        reactionDao.deleteIn(threadId)
+        messageDao.clearEmojiReactionFlags(threadId)
+        applyReactions(threadId, known)
+    }
+
+    /**
+     * Applies the reactions of a conversation in the order they came, [onApplied] called after each.
+     * [known] gives the messages some of them are about, which their text alone may not tell apart.
+     */
+    private fun applyReactions(threadId: Long, known: Map<Long, Long?> = emptyMap(), onApplied: () -> Unit = {}) {
+        // The messages a reaction can point at, read once the conversation turns out to have one
+        val targets by lazy { getMessagesNewestFirst(threadId) }
+
+        messageDao.getReactionCandidates(threadId).map(MessageWithRelations::toModel).forEach { message ->
+            val applied = applyReaction(message) { original ->
+                known[message.id]?.let { id -> targets.find { it.id == id } }
+                    ?: findTargetMessage(targets, original, message)
+            }
+            if (applied) onApplied()
+        }
     }
 
 }

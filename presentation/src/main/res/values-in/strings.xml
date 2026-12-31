@@ -77,6 +77,7 @@
     <string name="snippet_video">Video</string>
     <string name="snippet_audio">Audio</string>
     <string name="snippet_contact_card">Kartu kontak</string>
+    <string name="snippet_reaction">%1$s ke “%2$s”</string>
     <string name="search_group_conversations">Percakapan</string>
     <string name="main_message_results_title">Hasil dalam pesan</string>
     <plurals name="main_message_results">
@@ -183,6 +184,8 @@
     <string name="compose_menu_clear">Bersihkan</string>
     <string name="compose_details_title">Detail pesan</string>
     <string name="compose_reactions_title">Reaksi</string>
+    <string name="reaction_you">Anda</string>
+    <string name="reaction_removed">Menghapus %1$s dari “%2$s”</string>
     <string name="compose_details_type">Tipe: %s</string>
     <string name="compose_details_from">Dari: %s</string>
     <string name="compose_details_to">Ke: %s</string>
@@ -431,6 +434,8 @@
     </string-array>
     <string name="settings_delivery_title">Konfirmasi pengiriman</string>
     <string name="settings_delivery_summary">Mengonfirmasi bahwa pesan telah berhasil dikirim</string>
+    <string name="settings_reactions_title">Reaksi emoji</string>
+    <string name="settings_reactions_summary">Tahan pesan untuk memberi reaksi. Setiap reaksi dikirim sebagai pesan.</string>
     <string name="settings_send_sound_title">Suara saat mengirim</string>
     <string name="settings_send_sound_summary">Putar nada singkat saat Anda mengirim pesan</string>
     <string name="settings_send_sound_volume_title">Volume</string>

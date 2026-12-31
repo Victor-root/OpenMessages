@@ -77,6 +77,7 @@
     <string name="snippet_video">סרטון</string>
     <string name="snippet_audio">שמע</string>
     <string name="snippet_contact_card">כרטיס איש קשר</string>
+    <string name="snippet_reaction">%1$s על “%2$s”</string>
     <string name="search_group_conversations">התכתבויות</string>
     <string name="main_message_results_title">תוצאות בהודעות</string>
     <plurals name="main_message_results">
@@ -200,6 +201,8 @@
     <string name="compose_menu_clear">נקה</string>
     <string name="compose_details_title">פרטי הודעה</string>
     <string name="compose_reactions_title">תגובות</string>
+    <string name="reaction_you">אתה</string>
+    <string name="reaction_removed">הסרת %1$s מ־“%2$s”</string>
     <string name="compose_details_type">סוג: %s</string>
     <string name="compose_details_from">מאת: %s</string>
     <string name="compose_details_to">אל: %s</string>
@@ -457,6 +460,8 @@
     </string-array>
     <string name="settings_delivery_title">אישור מסירה</string>
     <string name="settings_delivery_summary">אישור שההודעות נשלחו בהצלחה</string>
+    <string name="settings_reactions_title">תגובות אמוג׳י</string>
+    <string name="settings_reactions_summary">לחיצה ארוכה על הודעה מאפשרת להגיב לה. כל תגובה נשלחת כהודעה.</string>
     <string name="settings_send_sound_title">צליל בשליחה</string>
     <string name="settings_send_sound_summary">השמע צליל קצר כשאתה שולח הודעה</string>
     <string name="settings_send_sound_volume_title">עוצמת קול</string>

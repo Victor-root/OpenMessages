@@ -77,6 +77,7 @@
     <string name="snippet_video">Vídeo</string>
     <string name="snippet_audio">Áudio</string>
     <string name="snippet_contact_card">Cartão de contato</string>
+    <string name="snippet_reaction">%1$s para “%2$s”</string>
     <string name="search_group_conversations">Conversas</string>
     <string name="main_message_results_title">Resultados nas mensagens</string>
     <plurals name="main_message_results">
@@ -194,6 +195,8 @@
     <string name="compose_menu_clear">Limpar</string>
     <string name="compose_details_title">Detalhes da mensagem</string>
     <string name="compose_reactions_title">Reações</string>
+    <string name="reaction_you">Você</string>
+    <string name="reaction_removed">Removeu %1$s de “%2$s”</string>
     <string name="compose_details_type">Tipo: %s</string>
     <string name="compose_details_from">De: %s</string>
     <string name="compose_details_to">Para: %s</string>
@@ -448,6 +451,8 @@
     </string-array>
     <string name="settings_delivery_title">Confirmações de entrega</string>
     <string name="settings_delivery_summary">Confirme que as mensagens foram enviadas com sucesso</string>
+    <string name="settings_reactions_title">Reações com emojis</string>
+    <string name="settings_reactions_summary">Mantenha uma mensagem pressionada para reagir. Cada reação é enviada como uma mensagem.</string>
     <string name="settings_send_sound_title">Som ao enviar</string>
     <string name="settings_send_sound_summary">Toca um som curto quando você envia uma mensagem</string>
     <string name="settings_send_sound_volume_title">Volume</string>

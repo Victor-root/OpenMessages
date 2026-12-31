@@ -312,6 +312,9 @@ abstract class MessageDao {
     @Query("UPDATE message SET isEmojiReaction = :isEmojiReaction WHERE id = :id")
     abstract fun setEmojiReaction(id: Long, isEmojiReaction: Boolean)
 
+    @Query("UPDATE message SET isEmojiReaction = 0 WHERE threadId = :threadId")
+    abstract fun clearEmojiReactionFlags(threadId: Long)
+
     @Query("UPDATE message SET isEmojiReaction = 0")
     abstract fun clearEmojiReactionFlags()
 

@@ -77,6 +77,7 @@
     <string name="snippet_video">Video</string>
     <string name="snippet_audio">Audio</string>
     <string name="snippet_contact_card">Contact card</string>
+    <string name="snippet_reaction">%1$s sa “%2$s”</string>
     <string name="search_group_conversations">Mga usapan</string>
     <string name="main_message_results_title">Resulta sa mga messages</string>
     <plurals name="main_message_results">
@@ -189,6 +190,8 @@
     <string name="compose_menu_clear">I-clear</string>
     <string name="compose_details_title">Mga detalye ng mensahe</string>
     <string name="compose_reactions_title">Mga reaction</string>
+    <string name="reaction_you">Kayo</string>
+    <string name="reaction_removed">Inalis ang %1$s sa “%2$s”</string>
     <string name="compose_details_type">Uri: %s</string>
     <string name="compose_details_from">Mula kay: %s</string>
     <string name="compose_details_to">To: %s</string>
@@ -440,6 +443,8 @@
     </string-array>
     <string name="settings_delivery_title">Mga kumpirmasyon ng paghahatid</string>
     <string name="settings_delivery_summary">Kumpirmahin na matagumpay na naipadala ang mga mensahe</string>
+    <string name="settings_reactions_title">Mga reaksyong emoji</string>
+    <string name="settings_reactions_summary">Pindutin nang matagal ang isang mensahe para mag-react. Ipinapadala bilang mensahe ang bawat reaksyon.</string>
     <string name="settings_send_sound_title">Tunog sa pagpapadala</string>
     <string name="settings_send_sound_summary">Magpatugtog ng maikling tunog kapag nagpadala ka ng mensahe</string>
     <string name="settings_send_sound_volume_title">Volume</string>

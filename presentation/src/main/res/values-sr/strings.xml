@@ -77,6 +77,7 @@
     <string name="snippet_video">Видео</string>
     <string name="snippet_audio">Звук</string>
     <string name="snippet_contact_card">Контакт картица</string>
+    <string name="snippet_reaction">%1$s на „%2$s“</string>
     <string name="search_group_conversations">Разговори</string>
     <string name="main_message_results_title">Пронађено у порукама</string>
     <plurals name="main_message_results">
@@ -195,6 +196,8 @@
     <string name="compose_menu_clear">Обриши</string>
     <string name="compose_details_title">Детаљи поруке</string>
     <string name="compose_reactions_title">Реакције</string>
+    <string name="reaction_you">Ви</string>
+    <string name="reaction_removed">Уклоњено %1$s са „%2$s“</string>
     <string name="compose_details_type">Тип: %s</string>
     <string name="compose_details_from">Шаље: %s</string>
     <string name="compose_details_to">Прима: %s</string>
@@ -449,6 +452,8 @@
     </string-array>
     <string name="settings_delivery_title">Потврде о испоруци</string>
     <string name="settings_delivery_summary">Потврди да су поруке успешно послате</string>
+    <string name="settings_reactions_title">Реакције емоџијима</string>
+    <string name="settings_reactions_summary">Задржите поруку да бисте реаговали на њу. Свака реакција се шаље као порука.</string>
     <string name="settings_send_sound_title">Звук при слању</string>
     <string name="settings_send_sound_summary">Пусти кратак тон када пошаљеш поруку</string>
     <string name="settings_send_sound_volume_title">Јачина звука</string>

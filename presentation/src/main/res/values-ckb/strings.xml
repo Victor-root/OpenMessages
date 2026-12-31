@@ -59,6 +59,7 @@
     <string name="snippet_video">ڤیدیۆ</string>
     <string name="snippet_audio">دەنگ</string>
     <string name="snippet_contact_card">کارتی پەیوەندی</string>
+    <string name="snippet_reaction">%1$s بۆ “%2$s”</string>
     <string name="search_group_conversations">گفتوگۆکان</string>
     <string name="main_message_results_title">ئەنجامەکان لە نامەکاندا</string>
     <plurals name="main_message_results">
@@ -172,6 +173,8 @@
     <string name="compose_menu_clear">پاککردنەوە</string>
     <string name="compose_details_title">وردەکاریی نامە</string>
     <string name="compose_reactions_title">کاردانەوەکان</string>
+    <string name="reaction_you">ئێوە</string>
+    <string name="reaction_removed">لابردنی %1$s لە “%2$s”</string>
     <string name="compose_details_type">جۆر: %s</string>
     <string name="compose_details_from">لە: %s</string>
     <string name="compose_details_to">بۆ: %s</string>
@@ -421,6 +424,8 @@
     <string name="settings_swipe_actions_change">گۆڕین</string>
     <string name="settings_delivery_title">پشتڕاستکردنەوەی گەیاندن</string>
     <string name="settings_delivery_summary">پشتڕاستکردنەوەی ئەوەی نامەکان بە سەرکەوتوویی نێردران</string>
+    <string name="settings_reactions_title">کاردانەوە بە ئیمۆجی</string>
+    <string name="settings_reactions_summary">پەنجە لەسەر نامەیەک ڕابگرە بۆ کاردانەوە. هەر کاردانەوەیەک وەک نامەیەک دەنێردرێت.</string>
     <string name="settings_send_sound_title">دەنگ لە کاتی ناردن</string>
     <string name="settings_send_sound_summary">کاتێک نامەیەک دەنێریت دەنگێکی کورت لێبدە</string>
     <string name="settings_send_sound_volume_title">بەرزیی دەنگ</string>

@@ -371,6 +371,8 @@
     </string-array>
     <string name="settings_delivery_title">Отчёты о доставке</string>
     <string name="settings_delivery_summary">Подтверждение успешной отправки сообщений</string>
+    <string name="settings_reactions_title">Реакции с эмодзи</string>
+    <string name="settings_reactions_summary">Удерживайте сообщение, чтобы отреагировать. Каждая реакция отправляется как сообщение.</string>
     <string name="settings_send_sound_title">Звук при отправке</string>
     <string name="settings_send_sound_summary">Короткий сигнал при отправке сообщения</string>
     <string name="settings_send_sound_volume_title">Громкость</string>
@@ -576,6 +578,7 @@
     <string name="snippet_video">Видео</string>
     <string name="snippet_audio">Аудио</string>
     <string name="snippet_contact_card">Контакт</string>
+    <string name="snippet_reaction">%1$s на «%2$s»</string>
     <string name="search_group_conversations">Беседы</string>
     <string name="scheduled_menu_send_now">Отправить сейчас</string>
     <string name="scheduled_menu_edit_message">Редактировать сообщение</string>
@@ -702,6 +705,8 @@
     <string name="template_new">Новый шаблон</string>
     <string name="template_edit">Изменить шаблон</string>
     <string name="compose_reactions_title">Эмодзи</string>
+    <string name="reaction_you">Вы</string>
+    <string name="reaction_removed">Убрано %1$s с «%2$s»</string>
     <string name="deduplicate_messages_category">Дедупликация сообщений</string>
     <string name="deduplicate_messages_title">Удалить дубликаты сообщений</string>
     <string name="deduplicate_messages_summary">Сканирует базу данных сообщений и удаляет все сообщения, которые точно соответствуют исходным сообщениям</string>

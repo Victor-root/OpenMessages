@@ -392,13 +392,7 @@ class SyncRepositoryImpl @Inject constructor(
                     }
 
                     messageDao.upsert(this)
-
-                    val text = getText(false)
-                    val parsedReaction = reactions.parseEmojiReaction(text)
-                    if (parsedReaction != null) {
-                        val targetMessage = reactions.findTargetMessage(threadId, parsedReaction.originalMessage)
-                        reactions.saveEmojiReaction(this, parsedReaction, targetMessage)
-                    }
+                    reactions.applyReaction(this)
                 }
             }
         }.also { message ->

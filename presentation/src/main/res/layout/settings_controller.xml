@@ -245,6 +245,15 @@
                 app:widget="@layout/settings_switch_widget" />
 
             <io.openmessages.common.widget.PreferenceView
+                android:id="@+id/reactions"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                app:icon="@drawable/ic_mood_24dp"
+                app:summary="@string/settings_reactions_summary"
+                app:title="@string/settings_reactions_title"
+                app:widget="@layout/settings_switch_widget" />
+
+            <io.openmessages.common.widget.PreferenceView
                 android:id="@+id/sendSound"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"

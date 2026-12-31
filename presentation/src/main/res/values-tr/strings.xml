@@ -359,6 +359,8 @@
     </string-array>
     <string name="settings_delivery_title">İletim raporları</string>
     <string name="settings_delivery_summary">İletinizin sorunsuz gönderildiğinin onayını alın</string>
+    <string name="settings_reactions_title">Emoji tepkileri</string>
+    <string name="settings_reactions_summary">Tepki vermek için bir mesajı basılı tutun. Her tepki bir mesaj olarak gönderilir.</string>
     <string name="settings_send_sound_title">Gönderme sesi</string>
     <string name="settings_send_sound_summary">İleti gönderdiğinizde kısa bir ses çal</string>
     <string name="settings_send_sound_volume_title">Ses düzeyi</string>
@@ -559,6 +561,7 @@
     <string name="snippet_video">Video</string>
     <string name="snippet_audio">Ses</string>
     <string name="snippet_contact_card">Kişi kartı</string>
+    <string name="snippet_reaction">%1$s tepkisi: “%2$s”</string>
     <string name="search_group_conversations">Konuşmalar</string>
     <string name="scheduled_menu_send_now">Şimdi gönder</string>
     <string name="scheduled_menu_edit_message">İletiyi düzenle</string>
@@ -668,6 +671,8 @@
     <string name="template_new">Yeni şablon</string>
     <string name="template_edit">Şablonu düzenle</string>
     <string name="compose_reactions_title">Tepkiler</string>
+    <string name="reaction_you">Siz</string>
+    <string name="reaction_removed">%1$s kaldırıldı: “%2$s”</string>
     <string name="deduplicate_messages_category">İletileri Tekilleştir</string>
     <string name="deduplicate_messages_title">Tekrar Eden İletileri Sil</string>
     <string name="deduplicate_messages_summary">İleti veritabanını tara ve orijinal iletiyle birebir örtüşen tüm iletileri sil</string>

@@ -353,6 +353,8 @@
     </string-array>
     <string name="settings_delivery_title">Xác nhận đã gửi tin</string>
     <string name="settings_delivery_summary">Xác nhận rằng các tin nhắn được gửi thành công</string>
+    <string name="settings_reactions_title">Biểu cảm bằng emoji</string>
+    <string name="settings_reactions_summary">Nhấn giữ một tin nhắn để bày tỏ cảm xúc. Mỗi biểu cảm được gửi dưới dạng một tin nhắn.</string>
     <string name="settings_send_sound_title">Âm thanh khi gửi</string>
     <string name="settings_send_sound_summary">Phát một âm ngắn khi bạn gửi tin nhắn</string>
     <string name="settings_send_sound_volume_title">Âm lượng</string>
@@ -556,6 +558,7 @@
     <string name="snippet_video">Video</string>
     <string name="snippet_audio">Âm thanh</string>
     <string name="snippet_contact_card">Danh thiếp</string>
+    <string name="snippet_reaction">%1$s cho “%2$s”</string>
     <string name="search_group_conversations">Cuộc trò chuyện</string>
     <string name="scheduled_menu_send_now">Gửi ngay</string>
     <string name="scheduled_menu_edit_message">Chỉnh sửa tin nhắn</string>
@@ -640,6 +643,8 @@
         <item quantity="other">Bạn có chắc chắn muốn gửi %d tin nhắn này ngay bây giờ không?</item>
     </plurals>
     <string name="compose_reactions_title">Phản ứng</string>
+    <string name="reaction_you">Bạn</string>
+    <string name="reaction_removed">Đã gỡ %1$s khỏi “%2$s”</string>
     <string name="clipboard_too_large_to_copy">Kích thước dữ liệu vượt quá giới hạn của bộ nhớ tạm (clipboard)</string>
     <string name="clipboard_unable_to_copy_to">Không thể sao chép vào bộ nhớ tạm (clipboard)</string>
     <string name="attachment_missing">Thiếu</string>

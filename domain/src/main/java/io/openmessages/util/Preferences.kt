@@ -188,6 +188,9 @@ class Preferences @Inject constructor(
 
     /** The SIM messages go out on in a conversation where none was picked. See SENDING_SIM_*. */
     val sendingSim = rxPrefs.getInteger("sendingSim", SENDING_SIM_PHONE)
+
+    /** Whether a message held offers to react to it, which sends a message */
+    val reactions = rxPrefs.getBoolean("reactions", false)
     val sendDelay = rxPrefs.getInteger("sendDelay", SEND_DELAY_NONE)
     val swipeRight = rxPrefs.getInteger("swipeRight", SWIPE_ACTION_READ)
     val swipeLeft = rxPrefs.getInteger("swipeLeft", SWIPE_ACTION_ARCHIVE)

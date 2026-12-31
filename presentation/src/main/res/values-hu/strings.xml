@@ -359,6 +359,8 @@
     </string-array>
     <string name="settings_delivery_title">Elküldés megerősítése</string>
     <string name="settings_delivery_summary">Megerősíti, hogy az üzenetek sikeresen el lettek-e küldve</string>
+    <string name="settings_reactions_title">Emodzsireakciók</string>
+    <string name="settings_reactions_summary">Tartson lenyomva egy üzenetet a reagáláshoz. Minden reakció üzenetként kerül elküldésre.</string>
     <string name="settings_send_sound_title">Hang küldéskor</string>
     <string name="settings_send_sound_summary">Rövid hang lejátszása üzenet küldésekor</string>
     <string name="settings_send_sound_volume_title">Hangerő</string>
@@ -559,6 +561,7 @@
     <string name="snippet_video">Videó</string>
     <string name="snippet_audio">Hang</string>
     <string name="snippet_contact_card">Névjegy</string>
+    <string name="snippet_reaction">%1$s erre: „%2$s”</string>
     <string name="search_group_conversations">Beszélgetések</string>
     <string name="scheduled_menu_send_now">Küldés most</string>
     <string name="scheduled_menu_edit_message">Üzenet szerkesztése</string>
@@ -677,6 +680,8 @@
     <string name="deduplicating_messages_no_messages">Nem találhatók ismétlődő üzenetek.</string>
     <string name="deduplicating_messages_failed">Az ismétlődések kiszűrése sikertelen, próbálja meg újra</string>
     <string name="compose_reactions_title">Reakciók</string>
+    <string name="reaction_you">Ön</string>
+    <string name="reaction_removed">%1$s eltávolítva: „%2$s”</string>
     <string name="about_developer">Egy csodálatos emberekből álló csapat a világ minden tájáról!</string>
     <string name="notification_foreground_worker_channel_name">Üzenetfogadás értesítés</string>
     <string name="notification_me">Én</string>

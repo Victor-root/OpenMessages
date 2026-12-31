@@ -20,18 +20,15 @@ package io.openmessages.repository
 
 import io.openmessages.model.Message
 
-data class ParsedEmojiReaction(val emoji: String, val originalMessage: String, val isRemoval: Boolean = false)
-
 interface EmojiReactionRepository {
-    fun parseEmojiReaction(body: String): ParsedEmojiReaction?
+    /**
+     * Where [message] reads as a reaction, puts it on the message it is about: [target], or the one
+     * its text quotes. One that failed to be sent stays a message, to be sent again.
+     */
+    fun applyReaction(message: Message, target: Message? = null)
 
-    fun findTargetMessage(threadId: Long, originalMessageText: String): Message?
-
-    fun saveEmojiReaction(
-        reactionMessage: Message,
-        parsedReaction: ParsedEmojiReaction,
-        targetMessage: Message?,
-    )
+    /** Reads the reactions of a conversation again, as when one of them turns out not to have been sent */
+    fun reparseEmojiReactions(threadId: Long)
 
     fun deleteAndReparseAllEmojiReactions(onProgress: (SyncRepository.SyncProgress) -> Unit)
 }

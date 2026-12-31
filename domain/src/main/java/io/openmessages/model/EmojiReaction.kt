@@ -36,7 +36,7 @@ data class EmojiReaction(
     /** The ID of the message reacted to, null when it could not be found */
     var targetMessageId: Long? = null,
 
-    /** The sender's address (phone number) */
+    /** The sender's address (phone number), empty for a reaction of mine */
     var senderAddress: String = "",
 
     /** The emoji used in the reaction */

@@ -77,6 +77,7 @@
     <string name="snippet_video">Βίντεο</string>
     <string name="snippet_audio">Ήχος</string>
     <string name="snippet_contact_card">Κάρτα επαφής</string>
+    <string name="snippet_reaction">%1$s σε «%2$s»</string>
     <string name="search_group_conversations">Συζητήσεις</string>
     <string name="main_message_results_title">Αποτελέσματα στα μηνύματα</string>
     <plurals name="main_message_results">
@@ -189,6 +190,8 @@
     <string name="compose_menu_clear">Εκκαθάριση</string>
     <string name="compose_details_title">Λεπτομέρειες μηνύματος</string>
     <string name="compose_reactions_title">Αντιδράσεις</string>
+    <string name="reaction_you">Εσείς</string>
+    <string name="reaction_removed">Αφαίρεση %1$s από «%2$s»</string>
     <string name="compose_details_type">Τύπος: %s</string>
     <string name="compose_details_from">Από: %s</string>
     <string name="compose_details_to">Προς: %s</string>
@@ -440,6 +443,8 @@
     </string-array>
     <string name="settings_delivery_title">Επιβεβαιώσεις παράδοσης</string>
     <string name="settings_delivery_summary">Επιβεβαίωση ότι τα μηνύματα στάλθηκαν με επιτυχία</string>
+    <string name="settings_reactions_title">Αντιδράσεις με emoji</string>
+    <string name="settings_reactions_summary">Πατήστε παρατεταμένα ένα μήνυμα για να αντιδράσετε. Κάθε αντίδραση αποστέλλεται ως μήνυμα.</string>
     <string name="settings_send_sound_title">Ήχος κατά την αποστολή</string>
     <string name="settings_send_sound_summary">Αναπαραγωγή σύντομου ήχου όταν στέλνετε μήνυμα</string>
     <string name="settings_send_sound_volume_title">Ένταση</string>

@@ -77,6 +77,7 @@
     <string name="snippet_video">Video</string>
     <string name="snippet_audio">Lyd</string>
     <string name="snippet_contact_card">Kontaktkort</string>
+    <string name="snippet_reaction">%1$s til “%2$s”</string>
     <string name="search_group_conversations">Samtaler</string>
     <string name="main_message_results_title">Resultater i beskeder</string>
     <plurals name="main_message_results">
@@ -189,6 +190,8 @@
     <string name="compose_menu_clear">Ryd</string>
     <string name="compose_details_title">Beskeddetaljer</string>
     <string name="compose_reactions_title">Reaktioner</string>
+    <string name="reaction_you">Dig</string>
+    <string name="reaction_removed">Fjernede %1$s fra “%2$s”</string>
     <string name="compose_details_type">Type: %s</string>
     <string name="compose_details_from">Fra: %s</string>
     <string name="compose_details_to">Til: %s</string>
@@ -440,6 +443,8 @@
     </string-array>
     <string name="settings_delivery_title">Leveringskvitteringer</string>
     <string name="settings_delivery_summary">Bekræft, at SMS\'er er afsendt korrekt</string>
+    <string name="settings_reactions_title">Emoji-reaktioner</string>
+    <string name="settings_reactions_summary">Hold på en besked for at reagere på den. Hver reaktion sendes som en besked.</string>
     <string name="settings_send_sound_title">Lyd ved afsendelse</string>
     <string name="settings_send_sound_summary">Afspil en kort tone, når du sender en besked</string>
     <string name="settings_send_sound_volume_title">Lydstyrke</string>

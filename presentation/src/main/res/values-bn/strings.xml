@@ -77,6 +77,7 @@
     <string name="snippet_video">ভিডিও</string>
     <string name="snippet_audio">অডিও</string>
     <string name="snippet_contact_card">কন্টাক্ট কার্ড</string>
+    <string name="snippet_reaction">%1$s প্রতিক্রিয়া: “%2$s”</string>
     <string name="search_group_conversations">আলাপ</string>
     <string name="main_message_results_title">বার্তার ভিতর পাওয়া গেছে</string>
     <plurals name="main_message_results">
@@ -189,6 +190,8 @@
     <string name="compose_menu_clear">পরিষ্কার</string>
     <string name="compose_details_title">বার্তার বিস্তারিত</string>
     <string name="compose_reactions_title">প্রতিক্রিয়া</string>
+    <string name="reaction_you">আপনি</string>
+    <string name="reaction_removed">%1$s সরানো হয়েছে: “%2$s”</string>
     <string name="compose_details_type">ধরন: %s</string>
     <string name="compose_details_from">থেকে: %s</string>
     <string name="compose_details_to">কাছে: %s</string>
@@ -440,6 +443,8 @@
     </string-array>
     <string name="settings_delivery_title">ডেলিভারি নিশ্চিতকরন</string>
     <string name="settings_delivery_summary">নিশ্চিত করো যে বার্তা সফলভাবে পাঠানো হয়েছে</string>
+    <string name="settings_reactions_title">ইমোজি প্রতিক্রিয়া</string>
+    <string name="settings_reactions_summary">প্রতিক্রিয়া জানাতে একটি বার্তা চেপে ধরে রাখুন। প্রতিটি প্রতিক্রিয়া একটি বার্তা হিসেবে পাঠানো হয়।</string>
     <string name="settings_send_sound_title">পাঠানোর শব্দ</string>
     <string name="settings_send_sound_summary">বার্তা পাঠালে একটি ছোট শব্দ বাজাও</string>
     <string name="settings_send_sound_volume_title">ভলিউম</string>
