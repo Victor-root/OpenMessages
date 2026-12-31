@@ -83,7 +83,8 @@ interface ComposeView : BaseView<ComposeState> {
     val shadeIntent: Observable<Unit>
     /** The conversation scrolled up close to the oldest message loaded */
     val loadOlderMessagesIntent: Observable<Unit>
-    val conversationMenuIntent: Observable<ConversationMenuAction>
+    /** The entry picked in the conversation's menu, see [showConversationMenu] */
+    val conversationMenuIntent: Observable<Int>
     /** The conversation's title, as typed in [ComposeDialog.RenameConversation] */
     val conversationNameIntent: Observable<String>
     val recordAudioStartStopRecording: Subject<Boolean>

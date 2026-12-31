@@ -64,7 +64,6 @@ import androidx.core.view.children
 import androidx.core.view.isVisible
 import androidx.core.view.iterator
 import androidx.core.view.updateLayoutParams
-import androidx.core.widget.TextViewCompat
 import androidx.lifecycle.ViewModelProvider
 import androidx.recyclerview.widget.ConcatAdapter
 import androidx.recyclerview.widget.LinearLayoutManager
@@ -103,12 +102,10 @@ import io.openmessages.common.util.extensions.applyInsetMargins
 import io.openmessages.common.util.extensions.autoScrollToStart
 import io.openmessages.common.util.extensions.applyInsetPadding
 import io.openmessages.common.util.extensions.dpToPx
-import io.openmessages.common.util.extensions.getColorCompat
 import io.openmessages.common.util.extensions.hideKeyboard
 import io.openmessages.common.util.extensions.keepRowsForReuse
 import io.openmessages.common.util.extensions.launchOrTell
 import io.openmessages.common.util.extensions.makeToast
-import io.openmessages.common.util.extensions.resolveThemeAttribute
 import io.openmessages.common.util.extensions.resolveThemeColor
 import io.openmessages.common.util.extensions.scrapViews
 import io.openmessages.common.util.extensions.setBackgroundTint
@@ -121,15 +118,13 @@ import io.openmessages.common.util.extensions.tintTextHandles
 import io.openmessages.common.widget.MenuCard
 import io.openmessages.common.widget.MicInputCloudView
 import io.openmessages.common.widget.TextInputDialog
-import io.openmessages.databinding.ConversationMenuBinding
-import io.openmessages.databinding.ConversationRecipientListItemBinding
 import io.openmessages.extensions.mapNotNull
 import io.openmessages.extensions.isImage
 import io.openmessages.extensions.isVideo
 import io.openmessages.feature.blocking.BlockingDialog
 import io.openmessages.feature.compose.editing.ChipsAdapter
+import io.openmessages.feature.conversations.ConversationMenu
 import io.openmessages.feature.contacts.ContactsActivity
-import io.openmessages.feature.settings.ThemePickerDialog
 import io.openmessages.feature.templates.TemplatesActivity
 import io.openmessages.manager.MediaRecorderManager
 import io.openmessages.model.Attachment
@@ -271,6 +266,7 @@ class ComposeActivity : ThemedActivity(), ComposeView {
     @Inject lateinit var navigator: Navigator
     @Inject lateinit var viewModelFactory: ViewModelFactory
     @Inject lateinit var blockingDialog: BlockingDialog
+    @Inject lateinit var conversationMenu: ConversationMenu
 
     private lateinit var binding: ComposeActivityBinding
 
@@ -378,7 +374,7 @@ class ComposeActivity : ThemedActivity(), ComposeView {
     override val speechRecogniserIntent by lazy { binding.speechToTextIcon.clicks() }
     override val shadeIntent by lazy { binding.shadeBackground.clicks() }
     override val loadOlderMessagesIntent: Subject<Unit> = PublishSubject.create()
-    override val conversationMenuIntent: Subject<ConversationMenuAction> = PublishSubject.create()
+    override val conversationMenuIntent: Subject<Int> = PublishSubject.create()
     override val conversationNameIntent: Subject<String> = PublishSubject.create()
     override val recordAudioStartStopRecording: Subject<Boolean> = PublishSubject.create()
     /** Fed by the input-bar mic and the bottom sheet's "audio" item. */
@@ -1014,68 +1010,10 @@ class ComposeActivity : ThemedActivity(), ComposeView {
         blockingDialog.show(threadIds, block) { if (block) finish() }
     }
 
-    override fun showConversationMenu(conversation: Conversation) {
-        val menu = ConversationMenuBinding.inflate(layoutInflater)
-        val card = MenuCard(this, menu.root)
-
-        fun pick(action: ConversationMenuAction) {
-            // Hiding is left out, it would tell which conversations are hidden
-            if (action != ConversationMenuAction.Hide) note { "conversation menu: ${action.javaClass.simpleName}" }
-            card.dismiss()
-            conversationMenuIntent.onNext(action)
-        }
-
-        conversation.recipients.forEach { recipient ->
-            val row = ConversationRecipientListItemBinding.inflate(layoutInflater, menu.recipients, true)
-            row.avatar.setRecipient(recipient)
-            row.name.text = displayNames.of(recipient)
-            row.address.text = displayNames.number(recipient.address)
-            row.address.setVisible(recipient.contact != null)
-            row.add.setVisible(recipient.contact == null)
-            row.theme.setTint(colors.theme(recipient).theme)
-            // A recipient the provider never numbered has no colour of its own to choose: the one
-            // kept under no number is the app's
-            row.theme.setVisible(recipient.id != 0L)
-            row.root.setBackgroundResource(resolveThemeAttribute(android.R.attr.selectableItemBackground))
-            row.root.setOnClickListener { pick(ConversationMenuAction.Contact(recipient.id)) }
-            row.root.setOnLongClickListener { pick(ConversationMenuAction.CopyAddress(recipient.id)); true }
-            row.theme.setOnClickListener {
-                note { "conversation menu: theme" }
-                card.dismiss()
-                // Opens on the conversation's colour as it stands, which may be an automatic one
-                ThemePickerDialog.newInstance(recipient.id, conversationColor.takeIf { it != 0 })
-                    .show(supportFragmentManager, "theme_picker")
-            }
-        }
-
-        if (conversation.hidden) {
-            menu.hide.setText(R.string.hidden_unhide)
-            menu.hide.setCompoundDrawablesRelativeWithIntrinsicBounds(R.drawable.ic_eye_24dp, 0, 0, 0)
-        }
-
-        val accent = ColorStateList.valueOf(menuAccent)
-        listOf(menu.media, menu.rename, menu.notifications, menu.markUnread, menu.archive, menu.hide, menu.block)
-            .forEach { item -> TextViewCompat.setCompoundDrawableTintList(item, accent) }
-        TextViewCompat.setCompoundDrawableTintList(menu.delete, ColorStateList.valueOf(getColorCompat(R.color.destructive)))
-
-        // A blocked conversation sends no notifications, and leaves the inbox for the blocked list.
-        // A hidden one leaves every list, and all of them notify alike.
-        menu.notifications.setVisible(!conversation.blocked && !conversation.hidden)
-        menu.archive.setVisible(!conversation.blocked && !conversation.hidden)
-        menu.archive.setText(if (conversation.archived) R.string.info_unarchive else R.string.info_archive)
-        menu.block.setText(if (conversation.blocked) R.string.info_unblock else R.string.info_block)
-
-        menu.media.setOnClickListener { pick(ConversationMenuAction.Media) }
-        menu.rename.setOnClickListener { pick(ConversationMenuAction.Rename) }
-        menu.notifications.setOnClickListener { pick(ConversationMenuAction.Notifications) }
-        menu.markUnread.setOnClickListener { pick(ConversationMenuAction.MarkUnread) }
-        menu.archive.setOnClickListener { pick(ConversationMenuAction.Archive) }
-        menu.hide.setOnClickListener { pick(ConversationMenuAction.Hide) }
-        menu.block.setOnClickListener { pick(ConversationMenuAction.Block) }
-        menu.delete.setOnClickListener { pick(ConversationMenuAction.Delete) }
-
-        card.showFrom(binding.toolbar.findViewById<View>(R.id.info) ?: binding.toolbar)
-    }
+    override fun showConversationMenu(conversation: Conversation) = conversationMenu.show(
+        this, conversation, conversationColor.takeIf { it != 0 } ?: colors.theme().theme,
+        binding.toolbar.findViewById<View>(R.id.info) ?: binding.toolbar, inList = false, conversationMenuIntent::onNext
+    )
 
     override fun unlockHidden() = hiddenUnlock.ask()
 

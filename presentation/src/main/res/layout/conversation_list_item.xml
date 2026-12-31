@@ -35,6 +35,7 @@
         android:id="@+id/avatars"
         android:layout_width="52dp"
         android:layout_height="52dp"
+        android:contentDescription="@string/conversation_menu"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent"

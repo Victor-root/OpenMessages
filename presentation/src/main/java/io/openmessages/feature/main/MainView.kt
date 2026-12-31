@@ -35,6 +35,8 @@ interface MainView : BaseView<MainState> {
     val dismissRatingIntent: Observable<*>
     val rateIntent: Observable<*>
     val conversationsSelectedIntent: Observable<List<Long>>
+    /** The entry picked in the menu of a single conversation, and the conversation */
+    val conversationMenuIntent: Observable<Pair<Int, Long>>
     val confirmDeleteIntent: Observable<List<Long>>
     val confirmHideIntent: Observable<List<Long>>
     /** A long press on the title of the inbox, the way in to the hidden conversations */

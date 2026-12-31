@@ -86,6 +86,7 @@ class ThemePickerDialog : DialogFragment() {
         const val DEFAULT_COLOR = Colors.DEFAULT_THEME
         private const val ARG_RECIPIENT_ID = "recipientId"
         private const val ARG_INITIAL_COLOR = "initialColor"
+        private const val ARG_PREVIEW = "preview"
 
         // What the user has chosen but not yet confirmed. A rotation destroys and rebuilds the
         // dialog, and without these it came back on the saved theme as if it had just been opened.
@@ -98,10 +99,12 @@ class ThemePickerDialog : DialogFragment() {
          * [initialColor], when provided, is the colour the dialog opens on (selection, live preview
          * and chrome). Pass the conversation's *resolved* colour for a per-conversation picker, since
          * that colour can come from auto-colouring rather than the stored [Preferences.theme] override.
+         * [preview] tries the colours on the screen behind, unless it doesn't wear the one being picked.
          */
-        fun newInstance(recipientId: Long = 0L, initialColor: Int? = null) = ThemePickerDialog().apply {
+        fun newInstance(recipientId: Long = 0L, initialColor: Int? = null, preview: Boolean = true) = ThemePickerDialog().apply {
             arguments = Bundle().apply {
                 putLong(ARG_RECIPIENT_ID, recipientId)
+                putBoolean(ARG_PREVIEW, preview)
                 if (initialColor != null) putInt(ARG_INITIAL_COLOR, initialColor)
             }
         }
@@ -352,7 +355,7 @@ class ThemePickerDialog : DialogFragment() {
 
     /** Live-preview the chosen color in the status bar, navigation bar and toolbar header. */
     private fun previewColor(color: Int) {
-        (activity as? BaseActivity)?.showThemeColor(color)
+        if (arguments?.getBoolean(ARG_PREVIEW) != false) (activity as? BaseActivity)?.showThemeColor(color)
     }
 
     private fun updateButtonColors(color: Int) {

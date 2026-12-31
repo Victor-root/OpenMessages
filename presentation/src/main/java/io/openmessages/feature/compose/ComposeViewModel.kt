@@ -638,53 +638,29 @@ class ComposeViewModel @Inject constructor(
                 .subscribe(view::showConversationMenu)
 
         view.conversationMenuIntent
-                .withLatestFrom(conversation, BiFunction { action: ConversationMenuAction, conversation: Conversation ->
-                    action to conversation
-                })
+                .withLatestFrom(conversation, BiFunction { itemId: Int, conversation: Conversation -> itemId to conversation })
                 .autoDispose(view.scope())
-                .subscribe { (action, conversation) ->
-                    when (action) {
-                        is ConversationMenuAction.Contact ->
-                            conversation.recipients.firstOrNull { it.id == action.recipientId }?.let { recipient ->
-                                note { "opening a recipient: saved contact=${recipient.contact?.lookupKey != null}" }
-                                recipient.contact?.lookupKey?.let(navigator::showContact)
-                                    ?: navigator.addContact(recipient.address)
-                            } ?: note { "recipient of the menu no longer in the conversation" }
-
-                        is ConversationMenuAction.CopyAddress ->
-                            conversation.recipients.firstOrNull { it.id == action.recipientId }?.let { recipient ->
-                                ClipboardUtils.copy(context, recipient.address)
-                                context.makeToast(R.string.info_copied_address)
-                            } ?: note { "recipient to copy no longer in the conversation" }
-
-                        ConversationMenuAction.Media -> navigator.showConversationMedia(conversation.id)
-
-                        ConversationMenuAction.Rename ->
-                            newState { copy(dialog = ComposeDialog.RenameConversation(conversation.name)) }
-
-                        ConversationMenuAction.Notifications -> navigator.showNotificationSettings(conversation.id)
+                .subscribe { (itemId, conversation) ->
+                    val ids = listOf(conversation.id)
+                    when (itemId) {
+                        R.id.rename -> newState { copy(dialog = ComposeDialog.RenameConversation(conversation.name)) }
 
                         // Looked at, it would be read again at once, so the screen closes on it
-                        ConversationMenuAction.MarkUnread -> {
-                            markUnread.execute(listOf(conversation.id))
+                        R.id.unread -> {
+                            markUnread.execute(ids)
                             newState { copy(hasError = true) }
                         }
 
                         // Archived, it leaves nothing to look at here, as with the header's quick action
-                        ConversationMenuAction.Archive -> when (conversation.archived) {
-                            true -> markUnarchived.execute(listOf(conversation.id))
-                            false -> markArchived.execute(listOf(conversation.id)) { newState { copy(hasError = true) } }
-                        }
+                        R.id.archive -> markArchived.execute(ids) { newState { copy(hasError = true) } }
+                        R.id.unarchive -> markUnarchived.execute(ids)
 
-                        ConversationMenuAction.Hide -> when (conversation.hidden) {
-                            true -> setHidden.execute(SetHidden.Params(listOf(conversation.id), false))
-                            false -> newState { copy(dialog = ComposeDialog.HideConversation(conversation.id)) }
-                        }
+                        R.id.hide -> newState { copy(dialog = ComposeDialog.HideConversation(conversation.id)) }
+                        R.id.unhide -> setHidden.execute(SetHidden.Params(ids, false))
 
-                        ConversationMenuAction.Block ->
-                            view.showBlockingDialog(listOf(conversation.id), !conversation.blocked)
+                        R.id.block -> view.showBlockingDialog(ids, !conversation.blocked)
 
-                        ConversationMenuAction.Delete -> when (permissionManager.isDefaultSms()) {
+                        R.id.delete -> when (permissionManager.isDefaultSms()) {
                             true -> newState { copy(dialog = ComposeDialog.DeleteConversation(conversation.id)) }
                             false -> {
                                 note { "not deleted: not the default SMS app, asking to be" }

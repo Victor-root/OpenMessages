@@ -593,12 +593,17 @@ abstract class BaseActivity : AppCompatActivity() {
         }
     }
 
+    /** Hiding is left out, it would tell which conversations are hidden */
+    fun noteMenuPick(itemId: Int) {
+        val name = if (itemId == Menu.NONE) null else resources.getResourceEntryName(itemId)
+        if (name != null && !tellsHiding(name)) note { "menu entry $name picked" }
+    }
+
     /** Has the entry picked in a toolbar menu noted, before the screen acts on it */
     private fun noteMenuPicks(menu: Menu) {
         menu.iterator().forEach { item ->
             item.setOnMenuItemClickListener { picked ->
-                val name = if (picked.itemId == Menu.NONE) null else resources.getResourceEntryName(picked.itemId)
-                if (name != null && !tellsHiding(name)) note { "menu entry $name picked" }
+                noteMenuPick(picked.itemId)
                 false
             }
             item.subMenu?.let(::noteMenuPicks)

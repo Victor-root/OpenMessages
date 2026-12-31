@@ -52,6 +52,7 @@ import io.openmessages.util.note
 import io.reactivex.rxjava3.android.schedulers.AndroidSchedulers
 import io.reactivex.rxjava3.core.Completable
 import io.reactivex.rxjava3.core.Maybe
+import io.reactivex.rxjava3.core.Observable
 import io.reactivex.rxjava3.kotlin.Observables
 import io.reactivex.rxjava3.kotlin.plusAssign
 import io.reactivex.rxjava3.kotlin.withLatestFrom
@@ -296,19 +297,13 @@ class MainViewModel @Inject constructor(
                     newState { copy(page = Searching(loading = false, data = data)) }
                 }
 
-        view.activityResumedIntent
-                .filter { resumed -> !resumed }
-                .switchMap {
-                    // Take until the activity is resumed
-                    prefs.keyChanges
-                            .filter { key -> key.contains("theme") }
-                            .map { true }
-                            .mergeWith(prefs.autoColor.asObservable().skip(1))
-                            .doOnNext { view.themeChanged() }
-                            .takeUntil(view.activityResumedIntent.filter { resumed -> resumed })
-                }
+        // A colour can be picked here too, from the menu of a conversation
+        prefs.keyChanges
+                .filter { key -> key.contains("theme") }
+                .map { true }
+                .mergeWith(prefs.autoColor.asObservable().skip(1))
                 .autoDispose(view.scope())
-                .subscribe()
+                .subscribe { view.themeChanged() }
 
         view.composeIntent
                 .autoDispose(view.scope())
@@ -370,32 +365,38 @@ class MainViewModel @Inject constructor(
                 .autoDispose(view.scope())
                 .subscribe()
 
+        /** The conversations an entry was picked for, in the toolbar for those selected or in the menu of one */
+        fun picked(itemId: Int): Observable<List<Long>> = Observable.merge(
+            view.optionsItemIntent
+                .filter { it == itemId }
+                .withLatestFrom(view.conversationsSelectedIntent) { _, conversations -> conversations },
+            view.conversationMenuIntent
+                .filter { (picked) -> picked == itemId }
+                .map { (_, conversation) -> listOf(conversation) }
+        )
+
         view.optionsItemIntent
             .filter { itemId -> itemId == R.id.select_all }
             .autoDispose(view.scope())
             .subscribe { view.toggleSelectAll() }
 
-        view.optionsItemIntent
-                .filter { itemId -> itemId == R.id.archive }
-                .withLatestFrom(view.conversationsSelectedIntent) { _, conversations ->
+        picked(R.id.archive)
+                .autoDispose(view.scope())
+                .subscribe { conversations ->
                     markArchived.execute(conversations)
                     lastArchiving = conversations.toList() to true
                     view.showArchivedSnackbar(conversations.count(), true)
                     view.clearSelection()
                 }
-                .autoDispose(view.scope())
-                .subscribe()
 
-        view.optionsItemIntent
-                .filter { itemId -> itemId == R.id.unarchive }
-                .withLatestFrom(view.conversationsSelectedIntent) { _, conversations ->
+        picked(R.id.unarchive)
+                .autoDispose(view.scope())
+                .subscribe { conversations ->
                     markUnarchived.execute(conversations.toList())
                     lastArchiving = conversations.toList() to false
                     view.showArchivedSnackbar(conversations.count(), false)
                     view.clearSelection()
                 }
-                .autoDispose(view.scope())
-                .subscribe()
 
         view.titleLongClickIntent
                 .withLatestFrom(state) { _, state -> state.page }
@@ -410,13 +411,11 @@ class MainViewModel @Inject constructor(
                     showConversations(ConversationList.HIDDEN)
                 }
 
-        view.optionsItemIntent
-                .filter { itemId -> itemId == R.id.hide }
-                .withLatestFrom(view.conversationsSelectedIntent) { _, conversations ->
+        picked(R.id.hide)
+                .autoDispose(view.scope())
+                .subscribe { conversations ->
                     newState { copy(dialog = MainDialog.HideConversations(conversations)) }
                 }
-                .autoDispose(view.scope())
-                .subscribe()
 
         view.confirmHideIntent
                 .autoDispose(view.scope())
@@ -425,14 +424,12 @@ class MainViewModel @Inject constructor(
                     view.clearSelection()
                 }
 
-        view.optionsItemIntent
-                .filter { itemId -> itemId == R.id.unhide }
-                .withLatestFrom(view.conversationsSelectedIntent) { _, conversations ->
+        picked(R.id.unhide)
+                .autoDispose(view.scope())
+                .subscribe { conversations ->
                     setHidden.execute(SetHidden.Params(conversations, false))
                     view.clearSelection()
                 }
-                .autoDispose(view.scope())
-                .subscribe()
 
         view.optionsItemIntent
                 .filter { itemId -> itemId == R.id.hidden_notifications }
@@ -445,14 +442,12 @@ class MainViewModel @Inject constructor(
                 .autoDispose(view.scope())
                 .subscribe(prefs.hiddenNotifications::set)
 
-        view.optionsItemIntent
-                .filter { itemId -> itemId == R.id.delete }
+        picked(R.id.delete)
                 .filter { permissionManager.isDefaultSms().also { if (!it) view.requestDefaultSms() } }
-                .withLatestFrom(view.conversationsSelectedIntent) { _, conversations ->
+                .autoDispose(view.scope())
+                .subscribe { conversations ->
                     newState { copy(dialog = MainDialog.DeleteConversations(conversations)) }
                 }
-                .autoDispose(view.scope())
-                .subscribe()
 
         view.optionsItemIntent
                 .filter { itemId -> itemId == R.id.add }
@@ -467,58 +462,45 @@ class MainViewModel @Inject constructor(
                 .autoDispose(view.scope())
                 .subscribe()
 
-        view.optionsItemIntent
-                .filter { itemId -> itemId == R.id.pin }
-                .withLatestFrom(view.conversationsSelectedIntent) { _, conversations ->
-                    markPinned.execute(conversations.toList())
+        picked(R.id.pin)
+                .autoDispose(view.scope())
+                .subscribe { conversations ->
+                    markPinned.execute(conversations)
                     view.clearSelection()
                 }
-                .autoDispose(view.scope())
-                .subscribe()
 
-        view.optionsItemIntent
-                .filter { itemId -> itemId == R.id.unpin }
-                .withLatestFrom(view.conversationsSelectedIntent) { _, conversations ->
-                    markUnpinned.execute(conversations.toList())
+        picked(R.id.unpin)
+                .autoDispose(view.scope())
+                .subscribe { conversations ->
+                    markUnpinned.execute(conversations)
                     view.clearSelection()
                 }
-                .autoDispose(view.scope())
-                .subscribe()
 
-        view.optionsItemIntent
-                .filter { itemId -> itemId == R.id.read }
+        picked(R.id.read)
                 .filter { permissionManager.isDefaultSms().also { if (!it) view.requestDefaultSms() } }
-                .withLatestFrom(view.conversationsSelectedIntent) { _, conversations ->
+                .autoDispose(view.scope())
+                .subscribe { conversations ->
                     markRead.execute(conversations.toList())
                     view.clearSelection()
                 }
-                .autoDispose(view.scope())
-                .subscribe()
 
-        view.optionsItemIntent
-                .filter { itemId -> itemId == R.id.unread }
+        picked(R.id.unread)
                 .filter { permissionManager.isDefaultSms().also { if (!it) view.requestDefaultSms() } }
-                .withLatestFrom(view.conversationsSelectedIntent) { _, conversations ->
+                .autoDispose(view.scope())
+                .subscribe { conversations ->
                     markUnread.execute(conversations.toList())
                     view.clearSelection()
                 }
-                .autoDispose(view.scope())
-                .subscribe()
 
-        view.optionsItemIntent
-                .filter { itemId -> itemId == R.id.block }
-                .withLatestFrom(view.conversationsSelectedIntent) { _, conversations ->
+        picked(R.id.block)
+                .autoDispose(view.scope())
+                .subscribe { conversations ->
                     view.blockConversations(conversations.toList())
                     view.clearSelection()
                 }
-                .autoDispose(view.scope())
-                .subscribe()
 
-        view.optionsItemIntent
-            .filter { itemId -> itemId == R.id.rename }
-            .withLatestFrom(view.conversationsSelectedIntent, state) { _, selection, state ->
-                state.conversations(selection.take(1))
-            }
+        picked(R.id.rename)
+            .withLatestFrom(state) { conversations, state -> state.conversations(conversations.take(1)) }
             .mapNotNull { conversations -> conversations.firstOrNull() }
             .autoDispose(view.scope())
             .subscribe { conversation ->

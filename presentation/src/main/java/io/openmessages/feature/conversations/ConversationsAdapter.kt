@@ -23,6 +23,7 @@ import android.graphics.Typeface
 import android.graphics.drawable.ColorDrawable
 import android.graphics.drawable.StateListDrawable
 import android.view.LayoutInflater
+import android.view.View
 import android.view.ViewGroup
 import androidx.core.content.ContextCompat
 import androidx.core.text.buildSpannedString
@@ -48,6 +49,8 @@ import io.openmessages.model.Conversation
 import io.openmessages.util.DisplayNames
 import io.openmessages.util.PhoneNumberUtils
 import io.reactivex.rxjava3.disposables.CompositeDisposable
+import io.reactivex.rxjava3.subjects.PublishSubject
+import io.reactivex.rxjava3.subjects.Subject
 import javax.inject.Inject
 
 class ConversationsAdapter @Inject constructor(
@@ -60,6 +63,9 @@ class ConversationsAdapter @Inject constructor(
     subscriptionManager: SubscriptionManagerCompat
 ) : BaseAdapter<Conversation, BindingViewHolder<ConversationListItemBinding>>() {
     private val disposables = CompositeDisposable()
+
+    /** The picture tapped, and the conversation it is of */
+    val pictureClicks: Subject<Pair<View, Conversation>> = PublishSubject.create()
 
     /** The phone's SIMs, of which the conversations show theirs only when there are several */
     private val subs = subscriptionManager.activeSubscriptionInfoList
@@ -129,6 +135,11 @@ class ConversationsAdapter @Inject constructor(
                 binding.root.isActivated = isSelected(conversation.id)
                 true
             }
+            binding.avatars.setOnClickListener { avatars ->
+                val conversation = getItemOrNull(bindingAdapterPosition) ?: return@setOnClickListener
+                if (isSelecting) binding.root.performClick() else pictureClicks.onNext(avatars to conversation)
+            }
+            binding.avatars.setOnLongClickListener { binding.root.performLongClick() }
         }
     }
 
@@ -193,7 +204,7 @@ class ConversationsAdapter @Inject constructor(
     }
 
     /** The colour of [conversation]: its recipient's, or in a group its last sender's */
-    private fun colorOf(conversation: Conversation): Int {
+    fun colorOf(conversation: Conversation): Int {
         // If the last message wasn't incoming, then the colour doesn't really matter anyway
         val lastMessage = conversation.lastMessage
         val recipient = when {

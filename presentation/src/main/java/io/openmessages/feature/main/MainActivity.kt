@@ -119,6 +119,7 @@ import io.openmessages.databinding.MainActivityBinding
 import io.openmessages.databinding.MainPermissionHintBinding
 import io.openmessages.databinding.MainSyncingBinding
 import io.openmessages.feature.conversations.ConversationItemTouchCallback
+import io.openmessages.feature.conversations.ConversationMenu
 import io.openmessages.feature.conversations.ConversationsAdapter
 import io.openmessages.repository.SyncRepository
 import io.openmessages.util.note
@@ -141,6 +142,7 @@ class MainActivity : ThemedActivity(), MainView {
     @Inject lateinit var navigator: Navigator
     @Inject lateinit var people: People
     @Inject lateinit var conversationsAdapter: ConversationsAdapter
+    @Inject lateinit var conversationMenu: ConversationMenu
     @Inject lateinit var searchAdapter: SearchAdapter
     @Inject lateinit var itemTouchCallback: ConversationItemTouchCallback
     @Inject lateinit var viewModelFactory: ViewModelFactory
@@ -205,6 +207,7 @@ class MainActivity : ThemedActivity(), MainView {
     override val dismissRatingIntent by lazy { binding.drawer.rateDismiss.clicks() }
     override val rateIntent by lazy { binding.drawer.rateOkay.clicks() }
     override val conversationsSelectedIntent by lazy { conversationsAdapter.selectionChanges }
+    override val conversationMenuIntent: Subject<Pair<Int, Long>> = PublishSubject.create()
     override val confirmDeleteIntent: Subject<List<Long>> = PublishSubject.create()
     override val confirmHideIntent: Subject<List<Long>> = PublishSubject.create()
     override val titleLongClickIntent by lazy { binding.toolbarLogoGroup.longClicks() }
@@ -395,6 +398,13 @@ class MainActivity : ThemedActivity(), MainView {
         binding.recyclerView.addItemDecoration(GroupHeadingDecoration(binding.recyclerView))
         binding.recyclerView.keepRowsForReuse(kinds = 2)
         conversationsAdapter.autoScrollToStart(binding.recyclerView)
+        conversationsAdapter.pictureClicks
+            .autoDispose(scope())
+            .subscribe { (picture, conversation) ->
+                conversationMenu.show(this, conversation, conversationsAdapter.colorOf(conversation), picture, inList = true) { itemId ->
+                    conversationMenuIntent.onNext(itemId to conversation.id)
+                }
+            }
 
         // Recount unread whenever the list on screen changes
         conversationsAdapter.registerAdapterDataObserver(object : RecyclerView.AdapterDataObserver() {

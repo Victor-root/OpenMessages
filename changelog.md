@@ -14,6 +14,7 @@ A major update: this is a rewrite of the app's foundations more than a redesign.
 - **Two SIM cards:** messages go out on the phone's default SIM, or on the one chosen in the settings. The SIM picked in a conversation is kept for it, and the details of a message name the one it used.
 - **Glass effect**, an option in the appearance settings, off by default: headers, message bar, side menu, dialogs and buttons float over the content like frosted glass, neutral or tinted with the theme color. Android 12 and later.
 - **Emoji reactions**, an option off by default: hold a message to react to it. Each one is sent as a message, which Google Messages and Open Messages show on the message itself, and other apps as a short text.
+- **A tap on the picture of a conversation** in the list opens its options: the contact, calling, pinning, its media, its title, notifications, archiving, hiding, blocking and more.
 - **A limit on automatic backups:** only the latest are kept, five by default. Those made by hand are never deleted.
 - **An undo bar after blocking** a conversation from the list.
 - **Translations completed** in every language the app ships.

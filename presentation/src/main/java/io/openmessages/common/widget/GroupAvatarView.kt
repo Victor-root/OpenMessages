@@ -23,11 +23,13 @@ import android.graphics.Color
 import android.util.AttributeSet
 import android.view.LayoutInflater
 import androidx.constraintlayout.widget.ConstraintLayout
+import androidx.core.content.ContextCompat
 import androidx.core.content.res.use
 import androidx.core.view.isVisible
 import androidx.core.view.updateLayoutParams
 import io.openmessages.R
 import io.openmessages.common.util.extensions.getColorCompat
+import io.openmessages.common.util.extensions.resolveThemeAttribute
 import io.openmessages.common.util.extensions.resolveThemeColor
 import io.openmessages.common.util.extensions.setBackgroundTint
 import io.openmessages.databinding.GroupAvatarViewBinding
@@ -64,6 +66,15 @@ class GroupAvatarView @JvmOverloads constructor(
             field = value
             updateView()
         }
+
+    /** Each picture then shows it is pressed, in its own shape */
+    override fun setOnClickListener(listener: OnClickListener?) {
+        super.setOnClickListener(listener)
+        val pressed = context.resolveThemeAttribute(android.R.attr.selectableItemBackground)
+        listOf(layout.avatar1, layout.avatar2).forEach { avatar ->
+            avatar.foreground = if (listener == null) null else ContextCompat.getDrawable(context, pressed)
+        }
+    }
 
     override fun onFinishInflate() {
         super.onFinishInflate()

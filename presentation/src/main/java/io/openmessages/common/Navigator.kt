@@ -45,6 +45,7 @@ import io.openmessages.feature.settings.SettingsActivity
 import io.openmessages.feature.templates.TemplatesActivity
 import io.openmessages.manager.NotificationManager
 import io.openmessages.manager.PermissionManager
+import io.openmessages.model.Recipient
 import io.openmessages.model.ScheduledMessage
 import javax.inject.Inject
 import javax.inject.Singleton
@@ -302,6 +303,13 @@ class Navigator @Inject constructor(
                 .let(::startActivityExternal)
     }
 
+    /** Opens the contact of [recipient], or the form to add them */
+    fun showContact(recipient: Recipient) {
+        val lookupKey = recipient.contact?.lookupKey
+        note { "opening a recipient: saved contact=${lookupKey != null}" }
+        if (lookupKey != null) showContact(lookupKey) else addContact(recipient.address)
+    }
+
     fun addContact(address: String) {
         val intent = Intent(Intent.ACTION_INSERT)
                 .setType(ContactsContract.Contacts.CONTENT_TYPE)
@@ -310,7 +318,7 @@ class Navigator @Inject constructor(
         startActivityExternal(intent)
     }
 
-    fun showContact(lookupKey: String) {
+    private fun showContact(lookupKey: String) {
         val intent = Intent(Intent.ACTION_VIEW)
                 .setData(Uri.withAppendedPath(ContactsContract.Contacts.CONTENT_LOOKUP_URI, lookupKey))
 

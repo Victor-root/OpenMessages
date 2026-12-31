@@ -116,6 +116,8 @@ abstract class BaseAdapter<T, VHT : RecyclerView.ViewHolder> : RecyclerView.Adap
         return true
     }
 
+    protected val isSelecting get() = selection.isNotEmpty()
+
     protected fun isSelected(id: Long): Boolean {
         return selection.contains(id)
     }
