@@ -18,6 +18,7 @@
  */
 package io.openmessages.common.widget
 
+import android.animation.ValueAnimator
 import android.annotation.SuppressLint
 import android.content.Context
 import android.graphics.Canvas
@@ -27,12 +28,13 @@ import android.graphics.Typeface
 import android.util.AttributeSet
 import android.view.MotionEvent
 import android.view.View
+import androidx.appcompat.widget.AppCompatTextView
 import androidx.core.graphics.ColorUtils
 import io.openmessages.common.util.extensions.resolveThemeColor
 
 /**
- * The initials of a list down its side, as in AukDialer: the one in view is set in a disc of
- * [accent], and touching or dragging along the rail reports the initial under the finger.
+ * The initials of a list down its side, as in Melyxar's music: bare letters, the one in view on a
+ * pill of [accent]. A finger held on it reports the initial it is on, wherever it then goes.
  */
 class LetterRailView @JvmOverloads constructor(
     context: Context, attrs: AttributeSet? = null
@@ -50,8 +52,9 @@ class LetterRailView @JvmOverloads constructor(
     var selected: String? = null
         set(value) {
             if (field == value) return
+            left = field
             field = value
-            invalidate()
+            change.start()
         }
 
     var accent: Int = Color.BLACK
@@ -67,48 +70,62 @@ class LetterRailView @JvmOverloads constructor(
             invalidate()
         }
 
-    /** Told the initial under the finger whenever it changes, then null once the finger lifts */
-    var onLetterTouched: ((String?) -> Unit)? = null
+    /** Told the place of the initial under the finger, and how far down this view the finger is */
+    var onTouched: ((index: Int, y: Float) -> Unit)? = null
+
+    /** Told once the finger has gone */
+    var onReleased: (() -> Unit)? = null
 
     private val density = resources.displayMetrics.density
-    private val maxCell = 18 * density
-    private val padding = 8 * density
+    private val pillWidth = 20 * density
+    private val padding = 4 * density
+    private val pillInset = 6 * density
 
-    private val textColor = ColorUtils.setAlphaComponent(
-        context.resolveThemeColor(android.R.attr.textColorSecondary), 0xCC)
-
+    private val textColor = context.resolveThemeColor(android.R.attr.textColorSecondary)
+    private val largestText = 12 * resources.displayMetrics.scaledDensity
     private val textPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
         textAlign = Paint.Align.CENTER
-        textSize = 10 * resources.displayMetrics.scaledDensity
+        typeface = Typeface.create(AppCompatTextView(context).typeface, Typeface.BOLD)
+    }
+    private val pillPaint = Paint(Paint.ANTI_ALIAS_FLAG)
+
+    /** The initial the pill is leaving, and how much of the way it has gone to [selected] */
+    private var left: String? = null
+    private val change = ValueAnimator.ofFloat(0f, 1f).apply {
+        duration = CHANGE_MS
+        addUpdateListener { invalidate() }
     }
 
-    private val discPaint = Paint(Paint.ANTI_ALIAS_FLAG)
-
-    private var touched: String? = null
-
-    /** The height of an initial's cell: [maxCell], tighter when the rail has less room than that */
+    /** The height of an initial, an equal share of the room there is up to [MAX_CELL_DP] */
     private val cell: Float
-        get() = if (letters.isEmpty()) maxCell else minOf(maxCell, (height - 2 * padding) / letters.size)
+        get() = if (letters.isEmpty()) 0f else minOf(MAX_CELL_DP * density, (height - 2 * padding) / letters.size)
 
     override fun onMeasure(widthMeasureSpec: Int, heightMeasureSpec: Int) {
-        val width = (24 * density).toInt()
-        val height = (letters.size * maxCell + 2 * padding).toInt()
+        val width = (pillWidth + 2 * pillInset).toInt()
+        val height = (letters.size * MAX_CELL_DP * density + 2 * padding).toInt()
         setMeasuredDimension(resolveSize(width, widthMeasureSpec), resolveSize(height, heightMeasureSpec))
     }
 
     override fun onDraw(canvas: Canvas) {
-        val top = (height - letters.size * cell) / 2
+        val cell = cell
+        val centreX = width / 2f
+        val round = minOf(pillWidth, cell) / 2
+        textPaint.textSize = minOf(largestText, cell * 0.6f)
+        val baseline = -(textPaint.descent() + textPaint.ascent()) / 2
         letters.forEachIndexed { index, letter ->
-            val centreX = width / 2f
-            val centreY = top + index * cell + cell / 2
-            val isSelected = letter == selected
-            if (isSelected) {
-                discPaint.color = accent
-                canvas.drawCircle(centreX, centreY, minOf(cell, maxCell) / 2, discPaint)
+            val top = padding + index * cell
+            val share = when (letter) {
+                selected -> change.animatedFraction
+                left -> 1 - change.animatedFraction
+                else -> 0f
             }
-            textPaint.color = if (isSelected) onAccent else textColor
-            textPaint.typeface = if (isSelected) Typeface.DEFAULT_BOLD else Typeface.DEFAULT
-            canvas.drawText(letter, centreX, centreY - (textPaint.descent() + textPaint.ascent()) / 2, textPaint)
+            if (share > 0) {
+                pillPaint.color = accent
+                pillPaint.alpha = (share * Color.alpha(accent)).toInt()
+                canvas.drawRoundRect(centreX - pillWidth / 2, top, centreX + pillWidth / 2, top + cell, round, round, pillPaint)
+            }
+            textPaint.color = ColorUtils.blendARGB(textColor, onAccent, share)
+            canvas.drawText(letter, centreX, top + cell / 2 + baseline, textPaint)
         }
     }
 
@@ -118,20 +135,17 @@ class LetterRailView @JvmOverloads constructor(
         when (event.actionMasked) {
             MotionEvent.ACTION_DOWN, MotionEvent.ACTION_MOVE -> {
                 parent?.requestDisallowInterceptTouchEvent(true)
-                val top = (height - letters.size * cell) / 2
-                val letter = letters[((event.y - top) / cell).toInt().coerceIn(0, letters.lastIndex)]
-                if (letter != touched) {
-                    touched = letter
-                    onLetterTouched?.invoke(letter)
-                }
+                onTouched?.invoke(((event.y - padding) / cell).toInt().coerceIn(0, letters.lastIndex), event.y)
             }
 
-            MotionEvent.ACTION_UP, MotionEvent.ACTION_CANCEL -> {
-                touched = null
-                onLetterTouched?.invoke(null)
-            }
+            MotionEvent.ACTION_UP, MotionEvent.ACTION_CANCEL -> onReleased?.invoke()
         }
         return true
+    }
+
+    private companion object {
+        const val MAX_CELL_DP = 24
+        const val CHANGE_MS = 120L
     }
 
 }

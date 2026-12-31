@@ -40,11 +40,9 @@ import io.openmessages.common.base.ThemedActivity
 import io.openmessages.common.util.extensions.finishWithoutAnimation
 import io.openmessages.common.util.extensions.applyInsetBottomMargin
 import io.openmessages.common.util.extensions.hideKeyboard
-import io.openmessages.common.util.extensions.setBackgroundTint
+import io.openmessages.common.util.extensions.keepRowsForReuse
 import io.openmessages.common.util.extensions.setTint
 import io.openmessages.common.util.extensions.showKeyboard
-import io.openmessages.common.glass.asGlassButton
-import io.openmessages.common.glass.wrapInGlassSource
 import io.openmessages.common.util.extensions.tintTextHandles
 import io.openmessages.common.widget.GroupHeadingDecoration
 import io.openmessages.common.widget.ListDialog
@@ -123,6 +121,8 @@ class ContactsActivity : ThemedActivity(), ContactsContract {
         viewModel.bindView(this)
 
         binding.contacts.adapter = contactsAdapter
+        // The rail shows another screenful of them at every initial
+        binding.contacts.keepRowsForReuse(kinds = 1)
         setUpLetterRail()
         colorSearchField()
 
@@ -181,29 +181,28 @@ class ContactsActivity : ThemedActivity(), ContactsContract {
      */
     private fun setUpLetterRail() {
         val accent = colors.theme().theme
-        val onAccent = colors.contentColorOnTheme(accent)
         binding.contacts.addItemDecoration(GroupHeadingDecoration(binding.contacts,
             headingColor = colors.readableOnBackground(this, accent),
             // The top of the list, where they would stay, is behind a glass header
             sticky = !isGlass))
 
         binding.letterRail.accent = accent
-        binding.letterRail.onAccent = onAccent
-        if (isGlass) binding.letterBubble.asGlassButton(binding.contacts.wrapInGlassSource(), 40)
-        binding.letterBubble.setBackgroundTint(accent)
-        binding.letterBubble.setTextColor(onAccent)
+        binding.letterRail.onAccent = colors.contentColorOnTheme(accent)
+        binding.letterDrop.accent = accent
 
-        binding.letterRail.onLetterTouched = { letter ->
-            binding.letterBubble.isVisible = letter != null
-            if (letter != null) {
-                binding.letterBubble.text = letter
+        binding.letterRail.onTouched = { index, y ->
+            val letter = binding.letterRail.letters[index]
+            binding.letterDrop.follow(index, binding.letterRail.top + y)
+            if (binding.letterRail.selected != letter) {
                 binding.letterRail.selected = letter
                 contactsAdapter.initials()[letter]?.let { position ->
                     (binding.contacts.layoutManager as LinearLayoutManager).scrollToPositionWithOffset(position, 0)
                 }
-            } else {
-                updateRailSelection()
             }
+        }
+        binding.letterRail.onReleased = {
+            binding.letterDrop.release()
+            updateRailSelection()
         }
 
         binding.contacts.addOnScrollListener(object : RecyclerView.OnScrollListener() {
@@ -214,6 +213,7 @@ class ContactsActivity : ThemedActivity(), ContactsContract {
     /** Gives the rail the initials of the list just shown */
     private fun updateRail() {
         binding.letterRail.letters = contactsAdapter.initials().keys.toList()
+        binding.letterDrop.letters = binding.letterRail.letters
         // A lone letter has nothing to jump to, and floated on its own mid-screen
         binding.letterRail.isVisible = binding.letterRail.letters.size > 1
         updateRailSelection()
@@ -222,7 +222,7 @@ class ContactsActivity : ThemedActivity(), ContactsContract {
     /** Sets the rail on the initial of the first contact in view, or none above the contacts */
     private fun updateRailSelection() {
         // Left to the finger while it is on the rail
-        if (binding.letterBubble.isVisible) return
+        if (binding.letterDrop.isFollowing) return
         val first = (binding.contacts.layoutManager as LinearLayoutManager).findFirstVisibleItemPosition()
         binding.letterRail.selected = contactsAdapter.rowGroups.groupLabel(first)
             ?.takeIf { label -> label in binding.letterRail.letters }

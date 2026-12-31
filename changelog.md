@@ -8,7 +8,7 @@ A major update: this is a rewrite of the app's foundations more than a redesign.
 - **Menus in floating cards** with an icon for each action. The one of a conversation, under its ⋮ button, takes the place of the details page and adds a "See all media" page.
 - **New scheduling dialog:** times at hand (in 1 hour, this morning, this evening, tomorrow morning or afternoon) or any day on a calendar, and scheduled messages shown in their conversation.
 - **Time and sending state inside each bubble**, with day headings only when the day changes.
-- **Contacts grouped by initial**, with a letter rail to jump through them.
+- **Contacts grouped by initial**, with a letter rail to jump through them, the letter following the finger in large.
 - **Voice recorder as a bottom sheet**, any file attachable, and videos shrunk to fit an MMS.
 - **Hidden conversations:** out of every list, the search, the widget, the shortcuts and the recent apps, without notifications, or with a bare "New message" if you prefer. A long press on the title of the inbox opens them, behind the phone's own lock. Android Auto, which reads SMS by itself, still shows them.
 - **Two SIM cards:** messages go out on the phone's default SIM, or on the one chosen in the settings. The SIM picked in a conversation is kept for it, and the details of a message name the one it used.

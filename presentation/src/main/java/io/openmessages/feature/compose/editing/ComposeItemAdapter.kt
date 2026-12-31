@@ -28,15 +28,16 @@ import io.openmessages.R
 import io.openmessages.common.base.BaseAdapter
 import io.openmessages.common.base.BindingViewHolder
 import io.openmessages.common.util.RowGroups
-import io.openmessages.common.util.extensions.forwardTouches
 import io.openmessages.extensions.associateByNotNull
 import io.openmessages.extensions.removeAccents
 import io.openmessages.model.Contact
 import io.openmessages.model.ContactGroup
 import io.openmessages.model.Conversation
+import io.openmessages.model.PhoneNumber
 import io.openmessages.model.Recipient
 import io.openmessages.repository.ConversationRepository
 import io.openmessages.databinding.ContactListItemBinding
+import io.openmessages.databinding.ContactNumberListItemBinding
 import io.openmessages.util.DisplayNames
 import io.reactivex.rxjava3.android.schedulers.AndroidSchedulers
 import io.reactivex.rxjava3.disposables.CompositeDisposable
@@ -61,7 +62,8 @@ class ComposeItemAdapter @Inject constructor(
     val clicks: Subject<ComposeItem> = PublishSubject.create()
     val longClicks: Subject<ComposeItem> = PublishSubject.create()
 
-    private val numbersViewPool = RecyclerView.RecycledViewPool()
+    /** The numbers as they are shown, which takes long enough to work out to slow a scroll */
+    private val shownNumbers = HashMap<String, String>()
     private val disposables = CompositeDisposable()
     private val letterCollator = Collator.getInstance().apply { strength = Collator.PRIMARY }
 
@@ -74,10 +76,6 @@ class ComposeItemAdapter @Inject constructor(
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): BindingViewHolder<ContactListItemBinding> {
         val layoutInflater = LayoutInflater.from(parent.context)
         val binding = ContactListItemBinding.inflate(layoutInflater, parent, false)
-
-        binding.numbers.setRecycledViewPool(numbersViewPool)
-        binding.numbers.adapter = PhoneNumberAdapter(displayNames)
-        binding.numbers.forwardTouches(binding.root)
 
         return BindingViewHolder(binding).apply {
             binding.root.setOnClickListener {
@@ -166,10 +164,7 @@ class ComposeItemAdapter @Inject constructor(
         }
         binding.subtitle.collapseEnabled = conversation.recipients.size > 1
 
-        binding.numbers.isVisible = conversation.recipients.size == 1
-        (binding.numbers.adapter as PhoneNumberAdapter).data = conversation.recipients
-                .mapNotNull { recipient -> recipient.contact }
-                .flatMap { contact -> contact.numbers }
+        bindNumbers(binding, conversation.recipients.singleOrNull()?.contact?.numbers.orEmpty())
     }
 
     private fun bindStarred(binding: ContactListItemBinding, contact: Contact) {
@@ -179,8 +174,7 @@ class ComposeItemAdapter @Inject constructor(
 
         binding.subtitle.isVisible = false
 
-        binding.numbers.isVisible = true
-        (binding.numbers.adapter as PhoneNumberAdapter).data = contact.numbers
+        bindNumbers(binding, contact.numbers)
     }
 
     private fun bindGroup(binding: ContactListItemBinding, group: ContactGroup) {
@@ -202,8 +196,20 @@ class ComposeItemAdapter @Inject constructor(
 
         binding.subtitle.isVisible = false
 
-        binding.numbers.isVisible = true
-        (binding.numbers.adapter as PhoneNumberAdapter).data = contact.numbers
+        bindNumbers(binding, contact.numbers)
+    }
+
+    /** Shows each of [numbers] on a line, in the lines the row already has as far as they go */
+    private fun bindNumbers(binding: ContactListItemBinding, numbers: List<PhoneNumber>) {
+        binding.numbers.isVisible = numbers.isNotEmpty()
+        numbers.forEachIndexed { index, number ->
+            val line = binding.numbers.getChildAt(index)?.let(ContactNumberListItemBinding::bind)
+                ?: ContactNumberListItemBinding.inflate(LayoutInflater.from(binding.root.context), binding.numbers, true)
+            line.root.isVisible = true
+            line.type.text = number.type
+            line.address.text = shownNumbers.getOrPut(number.address) { displayNames.number(number.address) }
+        }
+        for (index in numbers.size until binding.numbers.childCount) binding.numbers.getChildAt(index).isVisible = false
     }
 
     private fun createRecipient(contact: Contact): Recipient {
