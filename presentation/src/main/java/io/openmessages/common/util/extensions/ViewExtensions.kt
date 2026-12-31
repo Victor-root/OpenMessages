@@ -92,7 +92,9 @@ fun View.setBackgroundTint(color: Int?) {
 }
 
 fun View.setPadding(left: Int? = null, top: Int? = null, right: Int? = null, bottom: Int? = null) {
-    setPadding(left ?: paddingLeft, top ?: paddingTop, right ?: paddingRight, bottom ?: paddingBottom)
+    // The sides left alone stay a start and an end: which is which may not be known yet
+    if (left == null && right == null) setPaddingRelative(paddingStart, top ?: paddingTop, paddingEnd, bottom ?: paddingBottom)
+    else setPadding(left ?: paddingLeft, top ?: paddingTop, right ?: paddingRight, bottom ?: paddingBottom)
 }
 
 /**
@@ -100,9 +102,12 @@ fun View.setPadding(left: Int? = null, top: Int? = null, right: Int? = null, bot
  * once in a tag, so repeated inset passes (rotation, IME show/hide) never accumulate.
  */
 fun View.applyInsetPadding(left: Int = 0, top: Int = 0, right: Int = 0, bottom: Int = 0) {
+    // Kept as a start and an end, in the left and right of the rectangle
     val base = getTag(R.id.insetBasePadding) as? Rect
-            ?: Rect(paddingLeft, paddingTop, paddingRight, paddingBottom).also { setTag(R.id.insetBasePadding, it) }
-    setPadding(base.left + left, base.top + top, base.right + right, base.bottom + bottom)
+            ?: Rect(paddingStart, paddingTop, paddingEnd, paddingBottom).also { setTag(R.id.insetBasePadding, it) }
+    val rtl = layoutDirection == View.LAYOUT_DIRECTION_RTL
+    setPaddingRelative(
+        base.left + if (rtl) right else left, base.top + top, base.right + if (rtl) left else right, base.bottom + bottom)
 }
 
 /** Pads the view's sides by [side], as its original padding from then on: a later inset pass keeps it */
@@ -119,8 +124,8 @@ fun View.setSidePadding(side: Int) {
  */
 fun View.applyInsetTop(top: Int) {
     val basePad = getTag(R.id.insetBasePadding) as? Rect
-            ?: Rect(paddingLeft, paddingTop, paddingRight, paddingBottom).also { setTag(R.id.insetBasePadding, it) }
-    setPadding(basePad.left, basePad.top + top, basePad.right, basePad.bottom)
+            ?: Rect(paddingStart, paddingTop, paddingEnd, paddingBottom).also { setTag(R.id.insetBasePadding, it) }
+    setPaddingRelative(basePad.left, basePad.top + top, basePad.right, basePad.bottom)
     val params = layoutParams ?: return
     if (params.height >= 0) {
         val baseHeight = getTag(R.id.insetBaseHeight) as? Int ?: params.height.also { setTag(R.id.insetBaseHeight, it) }
