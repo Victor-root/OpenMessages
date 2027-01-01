@@ -41,6 +41,7 @@ import com.bumptech.glide.Glide
 import io.openmessages.R
 import io.openmessages.common.util.extensions.dpToPx
 import io.openmessages.common.util.extensions.fromRecipient
+import io.openmessages.common.util.extensions.listIntent
 import io.openmessages.common.util.extensions.localiseSummary
 import io.openmessages.common.util.extensions.toPerson
 import io.openmessages.extensions.isImage
@@ -492,7 +493,7 @@ class NotificationManagerImpl @Inject constructor(
             return
         }
 
-        val contentIntent = Intent(context, MainActivity::class.java)
+        val contentIntent = context.listIntent(MainActivity::class.java.name)
             .putExtra("screen", "hidden")
             .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK)
         val contentPI = PendingIntent.getActivity(context, HIDDEN_NOTIFICATION_ID, contentIntent,

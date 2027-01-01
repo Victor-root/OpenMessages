@@ -24,6 +24,7 @@ import android.content.Intent
 import android.content.Intent.FLAG_ACTIVITY_NEW_TASK
 import dagger.android.AndroidInjection
 import io.openmessages.common.util.extensions.forConversation
+import io.openmessages.common.util.extensions.listIntent
 import io.openmessages.util.note
 
 class StartActivityFromWidgetReceiver : BroadcastReceiver() {
@@ -36,31 +37,25 @@ class StartActivityFromWidgetReceiver : BroadcastReceiver() {
     // on the activityToStart value, launches the appropriate activity
 
     companion object {
-        const val COMPOSE_ACTIVITY = ".feature.compose.ComposeActivity"
-        const val MAIN_ACTIVITY = ".feature.main.MainActivity"
+        const val COMPOSE_ACTIVITY = "io.openmessages.feature.compose.ComposeActivity"
+        const val MAIN_ACTIVITY = "io.openmessages.feature.main.MainActivity"
     }
 
     override fun onReceive(context: Context, intent: Intent) {
         AndroidInjection.inject(this, context)
 
-        var activityToStartName = intent.getStringExtra("activityToStart")
-
-        // protect against invalid launch activity
-        activityToStartName = when (activityToStartName) {
-            COMPOSE_ACTIVITY -> activityToStartName
-            MAIN_ACTIVITY -> activityToStartName
+        val threadId = intent.getLongExtra("threadId", 0L)
+        val screen = when (val name = intent.getStringExtra("activityToStart")) {
+            COMPOSE_ACTIVITY -> Intent().setClassName(context, name).forConversation(threadId)
+            MAIN_ACTIVITY -> context.listIntent(name)
             else -> {
                 note { "nothing opened: the widget asked for an unknown screen" }
                 return
             }
         }
-        note { "opening from the widget, thread ${intent.getLongExtra("threadId", 0L)}" }
+        note { "opening from the widget, thread $threadId" }
 
-        context.startActivity(
-            Intent(context, Class.forName(context.packageName + activityToStartName))
-                .setFlags(FLAG_ACTIVITY_NEW_TASK)
-                .forConversation(intent.getLongExtra("threadId", 0L))
-        )
+        context.startActivity(screen.addFlags(FLAG_ACTIVITY_NEW_TASK))
     }
 
 }

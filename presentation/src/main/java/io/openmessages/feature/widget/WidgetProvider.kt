@@ -31,6 +31,7 @@ import android.widget.RemoteViews
 import dagger.android.AndroidInjection
 import io.openmessages.R
 import io.openmessages.common.util.Colors
+import io.openmessages.common.util.extensions.listIntent
 import io.openmessages.feature.compose.ComposeActivity
 import io.openmessages.feature.main.MainActivity
 import io.openmessages.manager.WidgetManager
@@ -153,7 +154,7 @@ class WidgetProvider : AppWidgetProvider() {
             context,
             99,
             // Back to the list already open, closing what is over it, rather than a second one
-            Intent(context, MainActivity::class.java)
+            context.listIntent(MainActivity::class.java.name)
                 .addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP or Intent.FLAG_ACTIVITY_SINGLE_TOP),
             PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
         )

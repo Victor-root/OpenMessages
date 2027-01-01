@@ -1590,9 +1590,12 @@ class ComposeViewModel @Inject constructor(
 
         // Send a message when the send button is clicked, and disable editing mode if it's enabled
         view.sendIntent
-            .filter { sendInProgress.compareAndSet(false, true) }
+            // The screen may have been rebuilt in the middle of one
+            .doOnSubscribe { sendInProgress.set(false) }
+            // Dropped below without a conversation, which would leave it in progress
+            .filter { conversation.hasValue() && sendInProgress.compareAndSet(false, true) }
             .observeOn(Schedulers.io())
-            .doOnNext { note { "send asked, conversation ready=${conversation.hasValue()}" } }
+            .doOnNext { note { "send asked" } }
             .withLatestFrom(
                 view.textChangedIntent,
                 state,

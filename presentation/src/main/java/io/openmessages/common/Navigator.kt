@@ -37,7 +37,6 @@ import io.openmessages.feature.blocking.BlockingActivity
 import io.openmessages.feature.compose.ComposeActivity
 import io.openmessages.feature.conversationmedia.ConversationMediaActivity
 import io.openmessages.feature.gallery.GalleryActivity
-import io.openmessages.feature.main.MainActivity
 import io.openmessages.feature.messageutils.MessageUtilsActivity
 import io.openmessages.feature.notificationprefs.NotificationPrefsActivity
 import io.openmessages.feature.scheduled.ScheduledActivity
@@ -90,11 +89,6 @@ class Navigator @Inject constructor(
             intent.putExtra(Telephony.Sms.Intents.EXTRA_PACKAGE_NAME, context.packageName)
             context.startActivity(intent)
         }
-    }
-
-    fun showMainActivity() {
-        val intent = Intent(context, MainActivity::class.java)
-        startActivity(intent)
     }
 
     fun showCompose(

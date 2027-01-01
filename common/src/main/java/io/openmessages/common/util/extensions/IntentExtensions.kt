@@ -18,6 +18,8 @@
  */
 package io.openmessages.common.util.extensions
 
+import android.content.ComponentName
+import android.content.Context
 import android.content.Intent
 import android.net.Uri
 
@@ -28,3 +30,9 @@ import android.net.Uri
 fun Intent.forConversation(threadId: Long): Intent = this
     .setData(Uri.fromParts("conversation", "$threadId", null))
     .putExtra("threadId", threadId)
+
+/**
+ * Opens the conversation list, [activity] being its screen, as the app's icon does: a task begun any
+ * other way would get one more list on top of it at each tap on the icon
+ */
+fun Context.listIntent(activity: String): Intent = Intent.makeMainActivity(ComponentName(this, activity))
