@@ -291,7 +291,9 @@ class BackupRepositoryImpl @Inject constructor(
         /** The colours chosen for its recipients, by address */
         val colors: Map<String, Int>? = null,
         val hidden: Boolean = false,
-        val subId: Int? = null
+        val subId: Int? = null,
+        /** False for several people written to separately, null otherwise */
+        val sendAsGroup: Boolean? = null
     )
 
     /** Pending scheduled messages. Only future-dated ones are restored, then re-armed with an alarm. */
@@ -486,16 +488,18 @@ class BackupRepositoryImpl @Inject constructor(
                                     }
                                     .mapNotNull { (address, color) -> color?.let { address to it } }
                                     .toMap()
+                            val sendAsGroup = false.takeIf { conversation.recipients.size > 1 && !conversation.sendAsGroup }
                             val isAsNew = !conversation.archived && !conversation.pinned && !conversation.blocked &&
                                     !conversation.hidden && conversation.name.isBlank() &&
-                                    conversation.subId == null && settings.isEmpty() && colors.isEmpty()
+                                    conversation.subId == null && sendAsGroup == null && settings.isEmpty() &&
+                                    colors.isEmpty()
                             if (addresses.isEmpty() || isAsNew) null
                             else ConversationBackup(addresses, conversation.archived, conversation.pinned,
                                     conversation.blocked, conversation.name, conversation.blockingClient,
                                     conversation.blockReason,
                                     settings.takeIf { it.isNotEmpty() }?.let(::toSettingsBackup),
                                     colors.takeIf { it.isNotEmpty() },
-                                    conversation.hidden, conversation.subId)
+                                    conversation.hidden, conversation.subId, sendAsGroup)
                         }
                 val bytes = moshi.adapter(ConversationsBackup::class.java).indent("\t")
                         .toJson(ConversationsBackup(conversations)).toByteArray()
@@ -1218,6 +1222,7 @@ class BackupRepositoryImpl @Inject constructor(
                 conversationRepo.markBlocked(listOf(threadId), conversation.blockingClient ?: 0, conversation.blockReason)
             }
             conversation.subId?.takeIf(simIds)?.let { subId -> conversationRepo.setSubscription(threadId, subId) }
+            conversation.sendAsGroup?.let { sendAsGroup -> conversationRepo.updateSendAsGroup(threadId, sendAsGroup) }
             if (conversation.name.isNotBlank()) {
                 conversationRepo.setConversationName(threadId, conversation.name).blockingAwait()
             }
@@ -1780,6 +1785,12 @@ class BackupRepositoryImpl @Inject constructor(
     @RequiresApi(Build.VERSION_CODES.Q)
     private fun mediaStoreCollection() = MediaStore.Files.getContentUri(MediaStore.VOLUME_EXTERNAL_PRIMARY)
 
+    /** The folders of a backup that is not a .zip, as the media store names them */
+    private fun backupFolders(name: String): Array<String> {
+        val folder = "${Environment.DIRECTORY_DOCUMENTS}/$BACKUP_DIR/$name/"
+        return arrayOf(folder, "$folder$ATTACHMENTS_DIR/")
+    }
+
     @RequiresApi(Build.VERSION_CODES.Q)
     private fun listMediaStoreBackups(): List<BackupItem> {
         val basePath = "${Environment.DIRECTORY_DOCUMENTS}/$BACKUP_DIR"
@@ -1819,7 +1830,7 @@ class BackupRepositoryImpl @Inject constructor(
                     arrayOf("$basePath/", "${item.name}.zip")) > 0
         } else {
             (context.contentResolver.delete(mediaStoreCollection(),
-                    "${MediaStore.MediaColumns.RELATIVE_PATH} LIKE ?", arrayOf("$basePath/${item.name}/%")) > 0)
+                    "${MediaStore.MediaColumns.RELATIVE_PATH} IN (?, ?)", backupFolders(item.name)) > 0)
                     .also { removeEmptyMediaStoreFolder(item.name) }
         }
     }
@@ -1857,7 +1868,7 @@ class BackupRepositoryImpl @Inject constructor(
         val projection = arrayOf(MediaStore.MediaColumns._ID, MediaStore.MediaColumns.RELATIVE_PATH)
         var moved = 0
         context.contentResolver.query(mediaStoreCollection(), projection,
-                "${MediaStore.MediaColumns.RELATIVE_PATH} LIKE ?", arrayOf("$basePath/${item.name}/%"), null)?.use { cursor ->
+                "${MediaStore.MediaColumns.RELATIVE_PATH} IN (?, ?)", backupFolders(item.name), null)?.use { cursor ->
             val idCol = cursor.getColumnIndexOrThrow(MediaStore.MediaColumns._ID)
             val pathCol = cursor.getColumnIndexOrThrow(MediaStore.MediaColumns.RELATIVE_PATH)
             while (cursor.moveToNext()) {

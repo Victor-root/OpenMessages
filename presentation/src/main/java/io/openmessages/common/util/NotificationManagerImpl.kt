@@ -711,6 +711,26 @@ class NotificationManagerImpl @Inject constructor(
         notificationManager.deleteNotificationChannel(buildNotificationChannelId(threadId))
     }
 
+    override fun moveSettings(fromThreadId: Long, toThreadId: Long) {
+        prefs.moveNotificationSettings(fromThreadId, toThreadId)
+
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.O) return
+        val previous = getNotificationChannel(fromThreadId) ?: return
+        notificationManager.createNotificationChannel(
+            NotificationChannel(buildNotificationChannelId(toThreadId), previous.name, previous.importance).apply {
+                setSound(previous.sound, previous.audioAttributes)
+                vibrationPattern = previous.vibrationPattern
+                enableVibration(previous.shouldVibrate())
+                lightColor = previous.lightColor
+                enableLights(previous.shouldShowLights())
+                lockscreenVisibility = previous.lockscreenVisibility
+                setShowBadge(previous.canShowBadge())
+            }
+        )
+        deleteNotificationChannel(fromThreadId)
+        note { "notification channel of thread $fromThreadId moved to thread $toThreadId" }
+    }
+
     override fun buildNotificationChannelId(threadId: Long): String {
         return when (threadId) {
             0L -> DEFAULT_CHANNEL_ID

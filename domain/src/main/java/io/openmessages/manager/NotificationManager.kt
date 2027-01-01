@@ -36,6 +36,9 @@ interface NotificationManager {
     /** Removes the notification channel of [threadId], a conversation that no longer exists */
     fun deleteNotificationChannel(threadId: Long)
 
+    /** Keeps the notification settings of a conversation that goes on under another id */
+    fun moveSettings(fromThreadId: Long, toThreadId: Long)
+
     /** Removes every notification of [threadId], and its channel, which carries its name in the system's settings */
     fun removeAll(threadId: Long)
 

@@ -29,6 +29,7 @@ import io.openmessages.extensions.Optional
 import io.openmessages.extensions.map
 import io.openmessages.extensions.removeAccents
 import io.openmessages.filter.ConversationFilter
+import io.openmessages.manager.NotificationManager
 import io.openmessages.mapper.CursorToConversation
 import io.openmessages.mapper.CursorToRecipient
 import io.openmessages.model.Conversation
@@ -42,6 +43,7 @@ import io.reactivex.rxjava3.core.Observable
 import io.reactivex.rxjava3.schedulers.Schedulers
 import java.util.concurrent.TimeUnit
 import javax.inject.Inject
+import javax.inject.Provider
 
 class ConversationRepositoryImpl @Inject constructor(
     private val context: Context,
@@ -49,6 +51,7 @@ class ConversationRepositoryImpl @Inject constructor(
     private val conversationFilter: ConversationFilter,
     private val cursorToConversation: CursorToConversation,
     private val cursorToRecipient: CursorToRecipient,
+    private val notificationManager: Provider<NotificationManager>,
     private val phoneNumberUtils: PhoneNumberUtils
 ) : ConversationRepository {
 
@@ -218,10 +221,8 @@ class ConversationRepositoryImpl @Inject constructor(
         if (providerThreadId == 0L || providerThreadId == threadId) return conversation
 
         note { "empty conversation $threadId goes on as $providerThreadId, the thread the phone gives now" }
-        val next = createConversationFromCp(providerThreadId, conversation.sendAsGroup)
+        return createConversationFromCp(providerThreadId, conversation.sendAsGroup)
             ?: createEmptyConversation(providerThreadId, addresses, conversation.sendAsGroup)
-        conversation.subId?.let { subId -> setSubscription(providerThreadId, subId) }
-        return next
     }
 
     override fun saveDraft(threadId: Long, draft: String) =
@@ -394,11 +395,8 @@ class ConversationRepositoryImpl @Inject constructor(
             .filter { empty -> empty.id != conversation.id && empty.isWith(addresses) }
 
         emptied.maxByOrNull { empty -> empty.draftDate }?.let { previous ->
-            conversation.name = previous.name
-            conversation.pinned = previous.pinned
-            conversation.draft = previous.draft
-            conversation.draftDate = previous.draftDate
-            conversation.sendAsGroup = previous.sendAsGroup
+            conversation.goOnFrom(previous)
+            notificationManager.get().moveSettings(previous.id, conversation.id)
         }
         if (emptied.isNotEmpty()) {
             note { "conversation ${conversation.id} takes over from emptied ones with the same people" }

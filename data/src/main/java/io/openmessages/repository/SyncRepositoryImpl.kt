@@ -144,15 +144,18 @@ class SyncRepositoryImpl @Inject constructor(
                 val conversationCursor = cursorToConversation.getConversationsCursor()
                 val recipientCursor = cursorToRecipient.getRecipientCursor()
 
+                // No answer is not an empty store: what the app holds must not be emptied for it
+                check(messageCursor != null && conversationCursor != null) { "the phone's messages can't be read" }
+
                 val max = (partsCursor?.count ?: 0) +
-                        (messageCursor?.count ?: 0) +
-                        (conversationCursor?.count ?: 0) +
+                        messageCursor.count +
+                        conversationCursor.count +
                         (recipientCursor?.count ?: 0)
 
                 note {
                     "full sync: first=$isFirstSync, contacts=${contacts.size}, from the phone: " +
-                            "parts=${partsCursor?.count}, messages=${messageCursor?.count}, " +
-                            "conversations=${conversationCursor?.count}, recipients=${recipientCursor?.count} " +
+                            "parts=${partsCursor?.count}, messages=${messageCursor.count}, " +
+                            "conversations=${conversationCursor.count}, recipients=${recipientCursor?.count} " +
                             "(null is no answer)"
                 }
 
@@ -175,7 +178,7 @@ class SyncRepositoryImpl @Inject constructor(
                 }
 
                 // Sync messages
-                messageCursor?.use {
+                messageCursor.use {
                     val messageColumns = CursorToMessage.MessageColumns(messageCursor)
                     val messages = mutableListOf<Message>()
                     messageCursor.forEach { cursor ->
@@ -212,7 +215,8 @@ class SyncRepositoryImpl @Inject constructor(
                     }
 
                 // Sync conversations
-                conversationCursor?.use {
+                val listedIds = mutableSetOf<Long>()
+                conversationCursor.use {
                     val conversations = mutableListOf<Conversation>()
                     conversationCursor.forEach { cursor ->
                         tryOrNull {
@@ -242,6 +246,7 @@ class SyncRepositoryImpl @Inject constructor(
                                     draft = persistedConversation.draft
                                     draftDate = persistedConversation.draftDate
                                 }
+                                listedIds += id
                             }
                         }
                         if (conversations.size == BATCH_SIZE) {
@@ -257,6 +262,7 @@ class SyncRepositoryImpl @Inject constructor(
 
                 // Sync recipients
                 contactDao.upsert(contacts)
+                val listedRecipients = mutableListOf<Recipient>()
                 recipientCursor?.use {
                     val recipients = mutableListOf<Recipient>()
                     recipientCursor.forEach { cursor ->
@@ -281,20 +287,18 @@ class SyncRepositoryImpl @Inject constructor(
                         }
                         if (recipients.size == BATCH_SIZE) {
                             conversationDao.upsertRecipients(recipients)
+                            listedRecipients += recipients
                             recipients.clear()
                         }
                     }
                     conversationDao.upsertRecipients(recipients)
+                    listedRecipients += recipients
                 }
 
-                // One hidden then emptied goes on hidden if its contact has written since, under another id
-                conversationDao.getEmpty()
-                    .map(ConversationWithRelations::toModel)
-                    .filter { emptied -> emptied.hidden }
-                    .mapNotNull { emptied ->
-                        conversationRepo.getConversation(emptied.recipients.map { recipient -> recipient.address })
-                    }
-                    .forEach { conversation -> conversationDao.setHidden(listOf(conversation.id), true) }
+                restoreForgotten(
+                    persistedData.values.filter { conversation -> conversation.id !in listedIds },
+                    persistedData.keys, listedRecipients
+                )
 
                 syncProgress.onNext(SyncRepository.SyncProgress.ParsingEmojis(0, 0, true))
 
@@ -339,6 +343,37 @@ class SyncRepositoryImpl @Inject constructor(
                 Timber.e(error, "syncMessages Failed")
                 syncProgress.onNext(SyncRepository.SyncProgress.Idle)
             })
+    }
+
+    /**
+     * Android forgets a thread once emptied of its messages, where what the app alone knows of it, a
+     * draft, a name or that it is hidden, has to stay: these conversations go on under the thread
+     * the phone has for the same people, or gives them now.
+     */
+    private fun restoreForgotten(
+        forgotten: List<Conversation>, withSettings: Set<Long>, recipients: List<Recipient>
+    ) {
+        forgotten.filter { conversation -> conversation.recipients.isNotEmpty() }.forEach { previous ->
+            val next = conversationRepo.getConversation(previous.recipients.map { recipient -> recipient.address })
+            when {
+                next == null -> {
+                    note { "conversation ${previous.id}, which the phone forgot, is kept" }
+                    previous.recipients.forEach { recipient ->
+                        // The number it had may be someone else's by now
+                        recipient.id = recipients
+                            .firstOrNull { listed -> phoneNumberUtils.compare(listed.address, recipient.address) }
+                            ?.id ?: -recipient.id
+                    }
+                    previous.lastMessage = null
+                    conversationDao.upsert(previous)
+                    conversationRepo.getConversationToSendIn(previous.id)
+                }
+
+                next.id !in withSettings -> conversationDao.upsert(next.apply { goOnFrom(previous) })
+
+                previous.hidden -> conversationDao.setHidden(listOf(next.id), true)
+            }
+        }
     }
 
     override fun syncMessage(uri: Uri, messageId: Long): Message? {

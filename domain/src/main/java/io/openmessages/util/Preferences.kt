@@ -239,6 +239,21 @@ class Preferences @Inject constructor(
         }
     }
 
+    /** Hands the notification settings of a conversation over to the one it goes on as */
+    fun moveNotificationSettings(fromThreadId: Long, toThreadId: Long) {
+        fun <T : Any> move(setting: (Long) -> Preference<T>) {
+            val from = setting(fromThreadId)
+            if (from.isSet) setting(toThreadId).set(from.get())
+            from.delete()
+        }
+
+        move(::notifications)
+        move(::notificationPreviews)
+        move(::wakeScreen)
+        move(::vibration)
+        move(::ringtone)
+    }
+
     /**
      * Returns a stream of preference keys for changing preferences
      */

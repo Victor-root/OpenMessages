@@ -61,4 +61,15 @@ data class Conversation(
     val unread: Boolean get() = lastMessage?.read == false
     val me: Boolean get() = lastMessage?.isMe() == true
 
+    /** Takes what was set on [previous], one with the same people that this one goes on from */
+    fun goOnFrom(previous: Conversation) {
+        name = previous.name
+        pinned = previous.pinned
+        hidden = previous.hidden
+        draft = previous.draft
+        draftDate = previous.draftDate
+        sendAsGroup = previous.sendAsGroup
+        subId = previous.subId
+    }
+
 }
