@@ -47,20 +47,9 @@ import com.google.android.mms.util_alt.SqliteWrapper
 import com.klinker.android.send_message.MmsIntents
 import com.klinker.android.send_message.SmsManagerFactory
 import com.klinker.android.send_message.Utils
-import io.openmessages.blocking.BlockingClient
-import io.openmessages.blocking.LinkSpamFilter
-import io.openmessages.interactor.UpdateBadge
-import io.openmessages.manager.ActiveConversationManager
 import io.openmessages.manager.NotificationManager
-import io.openmessages.manager.ShortcutManager
 import io.openmessages.mms.isMms
 import io.openmessages.receiver.MessageSentReceiver
-import io.openmessages.repository.ContactRepository
-import io.openmessages.repository.ConversationRepository
-import io.openmessages.repository.MessageContentFilterRepository
-import io.openmessages.repository.MessageRepository
-import io.openmessages.repository.SyncRepository
-import io.openmessages.util.Preferences
 import io.openmessages.util.kb
 import io.openmessages.util.note
 import timber.log.Timber
@@ -109,18 +98,7 @@ class ReceiveMmsWorker(appContext: Context, workerParams: WorkerParameters)
         }
     }
 
-    @Inject lateinit var activeConversationManager: ActiveConversationManager
-    @Inject lateinit var conversationRepo: ConversationRepository
-    @Inject lateinit var blockingClient: BlockingClient
-    @Inject lateinit var prefs: Preferences
-    @Inject lateinit var syncRepo: SyncRepository
-    @Inject lateinit var messageRepo: MessageRepository
     @Inject lateinit var notificationManager: NotificationManager
-    @Inject lateinit var updateBadge: UpdateBadge
-    @Inject lateinit var shortcutManager: ShortcutManager
-    @Inject lateinit var filterRepo: MessageContentFilterRepository
-    @Inject lateinit var contactsRepo: ContactRepository
-    @Inject lateinit var linkSpamFilter: LinkSpamFilter
 
     override fun doWork(): Result {
         val subscriptionId = inputData.getInt(INPUT_DATA_SUBSCRIPTION_ID, -1)
@@ -190,115 +168,7 @@ class ReceiveMmsWorker(appContext: Context, workerParams: WorkerParameters)
                     sendAcknowledgeInd(applicationContext, subscriptionId, notificationInd)
                     sendNotifyRespInd(applicationContext, subscriptionId, notificationInd)
 
-                    // Sync the message
-                    val message = syncRepo.syncMessage(messageUri)
-                        ?: run {
-                            note { "$messageUri could not be taken into the app: not shown, not notified" }
-                            return Result.failure(inputData)
-                        }
-                    note { "received mms $messageUri is message ${message.id} on thread ${message.threadId}" }
-
-                    // TODO: Ideally this is done when we're saving the MMS to ContentResolver
-                    // This change can be made once we move the MMS storing code to the Data module
-                    if (activeConversationManager.getActiveConversation() == message.threadId) {
-                        messageRepo.markRead(listOf(message.threadId))
-                    }
-
-                    // Because we use the smsmms library for receiving and storing MMS, we'll need
-                    // to check if it should be blocked after we've pulled it into the database. If it
-                    // turns out that it should be dropped, then delete it
-                    // TODO Don't store blocked messages in the first place
-                    val baseAction = blockingClient.shouldBlock(message.address).blockingGet()
-
-                    // Phishing links: upgrade to a block when the body contains a known phishing
-                    // link (unless already blocked or the source is off).
-                    val action = when {
-                        baseAction !is BlockingClient.Action.Block &&
-                            prefs.blockSourcePhishing.get() ->
-                            linkSpamFilter.firstBlockedDomain(message.getText())
-                                ?.let { domain -> BlockingClient.Action.Block(domain) }
-                                ?: baseAction
-                        else -> baseAction
-                    }
-
-                    val shouldDrop = prefs.drop.get()
-                    note {
-                        "message ${message.id}: blocking says ${baseAction.javaClass.simpleName}, " +
-                                "blocked for a phishing link ${action !== baseAction}, drop blocked $shouldDrop"
-                    }
-
-                    if (action is BlockingClient.Action.Block && shouldDrop) {
-                        note { "message ${message.id} dropped: sender blocked and dropping blocked messages is on" }
-                        messageRepo.deleteMessages(listOf(message.id))
-                    } else {
-                        val messageFilterAction = filterRepo.isBlocked(message.getText(), message.address, contactsRepo)
-                        if (messageFilterAction) {
-                            note { "message ${message.id} dropped: it matches a content filter" }
-                            messageRepo.deleteMessages(listOf(message.id))
-                            return Result.failure(inputData)
-                        }
-
-                        // Create/refresh the conversation row *before* applying the block
-                        // state. A message from a brand-new sender has no conversation row yet at
-                        // this point, so marking it blocked first would no-op and the row
-                        // created afterwards would default to not-blocked, letting spam through.
-                        //
-                        // The onCreate hook seeds the blocked state inside the creation
-                        // transaction so a new spam conversation is born blocked and never flashes in
-                        // the inbox. The when() below still covers already-existing conversations.
-                        conversationRepo.updateConversations(listOf(message.threadId))
-                        val conversation =
-                            conversationRepo.getOrCreateConversation(message.threadId) { created ->
-                                if (action is BlockingClient.Action.Block) {
-                                    created.blocked = true
-                                    created.blockingClient = prefs.blockingManager.get()
-                                    created.blockReason = action.reason
-                                }
-                            } ?: run {
-                                note { "message ${message.id}: no conversation for its thread, not notified" }
-                                return Result.failure(inputData)
-                            }
-
-                        when (action) {
-                            is BlockingClient.Action.Block -> {
-                                messageRepo.markRead(listOf(message.threadId))
-                                conversationRepo.markBlocked(
-                                    listOf(message.threadId),
-                                    prefs.blockingManager.get(),
-                                    action.reason
-                                )
-                            }
-
-                            is BlockingClient.Action.Unblock ->
-                                conversationRepo.markUnblocked(message.threadId)
-
-                            else -> Unit
-                        }
-
-                        // don't notify (continue) for blocked conversations. Re-read the freshly
-                        // applied state rather than the row we fetched before the block decision.
-                        if (conversationRepo.getConversation(message.threadId)?.blocked == true) {
-                            note { "message ${message.id} not notified: its conversation is blocked" }
-                            return Result.success(inputData)
-                        }
-
-                        // unarchive conversation if necessary
-                        if (conversation.archived) {
-                            note { "thread ${conversation.id} unarchived" }
-                            conversationRepo.markUnarchived(listOf(conversation.id))
-                        }
-
-                        // update/create notification
-                        note { "message ${message.id}: updating the notification of thread ${conversation.id}" }
-                        notificationManager.update(conversation.id)
-
-                        // update shortcuts
-                        shortcutManager.updateShortcuts()
-                        shortcutManager.getOrCreateShortcut(conversation.id)
-
-                        // update the badge and widget
-                        updateBadge.execute(Unit)
-                    }
+                    TakeInMessageWorker.start(applicationContext, messageUri)
                 } else {
                     note { "the downloaded mms of $extraUri could not be written in the system's messages" }
                     tryAgainLater(extraUri, subscriptionId)

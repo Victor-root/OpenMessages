@@ -19,18 +19,14 @@
 package io.openmessages.receiver
 
 import android.content.BroadcastReceiver
+import android.content.ContentUris
 import android.content.Context
 import android.content.Intent
 import android.provider.Telephony.Sms
-import androidx.work.OneTimeWorkRequestBuilder
-import androidx.work.OutOfQuotaPolicy
-import androidx.work.WorkManager
-import androidx.work.workDataOf
 import dagger.android.AndroidInjection
 import io.openmessages.repository.MessageRepository
 import io.openmessages.util.note
-import io.openmessages.worker.ReceiveSmsWorker
-import io.openmessages.worker.ReceiveSmsWorker.Companion.INPUT_DATA_KEY_CONTENT_ID
+import io.openmessages.worker.TakeInMessageWorker
 import io.reactivex.rxjava3.core.Single
 import io.reactivex.rxjava3.schedulers.Schedulers
 import timber.log.Timber
@@ -65,11 +61,8 @@ class SmsReceivedReceiver : BroadcastReceiver() {
                         Timber.e("the system refused the sms")
                     } else {
                         note { "content://sms/$contentId written, handed to the worker" }
-                        WorkManager.getInstance(context).enqueue(
-                            OneTimeWorkRequestBuilder<ReceiveSmsWorker>()
-                                .setInputData(workDataOf(INPUT_DATA_KEY_CONTENT_ID to contentId))
-                                .setExpedited(OutOfQuotaPolicy.RUN_AS_NON_EXPEDITED_WORK_REQUEST)
-                                .build()
+                        TakeInMessageWorker.start(
+                            context, ContentUris.withAppendedId(Sms.CONTENT_URI, contentId)
                         )
                     }
                     pendingResult.finish()

@@ -18,15 +18,22 @@
  */
 package io.openmessages.worker
 
-import android.content.ContentUris
 import android.content.Context
-import android.provider.Telephony
+import android.net.Uri
+import androidx.core.net.toUri
+import androidx.work.BackoffPolicy
+import androidx.work.ExistingWorkPolicy
 import androidx.work.ForegroundInfo
+import androidx.work.OneTimeWorkRequestBuilder
+import androidx.work.OutOfQuotaPolicy
+import androidx.work.WorkManager
 import androidx.work.Worker
 import androidx.work.WorkerParameters
+import androidx.work.workDataOf
 import io.openmessages.blocking.BlockingClient
 import io.openmessages.blocking.LinkSpamFilter
 import io.openmessages.interactor.UpdateBadge
+import io.openmessages.manager.ActiveConversationManager
 import io.openmessages.manager.NotificationManager
 import io.openmessages.manager.ShortcutManager
 import io.openmessages.repository.ContactRepository
@@ -36,15 +43,38 @@ import io.openmessages.repository.MessageRepository
 import io.openmessages.repository.SyncRepository
 import io.openmessages.util.Preferences
 import io.openmessages.util.note
+import timber.log.Timber
+import java.util.concurrent.TimeUnit
 import javax.inject.Inject
 
-class ReceiveSmsWorker(appContext: Context, workerParams: WorkerParameters)
+/**
+ * Takes a message received, SMS or MMS, from the system's store into the app's: blocking, its
+ * conversation, its notification. Apart from what stores it, as it may have to wait for a sync, and
+ * tried again when something goes wrong, without which the message would never be shown.
+ */
+class TakeInMessageWorker(appContext: Context, workerParams: WorkerParameters)
     : Worker(appContext, workerParams) {
     companion object {
-        /** The id of the received SMS in the system's messages */
-        const val INPUT_DATA_KEY_CONTENT_ID = "contentId"
+        private const val INPUT_DATA_URI = "uri"
+
+        private const val FIRST_RETRY_SECONDS = 10L
+        private const val MAX_ATTEMPTS = 10
+
+        /** [uri] is the message's in the system's store */
+        fun start(context: Context, uri: Uri) {
+            WorkManager.getInstance(context).enqueueUniqueWork(
+                "take in $uri",
+                ExistingWorkPolicy.KEEP,
+                OneTimeWorkRequestBuilder<TakeInMessageWorker>()
+                    .setInputData(workDataOf(INPUT_DATA_URI to uri.toString()))
+                    .setBackoffCriteria(BackoffPolicy.EXPONENTIAL, FIRST_RETRY_SECONDS, TimeUnit.SECONDS)
+                    .setExpedited(OutOfQuotaPolicy.RUN_AS_NON_EXPEDITED_WORK_REQUEST)
+                    .build()
+            )
+        }
     }
 
+    @Inject lateinit var activeConversationManager: ActiveConversationManager
     @Inject lateinit var conversationRepo: ConversationRepository
     @Inject lateinit var blockingClient: BlockingClient
     @Inject lateinit var prefs: Preferences
@@ -58,22 +88,32 @@ class ReceiveSmsWorker(appContext: Context, workerParams: WorkerParameters)
     @Inject lateinit var linkSpamFilter: LinkSpamFilter
 
     override fun doWork(): Result {
-        val contentId = inputData.getLong(INPUT_DATA_KEY_CONTENT_ID, -1)
-        if (contentId <= 0) {
-            note { "received sms not taken in: content id was $contentId" }
-            return Result.failure(inputData)
+        val uri = inputData.getString(INPUT_DATA_URI)?.toUri() ?: run {
+            note { "received message not taken in: no address given" }
+            return Result.failure()
         }
 
-        note { "taking in the received content://sms/$contentId, attempt ${runAttemptCount + 1}" }
+        return try {
+            takeIn(uri)
+            Result.success()
+        } catch (e: Exception) {
+            Timber.e(e, "could not take in a received message")
+            if (runAttemptCount < MAX_ATTEMPTS) Result.retry() else Result.failure()
+        }
+    }
 
-        // Written to the app's database here rather than when the message arrived, as that waits
-        // for a sync running just now, which is fine for a worker
-        val message = syncRepo.syncMessage(ContentUris.withAppendedId(Telephony.Sms.CONTENT_URI, contentId))
-            ?: run {
-                note { "content://sms/$contentId could not be taken into the app: not shown, not notified" }
-                return Result.failure(inputData)
-            }
-        note { "received sms is message ${message.id} on thread ${message.threadId}" }
+    private fun takeIn(uri: Uri) {
+        note { "taking in the received $uri, attempt ${runAttemptCount + 1}" }
+
+        val message = syncRepo.syncMessage(uri) ?: run {
+            note { "$uri could not be taken into the app: not shown, not notified" }
+            return
+        }
+        note { "received $uri is message ${message.id} on thread ${message.threadId}" }
+
+        if (activeConversationManager.getActiveConversation() == message.threadId) {
+            messageRepo.markRead(listOf(message.threadId))
+        }
 
         val baseAction = blockingClient.shouldBlock(message.address).blockingGet()
 
@@ -100,20 +140,20 @@ class ReceiveSmsWorker(appContext: Context, workerParams: WorkerParameters)
             // blocked and 'drop blocked' remove from db and don't continue
             note { "message ${message.id} dropped: sender blocked and dropping blocked messages is on" }
             messageRepo.deleteMessages(listOf(message.id))
-            return Result.failure(inputData)
+            return
         }
 
         val messageFilterAction = filterRepo.isBlocked(message.getText(), message.address, contactsRepo)
         if (messageFilterAction) {
             note { "message ${message.id} dropped: it matches a content filter" }
             messageRepo.deleteMessages(listOf(message.id))
-            return Result.failure(inputData)
+            return
         }
 
         // Create/refresh the conversation row *before* applying the block state. A message from
-        // a brand-new sender has no conversation row yet at this point (insertReceivedSms only
-        // saves the Message), so marking it blocked first would no-op and the row created
-        // afterwards would default to not-blocked, letting spam slip into the inbox.
+        // a brand-new sender has no conversation row yet at this point, so marking it blocked first
+        // would no-op and the row created afterwards would default to not-blocked, letting spam
+        // slip into the inbox.
         //
         // The onCreate hook seeds the blocked state *inside* the creation transaction, so a
         // newly arrived spam conversation is born blocked and never flashes in the inbox before a
@@ -126,10 +166,7 @@ class ReceiveSmsWorker(appContext: Context, workerParams: WorkerParameters)
                 created.blockingClient = prefs.blockingManager.get()
                 created.blockReason = action.reason
             }
-        } ?: run {
-            note { "message ${message.id}: no conversation for thread ${message.threadId}, not notified" }
-            return Result.failure(inputData)
-        }
+        } ?: error("no conversation for thread ${message.threadId}")
 
         when {
             action is BlockingClient.Action.Block -> {
@@ -154,7 +191,7 @@ class ReceiveSmsWorker(appContext: Context, workerParams: WorkerParameters)
         // block decision: don't notify (continue) for blocked conversations.
         if (conversationRepo.getConversation(message.threadId)?.blocked == true) {
             note { "message ${message.id} not notified: its conversation is blocked" }
-            return Result.failure(inputData)
+            return
         }
 
         // unarchive conversation if necessary
@@ -175,8 +212,6 @@ class ReceiveSmsWorker(appContext: Context, workerParams: WorkerParameters)
         updateBadge.execute(Unit)
 
         note { "message ${message.id} taken in" }
-
-        return Result.success()
     }
 
     override fun getForegroundInfo() = ForegroundInfo(

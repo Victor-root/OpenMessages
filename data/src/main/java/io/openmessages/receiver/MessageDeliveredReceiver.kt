@@ -55,7 +55,7 @@ class MessageDeliveredReceiver : BroadcastReceiver() {
                     intent.getByteArrayExtra("pdu")?.let { pdu ->
                         SmsMessage.createFromPdu(pdu, intent.getStringExtra("format")).status
                     }
-                } ?: (if (resultCode == Activity.RESULT_OK) Sms.STATUS_COMPLETE else Sms.STATUS_FAILED).also {
+                } ?: (if (pendingResult.resultCode == Activity.RESULT_OK) Sms.STATUS_COMPLETE else Sms.STATUS_FAILED).also {
                     note { "no readable report for message $messageId, going by the result code" }
                 }
 

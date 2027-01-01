@@ -87,8 +87,6 @@ class ShouldIAnswerBlockingClient @Inject constructor(
     ) : ServiceConnection {
 
         private val subject: SingleSubject<Boolean> = SingleSubject.create()
-        private var serviceMessenger: Messenger? = null
-        private var isBound: Boolean = false
 
         fun isBlocked(): Single<Boolean> {
             // If either version of Should I Answer? is installed and SIA is enabled, build the
@@ -105,44 +103,36 @@ class ShouldIAnswerBlockingClient @Inject constructor(
                 Intent("org.mistergroup.muzutozvednout.PublicService").setPackage("org.mistergroup.muzutozvednout")
             }
 
-            // If the intent isn't null, bind the service and wait for a result. Otherwise, don't block
-            if (intent != null) {
-                if (!context.bindService(intent, this, Context.BIND_AUTO_CREATE)) {
-                    note { "Should I Answer could not be reached, no answer to expect" }
-                }
-            } else {
+            if (intent == null) {
                 note { "Should I Answer not found, sender not blocked by it" }
-                subject.onSuccess(false)
+                return Single.just(false)
             }
 
             return subject
+                .doOnSubscribe {
+                    if (!context.bindService(intent, this, Context.BIND_AUTO_CREATE)) {
+                        note { "Should I Answer could not be reached, sender not blocked by it" }
+                        subject.onSuccess(false)
+                    }
+                }
+                .doFinally { context.unbindService(this) }
         }
 
         override fun onServiceConnected(className: ComponentName, service: IBinder) {
-            serviceMessenger = Messenger(service)
-            isBound = true
-
             val message = Message().apply {
                 what = GET_NUMBER_RATING
                 data = Bundle().apply { putString("number", address) }
                 replyTo = Messenger(IncomingHandler { response ->
                     note { "Should I Answer replied: rating ${response.rating}, wants a block=${response.wantBlock}" }
                     subject.onSuccess(response.rating == RATING_NEGATIVE || response.wantBlock)
-
-                    // We're done, so unbind the service
-                    if (isBound && serviceMessenger != null) {
-                        context.unbindService(this@Binder)
-                    }
                 })
             }
 
-            serviceMessenger?.send(message)
+            Messenger(service).send(message)
         }
 
         override fun onServiceDisconnected(className: ComponentName) {
             note { "Should I Answer disconnected" }
-            serviceMessenger = null
-            isBound = false
         }
     }
 

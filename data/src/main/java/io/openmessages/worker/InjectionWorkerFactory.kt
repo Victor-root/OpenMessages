@@ -77,7 +77,8 @@ class InjectionWorkerFactory @Inject constructor(
                 instance.downloader = blockingListDownloader
                 instance.prefs = prefs
             }
-            is ReceiveSmsWorker -> {
+            is TakeInMessageWorker -> {
+                instance.activeConversationManager = activeConversationManager
                 instance.conversationRepo  = conversationRepo
                 instance.blockingClient = blockingClient
                 instance.prefs = prefs
@@ -92,20 +93,8 @@ class InjectionWorkerFactory @Inject constructor(
             }
             is WatchMmsDownloadWorker ->
                 instance.notificationManager = notificationManager
-            is ReceiveMmsWorker -> {
-                instance.syncRepo = syncRepo
-                instance.activeConversationManager = activeConversationManager
-                instance.conversationRepo = conversationRepo
-                instance.blockingClient = blockingClient
-                instance.prefs = prefs
-                instance.messageRepo = messageRepo
-                instance.shortcutManager = shortcutManager
+            is ReceiveMmsWorker ->
                 instance.notificationManager = notificationManager
-                instance.updateBadge = updateBadge
-                instance.filterRepo = filterRepo
-                instance.contactsRepo = contactRepo
-                instance.linkSpamFilter = linkSpamFilter
-            }
         }
 
         return instance

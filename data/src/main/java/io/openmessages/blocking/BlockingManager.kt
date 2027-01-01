@@ -4,6 +4,9 @@ import io.openmessages.util.Preferences
 import io.openmessages.util.note
 import io.reactivex.rxjava3.core.Completable
 import io.reactivex.rxjava3.core.Single
+import io.reactivex.rxjava3.schedulers.Schedulers
+import timber.log.Timber
+import java.util.concurrent.TimeUnit
 import javax.inject.Inject
 import javax.inject.Singleton
 
@@ -22,6 +25,10 @@ class BlockingManager @Inject constructor(
     private val callControlBlockingClient: CallControlBlockingClient,
     private val shouldIAnswerBlockingClient: ShouldIAnswerBlockingClient
 ) : BlockingClient {
+
+    private companion object {
+        const val ANSWER_TIMEOUT_SECONDS = 5L
+    }
 
     /** The external app the user delegates to, if any (single choice, additive on top of internal). */
     private fun externalApp(): BlockingClient? = when (prefs.blockingManager.get()) {
@@ -61,7 +68,18 @@ class BlockingManager @Inject constructor(
         }
 
         autoSources()
-            .map { client -> query(client).blockingGet() }
+            .map { client ->
+                // The message waits for the other app's answer: one that is broken, or never
+                // answers, must not keep it from being shown
+                query(client)
+                    .subscribeOn(Schedulers.io())
+                    .timeout(ANSWER_TIMEOUT_SECONDS, TimeUnit.SECONDS)
+                    .onErrorReturn { error ->
+                        Timber.w(error, "no answer from the other blocking app")
+                        BlockingClient.Action.DoNothing
+                    }
+                    .blockingGet()
+            }
             .firstOrNull { it is BlockingClient.Action.Block }
             ?.also { note { "sender blocked by the other blocking app, kind ${prefs.blockingManager.get()}" } }
             ?: BlockingClient.Action.Unblock

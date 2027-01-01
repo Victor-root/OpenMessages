@@ -18,6 +18,7 @@
  */
 package io.openmessages.util
 
+import android.content.Context
 import io.openmessages.model.Conversation
 import io.openmessages.model.Recipient
 import javax.inject.Inject
@@ -29,13 +30,16 @@ import javax.inject.Singleton
  */
 @Singleton
 class DisplayNames @Inject constructor(
+    private val context: Context,
     private val phoneNumberUtils: PhoneNumberUtils,
     private val prefs: Preferences
 ) {
 
-    fun number(address: String): String = when (prefs.hideCountryCode.get()) {
-        true -> phoneNumberUtils.formatNumberNational(address)
-        false -> phoneNumberUtils.formatNumber(address)
+    fun number(address: String): String = when {
+        // A message may come without a sender
+        address.isBlank() -> context.getString(android.R.string.unknownName)
+        prefs.hideCountryCode.get() -> phoneNumberUtils.formatNumberNational(address)
+        else -> phoneNumberUtils.formatNumber(address)
     }
 
     fun of(recipient: Recipient): String =

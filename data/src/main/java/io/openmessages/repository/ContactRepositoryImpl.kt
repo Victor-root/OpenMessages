@@ -33,6 +33,7 @@ import io.openmessages.util.Preferences
 import io.openmessages.util.note
 import io.reactivex.rxjava3.core.Observable
 import java.text.Collator
+import timber.log.Timber
 import javax.inject.Inject
 import javax.inject.Singleton
 
@@ -107,20 +108,20 @@ class ContactRepositoryImpl @Inject constructor(
     }
 
     override fun isContact(address: String): Boolean {
-        val uri : Uri
-        if (address.contains('@')) {
-            uri = Uri.withAppendedPath(Email.CONTENT_FILTER_URI, Uri.encode(address))
-        } else {
-            uri = Uri.withAppendedPath(ContactsContract.PhoneLookup.CONTENT_FILTER_URI, Uri.encode(address))
-        }
-        return context.contentResolver.query(
-            uri,
-            arrayOf(BaseColumns._ID),
-            null,
-            null,
+        // A message without a sender has no number to look for
+        if (address.isBlank()) return false
+
+        val uri = if (address.contains('@')) Email.CONTENT_FILTER_URI
+        else ContactsContract.PhoneLookup.CONTENT_FILTER_URI
+
+        return try {
+            context.contentResolver.query(
+                Uri.withAppendedPath(uri, Uri.encode(address)), arrayOf(BaseColumns._ID), null, null, null
+            )?.use { cursor -> cursor.count > 0 }
+        } catch (e: RuntimeException) {
+            // The contacts are not open to the app, or can't be looked up
+            Timber.w(e, "the contacts can't be read")
             null
-        )?.use { cursor ->
-            cursor.count > 0
         } ?: run {
             note { "the contacts gave no answer, the sender counts as unknown" }
             false
