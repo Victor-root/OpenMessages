@@ -1502,9 +1502,11 @@ class BackupRepositoryImpl @Inject constructor(
             values.put(Telephony.Sms.SUBSCRIPTION_ID, message.subId)
         }
 
-        message.recipients?.takeIf { it.isNotEmpty() }?.let { recipients ->
-            values.put(Telephony.Sms.THREAD_ID, TelephonyCompat.getOrCreateThreadId(context, recipients))
-        }
+        // Android finds the thread of a message by its address, which one sent to several people or
+        // received without a sender doesn't have
+        val recipients = message.recipients?.takeIf { it.isNotEmpty() }
+            ?: listOf(message.address).takeIf { message.address.isBlank() }
+        recipients?.let { values.put(Telephony.Sms.THREAD_ID, TelephonyCompat.getOrCreateThreadId(context, it)) }
 
         return values
     }
