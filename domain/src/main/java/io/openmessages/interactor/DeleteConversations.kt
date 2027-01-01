@@ -19,6 +19,7 @@
 package io.openmessages.interactor
 
 import io.openmessages.manager.NotificationManager
+import io.openmessages.manager.ShortcutManager
 import io.openmessages.repository.ConversationRepository
 import io.openmessages.util.note
 import io.reactivex.rxjava3.core.Flowable
@@ -27,6 +28,7 @@ import javax.inject.Inject
 class DeleteConversations @Inject constructor(
     private val conversationRepo: ConversationRepository,
     private val notificationManager: NotificationManager,
+    private val shortcutManager: ShortcutManager,
     private val updateBadge: UpdateBadge
 ) : Interactor<List<Long>>() {
 
@@ -37,6 +39,7 @@ class DeleteConversations @Inject constructor(
                 .doOnNext { threadIds -> threadIds.forEach(notificationManager::update) }
                 // or its notification settings would stay listed in the system's, under its name
                 .doOnNext { threadIds -> threadIds.forEach(notificationManager::deleteNotificationChannel) }
+                .doOnNext { threadIds -> shortcutManager.removeShortcuts(threadIds.toList()) }
                 .flatMap { updateBadge.buildObservable(Unit) } // Update the badge
     }
 
