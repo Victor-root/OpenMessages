@@ -23,6 +23,7 @@ import android.content.Context
 import android.content.Intent
 import android.content.Intent.FLAG_ACTIVITY_NEW_TASK
 import dagger.android.AndroidInjection
+import io.openmessages.common.util.extensions.forConversation
 import io.openmessages.util.note
 
 class StartActivityFromWidgetReceiver : BroadcastReceiver() {
@@ -58,7 +59,7 @@ class StartActivityFromWidgetReceiver : BroadcastReceiver() {
         context.startActivity(
             Intent(context, Class.forName(context.packageName + activityToStartName))
                 .setFlags(FLAG_ACTIVITY_NEW_TASK)
-                .putExtra("threadId", intent.getLongExtra("threadId", 0L))
+                .forConversation(intent.getLongExtra("threadId", 0L))
         )
     }
 

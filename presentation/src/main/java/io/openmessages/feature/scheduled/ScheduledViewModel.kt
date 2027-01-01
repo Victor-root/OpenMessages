@@ -10,6 +10,7 @@ import io.openmessages.common.util.ClipboardUtils
 import io.openmessages.interactor.DeleteScheduledMessages
 import io.openmessages.interactor.SendScheduledMessage
 import io.openmessages.repository.ContactRepository
+import io.openmessages.repository.ConversationRepository
 import io.openmessages.repository.ScheduledMessageRepository
 import io.openmessages.util.note
 import io.reactivex.rxjava3.android.schedulers.AndroidSchedulers
@@ -24,6 +25,7 @@ class ScheduledViewModel @Inject constructor(
     private val context: Context,
     private val navigator: Navigator,
     private val contactRepo: ContactRepository,
+    private val conversationRepo: ConversationRepository,
     private val scheduledMessageRepo: ScheduledMessageRepository,
     private val sendScheduledMessageInteractor: SendScheduledMessage,
     private val deleteScheduledMessagesInteractor: DeleteScheduledMessages,
@@ -141,8 +143,14 @@ class ScheduledViewModel @Inject constructor(
             .doOnNext { selectedMessageId ->
                 scheduledMessageRepo.getScheduledMessage(selectedMessageId)
                     ?.let { scheduledMessage ->
+                        // Found or made before it goes off the schedule, or it would have nowhere to be written in
+                        val conversation = conversationRepo.getOrCreateConversation(scheduledMessage.recipients)
+                            ?: run {
+                                note { "scheduled message $selectedMessageId not edited: no conversation for it" }
+                                return@let
+                            }
                         note { "editing scheduled message $selectedMessageId: to the composer, off the schedule" }
-                        navigator.showCompose(scheduledMessage)
+                        navigator.showCompose(scheduledMessage, conversation.id)
                         scheduledMessageRepo.deleteScheduledMessage(scheduledMessage.id)
                     } ?: note { "scheduled message $selectedMessageId not found, nothing to edit" }
             }

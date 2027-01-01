@@ -25,6 +25,7 @@ import android.os.Build
 import androidx.annotation.RequiresApi
 import androidx.core.content.pm.ShortcutInfoCompat
 import androidx.core.content.pm.ShortcutManagerCompat
+import io.openmessages.common.util.extensions.forConversation
 import io.openmessages.common.util.extensions.getThemedIcon
 import io.openmessages.common.util.extensions.toPerson
 import io.openmessages.feature.compose.ComposeActivity
@@ -119,7 +120,7 @@ class ShortcutManagerImpl @Inject constructor(
 
         val intent = Intent(context, ComposeActivity::class.java)
             .setAction(Intent.ACTION_VIEW)
-            .putExtra("threadId", conversation.id)
+            .forConversation(conversation.id)
             .putExtra("fromShortcut", true)
 
         val sc = ShortcutInfoCompat.Builder(context, "${conversation.id}")

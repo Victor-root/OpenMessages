@@ -29,7 +29,7 @@ import android.provider.ContactsContract
 import android.provider.Settings
 import android.provider.Telephony
 import io.openmessages.BuildConfig
-import io.openmessages.compat.TelephonyCompat
+import io.openmessages.common.util.extensions.forConversation
 import io.openmessages.extensions.resourceExists
 import io.openmessages.feature.settings.about.AboutActivity
 import io.openmessages.feature.backup.BackupActivity
@@ -126,22 +126,12 @@ class Navigator @Inject constructor(
         startActivity(intent)
     }
 
-    fun showCompose(scheduledMessage: ScheduledMessage) {
-        val scheduledThreadId = TelephonyCompat.getOrCreateThreadId(
-            context,
-            scheduledMessage.recipients
-        )
-
-        val intent = Intent(context, ComposeActivity::class.java)
+    fun showCompose(scheduledMessage: ScheduledMessage, threadId: Long) {
+        val intent = Intent(context, ComposeActivity::class.java).forConversation(threadId)
         intent.putExtra(Intent.EXTRA_TEXT, scheduledMessage.body)
-        intent.putExtra("threadId", scheduledThreadId)
         intent.putExtra("subscriptionId", scheduledMessage.subId)
         intent.putExtra("sendAsGroup", scheduledMessage.sendAsGroup)
         intent.putExtra("scheduleDateTime", scheduledMessage.date)
-
-        scheduledMessage.recipients
-            .takeIf { it.isNotEmpty() }
-            ?.let { intent.putStringArrayListExtra("addresses", ArrayList(it)) }
 
         scheduledMessage.attachments
             .takeIf { it.isNotEmpty() }
@@ -163,7 +153,7 @@ class Navigator @Inject constructor(
 
     fun showConversation(threadId: Long, query: String? = null) {
         val intent = Intent(context, ComposeActivity::class.java)
-                .putExtra("threadId", threadId)
+                .forConversation(threadId)
                 .putExtra("query", query)
         startActivity(intent)
     }
