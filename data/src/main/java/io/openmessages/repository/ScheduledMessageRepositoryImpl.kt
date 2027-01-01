@@ -3,12 +3,7 @@ package io.openmessages.repository
 import io.openmessages.database.AppDatabase
 import io.openmessages.model.ScheduledMessage
 import io.openmessages.util.note
-import io.reactivex.rxjava3.android.schedulers.AndroidSchedulers
-import io.reactivex.rxjava3.core.Completable
 import io.reactivex.rxjava3.core.Observable
-import io.reactivex.rxjava3.disposables.CompositeDisposable
-import io.reactivex.rxjava3.schedulers.Schedulers
-import timber.log.Timber
 import javax.inject.Inject
 
 class ScheduledMessageRepositoryImpl @Inject constructor(
@@ -16,8 +11,6 @@ class ScheduledMessageRepositoryImpl @Inject constructor(
 ) : ScheduledMessageRepository {
 
     private val dao = db.scheduledMessageDao()
-
-    private val disposables = CompositeDisposable()
 
     override fun saveScheduledMessage(
         date: Long,
@@ -65,16 +58,8 @@ class ScheduledMessageRepositoryImpl @Inject constructor(
     }
 
     override fun deleteScheduledMessage(id: Long) {
-        val subscription = Completable.fromAction { dao.delete(id) }
-            .subscribeOn(Schedulers.io()) // Run on a background thread and switch to main if needed
-            .observeOn(AndroidSchedulers.mainThread())
-            .subscribe({
-                note { "scheduled message $id deleted" }
-            }, {
-                Timber.e("Deleting scheduled messages failed.")
-            })
-
-        disposables.add(subscription)
+        dao.delete(id)
+        note { "scheduled message $id deleted" }
     }
 
     override fun deleteScheduledMessages(ids: List<Long>) {

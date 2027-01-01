@@ -26,6 +26,7 @@ import android.provider.Telephony
 import androidx.annotation.RequiresApi
 import dagger.android.AndroidInjection
 import io.openmessages.interactor.SyncMessages
+import io.openmessages.interactor.UpdateScheduledMessageAlarms
 import io.openmessages.util.Preferences
 import io.openmessages.util.note
 import io.openmessages.worker.RetryMmsDownloadWorker
@@ -36,6 +37,7 @@ class DefaultSmsChangedReceiver : BroadcastReceiver() {
 
     @Inject lateinit var prefs: Preferences
     @Inject lateinit var syncMessages: SyncMessages
+    @Inject lateinit var updateScheduledMessageAlarms: UpdateScheduledMessageAlarms
 
     @RequiresApi(Build.VERSION_CODES.N)
     override fun onReceive(context: Context, intent: Intent) {
@@ -46,6 +48,8 @@ class DefaultSmsChangedReceiver : BroadcastReceiver() {
             Schedulers.io().scheduleDirect { RetryMmsDownloadWorker.scheduleWaiting(context) }
             note { "became the default messaging app: syncing, looking for mms to download" }
             syncMessages.execute(Unit) { pendingResult.finish() }
+            // Those that came due while another app was in charge
+            updateScheduledMessageAlarms.execute(Unit)
         } else {
             note { "no longer the default messaging app" }
         }

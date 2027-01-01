@@ -28,6 +28,13 @@ import java.io.ByteArrayOutputStream
 
 object ImageUtils {
 
+    private const val TRIAL_SIZE = 32
+
+    /** Whether the phone can make a picture of the file at [uri] */
+    fun isReadable(context: Context, uri: Uri): Boolean = runCatching {
+        getScaledImage(context, uri, TRIAL_SIZE, TRIAL_SIZE)
+    }.noted { "an image can't be read, it is sent as it is" }.isSuccess
+
     fun getScaledGif(context: Context, uri: Uri, maxWidth: Int, maxHeight: Int, quality: Int = 90): ByteArray {
         val gif = Glide
                 .with(context)

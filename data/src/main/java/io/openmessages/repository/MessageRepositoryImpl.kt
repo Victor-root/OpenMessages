@@ -29,14 +29,17 @@ import android.net.Uri
 import android.os.Bundle
 import android.os.Build
 import android.os.Environment
+import android.provider.BaseColumns
 import android.provider.MediaStore
 import android.provider.Telephony
 import android.provider.Telephony.Mms
 import android.provider.Telephony.Sms
 import android.telephony.SmsManager
+import android.text.format.DateUtils
 import android.webkit.MimeTypeMap
 import androidx.core.content.contentValuesOf
 import com.google.android.mms.pdu_alt.ContentType
+import com.google.android.mms.pdu_alt.PduHeaders
 import com.klinker.android.send_message.SmsManagerFactory
 import io.openmessages.common.util.extensions.now
 import io.openmessages.compat.TelephonyCompat
@@ -80,6 +83,7 @@ import io.reactivex.rxjava3.subjects.Subject
 import timber.log.Timber
 import java.io.File
 import java.security.MessageDigest
+import java.util.concurrent.ConcurrentHashMap
 import java.util.concurrent.TimeUnit
 import javax.inject.Inject
 import javax.inject.Singleton
@@ -101,11 +105,21 @@ open class MessageRepositoryImpl @Inject constructor(
 
     private val dao = db.messageDao()
 
+    /** The delayed messages sent or cancelled already, see [endDelay] */
+    private val endedDelays: MutableSet<Long> = ConcurrentHashMap.newKeySet()
+
     override val deduplicationProgress: Subject<MessageRepository.DeduplicationProgress> =
         BehaviorSubject.createDefault(MessageRepository.DeduplicationProgress.Idle)
 
     companion object {
         const val TELEPHONY_UPDATE_CHUNK_SIZE = 200
+
+        /** How far back a received message that the app missed is looked for */
+        private const val NOT_TAKEN_IN_DAYS = 3
+
+        /** How long Android may take to report on a message, and how far back those without one are looked for */
+        private const val SEND_REPORT_MINUTES = 15
+        private const val INTERRUPTED_SEND_DAYS = 3
 
         /** Enough for the estimate below to settle; a stop in case it never does. */
         private const val MAX_COMPRESSION_ATTEMPTS = 6
@@ -379,41 +393,46 @@ open class MessageRepositoryImpl @Inject constructor(
             else -> ContentUris.withAppendedId(Sms.CONTENT_URI, contentId)
         }
 
-        return context.contentResolver.query(
-            stableUri, null, null, null, null
-        )?.use { cursor ->
-            // if there are no rows, return null. else, move to the first row
-            if (!cursor.moveToFirst()) {
-                note { "sync back: $stableUri was written but reads back with no row" }
-                return null
-            }
-
-            cursorToMessage.map(Pair(cursor, CursorToMessage.MessageColumns(cursor))).apply {
-                this.sendAsGroup = sendAsGroup
-
-                if (isMms()) {
-                    parts = cursorToPart.getPartsCursor(contentId)
-                        ?.use { it.map(cursorToPart::map) }
-                        .orEmpty()
+        // In one transaction, for the message not to be stored twice when a sync running just now has
+        // read it already
+        return db.runInTransaction<Message?> {
+            context.contentResolver.query(
+                stableUri, null, null, null, null
+            )?.use { cursor ->
+                // if there are no rows, return null. else, move to the first row
+                if (!cursor.moveToFirst()) {
+                    note { "sync back: $stableUri was written but reads back with no row" }
+                    return@runInTransaction null
                 }
 
-                note { "sync back: $stableUri is message id $id on thread $threadId" }
+                cursorToMessage.map(Pair(cursor, CursorToMessage.MessageColumns(cursor))).apply {
+                    dao.findId(type, contentId, -1)?.let { existingId -> id = existingId }
+                    this.sendAsGroup = sendAsGroup
 
-                // The provider decides which thread a message ends up on, and it is free to pick
-                // one other than the thread the conversation was opened against: the addresses are
-                // resolved once to open the conversation and again, normalised, to write the
-                // message, and the two need not agree. Whichever thread it chose, the message is on
-                // it now, so the conversation for that thread has to exist. Without this the
-                // refresh that follows a send looks for a conversation that was never created,
-                // quietly does nothing, and the conversation stays out of the list for good while
-                // the message itself goes out. The sync path has always done this; sending had not.
-                conversationRepo.getOrCreateConversation(threadId)
+                    if (isMms()) {
+                        parts = cursorToPart.getPartsCursor(contentId)
+                            ?.use { it.map(cursorToPart::map) }
+                            .orEmpty()
+                    }
 
-                dao.upsert(this)
+                    note { "sync back: $stableUri is message id $id on thread $threadId" }
+
+                    // The provider decides which thread a message ends up on, and it is free to pick
+                    // one other than the thread the conversation was opened against: the addresses are
+                    // resolved once to open the conversation and again, normalised, to write the
+                    // message, and the two need not agree. Whichever thread it chose, the message is on
+                    // it now, so the conversation for that thread has to exist. Without this the
+                    // refresh that follows a send looks for a conversation that was never created,
+                    // quietly does nothing, and the conversation stays out of the list for good while
+                    // the message itself goes out. The sync path has always done this; sending had not.
+                    conversationRepo.getOrCreateConversation(threadId)
+
+                    dao.upsert(this)
+                }
+            } ?: run {
+                note { "sync back: $stableUri was written but cannot be queried" }
+                null
             }
-        } ?: run {
-            note { "sync back: $stableUri was written but cannot be queried" }
-            null
         }
     }
 
@@ -505,9 +524,14 @@ open class MessageRepositoryImpl @Inject constructor(
                 }
             }
 
+            // An image the phone can't read can't be shrunk either: it goes as the file it is
+            val readableImages = attachments
+                .filter { it.isImage(context) && ImageUtils.isReadable(context, it.uri) }
+                .toSet()
+
             // Attach those that can't be compressed (ie. everything but images and videos)
             parts += attachments
-                .filter { !it.isImage(context) && !it.isVideo(context) }
+                .filter { it !in readableImages && !it.isVideo(context) }
                 // filter in only items that exist (user may have deleted the file)
                 .filter { it.uri.resourceExists(context) }
                 .map {
@@ -524,9 +548,7 @@ open class MessageRepositoryImpl @Inject constructor(
                     part
                 }
 
-            val images = attachments
-                // filter in images only
-                .filter { it.isImage(context) }
+            val images = readableImages
                 // filter in only items that exist (user may have deleted the file)
                 .filter { it.uri.resourceExists(context) }
 
@@ -751,7 +773,7 @@ open class MessageRepositoryImpl @Inject constructor(
     override fun sendMessage(message: Message): Collection<Message> {
         val retVal = mutableListOf<Message>()
 
-        tryOrNull(true) {
+        val handedOver = tryOrNull(true) {
             // explode message if needed
             val explodedMessages = MessageTransaction.explodeMessage(
                 context, message.getUri(), message.sendAsGroup
@@ -794,13 +816,15 @@ open class MessageRepositoryImpl @Inject constructor(
                 }
 
                 // use values from os provider to resend the message, except subId
-                if (!MessageTransaction.sendMessage(context, message.getUri(), sentIntent, deliveryIntent))
+                if (!MessageTransaction.sendMessage(context, message.getUri(), sentIntent, deliveryIntent)) {
                     Timber.e("message id ${message.id} not sent by smsmms")
+                    markFailed(message.id, 0)
+                }
             }
-
-            retVal.add(message)
         }
+        if (handedOver == null) markFailed(message.id, 0)
 
+        retVal.add(message)
         return retVal
     }
 
@@ -865,10 +889,13 @@ open class MessageRepositoryImpl @Inject constructor(
 
     override fun getCopies(messageId: Long) = dao.getCopies(messageId)
 
-    override fun cancelDelayedSmsAlarm(messageId: Long) {
-        note { "cancelling the delayed send alarm of message $messageId" }
+    override fun endDelay(messageId: Long): Boolean {
         (context.getSystemService(Context.ALARM_SERVICE) as AlarmManager)
             .cancel(getIntentForDelayedSms(messageId))
+
+        return endedDelays.add(messageId).also { first ->
+            note { "delay of message $messageId over, already so=${!first}" }
+        }
     }
 
     private fun getIntentForDelayedSms(messageId: Long) =
@@ -907,6 +934,32 @@ open class MessageRepositoryImpl @Inject constructor(
                     "subscription $subId, already read $read"
         }
         return contentId
+    }
+
+    override fun getNotTakenIn(): List<Uri> {
+        val since = System.currentTimeMillis() - NOT_TAKEN_IN_DAYS * DateUtils.DAY_IN_MILLIS
+
+        fun unknown(type: String, inbox: Uri, store: Uri, selection: String) =
+            context.contentResolver.query(inbox, arrayOf(BaseColumns._ID), selection, null, null)
+                ?.use { cursor -> cursor.map { it.getLong(0) } }
+                .orEmpty()
+                .filter { contentId -> dao.findId(type, contentId, -1) == null }
+                .map { contentId -> ContentUris.withAppendedId(store, contentId) }
+
+        return unknown(
+            TYPE_SMS, Sms.Inbox.CONTENT_URI, Sms.CONTENT_URI, "${Sms.READ} = 0 AND ${Sms.DATE} > $since"
+        ) + unknown(
+            TYPE_MMS, Mms.Inbox.CONTENT_URI, Mms.CONTENT_URI,
+            "${Mms.READ} = 0 AND ${Mms.DATE} > ${since / 1000} AND " +
+                    "${Mms.MESSAGE_TYPE} = ${PduHeaders.MESSAGE_TYPE_RETRIEVE_CONF}"
+        )
+    }
+
+    override fun getInterruptedSends(): List<Long> {
+        val now = System.currentTimeMillis()
+        return dao.getSendingBetween(
+            now - INTERRUPTED_SEND_DAYS * DateUtils.DAY_IN_MILLIS, now - SEND_REPORT_MINUTES * DateUtils.MINUTE_IN_MILLIS
+        )
     }
 
     override fun markAsSendingNow(messageId: Long) = dao.setDate(messageId, System.currentTimeMillis())
@@ -1218,7 +1271,8 @@ open class MessageRepositoryImpl @Inject constructor(
      */
     private fun sameContent(a: MessageDao.MessageSignature, b: MessageDao.MessageSignature): Boolean {
         if (a.type != Message.TYPE_MMS) return true
-        val content = mmsContent(a.id) ?: return false
+        // One still to be downloaded holds nothing yet, which says nothing of what it is
+        val content = mmsContent(a.id).orEmpty().ifEmpty { return false }
         return content == mmsContent(b.id)
     }
 
@@ -1241,6 +1295,8 @@ open class MessageRepositoryImpl @Inject constructor(
     private fun messageHash(message: MessageDao.MessageSignature): String {
         val signatureString= buildString {
             append(message.address).append('|')
+            // A message sent to several people separately is the same in the conversation of each
+            append(message.threadId).append('|')
             // A message sent from here has no date sent until it is sent: the date it was made tells
             // two apart that are otherwise alike, like two MMS in the outbox
             append(if (message.dateSent > 0) message.dateSent else message.date).append('|')

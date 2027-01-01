@@ -18,6 +18,7 @@
  */
 package io.openmessages.interactor
 
+import android.content.Context
 import io.openmessages.manager.ShortcutManager
 import io.openmessages.extensions.mapNotNull
 import io.openmessages.model.Attachment
@@ -29,6 +30,7 @@ import timber.log.Timber
 import javax.inject.Inject
 
 class SendNewMessage @Inject constructor(
+    private val context: Context,
     private val conversationRepo: ConversationRepository,
     private val messageRepo: MessageRepository,
     private val updateBadge: UpdateBadge,
@@ -43,8 +45,11 @@ class SendNewMessage @Inject constructor(
         val sendAsGroup: Boolean,
         val attachments: Collection<Attachment> = listOf(),
         val delay: Int = 0,
-        /** False where the files are still needed afterwards, as a scheduled message's for its next recipient */
-        val removeAttachmentFiles: Boolean = true,
+        /**
+         * Whether it goes out as it is written, its files and its text being nowhere else, unlike a
+         * scheduled message, which is kept until every recipient has had it
+         */
+        val isOnlyCopy: Boolean = true,
         /** The message [body] is a reaction to, if it is one */
         val reactionTo: Long? = null
     )
@@ -79,15 +84,9 @@ class SendNewMessage @Inject constructor(
                 params.sendAsGroup, params.delay, params.reactionTo)
         }
         .map { messages ->
-            // The thread ids below are what the refresh runs on, so nothing coming back means
-            // nothing is refreshed: the conversation keeps a null last message, and the list,
-            // which only shows conversations that have one, never displays it. The message can
-            // still have gone out, since the provider record is written before this point.
-            if (messages.isEmpty()) {
-                note { "no message record came back from sending, the conversation will stay out of the list" }
-            } else {
-                note { "sending gave message(s) ${messages.map { it.id }}" }
-            }
+            // Not written anywhere, so what it was made from has to stay
+            check(messages.isNotEmpty()) { "no message came back from sending" }
+            note { "sending gave message(s) ${messages.map { it.id }}" }
 
             messages.map { it.threadId }
         }
@@ -103,7 +102,13 @@ class SendNewMessage @Inject constructor(
             threadIds.forEach { shortcutManager.getOrCreateShortcut(it) }
 
             // delete attachment local files, if any, because they're saved to mms db by now
-            if (params.removeAttachmentFiles) params.attachments.forEach { it.removeCacheFile() }
+            if (params.isOnlyCopy) params.attachments.forEach { it.removeCacheFile(context) }
+        }
+        .doOnError {
+            // Back in the message box rather than gone
+            if (params.isOnlyCopy && params.threadId > 0 && params.reactionTo == null) {
+                conversationRepo.saveDraft(params.threadId, params.body)
+            }
         }
         .flatMap { updateBadge.buildObservable(Unit) } // Update the widget
 

@@ -22,21 +22,45 @@ import android.content.Context
 import android.net.Uri
 import io.openmessages.compat.TelephonyCompat
 import io.openmessages.extensions.mapNotNull
+import io.openmessages.manager.PermissionManager
 import io.openmessages.model.Attachment
 import io.openmessages.repository.ScheduledMessageRepository
 import io.openmessages.util.note
 import io.reactivex.rxjava3.core.Flowable
 import io.reactivex.rxjava3.kotlin.toFlowable
+import java.util.concurrent.ConcurrentHashMap
 import javax.inject.Inject
 
 class SendScheduledMessage @Inject constructor(
     private val context: Context,
     private val scheduledMessageRepo: ScheduledMessageRepository,
-    private val deleteScheduledMessagesInteractor: DeleteScheduledMessages,
+    private val deleteScheduledMessages: DeleteScheduledMessages,
+    private val permissionManager: PermissionManager,
     private val sendNewMessage: SendNewMessage
 ) : Interactor<Long>() {
 
-    override fun buildObservable(params: Long): Flowable<*> {
+    private companion object {
+        /** Those on their way, as an alarm and the check made when the app starts may find the same one due */
+        val sending: MutableSet<Long> = ConcurrentHashMap.newKeySet()
+    }
+
+    override fun buildObservable(params: Long): Flowable<*> = Flowable.defer {
+        when {
+            !permissionManager.isDefaultSms() -> {
+                note { "scheduled message $params kept for later: not the default messaging app" }
+                Flowable.empty()
+            }
+
+            !sending.add(params) -> {
+                note { "scheduled message $params is being sent already" }
+                Flowable.empty()
+            }
+
+            else -> send(params).doFinally { sending -= params }
+        }
+    }
+
+    private fun send(params: Long): Flowable<Any> {
         return Flowable.just(params)
             .mapNotNull { id ->
                 scheduledMessageRepo.getScheduledMessage(id).also { message ->
@@ -57,15 +81,15 @@ class SendScheduledMessage @Inject constructor(
             .map { message ->
                 val threadId = TelephonyCompat.getOrCreateThreadId(context, message.recipients)
                 val attachments = message.attachments.mapNotNull(Uri::parse).map { Attachment(context, it) }
-                // The files are the scheduled message's own, removed with it once every copy is sent
                 SendNewMessage.Params(
                     message.subId, threadId, message.recipients, message.body,
-                    message.sendAsGroup, attachments, removeAttachmentFiles = false
+                    message.sendAsGroup, attachments, isOnlyCopy = false
                 )
             }
             .concatMap(sendNewMessage::buildObservable)
+            .ignoreElements()
             // Once every recipient has had their copy, not after the first: its files go with it
-            .doOnComplete { deleteScheduledMessagesInteractor.execute(listOf(params)) }
+            .andThen(deleteScheduledMessages.buildObservable(listOf(params)).cast(Any::class.java))
     }
 
 }

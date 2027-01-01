@@ -37,10 +37,14 @@ import io.openmessages.common.hidden.HiddenAccess
 import io.openmessages.common.util.FileLoggingTree
 import io.openmessages.injection.AppComponentManager
 import io.openmessages.injection.appComponent
+import io.openmessages.interactor.MarkFailed
 import io.openmessages.interactor.SpeakThreads
 import io.openmessages.interactor.SyncContacts
+import io.openmessages.interactor.UpdateScheduledMessageAlarms
 import io.openmessages.manager.PermissionManager
 import io.openmessages.migration.AppMigration
+import io.openmessages.repository.MessageRepository
+import io.openmessages.repository.SyncRepository
 import io.openmessages.service.AutoDeleteService
 import io.openmessages.util.NightModeManager
 import io.openmessages.util.Preferences
@@ -49,6 +53,7 @@ import io.openmessages.worker.AutoBackupWorker
 import io.openmessages.worker.HousekeepingWorker
 import io.openmessages.worker.PhishingListWorker
 import io.openmessages.worker.RetryMmsDownloadWorker
+import io.openmessages.worker.TakeInMessageWorker
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.asExecutor
 import rxdogtag2.RxDogTag
@@ -63,10 +68,14 @@ class OpenMessagesApplication : Application(), HasAndroidInjector {
     @Inject lateinit var androidInjector: DispatchingAndroidInjector<Any>
     @Inject lateinit var fileLoggingTree: FileLoggingTree
     @Inject lateinit var hiddenAccess: HiddenAccess
+    @Inject lateinit var markFailed: MarkFailed
+    @Inject lateinit var messageRepository: MessageRepository
     @Inject lateinit var nightModeManager: NightModeManager
     @Inject lateinit var permissionManager: PermissionManager
     @Inject lateinit var prefs: Preferences
     @Inject lateinit var syncContacts: SyncContacts
+    @Inject lateinit var syncRepository: SyncRepository
+    @Inject lateinit var updateScheduledMessageAlarms: UpdateScheduledMessageAlarms
     @Inject lateinit var workerFactory: WorkerFactory
 
     override fun onCreate() {
@@ -121,10 +130,21 @@ class OpenMessagesApplication : Application(), HasAndroidInjector {
                 .build()
         )
 
-        // An MMS left waiting by an earlier run, or by the app that had the messages before this one
+        // What an earlier run was stopped in the middle of, or left by the app that had the messages
+        // before this one: a received message not shown yet, an MMS waiting to be downloaded
         Dispatchers.IO.asExecutor().execute {
-            if (permissionManager.isDefaultSms()) RetryMmsDownloadWorker.scheduleWaiting(this)
-            else note { "waiting MMS not retried: not the default SMS app" }
+            if (permissionManager.isDefaultSms()) {
+                takeInMissedMessages()
+                RetryMmsDownloadWorker.scheduleWaiting(this)
+                // Android forgets the alarms of an app stopped from its settings or by the phone itself
+                updateScheduledMessageAlarms.execute(Unit)
+                messageRepository.getInterruptedSends().forEach { messageId ->
+                    note { "message $messageId was never reported on: marked as failed, to be sent again" }
+                    markFailed.execute(MarkFailed.Params(messageId, 0))
+                }
+            } else {
+                note { "waiting messages not looked for: not the default SMS app" }
+            }
         }
 
         // register, or re-register, housekeeping work manager
@@ -155,6 +175,18 @@ class OpenMessagesApplication : Application(), HasAndroidInjector {
                 if (permissionManager.hasContacts()) syncContacts.execute(Unit)
             }
         })
+    }
+
+    /** Before a first sync, every message is still to be read, and the sync is what does it */
+    private fun takeInMissedMessages() {
+        if (!syncRepository.hasSyncedMessages()) return
+        try {
+            val missed = messageRepository.getNotTakenIn()
+            note { "${missed.size} received messages missing from the app" }
+            missed.forEach { uri -> TakeInMessageWorker.start(this, uri) }
+        } catch (e: RuntimeException) {
+            Timber.w(e, "could not look for the received messages missing from the app")
+        }
     }
 
     override fun androidInjector(): AndroidInjector<Any> = androidInjector

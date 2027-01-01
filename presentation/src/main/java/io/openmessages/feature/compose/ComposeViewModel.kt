@@ -948,8 +948,8 @@ class ComposeViewModel @Inject constructor(
 
         // cancel sending a delayed message
         view.cancelDelayedIntent
-            // most important thing first - cancel the send timer
-            .doOnNext(messageRepo::cancelDelayedSmsAlarm)
+            // most important thing first - stop it from being sent, unless it has been
+            .filter(messageRepo::endDelay)
             .doOnNext { note { "delayed message $it: cancel asked, alarm cancelled" } }
             .withLatestFrom(messages) { messageId, messages -> messages.withIds(listOf(messageId)) }
             .mapNotNull { messages -> messages.firstOrNull() }
@@ -1253,7 +1253,7 @@ class ComposeViewModel @Inject constructor(
                     newState { copy(attachments = attachments - it) }
 
                     // if the attachment is backed by a local file, delete the file
-                    it.removeCacheFile()
+                    it.removeCacheFile(context)
                 }
 
         conversation
@@ -1712,7 +1712,7 @@ class ComposeViewModel @Inject constructor(
                 // remove attachments cache files if they exist and flagged to do so
                 if (removeCacheFiles) {
                     note { "text, attachments and schedule cleared by the user" }
-                    state.attachments.forEach { it.removeCacheFile() }
+                    state.attachments.forEach { it.removeCacheFile(context) }
                 }
 
                 view.setDraft("")

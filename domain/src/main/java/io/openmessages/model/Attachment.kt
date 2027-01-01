@@ -33,6 +33,7 @@ import io.openmessages.extensions.isContact
 import io.openmessages.extensions.isImage
 import io.openmessages.extensions.isVCard
 import io.openmessages.extensions.isVideo
+import io.openmessages.util.tryOrNull
 
 
 class Attachment (
@@ -82,14 +83,14 @@ class Attachment (
         resourceBytes = null
     }
 
-    fun removeCacheFile(): Boolean {
-        // all file:// scheme files are local to the app cache dir, so can be deleted
-        if (uri.scheme == ContentResolver.SCHEME_FILE) {
-            return try { uri.toFile().delete() }
-            catch (e: Exception) { false }
-        }
+    /** Deletes the file if it is a copy of the app's own: another app may share the user's file itself */
+    fun removeCacheFile(context: Context): Boolean {
+        if (uri.scheme != ContentResolver.SCHEME_FILE) return false
 
-        return false
+        return tryOrNull {
+            val file = uri.toFile().canonicalFile
+            listOf(context.cacheDir, context.filesDir).any { dir -> file.startsWith(dir.canonicalFile) } && file.delete()
+        } ?: false
     }
 }
 

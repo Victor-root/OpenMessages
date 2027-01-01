@@ -32,6 +32,7 @@ class ActionDelayedMessage @Inject constructor(
 
     enum class Action {
         Send,
+        /** Its delay has to be ended first, see [MessageRepository.endDelay] */
         Cancel
     }
 
@@ -43,9 +44,6 @@ class ActionDelayedMessage @Inject constructor(
 
             note { "delayed message ${params.messageId}: ${params.action}" }
 
-            // cancel the timer before doing anything else
-            messageRepo.cancelDelayedSmsAlarm(params.messageId)
-
             messageRepo.getMessage(params.messageId)?.let { message ->
                 when (params.action) {
                     Action.Cancel -> {
@@ -53,7 +51,7 @@ class ActionDelayedMessage @Inject constructor(
                         updateConversations.add(message.threadId)
                     }
 
-                    Action.Send -> {
+                    Action.Send -> if (messageRepo.endDelay(message.id)) {
                         messageRepo.markAsSendingNow(message.id)
                         updateConversations.addAll(
                             messageRepo.sendMessage(message).map { it.threadId }

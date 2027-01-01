@@ -135,14 +135,31 @@ interface MessageRepository {
     /** The copies a message was sent as to each of its recipients separately, none if it was not */
     fun getCopies(messageId: Long): List<Message>
 
-    fun cancelDelayedSmsAlarm(messageId: Long)
+    /**
+     * Ends the delay before a message is sent, for it to be sent or cancelled. False if it was ended
+     * already: the alarm, a tap on "send now" and one on "cancel" may all come at the same time, and
+     * only the first of them counts.
+     */
+    fun endDelay(messageId: Long): Boolean
+
+    /**
+     * The messages on their way for so long that no report will come, as when the phone was turned
+     * off while they were being sent
+     */
+    fun getInterruptedSends(): List<Long>
 
     /**
      * Stores a received SMS in the system's messages, which is all that cannot wait: the app's own
-     * database is brought up to date from it afterwards, see ReceiveSmsWorker. Returns its id there,
+     * database is brought up to date from it afterwards, see TakeInMessageWorker. Returns its id there,
      * or 0 if the system refused it.
      */
     fun insertReceivedSms(subId: Int, address: String, body: String, sentTime: Long): Long
+
+    /**
+     * The messages received lately that are in the system's store and not in the app's, as when the
+     * app was stopped between the two
+     */
+    fun getNotTakenIn(): List<Uri>
 
     fun deleteMessages(messageIds: Collection<Long>)
 

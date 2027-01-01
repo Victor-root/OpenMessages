@@ -152,6 +152,14 @@ abstract class MessageDao {
         mmsBoxes: List<Int>
     ): Flowable<List<MessageWithRelations>>
 
+    /** The messages on their way made between the two dates, but for those whose copies are */
+    @Query("""
+        SELECT id FROM message
+        WHERE boxId = 4 AND date BETWEEN :from AND :to
+        AND id NOT IN (SELECT parentId FROM message WHERE parentId IS NOT NULL AND boxId = 4)
+    """)
+    abstract fun getSendingBetween(from: Long, to: Long): List<Long>
+
     @Query("SELECT COUNT(*) FROM message WHERE $REACTION_CANDIDATE")
     abstract fun countReactionCandidates(): Int
 
