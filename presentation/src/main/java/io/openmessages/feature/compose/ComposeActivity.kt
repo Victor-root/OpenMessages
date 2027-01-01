@@ -58,6 +58,7 @@ import androidx.constraintlayout.widget.ConstraintSet
 import androidx.core.app.ActivityCompat
 import androidx.core.content.ContextCompat
 import androidx.core.graphics.ColorUtils
+import androidx.core.net.toUri
 import androidx.core.os.BundleCompat
 import androidx.core.view.WindowCompat
 import androidx.core.view.children
@@ -360,7 +361,11 @@ class ComposeActivity : ThemedActivity(), ComposeView {
     override val dialogDismissedIntent: Subject<ComposeDialog> = PublishSubject.create()
     override val changeSimIntent by lazy { binding.sim.clicks() }
     override val scheduleCancelIntent by lazy { binding.scheduledCancel.clicks() }
-    override val sendIntent by lazy {  Observable.merge(binding.send.clicks(), binding.scheduledSend.clicks()) }
+    override val sendIntent by lazy {
+        Observable.merge(binding.send.clicks(), binding.scheduledSend.clicks())
+            .doOnNext { sentAt = SystemClock.uptimeMillis() }
+    }
+    private var sentAt = 0L
     override val backPressedIntent: Subject<Unit> = PublishSubject.create()
     override val confirmDeleteIntent: Subject<List<Long>> = PublishSubject.create()
     override val confirmDeleteConversationIntent: Subject<Long> = PublishSubject.create()
@@ -379,7 +384,11 @@ class ComposeActivity : ThemedActivity(), ComposeView {
     override val recordAudioStartStopRecording: Subject<Boolean> = PublishSubject.create()
     /** Fed by the input-bar mic and the bottom sheet's "audio" item. */
     override val recordAnAudioMessage: Observable<Unit> by lazy {
-        Observable.merge(binding.recordAudioMsg.clicks(), recordAudioFromSheet)
+        Observable.merge(
+            // It takes the place of the send button once the message is sent
+            binding.recordAudioMsg.clicks().filter { SystemClock.uptimeMillis() - sentAt > DOUBLE_TAP_MS },
+            recordAudioFromSheet
+        )
             // The recorder takes the keyboard's place at the bottom of the screen
             .doOnNext { binding.message.hideKeyboard() }
     }
@@ -485,6 +494,7 @@ class ComposeActivity : ThemedActivity(), ComposeView {
     }
 
     override fun onCreate(savedInstanceState: Bundle?) {
+        savedInstanceState?.let(::dropUsedContent)
         AndroidInjection.inject(this)
         super.onCreate(savedInstanceState)
         binding = ComposeActivityBinding.inflate(layoutInflater)
@@ -769,6 +779,8 @@ class ComposeActivity : ThemedActivity(), ComposeView {
 
     override fun onPause() {
         super.onPause()
+        // What is typed in the full-screen editor is the message all the same, and its draft
+        if (binding.fullscreenEditor.isVisible) binding.message.setText(binding.fullscreenMessage.text)
         activityVisibleIntent.onNext(false)
     }
 
@@ -1335,6 +1347,9 @@ class ComposeActivity : ThemedActivity(), ComposeView {
         outState.putParcelable(ComposeView.CAMERA_DESTINATION_KEY, cameraDestination)
         messageAdapter.saveSelection(outState)
         outState.putLong(SCROLL_ID_KEY, scrolledUpMessageId())
+        outState.putBoolean(FULLSCREEN_KEY, binding.fullscreenEditor.isVisible)
+        outState.putBoolean(SHARED_TEXT_USED_KEY, viewModel.isSharedTextUsed)
+        outState.putBoolean(SHARED_CONTENT_SENT_KEY, viewModel.isSharedContentSent)
         super.onSaveInstanceState(outState)
     }
 
@@ -1350,6 +1365,22 @@ class ComposeActivity : ThemedActivity(), ComposeView {
         super.onRestoreInstanceState(savedInstanceState)
         messageAdapter.restoreSelection(savedInstanceState)
         restoredScrollId = savedInstanceState.getLong(SCROLL_ID_KEY, -1L)
+        if (savedInstanceState.getBoolean(FULLSCREEN_KEY)) setFullscreenEditorShown(true)
+    }
+
+    /**
+     * A screen Android stopped and brings back opens with its first intent again. The text it brought
+     * is in the message box, edited maybe, and once sent nothing of it is to be written a second time.
+     */
+    private fun dropUsedContent(savedState: Bundle) {
+        val sent = savedState.getBoolean(SHARED_CONTENT_SENT_KEY)
+        if (!sent && !savedState.getBoolean(SHARED_TEXT_USED_KEY)) return
+
+        intent = Intent(intent).apply {
+            listOf(Intent.EXTRA_SUBJECT, Intent.EXTRA_TEXT, "sms_body").forEach(::removeExtra)
+            data = data?.toString()?.substringBefore('?')?.toUri()
+            if (sent) listOf(Intent.EXTRA_STREAM, "scheduleDateTime").forEach(::removeExtra)
+        }
     }
 
     override fun focusMessage() {
@@ -1360,6 +1391,11 @@ class ComposeActivity : ThemedActivity(), ComposeView {
         /** How many messages short of the oldest one loaded the next older page is asked for */
         private const val LOAD_OLDER_AHEAD = 40
         private const val SCROLL_ID_KEY = "scrollId"
+        private const val FULLSCREEN_KEY = "fullscreen"
+        private const val SHARED_TEXT_USED_KEY = "sharedTextUsed"
+        private const val SHARED_CONTENT_SENT_KEY = "sharedContentSent"
+        /** How long after a message is sent a tap where the send button was is the second of a double tap */
+        private const val DOUBLE_TAP_MS = 600L
         /** How far the last message stays from the message bar */
         private const val BAR_TO_MESSAGES_DP = 12
         /** How the buttons at the end of the compose bar take each other's place, see swapShown */

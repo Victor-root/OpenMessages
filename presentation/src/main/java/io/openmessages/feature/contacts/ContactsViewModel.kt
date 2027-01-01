@@ -130,6 +130,13 @@ class ContactsViewModel @Inject constructor(
                 .mergeWith(view.composeItemLongPressedIntent.map { composeItem -> composeItem to true })
                 .observeOn(Schedulers.io())
                 .map { (composeItem, force) ->
+                    // A conversation already says which number it is with
+                    if (composeItem is ComposeItem.Recent && !force) {
+                        return@map HashMap(composeItem.value.recipients.associate { recipient ->
+                            recipient.address to recipient.contact?.lookupKey
+                        })
+                    }
+
                     HashMap(composeItem.getContacts().associate { contact ->
                         if (contact.numbers.size == 1 || contact.getDefaultNumber() != null && !force) {
                             val address = contact.getDefaultNumber()?.address ?: contact.numbers[0].address

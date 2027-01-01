@@ -113,6 +113,7 @@ import timber.log.Timber
 import java.text.SimpleDateFormat
 import java.util.Locale
 import java.util.UUID
+import java.util.concurrent.atomic.AtomicBoolean
 import javax.inject.Inject
 import javax.inject.Named
 
@@ -192,6 +193,20 @@ class ComposeViewModel @Inject constructor(
     private var shouldShowContacts = threadId == 0L && addresses.isEmpty()
     private var showScheduledToast = false
     private var sharedTextThreadId: Long? = null
+
+    /** What the message box was last filled with: anything else it holds was typed */
+    private var filledText: String? = null
+
+    /** Between a tap on send and the message box being cleared, when a second tap would send it again */
+    private val sendInProgress = AtomicBoolean()
+
+    /** Whether the text the screen was opened with has been put in the message box, where it is the user's from then on */
+    val isSharedTextUsed: Boolean get() = sharedTextThreadId != null
+
+    /** Whether what the screen was opened with was sent */
+    var isSharedContentSent = false
+        private set
+
     @Volatile private var renumberedThreadId: Long? = null
 
     private var bluetoothMicManager: BluetoothMicManager? = null
@@ -319,6 +334,8 @@ class ComposeViewModel @Inject constructor(
         disposables += conversation
             .map { conversation -> conversation.sendAsGroup }
             .distinctUntilChanged()
+            // A scheduled message being edited keeps the way it was to be sent
+            .skip(if (sharedSendAsGroup != null) 1 else 0)
             .doOnNext { sendAsGroup -> newState { copy(sendAsGroup = sendAsGroup) } }
             .subscribe()
 
@@ -1259,20 +1276,26 @@ class ComposeViewModel @Inject constructor(
         conversation
                 .map { conversation -> conversation.id to conversation.draft }
                 .distinctUntilChanged()
+                .withLatestFrom(view.textChangedIntent) { (threadId, draft), text ->
+                    Triple(threadId, draft, text.toString())
+                }
                 .autoDispose(view.scope())
-                .subscribe { (threadId, draft) ->
+                .subscribe { (threadId, draft, text) ->
                     // Text shared into a conversation takes the place of its draft when it is first
                     // shown. Its edits are saved as the draft from then on, and must not be undone.
                     if (threadId == renumberedThreadId) {
                         // Still the same conversation, being written in
                         renumberedThreadId = null
                         note { "message box left as it is: same conversation under a new id" }
+                    } else if (text.isNotBlank() && text != filledText) {
+                        // As when another recipient is added, which makes it another conversation
+                        note { "message box left as it is: it holds something typed" }
                     } else if (sharedText.isNotBlank() && threadId != sharedTextThreadId) {
                         note { "message box filled with the shared text" }
-                        view.setDraft(sharedText)
+                        fillMessage(view, sharedText)
                     } else {
                         note { "message box filled with the saved draft, there is one=${draft.isNotEmpty()}" }
-                        view.setDraft(draft)
+                        fillMessage(view, draft)
                     }
                     sharedTextThreadId = threadId
                 }
@@ -1567,6 +1590,7 @@ class ComposeViewModel @Inject constructor(
 
         // Send a message when the send button is clicked, and disable editing mode if it's enabled
         view.sendIntent
+            .filter { sendInProgress.compareAndSet(false, true) }
             .observeOn(Schedulers.io())
             .doOnNext { note { "send asked, conversation ready=${conversation.hasValue()}" } }
             .withLatestFrom(
@@ -1575,6 +1599,10 @@ class ComposeViewModel @Inject constructor(
                 conversation,
                 selectedChips,
                 Function5 { _, body, state, conversation, chips ->
+                    if (body.isBlank() && state.attachments.isEmpty()) {
+                        note { "not sent: nothing to send" }
+                        return@Function5 false
+                    }
                     if (!canSend(view)) return@Function5 false
 
                     val delay = when (prefs.sendDelay.get()) {
@@ -1661,6 +1689,8 @@ class ComposeViewModel @Inject constructor(
                         }
                     }
 
+                    isSharedContentSent = true
+
                     // clear the current message ready for new message composition
                     view.clearCurrentMessageIntent.onNext(false)
 
@@ -1668,6 +1698,7 @@ class ComposeViewModel @Inject constructor(
                 })
             .observeOn(AndroidSchedulers.mainThread())
             .doOnNext { _ ->
+                sendInProgress.set(false)
                 view.focusMessage()
 
                 if (showScheduledToast) {
@@ -1715,7 +1746,7 @@ class ComposeViewModel @Inject constructor(
                     state.attachments.forEach { it.removeCacheFile(context) }
                 }
 
-                view.setDraft("")
+                fillMessage(view, "")
                 newState {
                     copy(
                         editingMode = false,
@@ -1726,6 +1757,11 @@ class ComposeViewModel @Inject constructor(
             })
             .autoDispose(view.scope())
             .subscribe()
+    }
+
+    private fun fillMessage(view: ComposeView, text: String) {
+        filledText = text
+        view.setDraft(text)
     }
 
     /** Whether messages can be sent, asking for what is missing where they cannot */
