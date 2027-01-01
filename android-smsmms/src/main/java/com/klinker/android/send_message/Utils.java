@@ -5,16 +5,21 @@ import android.database.Cursor;
 import android.net.Uri;
 import android.os.Build;
 import android.telephony.SmsManager;
+import android.telephony.SubscriptionInfo;
 import android.telephony.SubscriptionManager;
 import android.telephony.TelephonyManager;
 import android.text.TextUtils;
 
 import com.google.android.mms.util_alt.SqliteWrapper;
 
+import java.util.HashSet;
+import java.util.List;
 import java.util.Random;
 import java.util.Set;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
+
+import timber.log.Timber;
 
 /**
  * Common methods to be used for data connectivity/sending messages ect
@@ -49,6 +54,31 @@ public class Utils {
         }
         String number = telephonyManager.getLine1Number();
         return TextUtils.isEmpty(number) ? null : number;
+    }
+
+    /**
+     * The numbers of this phone, one for each of its SIMs whose number is known
+     */
+    // See getMyPhoneNumberFromSubscription
+    @SuppressWarnings("deprecation")
+    public static Set<String> getMyPhoneNumbers(Context context) {
+        Set<String> numbers = new HashSet<>();
+        try {
+            SubscriptionManager subscriptions = context.getSystemService(SubscriptionManager.class);
+            List<SubscriptionInfo> sims = subscriptions.getActiveSubscriptionInfoList();
+            if (sims != null) {
+                for (SubscriptionInfo sim : sims) {
+                    numbers.add(context.getSystemService(TelephonyManager.class)
+                            .createForSubscriptionId(sim.getSubscriptionId()).getLine1Number());
+                }
+            }
+        } catch (SecurityException e) {
+            Timber.w(e, "the SIMs can't be listed, going by the default one");
+        }
+        numbers.add(getMyPhoneNumber(context));
+        numbers.remove(null);
+        numbers.remove("");
+        return numbers;
     }
 
     /**

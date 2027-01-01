@@ -51,6 +51,7 @@ import java.io.InputStream;
 import java.io.OutputStream;
 import java.io.UnsupportedEncodingException;
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.HashMap;
 import java.util.HashSet;
 import java.util.Map.Entry;
@@ -1413,15 +1414,16 @@ public class PduPersister {
         if (excludeMyNumber && array.length == 1 && addressType == PduHeaders.TO) {
             return;
         }
-        String myNumber = excludeMyNumber ? Utils.getMyPhoneNumber(mContext) : null;
+        // Whichever SIM it came on, the phone's own numbers are not someone else in the group
+        Set<String> myNumbers = excludeMyNumber ? Utils.getMyPhoneNumbers(mContext) : Collections.emptySet();
         for (EncodedStringValue v : array) {
             if (v != null) {
                 String number = v.getString();
-                if ((myNumber == null || !PhoneNumberUtils.compare(number, myNumber)) &&
-                        !recipients.contains(number)) {
-                    // Only add numbers which aren't my own number.
-                    recipients.add(number);
+                boolean isMine = false;
+                for (String myNumber : myNumbers) {
+                    if (PhoneNumberUtils.compare(number, myNumber)) isMine = true;
                 }
+                if (!isMine) recipients.add(number);
             }
         }
     }
