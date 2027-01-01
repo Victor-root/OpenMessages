@@ -44,9 +44,7 @@
             <io.openmessages.common.widget.AppTextView
                 android:id="@+id/toolbarTitle"
                 style="@style/ToolbarText"
-                android:layout_height="wrap_content"
-                android:textDirection="ltr"
-                tools:text="Moez Bhatti" />
+                android:layout_height="wrap_content" />
 
         </LinearLayout>
 

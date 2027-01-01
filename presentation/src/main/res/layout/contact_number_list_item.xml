@@ -41,9 +41,10 @@
         android:layout_marginStart="8dp"
         android:layout_weight="1"
         android:gravity="center_vertical"
+        android:textAlignment="viewStart"
         android:textColor="?android:attr/textColorTertiary"
+        android:textDirection="ltr"
         app:textSize="secondary"
-        tools:text="(123) 456-7890"
-        android:textDirection="ltr" />
+        tools:text="(123) 456-7890" />
 
 </LinearLayout>

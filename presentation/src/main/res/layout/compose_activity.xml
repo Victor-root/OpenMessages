@@ -397,13 +397,16 @@
                         android:id="@+id/toolbarTitle"
                         style="@style/ToolbarText"
                         android:layout_height="wrap_content"
+                        android:textAlignment="viewStart"
                         android:textDirection="ltr"
                         tools:text="Moez Bhatti" />
 
                     <io.openmessages.common.widget.AppTextView
                         android:id="@+id/toolbarSubtitle"
                         style="@style/ToolbarText"
+                        android:textAlignment="viewStart"
                         android:textColor="?android:attr/textColorTertiary"
+                        android:textDirection="ltr"
                         android:visibility="gone"
                         app:textSize="toolbarSubtitle"
                         tools:text="3 of 9 results" />

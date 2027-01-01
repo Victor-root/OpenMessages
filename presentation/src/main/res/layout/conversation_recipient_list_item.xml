@@ -50,6 +50,7 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:ellipsize="end"
+            android:textAlignment="viewStart"
             android:maxLines="1"
             tools:text="Moez Bhatti" />
 
@@ -59,6 +60,8 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:ellipsize="end"
+            android:textAlignment="viewStart"
+            android:textDirection="ltr"
             android:maxLines="1"
             tools:text="(123) 456-7890" />
 

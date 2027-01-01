@@ -23,7 +23,6 @@
                 android:id="@+id/toolbarTitle"
                 style="@style/ToolbarText"
                 android:layout_height="wrap_content"
-                android:textDirection="ltr"
                 tools:text="Templates" />
 
         </LinearLayout>

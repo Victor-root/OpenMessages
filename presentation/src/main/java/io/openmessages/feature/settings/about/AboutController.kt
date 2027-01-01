@@ -47,7 +47,7 @@ class AboutController : BaseController<AboutControllerBinding, AboutView, Unit, 
         // The copyright span is a year range, not translatable text, so it lives here instead of in
         // the per-language string files (where it had drifted out of sync). Only the row title is
         // translated. Update the end year when you ship changes in a new year.
-        binding.copyright.summary = "© 2014–2026"
+        binding.copyright.summary = "© 2014–2027"
     }
 
     override fun onAttach(view: View) {

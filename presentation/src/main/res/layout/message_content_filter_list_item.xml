@@ -32,6 +32,7 @@
         android:gravity="center_vertical"
         android:paddingStart="24dp"
         tools:text="value"
+        android:textAlignment="viewStart"
         android:textDirection="ltr" />
 
     <ImageView

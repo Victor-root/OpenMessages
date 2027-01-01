@@ -91,7 +91,7 @@
                 android:layout_height="wrap_content"
                 app:icon="@drawable/ic_tabler_copyright"
                 app:title="@string/about_copyright_title"
-                tools:summary="© 2014–2026" />
+                tools:summary="© 2014–2027" />
 
         </io.openmessages.common.widget.BlockLayout>
 

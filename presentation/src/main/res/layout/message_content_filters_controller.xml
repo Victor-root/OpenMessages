@@ -50,12 +50,12 @@
             android:layout_height="56dp"
             android:layout_gravity="bottom|end"
             android:layout_margin="16dp"
-            android:background="@drawable/circle_ripple"
+            android:background="@drawable/rounded_rect_16dp_ripple"
             android:contentDescription="@string/message_content_filters_add_cd"
             android:elevation="8dp"
             android:padding="16dp"
             android:src="@drawable/ic_add_black_24dp"
-            android:tint="@color/white"
+            app:tint="@color/white"
             tools:backgroundTint="@color/tools_theme" />
 
 </FrameLayout>

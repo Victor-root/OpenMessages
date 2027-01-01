@@ -51,6 +51,7 @@
         app:layout_constraintVertical_chainStyle="packed"
         app:textSize="primary"
         tools:text="@tools:sample/full_names"
+        android:textAlignment="viewStart"
         android:textDirection="ltr" />
 
     <io.openmessages.common.widget.AppTextView
