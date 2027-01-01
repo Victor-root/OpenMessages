@@ -32,8 +32,9 @@ A major update: this is a rewrite of the app's foundations more than a redesign.
 - **The conversation list and typing no longer stall** with hundreds of conversations or contacts, or a long message.
 
 ### 🐛 Fixed
+- **A received message could stay out of sight for good,** without a notification, when access to the contacts was refused, when it came without a sender, or when the app Should I Answer did not reply.
 - **Messages arriving during a synchronisation** were stored twice, the oldest went missing, and the app could stop responding while it waited.
-- **Removing duplicates deleted different pictures** received from one person at the same moment.
+- **Removing duplicates deleted different pictures** received from one person at the same moment, and the copies of a message sent to several people.
 - **An MMS that could not be downloaded was lost:** it is now tried again until it comes through. A blocked or filtered one is no longer pushed again by the carrier.
 - **An MMS Android could not download,** as happens on some phones with Wi-Fi calling, is now fetched by the app itself.
 - **A long SMS one of whose parts failed** showed as sent, and an SMS received without text was lost.
@@ -42,12 +43,15 @@ A major update: this is a rewrite of the app's foundations more than a redesign.
 - **Restoring a backup,** on another phone as well, brings back every message, picture and conversation setting without duplicates, tells what could not be restored, and takes half the time.
 - **A message could leave on another SIM** than the one picked when the network changed while it was written, or when a scheduled one was edited.
 - **Scheduled pictures** could be erased before they were sent, or reach only the first of several people.
+- **A scheduled message** could go out twice when the phone was off at its time, or not at all once the app had been force stopped.
+- **A message with a picture the phone can't read** vanished when sent, and one interrupted while it was sent stayed on its way for ever: it now shows as failed, to be sent again.
 - **Turning the phone** lost selections, the place in a conversation, the text being typed in a dialog and a voice recording, and the app's icon closed the conversation that was open.
-- **A conversation emptied of its messages** became a second one, without its name or colour, when written in again.
+- **A conversation emptied of its messages** became a second one, without its name, colour, SIM or notification settings, when written in again.
+- **The app's shortcuts** could open the conversation left on screen instead of the one chosen.
 - **Conversations could not be unblocked** from the blocked messages page.
 - **Links that start a message** lost part of their text, and searching a number missed it when typed without its spaces.
 - **A conversation left open under the share sheet** notified its new messages instead of reading them.
-- **Forwarding** keeps the pictures, and a shared text, a cancelled delayed message and a draft no longer lose what was typed.
+- **Forwarding** keeps the pictures, and a shared text, a cancelled delayed message, a draft and adding a recipient no longer lose what was typed.
 - **Replying from a notification** dismisses it, and the home screen widget opens the conversation tapped on Android 16 and is readable in the dark.
 - **The automatic night theme** could come hours late, or not at all after a restart.
 - **Videos in a conversation** show their picture again, and very light or very dark theme colours, such as yellow or black, stay readable.
