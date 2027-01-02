@@ -161,9 +161,12 @@ class MenuCard(private val activity: BaseActivity, private val content: View) {
         private const val SHRINK_MS = 170L
         private const val SETTLE_MS = 400L
 
-        /** The card listing [entries], their icons in [accent], which gives [onPick] the one picked */
-        fun of(activity: BaseActivity, entries: Sequence<MenuItem>, accent: Int, onPick: (MenuItem) -> Unit): MenuCard {
+        /** The card listing [entries] under [header], their icons in [accent], which gives [onPick] the one picked */
+        fun of(
+            activity: BaseActivity, entries: Sequence<MenuItem>, accent: Int, header: View? = null, onPick: (MenuItem) -> Unit
+        ): MenuCard {
             val menu = MenuCardBinding.inflate(activity.layoutInflater)
+            header?.let(menu.entries::addView)
             val card = MenuCard(activity, menu.root)
             entries.forEach { entry ->
                 val row = MenuCardItemBinding.inflate(activity.layoutInflater, menu.entries, true).root

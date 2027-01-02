@@ -26,8 +26,7 @@ import io.openmessages.common.base.BaseViewHolder
 import io.openmessages.common.util.Colors
 import io.openmessages.databinding.MessageListItemInBinding
 import io.openmessages.databinding.MessageListItemOutBinding
-import io.openmessages.extensions.isSmil
-import io.openmessages.extensions.isText
+import io.openmessages.extensions.getAttachments
 import io.openmessages.feature.compose.BubbleUtils.canGroup
 import io.openmessages.feature.compose.MessagesAdapter
 import io.openmessages.model.Message
@@ -56,8 +55,8 @@ class PartsAdapter @Inject constructor(
 
     val clicks: Observable<Long> = Observable.merge(partBinders.map { it.clicks })
 
-    /** The attachments held, each with its view */
-    val longClicks: Subject<Pair<View, MmsPart>> = PublishSubject.create()
+    /** The attachments held, each with its view and the message it came in */
+    val longClicks: Subject<Triple<View, MmsPart, Long>> = PublishSubject.create()
 
     private lateinit var message: Message
     private var previous: Message? = null
@@ -81,7 +80,7 @@ class PartsAdapter @Inject constructor(
         } else {
             MessageListItemInBinding.bind(holder.itemView).body.visibility == View.VISIBLE
         }
-        this.data = message.parts.filter { !it.isSmil() && !it.isText() }
+        this.data = message.getAttachments()
         this.audioState = audioState
     }
 
@@ -95,7 +94,7 @@ class PartsAdapter @Inject constructor(
         val part = data[position]
 
         holder.itemView.setOnLongClickListener { view ->
-            longClicks.onNext(view to part)
+            longClicks.onNext(Triple(view, part, message.id))
             true
         }
 

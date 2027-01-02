@@ -60,4 +60,28 @@ class ReactionTextTest {
             removed.forEach { check(ReactionText.removed(it, "❤️", text), ReactionText.REMOVED, ReactionText.ADDED, text) }
         }
     }
+
+    @Test
+    fun readsBackTheMessageWithoutText() {
+        val patterns = with(ReactionText) { listOf(ADDED, REMOVED, ADDED_TO_MEDIA, REMOVED_FROM_MEDIA) }
+        fun checkMedia(written: String, pattern: Regex, name: String, marks: Int) {
+            assertTrue(written, written.length <= ReactionText.SMS_LENGTH)
+            // Read by its own pattern alone
+            assertEquals(written, listOf(pattern), patterns.filter { it.matches(written) })
+            assertEquals(listOf("❤️", "\u2060".repeat(marks), name), pattern.find(written)!!.groupValues.drop(1))
+        }
+        val names = listOf("snippet_picture", "snippet_video", "snippet_audio", "snippet_contact_card").map(::wordings)
+        mapOf(null to 1, 1 to 2, 10 to 11, 11 to 1).forEach { (place, marks) ->
+            wordings("snippet_reaction").forEachIndexed { language, wording ->
+                names.map { it[language] }.forEach { name ->
+                    checkMedia(ReactionText.addedToMedia(wording, "❤️", name, place), ReactionText.ADDED_TO_MEDIA, name, marks)
+                }
+            }
+            wordings("reaction_removed").forEachIndexed { language, wording ->
+                names.map { it[language] }.forEach { name ->
+                    checkMedia(ReactionText.removedFromMedia(wording, "❤️", name, place), ReactionText.REMOVED_FROM_MEDIA, name, marks)
+                }
+            }
+        }
+    }
 }

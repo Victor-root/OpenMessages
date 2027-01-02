@@ -56,9 +56,11 @@ import io.openmessages.common.widget.MicInputCloudView
 import io.openmessages.compat.SendingSim
 import io.openmessages.compat.SubscriptionManagerCompat
 import io.openmessages.extensions.Optional
+import io.openmessages.extensions.getAttachments
+import io.openmessages.extensions.isAudio
 import io.openmessages.extensions.isImage
-import io.openmessages.extensions.isSmil
-import io.openmessages.extensions.isText
+import io.openmessages.extensions.isOnlyMedia
+import io.openmessages.extensions.isVCard
 import io.openmessages.extensions.isVideo
 import io.openmessages.extensions.mapNotNull
 import io.openmessages.interactor.ActionDelayedMessage
@@ -762,12 +764,12 @@ class ComposeViewModel @Inject constructor(
                     // A message of mine carries the signature it was sent with, which sending adds again
                     val text = message.getText().let { if (message.isMe()) it.removeSignature() else it }
                     note {
-                        val files = message.parts.count { !(it.isSmil() || it.isText()) }
+                        val files = message.getAttachments().size
                         "forwarding message ${message.id} with $files files"
                     }
                     navigator.showCompose(
                         text,
-                        message.parts.filter { !(it.isSmil() || it.isText()) }.mapNotNull { it.getUri() }
+                        message.getAttachments().mapNotNull { it.getUri() }
                     )
                 } ?: note { "no message to forward" }
                 Unit
@@ -948,7 +950,7 @@ class ComposeViewModel @Inject constructor(
         view.messagesSelectedIntent
                 .withLatestFrom(messages) { selectedMessageIds, messages ->
                     Pair(
-                        selectedMessageIds.size,
+                        selectedMessageIds,
                         messages.withIds(selectedMessageIds).any { it.hasNonWhitespaceText() }
                     )
                 }
@@ -956,7 +958,8 @@ class ComposeViewModel @Inject constructor(
                 .subscribe {
                     newState {
                         copy(
-                            selectedMessages = it.first,
+                            selectedMessages = it.first.size,
+                            selectedMessage = it.first.singleOrNull(),
                             selectedMessagesHaveText = it.second,
                             editingMode = false
                         )
@@ -989,7 +992,7 @@ class ComposeViewModel @Inject constructor(
                 // in, hopefully, rare cases they could become ridiculously low res if sent and
                 // cancelled multiple times with other attachments that force them small.
                 // but what can you do.
-                message.parts.filter { !(it.isSmil() || it.isText()) }
+                message.getAttachments()
                     .mapNotNull { messagePart ->
                         try {
                             // get best name of attachment uri
@@ -1084,33 +1087,25 @@ class ComposeViewModel @Inject constructor(
                 newState { copy(dialog = ComposeDialog.Reactions(reactions)) }
             }
 
-        // Offer to react to the message selected
-        Observables
-            .combineLatest(prefs.reactions.asObservable(), view.messagesSelectedIntent, messages) { enabled, selected, messages ->
-                if (enabled) selected to messages else emptyList<Long>() to messages
-            }
-            .observeOn(AndroidSchedulers.mainThread())
-            .withLatestFrom(state) { (selected, messages), state -> Optional(reactable(selected, messages, state)) }
-            .distinctUntilChanged()
+        // Offer to react to messages
+        prefs.reactions.asObservable()
             .autoDispose(view.scope())
-            .subscribe { (reactable) -> newState { copy(reactable = reactable) } }
+            .subscribe { enabled -> newState { copy(reactions = enabled) } }
 
         // React to a message, or take back the reaction it already has
         view.reactionPickedIntent
-            .withLatestFrom(state, conversation, messages) { emoji, state, conversation, messages ->
-                val target = messages.withIds(listOfNotNull(state.reactable?.id)).firstOrNull()
-                if (target == null || !canSend(view)) return@withLatestFrom
+            .withLatestFrom(state, conversation, messages) { (messageId, emoji), state, conversation, messages ->
+                val target = messages.withIds(listOf(messageId)).firstOrNull()
+                val reactable = state.reactable(messageId)
+                if (target == null || reactable == null || !canSend(view)) return@withLatestFrom
                 val addresses = conversation.recipients.map { it.address }
-                val removed = state.reactable?.reaction == emoji
-                val text = target.getText(false)
-                val body = when (removed) {
-                    true -> ReactionText.removed(context.getString(R.string.reaction_removed), emoji, text)
-                    false -> ReactionText.added(context.getString(R.string.snippet_reaction), emoji, text)
-                }
+                val asGroup = addresses.size > 1 && state.sendAsGroup
+                val removed = reactable.reaction == emoji
+                val body = reactionText(target, emoji, removed, state, separate = addresses.size > 1 && !asGroup)
                 note { "reacting to message ${target.id}: taken back=$removed, recipients=${addresses.size}" }
                 sendNewMessage.execute(
                     SendNewMessage.Params(state.subscription?.subscriptionId ?: -1, conversation.id, addresses, body,
-                        sendAsGroup = addresses.size > 1 && state.sendAsGroup, reactionTo = target.id)
+                        sendAsGroup = asGroup, reactionTo = target.id)
                 )
                 playSentSound()
                 view.clearSelection()
@@ -1782,14 +1777,29 @@ class ComposeViewModel @Inject constructor(
         else -> true
     }
 
-    /** [selected] where it is a single message to react to: one with a text to quote, and that has gone out */
-    private fun reactable(selected: List<Long>, messages: List<Message>, state: ComposeState): ReactableMessage? {
-        if (state.validRecipientNumbers == 0) return null
-        val message = messages.withIds(listOf(selected.singleOrNull() ?: return null)).firstOrNull()
-            ?.takeUnless { it.isSending() || it.isFailedMessage() || it.getText(false).isBlank() }
-            ?: return null
-        val reaction = message.emojiReactions.firstOrNull { it.senderAddress.isEmpty() }
-        return ReactableMessage(message.id, message.isMe(), reaction?.emoji)
+    /** The SMS reacting to [target] with [emoji], or taking it back */
+    private fun reactionText(target: Message, emoji: String, removed: Boolean, state: ComposeState, separate: Boolean): String {
+        val wording = context.getString(if (removed) R.string.reaction_removed else R.string.snippet_reaction)
+        val text = target.getText(false)
+        if (text.isNotBlank()) {
+            return if (removed) ReactionText.removed(wording, emoji, text) else ReactionText.added(wording, emoji, text)
+        }
+
+        val attachment = target.getAttachments().first()
+        val name = when {
+            attachment.isImage() -> context.getString(R.string.snippet_picture)
+            attachment.isVideo() -> context.getString(R.string.snippet_video)
+            attachment.isAudio() -> context.getString(R.string.snippet_audio)
+            attachment.isVCard() -> context.getString(R.string.snippet_contact_card)
+            else -> attachment.getBestFilename()
+        }
+        // Each one getting the message on their own has other messages with me than those here
+        val place = state.messages?.second.orEmpty()
+            .dropWhile { it.id != target.id }
+            .count { it.isOnlyMedia() }
+            .takeUnless { separate }
+        return if (removed) ReactionText.removedFromMedia(wording, emoji, name, place)
+            else ReactionText.addedToMedia(wording, emoji, name, place)
     }
 
     private fun String.removeSignature(): String {

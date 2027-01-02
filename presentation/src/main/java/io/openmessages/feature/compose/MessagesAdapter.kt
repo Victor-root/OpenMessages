@@ -41,7 +41,9 @@ import android.view.MotionEvent
 import android.view.View
 import android.view.ViewGroup
 import android.widget.ImageView
+import android.widget.RelativeLayout
 import android.widget.TextView
+import androidx.constraintlayout.widget.ConstraintLayout
 import androidx.core.content.ContextCompat
 import androidx.core.graphics.ColorUtils
 import androidx.core.net.toUri
@@ -64,8 +66,7 @@ import io.openmessages.common.util.extensions.tintTextHandles
 import io.openmessages.common.util.extensions.withAlpha
 import io.openmessages.common.widget.MessageBodyView
 import io.openmessages.compat.SubscriptionManagerCompat
-import io.openmessages.extensions.isSmil
-import io.openmessages.extensions.isText
+import io.openmessages.extensions.getAttachments
 import io.openmessages.extensions.joinTo
 import io.openmessages.extensions.truncateWithEllipses
 import io.openmessages.feature.compose.BubbleUtils.canGroup
@@ -120,7 +121,7 @@ class MessagesAdapter @Inject constructor(
     val cancelSendingClicks: Subject<Long> = PublishSubject.create()
     val sendNowClicks: Subject<Long> = PublishSubject.create()
     val resendClicks: Subject<Long> = PublishSubject.create()
-    val partLongClicks: Subject<Pair<View, MmsPart>> = PublishSubject.create()
+    val partLongClicks: Subject<Triple<View, MmsPart, Long>> = PublishSubject.create()
     val reactionClicks: Subject<Long> = PublishSubject.create()
 
     /**
@@ -519,7 +520,7 @@ class MessagesAdapter @Inject constructor(
                 getBubble(
                     emojiOnly = emojiOnly,
                     canGroupWithPrevious = canGroup(message, previous) ||
-                            message.parts.any { !it.isSmil() && !it.isText() },
+                            message.getAttachments().isNotEmpty(),
                     canGroupWithNext = canGroup(message, next),
                     isMe = message.isMe()
                 )
@@ -534,6 +535,12 @@ class MessagesAdapter @Inject constructor(
             longClicks.subscribe(partLongClicks)
         }
 
+        // By the corner of the bubble, or of the attachments of a message without text
+        val reactedTo = if (hasBody) body.id else parts.id
+        when (val corner = reactions.layoutParams) {
+            is ConstraintLayout.LayoutParams -> corner.startToStart = reactedTo
+            is RelativeLayout.LayoutParams -> corner.addRule(RelativeLayout.ALIGN_END, reactedTo)
+        }
         showEmojiReactions(reactions, reactionText, message)
     }
 

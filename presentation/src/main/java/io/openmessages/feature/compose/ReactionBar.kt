@@ -22,21 +22,15 @@ import android.content.Context
 import android.content.res.ColorStateList
 import android.graphics.Rect
 import android.util.AttributeSet
-import android.util.TypedValue
-import android.view.Gravity
 import android.view.View
 import android.widget.FrameLayout
-import android.widget.LinearLayout
-import androidx.appcompat.widget.AppCompatTextView
 import androidx.core.content.ContextCompat
 import androidx.core.view.isGone
 import androidx.core.view.isInvisible
 import androidx.core.view.isVisible
 import io.openmessages.R
 import io.openmessages.common.util.extensions.dpToPx
-import io.openmessages.common.util.extensions.resolveThemeAttribute
 import io.openmessages.common.util.extensions.resolveThemeColor
-import io.openmessages.common.util.extensions.withAlpha
 import io.reactivex.rxjava3.subjects.PublishSubject
 import io.reactivex.rxjava3.subjects.Subject
 
@@ -45,10 +39,14 @@ class ReactionBar @JvmOverloads constructor(
     context: Context, attrs: AttributeSet? = null
 ) : FrameLayout(context, attrs) {
 
-    val picks: Subject<String> = PublishSubject.create()
+    /** The emojis tapped, each with the message it is for */
+    val picks: Subject<Pair<Long, String>> = PublishSubject.create()
 
-    val card = LinearLayout(context).apply {
-        setPadding(PADDING_DP.dpToPx(context), PADDING_DP.dpToPx(context), PADDING_DP.dpToPx(context), PADDING_DP.dpToPx(context))
+    /** The message the emojis are offered for, if any */
+    var message: ReactableMessage? = null
+        private set
+
+    val card = ReactionRow(context) { emoji -> message?.let { picks.onNext(it.id to emoji) } }.apply {
         background = ContextCompat.getDrawable(context, R.drawable.rounded_rectangle_24dp)
         backgroundTintList = ColorStateList.valueOf(context.resolveThemeColor(R.attr.cardColor))
         elevation = 6.dpToPx(context).toFloat()
@@ -56,39 +54,15 @@ class ReactionBar @JvmOverloads constructor(
         isVisible = false
     }
 
-    private val emojis = EMOJIS.map { emoji ->
-        AppCompatTextView(context).apply {
-            text = emoji
-            gravity = Gravity.CENTER
-            // The size of a button, whatever the size chosen for texts
-            setTextSize(TypedValue.COMPLEX_UNIT_DIP, 24f)
-            setTextColor(context.resolveThemeColor(android.R.attr.textColorPrimary))
-            includeFontPadding = false
-            foreground = ContextCompat.getDrawable(context,
-                context.resolveThemeAttribute(android.R.attr.selectableItemBackgroundBorderless))
-            setOnClickListener { picks.onNext(emoji) }
-        }
-    }
-
     init {
-        val size = EMOJI_DP.dpToPx(context)
-        emojis.forEach { view -> card.addView(view, LinearLayout.LayoutParams(0, size, 1f)) }
-        addView(card, LayoutParams(LayoutParams.WRAP_CONTENT, LayoutParams.WRAP_CONTENT))
+        val edge = EDGE_DP.dpToPx(context)
+        addView(card, LayoutParams(LayoutParams.WRAP_CONTENT, LayoutParams.WRAP_CONTENT).apply { setMargins(edge, 0, edge, 0) })
     }
 
-    override fun onMeasure(widthMeasureSpec: Int, heightMeasureSpec: Int) {
-        val room = MeasureSpec.getSize(widthMeasureSpec) - 2 * EDGE_DP.dpToPx(context)
-        card.layoutParams.width = (emojis.size * EMOJI_DP + 2 * PADDING_DP).dpToPx(context).coerceAtMost(room)
-        super.onMeasure(widthMeasureSpec, heightMeasureSpec)
-    }
-
-    /** Offers the emojis, [mine] on a disc of [color], or hides them for no message */
+    /** Offers the emojis for [message], the one I reacted with on a disc of [color], or hides them for none */
     fun render(message: ReactableMessage?, color: Int) {
-        emojis.forEach { view ->
-            view.isSelected = view.text == message?.reaction
-            view.background = ContextCompat.getDrawable(context, R.drawable.circle).takeIf { view.isSelected }
-            view.backgroundTintList = ColorStateList.valueOf(color.withAlpha(SELECTED_ALPHA))
-        }
+        this.message = message
+        card.setPicked(message?.reaction, color)
         if (message == null) {
             card.isVisible = false
         } else if (card.isGone) {
@@ -106,7 +80,7 @@ class ReactionBar @JvmOverloads constructor(
     }
 
     /**
-     * Keeps the emojis over [body], a message's bubble, or under it where it leaves no room for them
+     * Keeps the emojis over [body], what a message shows, or under it where it leaves no room for them
      * below [top], and always between [top] and [bottom]. They line up with it on the side of who wrote it.
      */
     fun placeBy(body: View, isMe: Boolean, top: Int, bottom: Int) {
@@ -129,13 +103,9 @@ class ReactionBar @JvmOverloads constructor(
     }
 
     private companion object {
-        val EMOJIS = listOf("👍", "❤️", "😂", "😮", "😢", "🙏", "👎")
-        const val EMOJI_DP = 44
-        const val PADDING_DP = 4
         /** How far the emojis stay from the bubble, and from the edges of the screen */
         const val GAP_DP = 6
         const val EDGE_DP = 8
-        const val SELECTED_ALPHA = 0x40
         const val SHOWN_FROM = 0.8f
         const val SHOW_MS = 150L
     }

@@ -243,20 +243,21 @@ class ComposeActivity : ThemedActivity(), ComposeView {
 
     /** Has the emojis follow the bubble they are for as it moves, out of sight along with it */
     private fun placeReactionBar(): Boolean = with(binding) {
-        val message = shownReactable ?: return true
-        val body = messageList.children
+        val message = reactionBar.message ?: return true
+        val row = messageList.children
             .firstOrNull { row ->
                 val holder = messageList.getChildViewHolder(row)
                 holder.bindingAdapter === messageAdapter &&
                         messageAdapter.getItemOrNull(holder.bindingAdapterPosition)?.id == message.id
             }
-            ?.findViewById<View>(R.id.body)
-        if (body == null) reactionBar.leave()
-        else reactionBar.placeBy(body, message.isMe, headerBottom(), messageBackground.top)
+        // A message without text shows its attachments alone
+        val bubble = row?.run { findViewById<View>(R.id.body).takeIf { it.isVisible } ?: findViewById(R.id.parts) }
+        if (bubble == null) reactionBar.leave()
+        else reactionBar.placeBy(bubble, message.isMe, headerBottom(), messageBackground.top)
         true
     }
 
-    private var shownReactable: ReactableMessage? = null
+    private var shownState: ComposeState? = null
 
     @Inject lateinit var composeAttachmentAdapter: ComposeAttachmentAdapter
     @Inject lateinit var chipsAdapter: ChipsAdapter
@@ -374,7 +375,7 @@ class ComposeActivity : ThemedActivity(), ComposeView {
     override val clearCurrentMessageIntent: Subject<Boolean> = PublishSubject.create()
     override val messageLinkAskIntent: Subject<Uri> by lazy { messageAdapter.messageLinkClicks }
     override val reactionClickIntent: Subject<Long> by lazy { messageAdapter.reactionClicks }
-    override val reactionPickedIntent: Observable<String> by lazy { binding.reactionBar.picks }
+    override val reactionPickedIntent: Subject<Pair<Long, String>> by lazy { binding.reactionBar.picks }
     override val scheduledMessageClickIntent: Subject<Long> by lazy { scheduledMessagesAdapter.clicks }
     override val speechRecogniserIntent by lazy { binding.speechToTextIcon.clicks() }
     override val shadeIntent by lazy { binding.shadeBackground.clicks() }
@@ -631,7 +632,7 @@ class ComposeActivity : ThemedActivity(), ComposeView {
 
             messageAdapter.partLongClicks
                 .autoDispose(scope())
-                .subscribe { (attachment, part) -> showAttachmentMenu(attachment, part) }
+                .subscribe { (attachment, part, messageId) -> showAttachmentMenu(attachment, part, messageId) }
 
             // drag drop handlers for speech-to-text icon
             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.N) {
@@ -911,7 +912,7 @@ class ComposeActivity : ThemedActivity(), ComposeView {
             messageAdapter.data = messages
         }
         messageAdapter.highlight = state.searchSelectionId
-        shownReactable = state.reactable
+        shownState = state
         binding.reactionBar.render(state.reactable, conversationColor)
         state.scheduledMessages?.let { scheduledMessagesAdapter.data = it }
         // Once both lists are in, or the scheduled ones would take the list back to its end
@@ -1330,17 +1331,25 @@ class ComposeActivity : ThemedActivity(), ComposeView {
         return super.getColoredMenuItems()
     }
 
-    /** Opens what can be done with the attachment held, from its corner */
-    private fun showAttachmentMenu(attachment: View, part: MmsPart) {
+    /** Opens what can be done with the attachment held, from its corner, and the emojis for its message */
+    private fun showAttachmentMenu(attachment: View, part: MmsPart, messageId: Long) {
         val menu = PopupMenu(this, attachment).menu
         menuInflater.inflate(R.menu.mms_part_menu, menu)
         // Only pictures and videos go to the gallery
         if (!part.isImage() && !part.isVideo()) menu.findItem(R.id.save)?.setTitle(R.string.button_save)
 
-        MenuCard.of(this, menu.iterator().asSequence(), menuAccent) { entry ->
+        lateinit var card: MenuCard
+        val emojis = shownState?.reactable(messageId)?.let { message ->
+            ReactionRow(this) { emoji ->
+                card.dismiss()
+                reactionPickedIntent.onNext(message.id to emoji)
+            }.apply { setPicked(message.reaction, conversationColor) }
+        }
+        card = MenuCard.of(this, menu.iterator().asSequence(), menuAccent, emojis) { entry ->
             note { "attachment menu: ${resources.getResourceEntryName(entry.itemId)}" }
             attachmentMenuIntent.onNext(entry.itemId to part)
-        }.showFrom(attachment)
+        }
+        card.showFrom(attachment)
     }
 
     override fun onSaveInstanceState(outState: Bundle) {

@@ -22,6 +22,7 @@ import android.content.Context
 import com.squareup.moshi.Moshi
 import io.openmessages.database.AppDatabase
 import io.openmessages.database.MessageWithRelations
+import io.openmessages.extensions.isOnlyMedia
 import io.openmessages.model.EmojiReaction
 import io.openmessages.model.Message
 import io.openmessages.util.EmojiPatternStrings
@@ -30,7 +31,13 @@ import io.openmessages.util.note
 import timber.log.Timber
 import javax.inject.Inject
 
-private data class ParsedEmojiReaction(val emoji: String, val originalMessage: String, val isRemoval: Boolean = false)
+/** [mediaPlace] is set for a message without text: its place among them from the last one, 0 if not known */
+private data class ParsedEmojiReaction(
+    val emoji: String,
+    val originalMessage: String,
+    val isRemoval: Boolean = false,
+    val mediaPlace: Int? = null
+)
 
 class EmojiReactionRepositoryImpl @Inject constructor(
     private val context: Context,
@@ -42,12 +49,14 @@ class EmojiReactionRepositoryImpl @Inject constructor(
 
     // We use an ordered map to make sure we can test tapback regexes before generic ones
     private val reactionPatterns: LinkedHashMap<Regex, (MatchResult) -> ParsedEmojiReaction?> = linkedMapOf(
-        ReactionText.ADDED to { match -> ParsedEmojiReaction(match.groupValues[1], match.groupValues[2]) }
+        ReactionText.ADDED to { match -> ParsedEmojiReaction(match.groupValues[1], match.groupValues[2]) },
+        ReactionText.ADDED_TO_MEDIA to { match -> parseReactionToMedia(match, isRemoval = false) }
     )
     private val removalPatterns: LinkedHashMap<Regex, (MatchResult) -> ParsedEmojiReaction?> = linkedMapOf(
         ReactionText.REMOVED to { match ->
             ParsedEmojiReaction(match.groupValues[1], match.groupValues[2], isRemoval = true)
-        }
+        },
+        ReactionText.REMOVED_FROM_MEDIA to { match -> parseReactionToMedia(match, isRemoval = true) }
     )
 
     init {
@@ -60,6 +69,11 @@ class EmojiReactionRepositoryImpl @Inject constructor(
             }
         }
         note { "Loaded emoji reaction patterns for locales: ${assetEntries.map { it.first }}" }
+    }
+
+    private fun parseReactionToMedia(match: MatchResult, isRemoval: Boolean): ParsedEmojiReaction {
+        val (emoji, marks, name) = match.destructured
+        return ParsedEmojiReaction(emoji, name, isRemoval, mediaPlace = marks.length - 1)
     }
 
     private fun addPatternsForLocaleStrings(
@@ -175,24 +189,24 @@ class EmojiReactionRepositoryImpl @Inject constructor(
         }
     }
 
-    /** Whether [message] reads as a reaction, which [findTarget] gives the message of from the text it quotes */
-    private fun applyReaction(message: Message, findTarget: (String) -> Message?): Boolean {
+    /** Whether [message] reads as a reaction, which [findTarget] gives the message of */
+    private fun applyReaction(message: Message, findTarget: (ParsedEmojiReaction) -> Message?): Boolean {
         if (message.isFailedMessage()) return false
         val reaction = parseEmojiReaction(message.getText(false)) ?: return false
-        saveEmojiReaction(message, reaction, findTarget(reaction.originalMessage))
+        saveEmojiReaction(message, reaction, findTarget(reaction))
         return true
     }
 
     private fun getMessagesNewestFirst(threadId: Long): List<Message> =
         messageDao.getMessagesNewestFirst(threadId).map(MessageWithRelations::toModel)
 
-    /** The message of [messages], newest first, with the text [reaction] quotes: the last one before it */
-    private fun findTargetMessage(messages: List<Message>, originalMessageText: String, reaction: Message): Message? {
-        val originalMessageRegex = parseTruncatedMessages(originalMessageText)
-        val matches = messages.filter { message ->
-            originalMessageRegex.matches(message.getText(false).trim())
+    /** The message of [messages], newest first, that [reaction], read as [parsed], is about */
+    private fun findTargetMessage(messages: List<Message>, parsed: ParsedEmojiReaction, reaction: Message): Message? {
+        val match = when (val place = parsed.mediaPlace) {
+            null -> findQuotedMessage(messages, parsed.originalMessage, reaction)
+            else -> messages.filter { message -> message.date <= reaction.date && message.isOnlyMedia() }
+                .getOrNull(place - 1)
         }
-        val match = matches.find { message -> message.date <= reaction.date } ?: matches.firstOrNull()
         if (match != null) {
             note { "Found match for reaction target: message ID ${match.id}" }
             return match
@@ -200,6 +214,15 @@ class EmojiReactionRepositoryImpl @Inject constructor(
 
         Timber.w("No target message found for a reaction")
         return null
+    }
+
+    /** The last message before [reaction] with the text it quotes */
+    private fun findQuotedMessage(messages: List<Message>, originalMessageText: String, reaction: Message): Message? {
+        val originalMessageRegex = parseTruncatedMessages(originalMessageText)
+        val matches = messages.filter { message ->
+            originalMessageRegex.matches(message.getText(false).trim())
+        }
+        return matches.find { message -> message.date <= reaction.date } ?: matches.firstOrNull()
     }
 
     private fun markEmojiReaction(reactionMessage: Message) {

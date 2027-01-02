@@ -19,13 +19,14 @@
 package io.openmessages.feature.compose
 
 import io.openmessages.compat.SubscriptionInfoCompat
+import io.openmessages.extensions.isOnlyMedia
 import io.openmessages.model.Attachment
 import io.openmessages.model.Conversation
 import io.openmessages.model.Message
 import io.openmessages.model.Recipient
 import io.openmessages.model.ScheduledMessage
 
-/** The only message selected, and the emoji I reacted to it with if I did */
+/** A message that can be reacted to, and the emoji I reacted to it with if I did */
 data class ReactableMessage(val id: Long, val isMe: Boolean, val reaction: String?)
 
 data class ComposeState(
@@ -44,9 +45,11 @@ data class ComposeState(
     /** Waiting for their send time, shown after [messages] since they are always in the future. */
     val scheduledMessages: List<ScheduledMessage>? = null,
     val selectedMessages: Int = 0,
+    /** The only message selected */
+    val selectedMessage: Long? = null,
     val selectedMessagesHaveText: Boolean = false,
-    /** The message the emojis are offered for, if any */
-    val reactable: ReactableMessage? = null,
+    /** Whether messages can be reacted to, an option */
+    val reactions: Boolean = false,
     val scheduled: Long = 0,
     val attachments: List<Attachment> = listOf(),
     val attaching: Boolean = false,
@@ -60,4 +63,19 @@ data class ComposeState(
     val audioMsgRecording: Boolean = false,
     val saveDraft: Boolean = true,
     val dialog: ComposeDialog? = null,
-)
+) {
+
+    /** The message selected the emojis are offered for, if any */
+    val reactable get() = selectedMessage?.let(::reactable)
+
+    /** [messageId] to react to, if it can be: one that has gone out, with a text to quote or attachments to name */
+    fun reactable(messageId: Long): ReactableMessage? {
+        if (!reactions || validRecipientNumbers == 0) return null
+        val message = messages?.second?.find { it.id == messageId }
+            ?.takeUnless { it.isSending() || it.isFailedMessage() }
+            ?.takeIf { it.getText(false).isNotBlank() || it.isOnlyMedia() }
+            ?: return null
+        val reaction = message.emojiReactions.firstOrNull { it.senderAddress.isEmpty() }
+        return ReactableMessage(message.id, message.isMe(), reaction?.emoji)
+    }
+}

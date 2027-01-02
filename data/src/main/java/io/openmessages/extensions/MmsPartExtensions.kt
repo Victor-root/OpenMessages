@@ -19,6 +19,7 @@
 package io.openmessages.extensions
 
 import com.google.android.mms.pdu_alt.ContentType
+import io.openmessages.model.Message
 import io.openmessages.model.MmsPart
 
 fun MmsPart.isSmil() = ContentType.APP_SMIL.lowercase() == type.lowercase()
@@ -30,5 +31,11 @@ fun MmsPart.isVideo() = ContentType.isVideoType(type.lowercase())
 fun MmsPart.isAudio() = ContentType.isAudioType(type.lowercase())
 
 fun MmsPart.isText() = ContentType.TEXT_PLAIN.lowercase() == type.lowercase()
+
+/** What the message holds besides its text */
+fun Message.getAttachments() = parts.filter { part -> !part.isSmil() && !part.isText() }
+
+/** Whether the message went out or came in with attachments and no text */
+fun Message.isOnlyMedia() = !isFailedMessage() && getAttachments().isNotEmpty() && getText(false).isBlank()
 
 fun MmsPart.isVCard() = ContentType.TEXT_VCARD.lowercase() == type.lowercase()

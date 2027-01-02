@@ -75,8 +75,8 @@ interface ComposeView : BaseView<ComposeState> {
     val clearCurrentMessageIntent: Subject<Boolean>
     val messageLinkAskIntent: Observable<Uri>
     val reactionClickIntent: Subject<Long>
-    /** The emoji picked for [ComposeState.reactable] */
-    val reactionPickedIntent: Observable<String>
+    /** The emoji picked for a message, see [ComposeState.reactable] */
+    val reactionPickedIntent: Observable<Pair<Long, String>>
     /** The scheduled message tapped in the conversation. */
     val scheduledMessageClickIntent: Observable<Long>
     val speechRecogniserIntent: Observable<*>
